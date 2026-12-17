@@ -2,7 +2,8 @@
 
 Practice Latin composition against real passages from Caesar, Cicero, Tacitus, Livy, Sallust, Pliny, Suetonius, Virgil, Ovid, Horace, Catullus, Lucretius, Juvenal and others. **You are given the English and you write the Latin**, and the lab marks it **chunk by chunk** against what the author actually wrote: which words are missing, which are the right word in the wrong form, and why.
 
-- **200 passages, 275 sentences** over four tiers: Beginner (22), Intermediate (32), Advanced (43), Expert (103 — about half the library)
+- **199 passages, 274 sentences** in the four difficulty paths: Beginner (22), Intermediate (32), Advanced (43), Expert (102 — about half)
+- **Books**: a whole work read in order, page by page. Apuleius' *Golden Ass* Book 1 is the first, 6 pages and 23 sentences covering chapters 1–2.
 - **Local profiles**: pick a name, optionally set a passcode, and XP, streak and mistake journal are kept per profile in that browser. Export and import as JSON. This is a convenience, not security.
 - **Both directions.** English → Latin is the default; a toggle above the answer box switches to Latin → English for reading practice. Progress and XP are tracked separately for each, because composing a sentence is not the same achievement as reading it.
 - Tap any chunk for a hint (costs XP; more at higher tiers)
@@ -40,6 +41,29 @@ Treat it as a strict study partner, not an examiner.
 - `js/ll.js`, `js/grammar.js`, `js/engine.js` — authoring helpers, grammar notes, marking engine
 - `js/app.js`, `css/styles.css`, `index.html` — the app
 - `js/data/*.js` — the passages. After adding a file run `node tools/update-index.js`, which rewrites the script tags in `index.html`.
+- `js/data/book-*.js` — books (see below)
+
+## Books
+
+A book is one work read page by page, in order, instead of excerpted. Pages are ordinary passages, so grading, hints, the journal and XP all work unchanged; they simply also know which book they belong to and where they sit in it. Book pages are kept out of the difficulty paths and the library grid so they don't flood them, and they get their own section and progress.
+
+```js
+LL.book({
+  id: "golden-ass", title: "The Golden Ass, Book One", latinTitle: "Metamorphoseon Liber Primus",
+  author: "Apuleius", work: "Metamorphoses, Book 1", date: "c. AD 170",
+  type: "fiction", level: 4,
+  blurb: "Shown on the book card.",
+  about: "Optional longer note, collapsed on the book page.",
+  sourceNote: "Optional line about the text used.",
+}, [
+  LL.P("ga-1-01", 4, "The Prologue", "Apuleius", "Metamorphoses 1.1", "c. AD 170", "f", "…", [ /* sentences */ ]),
+  // …pages in order; `page` numbers are assigned automatically
+]);
+```
+
+`tools/extract-apuleius.py <book>` pulls a book of the *Metamorphoses* out of the Perseus TEI as chapter-by-chapter text to author from.
+
+Authors like Apuleius write periods of fifty to seventy words. Split them at clause boundaries into separate sentences: the Perseus verifier matches substrings, so a clause still verifies, and a learner gets something they can actually compose.
 
 ## Tools
 
@@ -85,6 +109,6 @@ Before committing, run `node tools/lint-specs.js --write` and `node tests/selfte
 
 ## About the texts
 
-The Latin was checked against the Perseus Digital Library with `tools/verify-latin.py`, which needs a local copy of the corpus symlinked at `tools/.corpus`. 249 of the 275 sentences match Perseus exactly. The rest are listed with a reason in `tools/verify-skip.txt`: passages whose ids begin `nc-` (Vulgate, Augustine, Boethius, Descartes, Newton) are not in that corpus and were checked by hand, as were a handful of places where Perseus prints an editorial variant. Proofread against a standard edition before relying on any of it. Spelling follows the usual classroom convention (`u`/`v`, `i`/`j` normalized).
+The Latin was checked against the Perseus Digital Library with `tools/verify-latin.py`, which needs a local copy of the corpus symlinked at `tools/.corpus`. 272 of the 297 sentences match Perseus exactly. The rest are listed with a reason in `tools/verify-skip.txt`: passages whose ids begin `nc-` (Vulgate, Augustine, Boethius, Descartes, Newton) are not in that corpus and were checked by hand, as were a handful of places where Perseus prints an editorial variant. Proofread against a standard edition before relying on any of it. Spelling follows the usual classroom convention (`u`/`v`, `i`/`j` normalized).
 
 English explanations, hints and model translations are original to this project. MIT license for code and original content.

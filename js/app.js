@@ -37,6 +37,11 @@
   }
 
   /* ───────── lookup tables ───────── */
+  const BOOKS = (window.LL && window.LL.books) || [];
+  const bookById = new Map(BOOKS.map((b) => [b.id, b]));
+  const pagesOf = (id) => PASSAGES.filter((p) => p.book === id).sort((a, b) => a.page - b.page);
+  /** Book pages live in their own section, so the difficulty paths do not list them. */
+  const PATH_PASSAGES = PASSAGES.filter((p) => !p.book);
   const byId = new Map(PASSAGES.map((p) => [p.id, p]));
   const sentenceIndex = new Map();
   for (const p of PASSAGES) p.sentences.forEach((s, i) => sentenceIndex.set(s.id, { passage: p, idx: i, sentence: s }));
@@ -96,7 +101,9 @@
 
   function renderHeader(routeName) {
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
-    const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"], ["journal", "#/journal", "Mistake Journal"], ["about", "#/about", "About"]];
+    const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"]];
+    if (BOOKS.length) links.push(["books", "#/books", "Books"]);
+    links.push(["journal", "#/journal", "Mistake Journal"], ["about", "#/about", "About"]);
     const active = routeName === "passage" ? "library" : routeName === "" ? "home" : routeName;
     navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null }, text)));
     const r = E.rankFor(state.xp);
@@ -132,6 +139,8 @@
       view = passageView(byId.get(r.a), r.b);
     }
     else if (r.name === "library") view = libraryView();
+    else if (r.name === "books") view = BOOKS.length === 1 ? bookView(BOOKS[0]) : booksView();
+    else if (r.name === "book" && bookById.has(r.a)) view = bookView(bookById.get(r.a));
     else if (r.name === "journal") view = journalView();
     else if (r.name === "profile") view = profileView();
     else if (r.name === "about") view = aboutView();
@@ -239,7 +248,7 @@
     return { done, total: p.sentences.length, avg: n ? Math.round(sum / n) : null, finished: done === p.sentences.length };
   }
   function tierStats(level) {
-    const list = PASSAGES.filter((p) => p.level === level);
+    const list = PATH_PASSAGES.filter((p) => p.level === level);
     let sents = 0, doneS = 0, doneP = 0, sum = 0, n = 0;
     list.forEach((p) => {
       const st = passageStats(p);
@@ -253,7 +262,7 @@
     return i === -1 ? 0 : i;
   }
   function nextPassage(p) {
-    const tier = PASSAGES.filter((x) => x.level === p.level);
+    const tier = PATH_PASSAGES.filter((x) => x.level === p.level);
     const i = tier.indexOf(p);
     return [...tier.slice(i + 1), ...tier.slice(0, i)].find((x) => !passageStats(x).finished) || null;
   }
@@ -308,7 +317,7 @@
     const count = h("p", { class: "count", "aria-live": "polite" });
     const fill = () => {
       const q = view.q.trim().toLowerCase();
-      const list = PASSAGES.filter((p) => p.level === tier && (view.type === "all" || p.type === view.type)
+      const list = PATH_PASSAGES.filter((p) => p.level === tier && (view.type === "all" || p.type === view.type)
         && (!view.hide || !passageStats(p).finished)
         && (!q || (p.title + " " + p.author + " " + p.work + " " + p.blurb).toLowerCase().includes(q)));
       count.textContent = `${list.length} passage${list.length === 1 ? "" : "s"} shown`;
@@ -341,6 +350,63 @@
       h("div", { class: "small" }, `${st.done}/${st.total} done` + (st.avg != null ? ` · avg ${st.avg}%` : "")));
   }
 
+  /* ───────── books: a whole work, read page by page ───────── */
+  function bookStats(id) {
+    const pages = pagesOf(id);
+    let sents = 0, done = 0, donePages = 0;
+    for (const p of pages) {
+      const st = passageStats(p);
+      sents += st.total; done += st.done; if (st.finished) donePages++;
+    }
+    return { pages: pages.length, sents, done, donePages };
+  }
+
+  function booksView() {
+    return h("div", {},
+      h("section", { class: "hero" }, h("h1", {}, "Books"), h("p", {}, "Whole works, taken a page at a time and in order.")),
+      h("div", { class: "grid" }, BOOKS.map((b) => {
+        const st = bookStats(b.id);
+        return h("a", { class: "card", href: `#/book/${b.id}` },
+          h("h3", {}, b.title),
+          h("div", { class: "byline" }, `${b.author} · ${b.work} · ${b.date}`),
+          h("p", { class: "blurb" }, b.blurb),
+          h("div", { class: "meta" }, h("span", { class: `tag ${b.type}` }, b.type === "history" ? "History" : "Fiction"),
+            h("span", { class: "level" }, `${st.pages} page${st.pages === 1 ? "" : "s"}`)),
+          h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.sents), "aria-valuenow": String(st.done), "aria-label": "Sentences completed" },
+            h("i", { style: `width:${st.sents ? (100 * st.done) / st.sents : 0}%` })),
+          h("div", { class: "small" }, `${st.done}/${st.sents} done`));
+      })));
+  }
+
+  function bookView(b) {
+    const pages = pagesOf(b.id);
+    const st = bookStats(b.id);
+    const next = pages.find((p) => !passageStats(p).finished) || pages[0];
+    const root = h("div", {});
+    root.append(
+      h("section", { class: "hero" },
+        h("h1", {}, b.title),
+        b.latinTitle ? h("p", { class: "latin-title", lang: "la" }, b.latinTitle) : null,
+        h("p", {}, `${b.author} · ${b.work} · ${b.date} · ${TIER_NAME(b.level)} · ${st.pages} pages, ${st.sents} sentences`),
+        h("p", {}, b.blurb)),
+      b.about ? h("details", { class: "setup" }, h("summary", {}, "About this book"), h("p", { style: "margin-top:8px" }, b.about)) : null,
+      h("div", { class: "btns", style: "margin:12px 0" },
+        next ? h("a", { class: "btn", href: `#/passage/${next.id}` }, st.done ? "Continue reading" : "Start at page 1") : null,
+        h("span", { class: "grow" }),
+        h("span", { class: "small" }, `${st.donePages}/${st.pages} pages finished`)));
+    const list = h("ol", { class: "pages" });
+    pages.forEach((p) => {
+      const ps = passageStats(p);
+      list.append(h("li", {}, h("a", { class: "page-row" + (ps.finished ? " done" : ""), href: `#/passage/${p.id}` },
+        h("span", { class: "pno" }, String(p.page)),
+        h("span", { class: "ptitle" }, p.title, h("span", { class: "pref" }, p.work)),
+        h("span", { class: "pdone" }, `${ps.done}/${ps.total}`))));
+    });
+    root.append(list);
+    if (b.sourceNote) root.append(h("p", { class: "note-small" }, b.sourceNote));
+    return root;
+  }
+
   /* ───────── passage view ───────── */
   const session = {};
   const sess = (sid) => (session[sid] = session[sid] || { text: "", result: null, hints: new Set(), over: new Set(), revealed: false, openHint: null });
@@ -351,7 +417,10 @@
     if (isNaN(idx) || idx < 0 || idx >= p.sentences.length) idx = firstTodo(p);
     const root = h("div", {});
     root.append(
-      h("div", { class: "crumb" }, h("a", { href: "#/library" }, `← ${TIER_NAME(p.level)} library`)),
+      p.book && bookById.has(p.book)
+        ? h("div", { class: "crumb" }, h("a", { href: `#/book/${p.book}` }, `← ${bookById.get(p.book).title}`),
+            h("span", { class: "crumb-page" }, `Page ${p.page} of ${pagesOf(p.book).length}`))
+        : h("div", { class: "crumb" }, h("a", { href: "#/library" }, `← ${TIER_NAME(p.level)} library`)),
       h("header", { class: "passage-head" },
         h("h1", {}, p.title),
         h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${TIER_NAME(p.level)} · ${p.sentences.length} sentence${p.sentences.length === 1 ? "" : "s"}`)));
@@ -642,7 +711,10 @@
 
   function completeView(p) {
     const st = passageStats(p);
-    const nxt = nextPassage(p);
+    // Inside a book the sequel is the next page, not some other passage at this level.
+    const inBook = p.book && bookById.has(p.book);
+    const pages = inBook ? pagesOf(p.book) : null;
+    const nxt = inBook ? pages[pages.findIndex((x) => x.id === p.id) + 1] || null : nextPassage(p);
     return h("section", { class: "panel complete" },
       h("div", { class: "big" }, "Perfectum est."),
       h("p", {}, `${st.done}/${st.total} sentences passed` + (st.avg != null ? `, average ${st.avg}%.` : ".")),
@@ -652,8 +724,10 @@
       p.afterword ? h("div", { class: "setup", style: "text-align:left" }, h("b", {}, "Afterword. "), p.afterword) : null,
       h("div", { class: "btns", style: "justify-content:center" },
         h("a", { class: "btn ghost", href: `#/passage/${p.id}/0` }, "Replay"),
-        nxt ? h("a", { class: "btn", href: `#/passage/${nxt.id}` }, "Next passage →") : null,
-        h("a", { class: nxt ? "btn ghost" : "btn", href: "#/library" }, "Back to library")));
+        nxt ? h("a", { class: "btn", href: `#/passage/${nxt.id}` }, inBook ? `Next page: ${nxt.title} →` : "Next passage →") : null,
+        inBook
+          ? h("a", { class: nxt ? "btn ghost" : "btn", href: `#/book/${p.book}` }, nxt ? "Contents" : "Back to the book")
+          : h("a", { class: nxt ? "btn ghost" : "btn", href: "#/library" }, "Back to library")));
   }
 
   /* ───────── journal ───────── */
@@ -745,7 +819,7 @@
 
   /* ───────── about ───────── */
   function aboutView() {
-    const nS = PASSAGES.reduce((n, p) => n + p.sentences.length, 0);
+    const nS = PATH_PASSAGES.reduce((n, p) => n + p.sentences.length, 0);
     return h("div", { class: "about" },
       h("h1", {}, "About Latin Lab"),
       h("p", {}, `Latin Lab teaches Latin the slow, honest way: by composing real sentences. ${PASSAGES.length} passages and ${nS} sentences across four difficulty paths. There are no flashcards. You are given the English, you write the Latin, and the lab checks it chunk by chunk against what the author actually wrote.`),
@@ -761,6 +835,8 @@
         h("li", {}, "Correct chunks turn green; mistakes turn red with a specific explanation; chunks that are missing say what was being asked for."),
         h("li", {}, "The target is the author’s own wording. A different word that means the same thing is often perfectly good Latin and will still be marked missing, so if you are confident, press ‘My wording is right: count it’. It’s an honor system."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
+      h("h2", {}, "Books"),
+      h("p", {}, "The paths are excerpts: a famous sentence, a short passage, chosen for what it teaches. A book is the opposite — one work taken in order, page by page, including the parts nobody quotes. Pages behave like any other passage, but they run in sequence and keep their own progress, and finishing one offers you the next."),
       h("h2", {}, "The four paths"),
       h("ul", {}, E.TIERS.map((t) => h("li", {}, h("b", {}, t.name + ". "), t.blurb))),
       h("h2", {}, "Ranks"),
