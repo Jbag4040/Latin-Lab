@@ -39,16 +39,23 @@ Treat it as a strict study partner, not an examiner.
 ## File layout
 
 - `js/ll.js`, `js/grammar.js`, `js/engine.js` — authoring helpers, grammar notes, marking engine
-- `js/icons.js` — a small set of original line-art SVG icons (see below)
+- `js/icons.js` — original line-art SVG icons (see below)
+- `js/art.js` — the art programme: the picture collection, the lightbox and the frames
 - `js/app.js`, `css/styles.css`, `index.html` — the app
 - `js/data/*.js` — the passages. After adding a file run `node tools/update-index.js`, which rewrites the script tags in `index.html`.
 - `js/data/book-*.js` — books (see below)
 
-## Icons and photos
+## Icons and photographs
 
-`js/icons.js` draws about fifteen small classical icons (laurel, scroll, book, owl, column, quill, lyre, shield, torch, amphora, lock, a check and a cross, a direction compass) as inline SVG — `Icon(name, {cls, title})` returns a ready `<svg>` element, no icon font and no network request. They're used throughout `app.js`: nav links, path/streak/rank pills, genre tags, the direction toggle, result status, and a laurel flourish on a strong result or a finished passage.
+`js/icons.js` draws about twenty-five classical line-art icons as inline SVG — laurel and wreath, scroll, book, owl, temple, column, helmet, aqueduct, quill, wax tablet, lyre, shield, torch, oil lamp, amphora, coin, eagle, sundial, picture frame, padlock, a check and a cross, a direction compass, a chevron. `Icon(name, {cls, title})` returns a ready `<svg>`; there is no icon font and no network request. They appear in the header bar, the status pills, genre tags, the direction toggle, result marks, and in the **icon rail** that repeats at the foot of every page as a clickable row of destinations.
 
-Three real historical photos — the Roman Forum, a Pompeian fresco of a couple holding a scroll and a wax tablet, and a Boscoreale cityscape fresco — illustrate the login hero, the About page and every book's cover. All three are public domain or CC0 and are hotlinked from Wikimedia Commons' stable `Special:FilePath` URLs rather than stored in the repo, each credited in a small caption. `photoBanner()` in `js/app.js` always draws an original SVG scene behind the photo first, so if a link ever breaks or the page is viewed offline, the banner still looks designed rather than broken.
+`js/art.js` is the art programme: eleven Greek and Roman objects and sites, each with a full museum record (object, date, present location, photographer, licence, and a line of commentary).
+
+- Every photograph in the app is **clickable**. It opens a lightbox carrying the museum label and a link to the file page on Wikimedia Commons. Escape or a click outside closes it; focus is trapped while it is open and returned afterwards.
+- Files are hotlinked from Commons' stable `Special:FilePath` endpoint, not stored in this repository. All are public domain, CC0, or CC BY-SA with attribution shown on the label.
+- `Art.banner(key, {overlay, eyebrow, title, text})` heads each section; `Art.medallion(key, fallbackIcon)` is the circular likeness on cards, tier cards and passage headers; `Art.tile(key)` builds the Antiquities grid at `#/gallery`.
+- Behind every photograph sits an original drawn scene. If an image cannot load — offline, or a link gone stale years from now — the drawn panel is what remains and the frame stops being clickable. Nothing renders as a broken image.
+- `Art.portraitFor(author)` returns a likeness **only** where the collection genuinely holds one (Cicero, Caesar, Augustus, Seneca, Virgil). Everyone else gets a drawn emblem rather than a photograph of somebody else, since a mosaic of Virgil is not a portrait of Ovid.
 
 ## Books
 

@@ -18,57 +18,52 @@
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
-  const NAV_ICON = { home: "column", library: "scroll", books: "book", journal: "amphora", about: "owl" };
+  const NAV_ICON = { home: "column", library: "temple", books: "book", gallery: "frame", journal: "lamp", about: "owl" };
   const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /** A small inline icon, decorative unless a title is given. */
   const ic = (name, cls, title) => (window.Icon ? window.Icon(name, { cls, title }) : document.createTextNode(""));
 
+  /** A banner photograph from the art programme; clicking opens its museum label. */
+  const banner = (key, opts) => (window.Art ? window.Art.banner(key, opts) : document.createTextNode(""));
+  /** A circular likeness, falling back to a drawn emblem where none exists. */
+  const medallion = (key, fallbackIcon, cls) => (window.Art ? window.Art.medallion(key, fallbackIcon, cls) : document.createTextNode(""));
+
+  /** The art chosen for each section of the app. */
+  const SECTION_ART = {
+    home: "erechtheum",
+    library: "forum",
+    books: "cityscape",
+    journal: "couple",
+    profile: "augustus",
+    about: "virgil",
+    gallery: "hoplite",
+    login: "forum",
+  };
+  /** Per-tier art, so each path reads as its own room. */
+  const TIER_ART = ["forum", "couple", "hoplite", "virgil"];
+
   /**
-   * A banner photo. The real image is a real historical photo (public-domain or CC0,
-   * hotlinked from Wikimedia Commons' stable Special:FilePath endpoint, credited below
-   * the frame). If it can't load — offline, or the link ever goes stale — the original
-   * drawn scene behind it is what's left, so the banner never breaks.
+   * The icon rail: the same clickable row of destinations on every page, so a
+   * reader can cross the app from anywhere without going back to the header.
    */
-  function photoBanner(file, alt, credit, cls) {
-    const fig = h("figure", { class: "photo-banner" + (cls ? " " + cls : "") });
-    fig.append(fallbackArt());
-    const img = h("img", {
-      src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1600`,
-      alt, loading: "lazy",
-      onerror: () => { img.remove(); cap.remove(); },
-    });
-    const cap = h("figcaption", {}, credit);
-    fig.append(img, cap);
-    return fig;
-  }
-  /** Original line-art scene: a sunrise over three columns, framed in laurel. Drawn once, never fetched. */
-  function fallbackArt() {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 400 160");
-    svg.setAttribute("class", "fallback-art");
-    svg.setAttribute("aria-hidden", "true");
-    svg.innerHTML = `
-      <defs>
-        <linearGradient id="fa-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="var(--brand-2)"/><stop offset="1" stop-color="var(--brand)"/>
-        </linearGradient>
-      </defs>
-      <rect width="400" height="160" fill="url(#fa-sky)"/>
-      <circle cx="200" cy="92" r="46" fill="rgba(249,239,217,.16)"/>
-      <g fill="rgba(0,0,0,.22)">
-        <rect x="70" y="70" width="10" height="70"/><rect x="60" y="136" width="30" height="7"/>
-        <rect x="150" y="50" width="12" height="90"/><rect x="138" y="136" width="36" height="7"/>
-        <rect x="230" y="50" width="12" height="90"/><rect x="218" y="136" width="36" height="7"/>
-        <rect x="310" y="70" width="10" height="70"/><rect x="300" y="136" width="30" height="7"/>
-      </g>
-      <g fill="none" stroke="rgba(249,239,217,.5)" stroke-width="2" stroke-linecap="round">
-        <path d="M18 150c-2-14-1-30 3-44"/><path d="M21 132c-6-1-11-5-13-10"/><path d="M19 118c-6-1-10-5-12-10"/><path d="M18 104c-5-1-9-5-11-9"/>
-        <path d="M382 150c2-14 1-30-3-44"/><path d="M379 132c6-1 11-5 13-10"/><path d="M381 118c6-1 10-5 12-10"/><path d="M382 104c5-1 9-5 11-9"/>
-      </g>`;
-    return svg;
+  function iconRail(current) {
+    const items = [
+      ["home", "#/", "column", "Paths"],
+      ["library", "#/library", "temple", "Library"],
+      ["books", "#/books", "book", "Books"],
+      ["gallery", "#/gallery", "frame", "Antiquities"],
+      ["journal", "#/journal", "lamp", "Journal"],
+      ["profile", "#/profile", "wreath", "Profile"],
+      ["about", "#/about", "owl", "About"],
+    ].filter(([k]) => k !== "books" || BOOKS.length);
+    const rail = h("nav", { class: "rail", "aria-label": "Sections" });
+    for (const [k, href, icon, label] of items) {
+      rail.append(h("a", { href, class: "rail-item" + (k === current ? " on" : ""), "aria-current": k === current ? "page" : null },
+        h("span", { class: "rail-ico" }, ic(icon)), h("span", { class: "rail-label" }, label)));
+    }
+    return rail;
   }
 
-  /* ───────── tiny DOM helper ───────── */
   function h(tag, props, ...kids) {
     const el = document.createElement(tag);
     for (const [k, v] of Object.entries(props || {})) {
@@ -153,7 +148,7 @@
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
     const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
-    links.push(["journal", "#/journal", "Mistake Journal"], ["about", "#/about", "About"]);
+    links.push(["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
     const active = routeName === "passage" ? "library" : routeName === "" ? "home" : routeName;
     navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null }, ic(NAV_ICON[k] || "column"), h("span", {}, text))));
     const r = E.rankFor(state.xp);
@@ -162,7 +157,7 @@
       h("a", { class: "pill", href: "#/", title: "Change difficulty path" }, ic("column"), "Path: " + (state.tier ? TIER_NAME(state.tier) : "choose")),
       h("span", { class: "pill", title: r.next ? `${r.next.at - state.xp} XP to ${r.next.name}` : "Top rank" },
         ic("wreath"), `${r.name} · ${state.xp} XP`, h("span", { class: "rankbar", "aria-hidden": "true" }, h("i", { style: `width:${pct}%` }))),
-      h("span", { class: "pill", title: "Consecutive days practiced" }, ic("torch"), `Streak ${state.streak}`),
+      h("span", { class: "pill", title: "Consecutive days practiced" }, ic("sundial"), `Streak ${state.streak}`),
       h("a", { class: "pill me", href: "#/profile", title: "Your profile" }, h("span", { class: "avatar sm", "aria-hidden": "true" }, me.name[0].toUpperCase()), me.name),
       h("button", { class: "pill linklike", type: "button", onclick: logout }, "Log out"));
   }
@@ -194,6 +189,7 @@
     else if (r.name === "journal") view = journalView();
     else if (r.name === "profile") view = profileView();
     else if (r.name === "about") view = aboutView();
+    else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     const key = name + "/" + (r.a || "");
     const changed = key !== lastRoute;
@@ -276,11 +272,13 @@
     draw();
 
     root.append(
-      photoBanner("Roman_Forum_(25854190723).jpg", "The Roman Forum, seen from the Palatine Hill",
-        "Photo: Alex Liivet (CC0) — Wikimedia Commons", "hero-photo"),
-      h("div", { class: "hero" },
-        h("h1", {}, "Translate the real thing."),
-        h("p", {}, `Real Latin from generals, orators, novelists and poets, at four difficulty levels. Translate in your own words and the lab marks every chunk and explains every mistake. ${PASSAGES.length} passages and counting.`)),
+      banner(SECTION_ART.login, {
+        cls: "tall",
+        overlay: true,
+        eyebrow: "Latin composition, from the sources",
+        title: "Translate the real thing.",
+        text: `Latin from generals, orators, novelists and poets, at four levels. You write the Latin; the lab marks every chunk and explains every mistake. ${PASSAGES.length} passages and counting.`,
+      }),
       h("section", { class: "panel login-box" }, box),
       h("p", { class: "small-note" }, "Profiles are stored only in this browser. A passcode keeps casual snoopers out of your progress on a shared computer; it is not strong security, and there is no account recovery. Use Profile → Download progress to back up or move to another device."));
     return root;
@@ -323,9 +321,12 @@
   /* ───────── home: choose a path ───────── */
   function homeView() {
     const root = h("div", {});
-    root.append(h("section", { class: "hero" },
-      h("h1", {}, `Salve, ${me.name}.`),
-      h("p", {}, state.tier ? "Pick a difficulty path. You can switch whenever you like; progress on every path is kept." : "Choose a difficulty path to begin. You can switch whenever you like.")));
+    root.append(banner(SECTION_ART.home, {
+      overlay: true,
+      eyebrow: "The paths",
+      title: `Salve, ${me.name}.`,
+      text: state.tier ? "Pick a difficulty path. You can switch whenever you like; progress on every path is kept." : "Choose a difficulty path to begin. You can switch whenever you like.",
+    }));
 
     const last = state.last && sentenceIndex.get(state.last);
     if (last) {
@@ -342,15 +343,16 @@
         class: "tier-card" + (state.tier === t.level ? " current" : ""), type: "button", "aria-pressed": String(state.tier === t.level),
         onclick: () => { state.tier = t.level; save(); go("#/library"); },
       },
+        medallion(TIER_ART[t.level - 1], "temple", "tier-art"),
         h("span", { class: "numeral", "aria-hidden": "true" }, NUMERAL[t.level - 1]),
         h("h3", {}, t.name),
         h("p", {}, t.blurb),
         h("div", { class: "tier-meta" }, `${s.passages} passages · ${s.sentences} sentences`),
         h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(s.sentences), "aria-valuenow": String(s.doneS), "aria-label": `${t.name} sentences completed` }, h("i", { style: `width:${s.sentences ? (100 * s.doneS) / s.sentences : 0}%` })),
         h("div", { class: "small" }, `${s.doneS}/${s.sentences} sentences done` + (s.avg != null ? ` · avg ${s.avg}%` : "")),
-        h("span", { class: "tier-go" }, state.tier === t.level ? "Current path →" : started ? "Continue →" : "Choose →")));
+        h("span", { class: "tier-go" }, state.tier === t.level ? "Current path" : started ? "Continue" : "Choose", ic("chevron"))));
     });
-    root.append(grid);
+    root.append(grid, iconRail("home"));
     return root;
   }
 
@@ -379,20 +381,27 @@
     const hide = h("label", { class: "check" }, h("input", { type: "checkbox", checked: view.hide, onchange: (e) => { view.hide = e.target.checked; fill(); } }), " Hide finished");
     fill();
     return h("div", {},
-      h("section", { class: "hero" },
-        h("h1", {}, `${t.name} path`),
-        h("p", {}, `${t.blurb} ${s.passages} passages, ${s.sentences} sentences · ${s.doneP} passages finished.`)),
+      banner(TIER_ART[tier - 1], {
+        overlay: true,
+        eyebrow: `Path ${NUMERAL[tier - 1]} · the library`,
+        title: `${t.name}`,
+        text: `${t.blurb} ${s.passages} passages, ${s.sentences} sentences · ${s.doneP} finished.`,
+      }),
       h("div", { class: "filters" },
         chipRow("Path", E.TIERS.map((x) => [x.level, x.name]), tier, (v) => { state.tier = v; save(); }),
         chipRow("Genre", [["all", "All"], ["history", TYPES.history], ["fiction", TYPES.fiction]], view.type, (v) => (view.type = v))),
       h("div", { class: "toolbar" }, search, hide, count),
-      grid);
+      grid,
+      iconRail("library"));
   }
   function card(p) {
     const st = passageStats(p);
+    const art = window.Art ? window.Art.portraitFor(p.author) : null;
     return h("a", { class: "card" + (st.finished ? " done" : ""), href: `#/passage/${p.id}` },
-      h("h3", {}, p.title),
-      h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date}`),
+      h("div", { class: "card-head" },
+        medallion(art, TYPE_ICON[p.type], "card-art"),
+        h("div", {}, h("h3", {}, p.title),
+          h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date}`))),
       h("p", { class: "blurb" }, p.blurb),
       h("div", { class: "meta" },
         h("span", { class: `tag ${p.type}` }, ic(TYPE_ICON[p.type]), p.type === "history" ? "History" : "Fiction"),
@@ -415,7 +424,7 @@
 
   function booksView() {
     return h("div", {},
-      h("section", { class: "hero" }, h("h1", {}, ic("book", "h1-icon"), "Books"), h("p", {}, "Whole works, taken a page at a time and in order.")),
+      banner(SECTION_ART.books, { overlay: true, eyebrow: "Books", title: "Whole works", text: "A work taken a page at a time and in order, instead of excerpted." }),
       h("div", { class: "grid" }, BOOKS.map((b) => {
         const st = bookStats(b.id);
         return h("a", { class: "card", href: `#/book/${b.id}` },
@@ -427,7 +436,8 @@
           h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.sents), "aria-valuenow": String(st.done), "aria-label": "Sentences completed" },
             h("i", { style: `width:${st.sents ? (100 * st.done) / st.sents : 0}%` })),
           h("div", { class: "small" }, `${st.done}/${st.sents} done`));
-      })));
+      })),
+      iconRail("books"));
   }
 
   function bookView(b) {
@@ -436,13 +446,10 @@
     const next = pages.find((p) => !passageStats(p).finished) || pages[0];
     const root = h("div", {});
     root.append(
-      photoBanner("Pompeii_Fresco_002.jpg", "A painted Roman cityscape, with porticoes, towers and a harbor",
-        "Fresco, Villa of P. Fannio Sinistore, Boscoreale, 1st c. BC — public domain (The Met)", "book-photo"),
-      h("section", { class: "hero" },
-        h("h1", {}, b.title),
+      banner(SECTION_ART.books, { overlay: true, eyebrow: "Book", title: b.title, text: b.blurb }),
+      h("section", { class: "hero compact" },
         b.latinTitle ? h("p", { class: "latin-title", lang: "la" }, b.latinTitle) : null,
-        h("p", {}, `${b.author} · ${b.work} · ${b.date} · ${TIER_NAME(b.level)} · ${st.pages} pages, ${st.sents} sentences`),
-        h("p", {}, b.blurb)),
+        h("p", {}, `${b.author} · ${b.work} · ${b.date} · ${TIER_NAME(b.level)} · ${st.pages} pages, ${st.sents} sentences`)),
       b.about ? h("details", { class: "setup" }, h("summary", {}, "About this book"), h("p", { style: "margin-top:8px" }, b.about)) : null,
       h("div", { class: "btns", style: "margin:12px 0" },
         next ? h("a", { class: "btn", href: `#/passage/${next.id}` }, st.done ? "Continue reading" : "Start at page 1") : null,
@@ -458,6 +465,7 @@
     });
     root.append(list);
     if (b.sourceNote) root.append(h("p", { class: "note-small" }, b.sourceNote));
+    root.append(iconRail("books"));
     return root;
   }
 
@@ -476,8 +484,11 @@
             h("span", { class: "crumb-page" }, `Page ${p.page} of ${pagesOf(p.book).length}`))
         : h("div", { class: "crumb" }, h("a", { href: "#/library" }, `← ${TIER_NAME(p.level)} library`)),
       h("header", { class: "passage-head" },
-        h("h1", {}, p.title),
-        h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${TIER_NAME(p.level)} · ${p.sentences.length} sentence${p.sentences.length === 1 ? "" : "s"}`)));
+        medallion(window.Art ? window.Art.portraitFor(p.author) : null, TYPE_ICON[p.type], "head-art"),
+        h("div", {},
+          h("p", { class: "eyebrow" }, p.book && bookById.has(p.book) ? `Page ${p.page} of ${pagesOf(p.book).length}` : `${TIER_NAME(p.level)} path`),
+          h("h1", {}, p.title),
+          h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${TIER_NAME(p.level)} · ${p.sentences.length} sentence${p.sentences.length === 1 ? "" : "s"}`))));
     if (complete) { root.append(completeView(p)); return root; }
 
     root.append(idx === 0
@@ -494,7 +505,7 @@
         onclick: () => (location.hash = `#/passage/${p.id}/${i}`),
       }, String(i + 1))));
     });
-    root.append(steps, sentencePanel(p, idx));
+    root.append(steps, sentencePanel(p, idx), iconRail(p.book ? "books" : "library"));
     return root;
   }
 
@@ -789,13 +800,14 @@
   /* ───────── journal ───────── */
   function journalView() {
     const root = h("div", {});
-    root.append(h("h1", {}, ic("amphora", "h1-icon"), "Mistake Journal"), h("p", { class: "lede" }, "Every slip is logged here, grouped by what went wrong. A mistake leaves the list once you get that chunk right."));
+    root.append(banner(SECTION_ART.journal, { overlay: true, eyebrow: "The record", title: "Mistake Journal",
+      text: "Every slip is logged here, grouped by what went wrong. A mistake leaves the list once you get that chunk right." }));
     const rows = Object.keys(CATS).map((k) => {
       const { r, w } = state.stats[k]; const total = r + w;
       return { k, r, w, total, rate: total ? Math.round((100 * r) / total) : null };
     });
     if (!rows.some((x) => x.total)) {
-      root.append(h("div", { class: "empty" }, "Nothing yet. Translate a sentence and your accuracy by skill will appear here.", h("div", { class: "btns", style: "justify-content:center" }, h("a", { class: "btn", href: "#/library" }, "Start translating"))));
+      root.append(h("div", { class: "empty" }, "Nothing yet. Translate a sentence and your accuracy by skill will appear here.", h("div", { class: "btns", style: "justify-content:center" }, h("a", { class: "btn", href: "#/library" }, "Start translating"))), iconRail("journal"));
       return root;
     }
     root.append(h("h2", {}, "Accuracy by skill"));
@@ -824,6 +836,7 @@
       });
       root.append(list);
     }
+    root.append(iconRail("journal"));
     return root;
   }
 
@@ -832,6 +845,7 @@
     const r = E.rankFor(state.xp);
     const root = h("div", { class: "about" });
     root.append(
+      banner(SECTION_ART.profile, { overlay: true, eyebrow: "Your standing", title: me.name, text: `${r.name} (${r.gloss}) · ${state.xp} XP · streak ${state.streak} day${state.streak === 1 ? "" : "s"}` }),
       h("div", { class: "profile-head" },
         h("span", { class: "avatar-ring" }, ic("wreath", "ring-wreath"), h("span", { class: "avatar lg" }, me.name[0].toUpperCase())),
         h("div", {}, h("h1", {}, me.name), h("p", { class: "lede" }, `${r.name} (${r.gloss}) · ${state.xp} XP · streak ${state.streak} day${state.streak === 1 ? "" : "s"}`))),
@@ -871,6 +885,7 @@
     root.append(h("div", { class: "danger" },
       h("button", { class: "btn ghost", type: "button", onclick: () => { if (confirm("Erase XP, streak and mistakes for this profile?")) { state = blank(); save(); route(); toast("Progress erased."); } } }, "Reset my progress"), " ",
       h("button", { class: "btn ghost", type: "button", onclick: () => { if (confirm(`Delete the profile “${me.name}” entirely? This can’t be undone.`)) deleteProfile(me.id); } }, "Delete this profile")));
+    root.append(iconRail("profile"));
     return root;
   }
 
@@ -878,9 +893,7 @@
   function aboutView() {
     const nS = PATH_PASSAGES.reduce((n, p) => n + p.sentences.length, 0);
     return h("div", { class: "about" },
-      h("h1", {}, ic("owl", "h1-icon"), "About Latin Lab"),
-      photoBanner("MANNapoli_9058_couple_painting.jpg", "A Pompeian couple, the husband holding a papyrus scroll and the wife a wax tablet and stylus",
-        "Fresco, Pompeii, 1st c. AD — public domain (Naples Archaeological Museum)", "about-photo"),
+      banner(SECTION_ART.about, { overlay: true, eyebrow: "About", title: "Latin Lab", text: "What this is, and how the marking works." }),
       h("p", {}, `Latin Lab teaches Latin the slow, honest way: by composing real sentences. ${PASSAGES.length} passages and ${nS} sentences across four difficulty paths. There are no flashcards. You are given the English, you write the Latin, and the lab checks it chunk by chunk against what the author actually wrote.`),
       h("h2", {}, "Direction"),
       h("p", {}, "Every sentence works both ways, and the toggle sits above the answer box. ",
@@ -902,8 +915,25 @@
       h("p", {}, "You earn XP for each chunk you get right; harder paths pay more, and hints or revealing the model cost XP. Ranks run ", E.RANKS.map((r) => r[1]).join(" → "), ". XP for a sentence counts once, for your best attempt."),
       h("h2", {}, "Texts"),
       h("p", {}, "All passages are ancient Latin, in the public domain, from historians, orators, letter-writers, novelists, poets and playwrights. Spelling follows the common classroom style (u/v, i/j normalized). English prompts, hints and explanations are original."),
+      h("h2", {}, "The pictures"),
+      h("p", {}, "Every photograph in the app is a Greek or Roman object or site, and every one is clickable: it opens with a museum label giving the object, its date, where it is now, who photographed it and under what licence. They are public-domain or freely licensed files held by Wikimedia Commons rather than copies kept here. Where the collection has no genuine likeness of an author, you get a drawn emblem instead of somebody else's portrait. ",
+        h("a", { href: "#/gallery" }, "See all of them in the Antiquities room"), "."),
       h("h2", {}, "Your data"),
-      h("p", {}, canSave ? "Profiles and progress are stored only in this browser (localStorage). Nothing is sent anywhere. Passcodes are a convenience lock, not real security." : "Your browser is blocking storage, so progress won’t persist after you close the tab."));
+      h("p", {}, canSave ? "Profiles and progress are stored only in this browser (localStorage). Nothing is sent anywhere. Passcodes are a convenience lock, not real security." : "Your browser is blocking storage, so progress won’t persist after you close the tab."),
+      iconRail("about"));
+  }
+
+  /* ───────── antiquities: the whole art programme, with labels ───────── */
+  function galleryView() {
+    const keys = window.Art ? window.Art.keys() : [];
+    const grid = h("div", { class: "art-grid" });
+    keys.forEach((k) => grid.append(window.Art.tile(k)));
+    return h("div", {},
+      banner(SECTION_ART.gallery, { overlay: true, eyebrow: "Antiquities", title: "The collection",
+        text: `${keys.length} Greek and Roman objects and sites, shown throughout the app. Click any of them for its full label.` }),
+      grid,
+      h("p", { class: "note-small" }, "Files are hotlinked from Wikimedia Commons under the licence shown on each label; they are not stored in this repository. If a picture cannot load, a drawn panel stands in its place."),
+      iconRail("gallery"));
   }
 
   route();

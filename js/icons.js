@@ -122,6 +122,76 @@
       <circle cx="15.5" cy="7.4" r=".5" fill="currentColor"/><circle cx="17.7" cy="7.4" r=".5" fill="currentColor"/>
       <path d="M15.2 9.8c.7-.5 1.7-.5 2.4 0"/>
     </g>`,
+
+    /* temple front with pediment — the library / collections */
+    temple: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3.2 21 8H3Z"/><path d="M4.4 8v9.6"/><path d="M8.2 8v9.6"/><path d="M12 8v9.6"/><path d="M15.8 8v9.6"/><path d="M19.6 8v9.6"/>
+      <path d="M3 17.6h18"/><path d="M2.4 20.4h19.2"/>
+    </g>`,
+
+    /* crested Corinthian helmet — campaigns and battle narrative */
+    helmet: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6.6 19.4v-6.8a5.4 5.4 0 0 1 10.8 0v6.8"/>
+      <path d="M6.6 13.4h10.8"/><path d="M12 13.4v6"/>
+      <path d="M12 7.2c0-2.3 1.5-3.9 3.6-4.2-.4 2 .2 3.4 1.6 4.4"/>
+      <path d="M9.2 19.4h5.6"/>
+    </g>`,
+
+    /* aqueduct arches — engineering, the prose authors */
+    aqueduct: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.6 7.4h18.8"/><path d="M2.6 10h18.8"/>
+      <path d="M5 20v-6.2a2.4 2.4 0 0 1 4.8 0V20"/>
+      <path d="M14.2 20v-6.2a2.4 2.4 0 0 1 4.8 0V20"/>
+      <path d="M2.6 20h18.8"/>
+    </g>`,
+
+    /* oil lamp with flame — study, the mistake journal */
+    lamp: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4.6 14.6c0-1.9 2.4-3.4 5.4-3.4h3.2c3 0 5.4 1.5 5.4 3.4 0 1.9-2.4 3.4-5.4 3.4h-3.2c-3 0-5.4-1.5-5.4-3.4Z"/>
+      <path d="M18.6 13.4 21.4 12"/><path d="M10.6 11.2V9.6"/>
+      <path d="M10.6 9.4c1.1-.9 1.5-2 1-3.4 1.6.8 2.3 2.1 1.8 3.5"/>
+    </g>`,
+
+    /* wax tablet and stylus — composition */
+    tablet: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.6" y="5" width="12.8" height="14" rx="1.4"/>
+      <path d="M6.2 8.6h7.6"/><path d="M6.2 11.6h7.6"/><path d="M6.2 14.6h4.6"/>
+      <path d="M19.4 5.6 21 7.2l-5.2 5.2-2.2.6.6-2.2Z"/>
+    </g>`,
+
+    /* denarius — coinage, the ranks */
+    coin: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="5.6"/>
+      <path d="M12 8.8a3.2 3.2 0 0 0 0 6.4"/><path d="M12 6.4v1"/><path d="M12 16.6v1"/>
+    </g>`,
+
+    /* legionary eagle — the standard */
+    eagle: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 7.2V20"/><path d="M8.6 20h6.8"/>
+      <path d="M12 7.2c-1.6-1.4-3.6-1.9-6-1.5 1 1.5 2.3 2.5 4 3"/>
+      <path d="M12 7.2c1.6-1.4 3.6-1.9 6-1.5-1 1.5-2.3 2.5-4 3"/>
+      <circle cx="12" cy="5" r="1.5"/>
+      <path d="M8.4 11.6h7.2"/>
+    </g>`,
+
+    /* framed picture — the antiquities gallery */
+    frame: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.4" y="4.6" width="17.2" height="14.8" rx="1.4"/>
+      <path d="M3.4 16 8.8 11l3.4 3.2 3-2.6 5.4 4.6"/>
+      <circle cx="9" cy="8.8" r="1.3"/>
+    </g>`,
+
+    /* sundial — the streak, time kept */
+    sundial: `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3.6 18.4h16.8"/><path d="M12 18.4V9.2"/><path d="M12 9.2 17.4 4.8"/>
+      <path d="M6.4 18.4a5.6 5.6 0 0 1 11.2 0"/>
+      <path d="M8.2 14.6 9 15.4"/><path d="M12 13.2v1.1"/><path d="M15.8 14.6 15 15.4"/>
+    </g>`,
+
+    /* chevron, for 'onward' affordances */
+    chevron: `<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.6 5.6 16 12l-6.4 6.4"/>
+    </g>`,
   };
 
   function Icon(name, opts) {
