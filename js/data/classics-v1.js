@@ -904,7 +904,7 @@
               hint: "isto: ablative of iste, ‘that (of yours / that you know)’.",
               concept: "that / this familiar",
               cat: "vocab",
-              accept: /\b(that|this|such|the)\b/,
+              accept: /\b(that|this|such|yonder)\b/,
               why: "Iste points at something near the listener: ‘that one of yours’. It gives a conversational, familiar tone: ‘that Milesian style you know’.",
             },
             {

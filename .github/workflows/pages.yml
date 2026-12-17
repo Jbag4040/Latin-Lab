@@ -23,6 +23,8 @@ jobs:
         with:
           node-version: 20
       - run: node tests/selftest.js
+      - run: node tools/lint-specs.js
+      - run: node tools/audit.js
 
   deploy:
     needs: test

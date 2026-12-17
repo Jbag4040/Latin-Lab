@@ -260,3 +260,15 @@ input[type=text]:focus, input[type=password]:focus, input[type=search]:focus { b
 .cols h3 { font: 700 .75rem var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); }
 .cols .full { font-size: 1.05rem; }
 .cols p[lang=la] { font-style: italic; }
+
+/* Warning when an answer is far shorter than a full translation */
+.thin {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--warn);
+  background: var(--warn-bg);
+  color: var(--ink);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}

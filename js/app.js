@@ -501,6 +501,14 @@
           h("div", { class: "xp" }, ss.revealed ? "Model translation was revealed: no XP this time." : ss.lastGain ? `+${ss.lastGain} XP` : "No new XP (your best score for this sentence still stands)."))),
       h("p", { class: "mine" }, "You wrote: ", h("q", {}, ss.text.trim())));
 
+    // Chunks are found anywhere in the answer, so a part-translation can still collect marks.
+    if (res.thin) {
+      wrap.append(h("p", { class: "thin" },
+        h("b", {}, "Heads up: "),
+        `your answer is ${res.words} words where a full translation runs to about ${res.modelWords}. `,
+        "Chunks are matched anywhere in what you wrote, so a clause you left out can still score if its key words turn up elsewhere. Check that every clause is actually rendered."));
+    }
+
     const list = h("ol", { class: "parts" });
     res.results.forEach((r, i) => {
       if (r.status === "skip") return;

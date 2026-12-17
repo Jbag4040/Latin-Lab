@@ -31,10 +31,14 @@
 
   /* ───────── v2 spec compiler ───────── */
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  /** `*` after letters means "any ending" (stem match), anywhere in the alternative: "single* out". */
+  /**
+   * `*` after letters means "any ending" (stem match), anywhere in the alternative: "single* out".
+   * A space in an alternative matches a space or a hyphen, so "fellow slave*" also accepts
+   * "fellow-slaves" and authors need not spell out both.
+   */
   function altRe(a) {
     a = a.trim();
-    const r = esc(a).replace(/\\\*/g, "\\w*").replace(/\s+/g, "\\s+");
+    const r = esc(a).replace(/\\\*/g, "\\w*").replace(/\s+/g, "[\\s-]+");
     return "\\b" + r + (a.endsWith("*") ? "" : "\\b");
   }
   const groupRe = (alts) => "(?:" + alts.map(altRe).join("|") + ")";
@@ -114,12 +118,22 @@
     return { status: "miss", tips };
   }
 
+  const wordCount = (s) => (norm(s).match(/[a-z0-9']+/g) || []).length;
+
+  /**
+   * Chunks are matched anywhere in the answer, so an answer that skips a clause can still
+   * collect the chunks whose keywords happen to appear elsewhere. `thin` flags an answer far
+   * shorter than a full translation; the UI says so rather than silently handing out credit.
+   */
   function gradeSentence(sentence, rawAnswer) {
     const answer = norm(rawAnswer);
     const results = sentence.parts.map((p) => evalPart(p, answer));
     const graded = results.filter((r) => r.status !== "skip");
     const right = graded.filter((r) => r.status === "ok").length;
-    return { results, right, total: graded.length, percent: graded.length ? Math.round((100 * right) / graded.length) : 0 };
+    const words = wordCount(rawAnswer), modelWords = wordCount(sentence.model);
+    const coverage = modelWords ? words / modelWords : 1;
+    const percent = graded.length ? Math.round((100 * right) / graded.length) : 0;
+    return { results, right, total: graded.length, percent, words, modelWords, coverage, thin: coverage < 0.6 && percent >= 50 };
   }
 
   /** Flavour text. Tone: dry, adult, kind enough. */
@@ -152,7 +166,7 @@
     return { name: RANKS[idx][1], gloss: RANKS[idx][2], floor: RANKS[idx][0], next: next ? { at: next[0], name: next[1] } : null };
   }
 
-  const API = { norm, parseSpec, expandPart, expandPassage, latinOf, evalPart, gradeSentence, verdict, rankFor, RANKS, TIERS, XP_PER_PART, HINT_COST };
+  const API = { norm, wordCount, parseSpec, expandPart, expandPassage, latinOf, evalPart, gradeSentence, verdict, rankFor, RANKS, TIERS, XP_PER_PART, HINT_COST };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Engine = API;
 })(typeof window !== "undefined" ? window : globalThis);

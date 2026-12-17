@@ -1,11 +1,11 @@
 # Latin Lab
 
-Practice Latin by translating real passages from Caesar, Cicero, Tacitus, Pliny, Livy, Sallust, Virgil, Ovid, Horace, Catullus, Lucretius, Juvenal and more. Write your own English translation and the lab marks it **chunk by chunk**, shows exactly which parts went wrong, and explains *why* (tense, case, false friends, constructions).
+Practice Latin by translating real passages from Caesar, Cicero, Tacitus, Livy, Sallust, Pliny, Suetonius, Virgil, Ovid, Horace, Catullus, Lucretius, Juvenal and others. You write an English translation and the lab marks it **chunk by chunk**, shows which parts went wrong, and explains *why* — tense, case, false friends, constructions.
 
-- **200 passages, 273 sentences** across four difficulty tiers: Beginner (22), Intermediate (32), Advanced (43) and Expert (103, about half the library)
-- **Local profiles**: pick a name (optional passcode), and your XP, streak and mistake journal are saved per profile in this browser. Export and import profiles as JSON. This is a convenience, not real security.
+- **200 passages, 275 sentences** over four tiers: Beginner (22), Intermediate (32), Advanced (43), Expert (103 — about half the library)
+- **Local profiles**: pick a name, optionally set a passcode, and XP, streak and mistake journal are kept per profile in that browser. Export and import as JSON. This is a convenience, not security.
 - Tap any chunk of Latin for a hint (costs XP; more at higher tiers)
-- Every mistake is explained; correct chunks get a grammar note too
+- Every mistake is explained; correct chunks carry a grammar note too
 - **Mistake Journal** tracks accuracy by skill and lists chunks to review
 - XP, ranks (Tiro → Imperator) and a daily streak
 - Light and dark mode, works on phones
@@ -20,39 +20,63 @@ python3 -m http.server 8000
 
 ## Put it on GitHub Pages
 
-Push this folder to the `main` branch. In **Settings → Pages → Source** choose **GitHub Actions**. The workflow `.github/workflows/pages.yml` runs `node tests/selftest.js` and deploys. Site: `https://<user>.github.io/<repo>/`.
+Push this folder to `main`. In **Settings → Pages → Source** choose **GitHub Actions**. The workflow runs the content tests and deploys to `https://<user>.github.io/<repo>/`.
+
+## How the marking works
+
+Each sentence is split into *chunks* in Latin word order. A chunk has a spec (the English that counts as right), a grammar tag, and optional traps for known wrong renderings.
+
+A chunk's spec is searched **anywhere** in your answer, not at a fixed position, which keeps the grader from punishing legitimate English word order. The cost is that a clause you skip can still score if its key words appear elsewhere, so the result flags an answer that is far shorter than a full translation. Because marking is keyword-based rather than a language model, it will sometimes reject a valid phrasing: press **"My wording is right: count it"** (half XP). Treat it as a strict study partner, not an examiner.
 
 ## File layout
 
-- `js/ll.js`, `js/grammar.js`, `js/engine.js`: helpers, grammar notes, marking engine
-- `js/app.js`, `css/styles.css`, `index.html`: the app
-- `js/data/*.js`: the passages (batch files). After adding a data file run `node tools/update-index.js`, which rewrites the script tags in `index.html`.
-- `tests/selftest.js`: checks ids, tiers, grammar tags, that every model translation scores 100% and nonsense scores 0%
-- `tools/verify-latin.py`: checks the Latin against the Perseus corpus (see below)
+- `js/ll.js`, `js/grammar.js`, `js/engine.js` — authoring helpers, grammar notes, marking engine
+- `js/app.js`, `css/styles.css`, `index.html` — the app
+- `js/data/*.js` — the passages. After adding a file run `node tools/update-index.js`, which rewrites the script tags in `index.html`.
+
+## Tools
+
+| Command | What it does |
+| --- | --- |
+| `node tests/selftest.js` | ids, tiers, grammar tags; every model translation must score 100% and nonsense 0% |
+| `node tools/lint-specs.js [--write]` | finds alternatives another alternative already matches; `--write` removes them (grading is unaffected) |
+| `node tools/audit.js` | content report: duplicate Latin, models that don't match their Latin, specs loose enough to accept unrelated answers |
+| `node tools/verify-latin.py` | checks the Latin against the Perseus corpus (see below) |
+| `node tools/update-index.js` | regenerates the data `<script>` tags in `index.html` |
+| `node tools/setspec.js` / `rm-passage.js` | rewrite one chunk's spec, or delete whole passages, by id |
+
+The first three run in CI on every push, so a broken or sloppy passage cannot deploy.
 
 ## Adding a passage
 
-In a file in `js/data/`:
+In a file under `js/data/`:
 
 ```js
 LL.add([
-  LL.P("my-id", 3, "Title", "Author", "Work 1.1", "c. 50 BC", "h",   // level 1-4, 'h' history / 'f' fiction & poetry
+  LL.P("my-id", 3, "Title", "Author", "Work 1.1", "c. 50 BC", "h",   // level 1-4; 'h' history & prose, 'f' poetry & fiction
     "Blurb for the library card.",
     [
       LL.S("Model English translation.", [
-        // [latin chunk, spec, grammar tag, optional note]
-        ["Latin chunk", "alt one|alt two|stem* & other|group", "pres", "optional note"],
+        // [latin chunk, spec, grammar tag, note?, extra why?]
+        ["Latin chunk", "alt one|stem* & other|group", "pres", "optional note"],
       ]),
     ]),
 ]);
 ```
 
-Spec rules: alternatives are separated by `|` and match whole words, unless they end in `*` (any ending, e.g. `start*`). Groups joined by ` & ` must **all** match something in the learner's answer. Do not use regex characters; write both spellings (`color|colour`). `~ trap` and `~~ trap` add known-mistake checks; `-` leaves a chunk ungraded. Grammar tags must exist in `js/grammar.js` or the self-test fails.
+Spec rules:
 
-Learners can press **"My wording is right: count it"** (half XP), because keyword marking can miss valid phrasings.
+- `|` separates alternatives; each matches a whole word unless it ends in `*` (`start*` matches "started", "starting").
+- A space inside an alternative matches a space or a hyphen, so `fellow slave*` also accepts "fellow-slaves".
+- Groups joined by ` & ` must **all** match. Over-specifying groups is the usual reason a model translation fails the self-test.
+- Alternatives are literal: no regex characters. Write both spellings (`color|colour`).
+- `~ trap` flags a known mistake when the spec fails; `~~ trap` flags it before the spec is tried. `-` leaves a chunk unscored but still shows its grammar note — use it for bare connectives like *et*, which cannot be tested on their own.
+- Grammar tags must exist in `js/grammar.js`.
+
+Before committing, run `node tools/lint-specs.js --write` and `node tests/selftest.js`.
 
 ## About the texts
 
-Latin was checked against the Perseus Digital Library text with `tools/verify-latin.py` (needs a local copy of the corpus in `tools/.corpus`). Sentences not found there are listed with a reason in `tools/verify-skip.txt`. Passages whose ids begin `nc-` (Vulgate, Augustine, Boethius, Descartes, Newton) are not in that corpus and were checked by hand. Please still proofread against a standard edition. Spelling follows the classroom convention.
+The Latin was checked against the Perseus Digital Library with `tools/verify-latin.py`, which needs a local copy of the corpus symlinked at `tools/.corpus`. 249 of the 275 sentences match Perseus exactly. The rest are listed with a reason in `tools/verify-skip.txt`: passages whose ids begin `nc-` (Vulgate, Augustine, Boethius, Descartes, Newton) are not in that corpus and were checked by hand, as were a handful of places where Perseus prints an editorial variant. Proofread against a standard edition before relying on any of it. Spelling follows the usual classroom convention (`u`/`v`, `i`/`j` normalized).
 
 English explanations, hints and model translations are original to this project. MIT license for code and original content.

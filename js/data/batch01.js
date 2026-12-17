@@ -14,11 +14,11 @@
         S("And God said: Let there be light.", [
           ["Dixitque", "said|spoke ~ says|will say", "pf", "dixit + -que ‘and’"],
           ["Deus:", "god", "nom"],
-          ["Fiat", "let there be|let it be|let light|may there be|there be", "opt", "fiat: from fio, ‘to become, come to be’"],
+          ["Fiat", "let it be|let light|there be", "opt", "fiat: from fio, ‘to become, come to be’"],
           ["lux.", "light", "nom"],
         ]),
         S("And light was made.", [
-          ["Et", "and", "conj"],
+          ["Et", "-", "conj"],
           ["facta est", "was made|came to be|came into being|came about|was created|appeared|there was ~ is made|will be made", "pf.p", "from fio / facere"],
           ["lux.", "light", "nom"],
         ]),
@@ -29,7 +29,7 @@
       [
         S("I hate and I love.", [
           ["Odi", "hate|loathe|detest|despise ~ hated", "pres", "odi: ‘I hate’ (perfect in form, present in meaning)", "Odi is perfect in form but present in meaning, like memini (‘I remember’) and novi (‘I know’)."],
-          ["et", "and", "conj"],
+          ["et", "-", "conj"],
           ["amo.", "love ~ loved", "pres", "from amare"],
         ]),
         S("Perhaps you ask why I do it.", [
@@ -40,9 +40,9 @@
         ]),
         S("I don’t know, but I feel it happening, and I am tortured.", [
           ["Nescio,", "don't know|do not know|know not|can't say|cannot say", "pres", "from nescire, ‘not to know’"],
-          ["sed", "but", "conj"],
+          ["sed", "-", "conj"],
           ["fieri sentio", "feel* & happen*|occur*|taking place|being done|going on", "ind", "fieri: ‘to happen, to be done’"],
-          ["et", "and", "conj"],
+          ["et", "-", "conj"],
           ["excrucior.", "tortur*|tormented|agony|crucified|racked|torn apart|in torment", "pres.p", "excruciare: ‘to torture’ (the root of ‘excruciating’)"],
         ]),
       ], "Catullus (c. 84–54 BC) wrote about a woman he called Lesbia, now generally identified as Clodia Metelli. Poem 85 is the most compressed love poem in Latin."),
@@ -60,7 +60,7 @@
         S("There are as many opinions as there are men: each has his own way.", [
           ["Quot homines,", "as many|many men|many people|so many", "cor", "quot… tot: ‘as many… so many’"],
           ["tot sententiae:", "opinion*|view*|idea*|minds|judg*|thought*|sentiment*", "cor"],
-          ["suus cuique", "each has his own|each his own|to each his own|everyone has their own|everyone has his own|each person has their own|each person has his own|everybody has his own|each one's own|everyone's own", "dat.po", "suus cuique: ‘to each his own’"],
+          ["suus cuique", "each has his own|each his own|everyone has their own|everyone has his own|each person has their own|each person has his own|everybody has his own|each one's own|everyone's own", "dat.po", "suus cuique: ‘to each his own’"],
           ["mos.", "way|custom|habit|manner|style|taste", "nom", "mos, moris: ‘custom’"],
         ]),
       ]),
@@ -82,7 +82,7 @@
           ["longeque inferior", "far & lower|below|downstream|further down|farther down", "adv"],
           ["agnus.", "lamb", "nom"],
         ]),
-        S("Then the brigand, spurred on by his greedy throat, brought a charge of quarrel.", [
+        S("Then the brigand, spurred on by his shameless gullet, brought forward a pretext for a quarrel.", [
           ["Tunc", "then|thereupon|at that point", "adv"],
           ["fauce improba", "greed*|wicked|shameless|ravenous|insatiable|hungry|bold", "abl.c", "fauce: ‘by his throat’, i.e. appetite"],
           ["latro", "brigand|robber|bandit|thief|villain|ruffian", "nom", "latro: a hired soldier, then a robber"],
@@ -113,9 +113,9 @@
         ]),
         S("No: they are fellow-slaves, if you will consider that fortune has equal power over both.", [
           ["Immo", "no|rather|on the contrary|nay|indeed|more precisely", "adv"],
-          ["conservi,", "fellow-slave*|fellow slave*|fellow-servant*|fellow servant*", "nom", "con- + servus"],
+          ["conservi,", "fellow slave*|fellow servant*", "nom", "con- + servus"],
           ["si cogitaveris", "if you consider*|if you reflect*|if you think|if you remember|if you realize|if you will consider|if you bear in mind|if you have considered|if you've considered|if you ponder", "futpf", "cogitaveris: future perfect (‘if you will have considered’)"],
-          ["tantundem", "equal*|same|as much|equally|just as much|so much", "adv"],
+          ["tantundem", "equal*|same|as much|so much", "adv"],
           ["in utrosque", "both", "prep", "in + accusative: ‘against, over’"],
           ["licere", "power|permitted|allowed|right|can|free|entitled|prevail*", "ind", "licet: it is permitted, it has the right", "Indirect statement after cogitaveris: ‘that fortune is free to act on both’."],
           ["fortunae.", "fortune|fate|luck", "dat"],
@@ -135,7 +135,7 @@
         ]),
         S("While we talk, envious time will have fled:", [
           ["Dum loquimur,", "while|as & talk*|speak*|chat*", "conj", "dum + present: ‘while’"],
-          ["fugerit", "will have fled|will have run|will have escaped|will have flown|will have gone|will have slipped away|will be gone|has fled|has fled|has flown|has run", "futpf", "fugerit: future perfect (‘will already have fled’)"],
+          ["fugerit", "will have fled|will have run|will have escaped|will have flown|will have gone|will have slipped away|will be gone|has fled|has flown|has run", "futpf", "fugerit: future perfect (‘will already have fled’)"],
           ["invida aetas:", "envious|jealous|grudging|spiteful|hostile & time|age|life|years", "adj", "aetas: age, lifetime, time"],
         ]),
         S("seize the day, trusting as little as possible in tomorrow.", [
@@ -172,15 +172,15 @@
           ["occultantur Achivi,", "hidden|concealed|hiding|lurking & greek*|achaean*|argive*", "pres.p", "Achivi: Greeks (poetic name)"],
           ["aut haec in nostros fabricata est machina muros,", "machine|engine|contraption|device & built|made|constructed|fashioned & wall*", "pf.p", "fabricata est: ‘was built’; in + accusative: ‘against’"],
           ["inspectura domos", "look*|spy*|peer*|inspect*|survey*|see & house*|home*|dwelling*", "fp", "inspectura: future participle, ‘about to look into’ — purpose"],
-          ["venturaque desuper urbi,", "come|descend|fall|arrive|drop|attack & above|from above|overhead|down & city", "fp", "ventura: future participle with -que, ‘and about to come’"],
+          ["venturaque desuper urbi,", "come|descend|fall|arrive|drop|attack & above|overhead|down & city", "fp", "ventura: future participle with -que, ‘and about to come’"],
           ["aut aliquis latet error;", "some & trick|deceit|trap|deception|mistake|ruse|error|fraud|plot|snare & lurk*|hid*|conceal*", "pres"],
-          ["equo ne credite,", "horse & not|don't|do not|never|no & trust*|believe*", "imp", "ne + imperative: poetic prohibition (prose would use noli credere)"],
+          ["equo ne credite,", "horse & not|don't|never|no & trust*|believe*", "imp", "ne + imperative: poetic prohibition (prose would use noli credere)"],
           ["Teucri.", "trojan*|teucrian*|people of troy|men of troy", "voc"],
         ]),
         S("Whatever it is, I fear the Greeks even when they bring gifts.", [
           ["Quicquid id est,", "whatever|whatsoever|whichever|no matter what", "idiom"],
           ["timeo", "fear*|dread*|am afraid of|am wary of|distrust*|am scared of", "pres"],
-          ["Danaos", "greek*|danaan*|danaans", "acc", "Danai: another name for Greeks, from Danaus"],
+          ["Danaos", "greek*|danaan*", "acc", "Danai: another name for Greeks, from Danaus"],
           ["et dona ferentis.", "even|and & gift*|present*|offering* & bring*|bear*|carry*|offer*", "pa", "ferentis = ferentes (accusative plural, the -is ending Virgil often uses): ‘bringing’"],
         ]),
       ], "Laocoön’s warning was ignored: the Trojans dragged the horse in. In the Aeneid the priest is promptly killed by sea-serpents, which the Trojans read as a sign the horse was sacred."),
@@ -193,7 +193,7 @@
           ["a principio", "from & beginning|start|outset|origin|first", "prep"],
           ["reges", "king*", "nom"],
           ["habuere;", "had|held|ruled|governed|possessed|controlled", "pf", "habuere = habuerunt (3rd plural perfect, short form)"],
-          ["libertatem et consulatum", "freedom|liberty & consulship|consulate|consul*", "acc"],
+          ["libertatem et consulatum", "freedom|liberty & consul*", "acc"],
           ["L. Brutus", "brutus", "nom"],
           ["instituit.", "establish*|found*|set up|institut*|create*|introduc*|began|started ~ establishes|founds", "pf", "instituere: ‘to set up’"],
         ]),
@@ -208,7 +208,7 @@
           ["maxime propter altitudinem maris,", "chiefly|mainly|especially|most of all|above all & depth|height|deepness & sea", "abl.c", "propter + accusative: ‘because of’"],
           ["qui decimae legionis aquilam gerebat,", "who|the man & carried|bore|bearing|carrying & eagle & tenth", "rel", "qui: ‘the man who’ (subject of inquit)"],
           ["obtestatus deos", "call*|invok*|appeal*|beseech*|adjur* & god*", "dep", "obtestari: deponent, ‘to call to witness’"],
-          ["ut ea res legioni feliciter eveniret,", "so that|that|in order that & enterprise|venture|affair|matter|undertaking|thing & legion & well|favorably|happily|fortunately|successfully|turn out|happen|result", "pur", "ut + subjunctive after contestatus: object clause of prayer"],
+          ["ut ea res legioni feliciter eveniret,", "that & enterprise|venture|affair|matter|undertaking|thing & legion & well|favorably|happily|fortunately|successfully|turn out|happen|result", "pur", "ut + subjunctive after contestatus: object clause of prayer"],
         ]),
         S("‘Jump down,’ he said, ‘soldiers, unless you want to betray the eagle to the enemy; I, at any rate, will have done my duty to the Republic and the general.’", [
           ["Desilite,", "jump|leap|drop|go down|get down|dismount", "imp", "desilire: ‘to leap down’"],
@@ -216,7 +216,7 @@
           ["milites,", "soldier*|comrade*|men|fellow", "voc"],
           ["nisi vultis", "unless|if you don't want|if you do not want|if you wish not|if you're not willing|if you are not willing", "cond", "nisi + indicative"],
           ["aquilam hostibus prodere;", "eagle & enem* & betray*|hand over|give up|surrender|abandon|deliver|yield", "inf", "prodere: ‘to betray, hand over’"],
-          ["ego certe", "i|i at least|i, at any rate|certainly|at least|at any rate|for my part|i for one", "adv", "certe: ‘at least’"],
+          ["ego certe", "i|certainly|at least|at any rate|for my part", "adv", "certe: ‘at least’"],
           ["meum rei publicae atque imperatori officium", "my & duty & republic|state|commonwealth|country & general|commander", "dat", "officium + dative of person owed"],
           ["praestitero.", "will have done|will have performed|will have fulfilled|will have discharged|will have carried out|shall have done|shall have performed|shall have fulfilled|shall have discharged|shall have carried out|will have rendered|shall have rendered|will fulfil|will fulfill|will do", "futpf", "praestitero: future perfect, ‘I shall have discharged’"],
         ]),
@@ -229,12 +229,12 @@
           ["Facturusne operae pretium sim,", "whether|if & worth* & do*|achiev*|accomplish*|contribut*|be", "iq", "facturus sim: periphrastic future subjunctive in an indirect question"],
           ["si a primordio urbis", "beginning*|origin*|foundation*|start*|outset* & city", "cond", "primordium: ‘first beginning’"],
           ["res populi Romani", "history|deeds|affairs|events|story|record|accomplishments & roman people|people of rome", "gen"],
-          ["perscripserim,", "write|record|set down|narrate|chronicle|compile|relate|write up|recount", "futpf", "perscripserim: perfect subjunctive in a conditional, ‘if I write up’"],
+          ["perscripserim,", "write|record|set down|narrate|chronicle|compile|relate|recount", "futpf", "perscripserim: perfect subjunctive in a conditional, ‘if I write up’"],
           ["nec satis scio", "neither|nor|not & know|sure|certain & enough|well|sufficiently", "pres"],
           ["nec, si sciam,", "nor|neither|not & if & knew|know|did|was able", "cond", "si sciam: present subjunctive, ‘if I did know’"],
           ["dicere ausim,", "dare|venture|have the courage|presume|bold & say|speak|tell", "opt", "ausim: archaic form of audeam, ‘I would dare’ (potential subjunctive)"],
           ["quippe qui", "since|inasmuch|seeing that|because|given that", "rels", "quippe qui + subjunctive: causal relative clause"],
-          ["cum veterem tum vulgatam", "both & old|ancient & widely|common*|well-known|popular|familiar|trite|hackneyed|worn|commonplace", "cor", "cum… tum: ‘both… and especially’"],
+          ["cum veterem tum vulgatam", "both & old|ancient & widely|common*|well-known|popular|familiar|trite|hackneyed|worn", "cor", "cum… tum: ‘both… and especially’"],
           ["esse rem videam,", "subject|matter|theme|topic|story|thing|business|affair & see|observe|note|perceive", "ind", "videam: subjunctive in a causal relative clause"],
         ]),
       ], "Livy goes on to say that the writing itself will be its own reward: for a while he can look away from the troubles of his own time. He wrote 142 books and, of those, 35 survive."),
@@ -246,10 +246,10 @@
           ["Vivit?", "live*|alive", "pres", "short question with its answer: ‘does he live?’"],
           ["immo vero etiam", "no|indeed|nay|rather|on the contrary|more than that & even|also|actually", "adv", "immo vero etiam: ‘no, in fact even…’ (an escalating correction)"],
           ["in senatum venit,", "senate & come*|came|enter*|walk*|arrive*", "pres", "in + accusative: ‘into’"],
-          ["fit publici consili particeps,", "become*|becomes|is made|take* part|share* & council|counsel|deliberation|policy|planning & participant|partaker|sharer|partner|taking part", "gen.o", "particeps takes the genitive"],
+          ["fit publici consili particeps,", "become*|is made|take* part|share* & council|counsel|deliberation|policy|planning & participant|partaker|sharer|partner|taking part", "gen.o", "particeps takes the genitive"],
           ["notat et designat oculis", "mark*|single* out|brand*|note* & designat*|pick* out|point* out|select*|single* out & eyes", "abl.i", "oculis: ablative of means, ‘with his eyes’"],
           ["ad caedem", "slaughter|murder|massacre|killing|bloodshed|death|assassination", "prep", "ad + accusative: ‘for, to’"],
-          ["unumquemque nostrum.", "each|every & one|us|of us|of ours|man", "acc", "unumquemque: ‘each single one’"],
+          ["unumquemque nostrum.", "each|every & one|us|of ours|man", "acc", "unumquemque: ‘each single one’"],
         ]),
       ], "In real life Catiline did not murder anyone in the Senate. Cicero’s point is that the conspiracy was real and the conspirator is sitting right there."),
 
@@ -290,7 +290,7 @@
           ["et insularum immensa spatia", "island* & immense|vast|huge|enormous|boundless & expanse*|space*|stretch*|extent*|tract*", "gen"],
           ["complectens,", "embrac*|encompass*|enclos*|includ*|contain*|take* in|comprehend*", "pa", "complectens: present participle of the deponent complecti"],
           ["nuper cognitis quibusdam gentibus ac regibus,", "recently|lately|newly|only now & known|discovered & peoples|nations|tribes & king*", "abs", "ablative absolute: ‘some peoples and kings having recently become known’"],
-          ["quos bellum aperuit.", "war & revealed|opened|uncovered|disclosed|exposed|brought to light|made known|opened up", "rel", "quos: antecedent gentibus ac regibus"],
+          ["quos bellum aperuit.", "war & revealed|opened|uncovered|disclosed|exposed|brought to light|made known", "rel", "quos: antecedent gentibus ac regibus"],
         ]),
       ], "Tacitus never went to Germany. The book is built from other people’s accounts, and part of its purpose is moral: the ‘uncorrupted’ Germans make Romans look soft."),
 
@@ -299,11 +299,11 @@
       [
         S("A cloud was rising, uncertain to those looking from far off from which mountain (it was later learned to be Vesuvius), whose likeness and shape no tree would express more than a pine.", [
           ["Nubes", "cloud", "nom"],
-          ["incertum procul intuentibus", "uncertain|unclear|unknown|unsure & far|distance|afar|from afar & look*|watch*|gaz*|observ*|behold*", "dat", "intuentibus: dative plural participle, ‘to those looking’"],
+          ["incertum procul intuentibus", "uncertain|unclear|unknown|unsure & far|distance|afar & look*|watch*|gaz*|observ*|behold*", "dat", "intuentibus: dative plural participle, ‘to those looking’"],
           ["ex quo monte", "which|what & mountain", "iq", "indirect question: ‘from which mountain’"],
           ["(Vesuvium fuisse", "vesuvius & been|was", "ind", "fuisse: perfect infinitive in indirect statement"],
           ["postea cognitum est)", "later|afterwards|subsequently & learn*|known|discover*|found out|recognized|recognised|identified|realiz*|ascertained", "pf.p", "cognitum est: ‘it was learned’"],
-          ["oriebatur,", "rise*|rose|ris*|arise*|appear*|emerg*|spring*|grow*", "impf", "oriri: deponent, ‘to rise’; imperfect: ongoing"],
+          ["oriebatur,", "rose|ris*|arise*|appear*|emerg*|spring*|grow*", "impf", "oriri: deponent, ‘to rise’; imperfect: ongoing"],
           ["cuius similitudinem et formam", "likeness|resemblance|similarity & shape|form|appearance|figure", "gen", "cuius: connecting relative, ‘of which’"],
           ["non alia magis arbor", "no|not & tree & more", "cmp", "non alia magis… quam: ‘no other tree more than…’"],
           ["quam pinus expresserit.", "pine & express*|represent*|reproduc*|depict*|portray*|resembl*|image*|mimic*|render*|imitat*|show*", "rels", "expresserit: perfect subjunctive, potential"],
@@ -316,9 +316,9 @@
           ["quia recenti spiritu evecta,", "because|since & fresh|new|recent|sudden|latest & blast|breath|wind|force|gust|puff|spirit & carried|borne|lifted|swept|raised", "abl.i"],
           ["dein senescente eo destituta", "then|next & weak*|fad*|aging|declin*|dying|subsid*|abat*|exhaust*|fail* & abandon*|deserted|forsaken|left|let down|dropped", "abs", "senescente eo: ablative absolute, ‘as it grew weaker’"],
           ["aut etiam pondere suo victa", "or|even & weight & overcome|conquered|vanquished|defeated|overwhelmed|beaten|crushed", "abl.i"],
-          ["in latitudinem vanescebat,", "breadth|width|wide|sideways|widthwise|laterally|sideways & vanish*|dissipat*|dissolv*|faded|fading|disappear*|thinn*|spread|disperse*|melted", "prep", "in + accusative: ‘into, in the direction of’"],
+          ["in latitudinem vanescebat,", "breadth|width|wide|sideways|widthwise|laterally & vanish*|dissipat*|dissolv*|faded|fading|disappear*|thinn*|spread|disperse*|melted", "prep", "in + accusative: ‘into, in the direction of’"],
           ["candida interdum, interdum sordida et maculosa", "white|bright|pale|shining & sometimes|at times|now|at one time & dirty|dingy|grimy|filthy|murky|dark & spotted|mottled|stained|blotchy|blotched|speckled", "adj", "interdum… interdum: ‘at times… at times’"],
-          ["prout terram cineremve sustulerat.", "according|depending|just as|as|in proportion & earth|soil|ground & ash*|cinder*", "plpf", "sustulerat: pluperfect, ‘it had lifted’; prout: ‘according as’"],
+          ["prout terram cineremve sustulerat.", "according|depending|as|in proportion & earth|soil|ground & ash*|cinder*", "plpf", "sustulerat: pluperfect, ‘it had lifted’; prout: ‘according as’"],
         ]),
       ], "The pine image is now standard in volcanology: a ‘Plinian eruption’ is named after the younger Pliny’s uncle, who died trying to rescue people, and after this letter."),
 
@@ -327,17 +327,17 @@
       [
         S("Muse, recall to me the causes: by what divinity wounded, or grieving at what, did the queen of the gods drive a man outstanding in piety to endure so many misfortunes, to face so many toils?", [
           ["Musa,", "muse", "voc"],
-          ["mihi causas memora,", "me|my|for me & cause*|reason*|origin* & recall|remember|tell|relate|recount|speak|remind|declare|call to mind", "imp", "memora: imperative of memorare"],
+          ["mihi causas memora,", "me|my & cause*|reason*|origin* & recall|remember|tell|relate|recount|speak|remind|declare|call to mind", "imp", "memora: imperative of memorare"],
           ["quo numine laeso", "what|which & divinity|godhead|deity|power|will|majesty|divine & wound*|hurt*|offend*|injur*|insult*|slight*|outrag*", "abs", "ablative absolute: ‘what divinity having been offended’"],
           ["quidve dolens", "or|what & grieving|pained|grieved|resentful|angry|hurt|sorrowing|aggrieved|sore", "pa", "-ve: ‘or’; dolens: present participle"],
           ["regina deum", "queen & god*", "nom", "deum: archaic genitive plural of deus"],
-          ["tot volvere casus", "so many|many|such & misfortune*|mishap*|disaster*|calamit*|chance*|accident*|turn*|fall*|vicissitude*|trial*|hardship*|reversal*|adventure*|perils?", "inf", "volvere: ‘to roll through, undergo’"],
+          ["tot volvere casus", "many|such & misfortune*|mishap*|disaster*|calamit*|chance*|accident*|turn*|fall*|vicissitude*|trial*|hardship*|reversal*|adventure*|perils?", "inf", "volvere: ‘to roll through, undergo’"],
           ["insignem pietate virum,", "man|hero & outstanding|distinguished|remarkable|renowned|marked|conspicuous|notable|eminent|famous & piety|devotion|duty|goodness|righteousness|loyalty|dutifulness", "adj", "insignem pietate: ‘marked out by piety’"],
-          ["tot adire labores", "so many|many|such & toil*|labor*|trial*|hardship*|ordeal*|task*|struggle*|work* & face|undergo|endure|approach|meet|encounter|go|undertake|visit|go through|confront", "inf"],
+          ["tot adire labores", "many|such & toil*|labor*|trial*|hardship*|ordeal*|task*|struggle*|work* & face|undergo|endure|approach|meet|encounter|go|undertake|visit|confront", "inf"],
           ["impulerit.", "drive|compel|force|impel|push|make|move|cause|urge|induce|prompt|goad", "iq", "impulerit: perfect subjunctive (indirect question)"],
         ]),
         S("Can such anger dwell in heavenly minds?", [
-          ["Tantaene", "so great|such great|so much|so mighty|such", "quest", "-ne: marks a question; tantae agrees with irae"],
+          ["Tantaene", "so great|so much|so mighty|such", "quest", "-ne: marks a question; tantae agrees with irae"],
           ["animis caelestibus", "heaven*|celestial|divine|gods’|god's|immortal & mind*|heart*|spirit*|soul*", "abl.p", "animis: ablative of place without preposition (poetic)"],
           ["irae?", "ang*|wrath|rage|fury|ire|resentment|passion", "nom"],
         ]),
@@ -346,10 +346,10 @@
     P("ovid-apollo-daphne", 4, "Apollo’s First Love", "Ovid", "Metamorphoses 1.452–456", "c. AD 8", "f",
       "The god of poetry is brought down by a bad shot from Cupid. A transformation story with a punchline and a laurel tree.",
       [
-        S("Apollo’s first love was Daphne, daughter of Peneus, whom not blind chance gave him but Cupid’s savage anger.", [
+        S("Apollo’s first love was Daphne, daughter of Peneus — a love which unknowing chance did not give, but Cupid’s savage anger.", [
           ["Primus amor Phoebi", "first|primary & love|passion & apollo|phoebus", "nom", "Phoebi: genitive, ‘of Phoebus (Apollo)’"],
           ["Daphne Peneia,", "daphne & peneus|daughter", "nom", "Peneia: ‘Peneian’, daughter of Peneus"],
-          ["quem non fors ignara dedit,", "not & chance|luck|fortune|accident|fate & blind|ignorant|unwitting|unaware|unknowing|random & gave|bestowed|granted|dealt", "rel", "quem: antecedent amor (‘which love’)"],
+          ["quem non fors ignara dedit,", "not|no|never & chance|luck|fortune|accident|fate & blind|ignorant|unwitting|unaware|unknowing|random & gave|give|given|bestow*|grant*|deal*|hand*", "rel", "quem: antecedent amor (‘which love’)"],
           ["sed saeva Cupidinis ira.", "but|rather & savage|cruel|fierce|merciless|ruthless|harsh|wild|brutal & cupid & ang*|wrath|rage|fury|resentment", "nom", "dedit is understood: ‘but Cupid’s savage anger (gave it)’"],
         ]),
         S("The Delian god, proud after conquering the serpent, had recently seen him bending the ends of his bow with the string drawn back.", [
@@ -366,13 +366,13 @@
       "A philosophical poem on atoms opens with a prayer to the goddess of love. Epicureanism, a materialist creed, gets its Latin voice from here.",
       [
         S("Mother of the descendants of Aeneas, delight of men and gods, nourishing Venus, who beneath the gliding stars of heaven fill the ship-bearing sea and the fruitful lands:", [
-          ["Aeneadum genetrix,", "mother|ancestress|parent & descendant*|sons|children|heirs|children of aeneas|aeneas|trojan*|romans", "voc", "Aeneadum: archaic genitive plural, ‘of the Aeneadae (Romans)’"],
-          ["hominum divomque voluptas,", "delight|joy|pleasure|darling|joy & men|humans|mortals & god*", "voc", "divom: archaic genitive plural of divus"],
+          ["Aeneadum genetrix,", "mother|ancestress|parent & descendant*|sons|children|heirs|aeneas|trojan*|romans", "voc", "Aeneadum: archaic genitive plural, ‘of the Aeneadae (Romans)’"],
+          ["hominum divomque voluptas,", "delight|joy|pleasure|darling & men|humans|mortals & god*", "voc", "divom: archaic genitive plural of divus"],
           ["alma Venus,", "nourishing|kind|bountiful|life-giving|gracious|nurturing|fostering|cherishing & venus", "voc", "alma: ‘nourishing’, from alere"],
           ["caeli subter labentia signa", "beneath|under|below & gliding|sliding|slipping|moving|drifting|wheeling & stars|signs|constellations|heavens|sky|heaven", "abl.p", "subter + accusative: ‘beneath’; labentia: present participle of labi"],
-          ["quae mare navigerum,", "which|who|you who & ship-bearing|navigable|ship-carrying|ship-bearing|sailing|ship* & sea", "rel", "quae: ‘you who’, referring to Venus"],
+          ["quae mare navigerum,", "which|who & navigable|sailing|ship* & sea", "rel", "quae: ‘you who’, referring to Venus"],
           ["quae terras frugiferentis", "land*|earth* & fruitful|fruit-bearing|fertile|crop-bearing|bountiful|productive|fruit-giving|crop-producing", "acc", "frugiferentis = frugiferentes (accusative plural, archaic -is ending)"],
-          ["concelebras,", "fill|throng|crowd|people|haunt|visit|frequent|celebrate|animate|make lively|populate|fill with life", "pres", "concelebrare: ‘to fill with company, throng’"],
+          ["concelebras,", "fill|throng|crowd|people|haunt|visit|frequent|celebrate|animate|make lively|populate", "pres", "concelebrare: ‘to fill with company, throng’"],
         ]),
       ], "Lucretius asks Venus for peace because he needs it to write: the book is about atoms and void, and the poem is an act of persuasion in verse to free readers from fear of death and the gods."),
 
@@ -388,13 +388,13 @@
           ["gignamur,", "born|begotten|produced|created|engendered|brought forth|brought into being", "pres.p", "gigni: ‘to be born’; subjunctive in a quod-clause giving the complaint"],
           ["quod haec tam velociter,", "because|that|since & these & so swiftly|so quickly|so fast|so rapidly|so speedily", "res", "tam… adeo ut: result structure"],
           ["tam rapide", "so & rapid*|swift*|quick*|fast|hurried*|headlong|torrent*", "adv"],
-          ["dati nobis temporis spatia", "given|granted|allotted|assigned & us|to us & time & space*|span*|stretch*|interval*|period*", "gen", "dati nobis temporis: ‘of time given to us’"],
-          ["decurrant,", "run|slip|flow|pass|speed|rush|race|glide|hurry|elapse|fly|run out|run down|run off|pass by|run through", "res", "decurrant: subjunctive in a quod-clause of alleged reason"],
+          ["dati nobis temporis spatia", "given|granted|allotted|assigned & us & time & space*|span*|stretch*|interval*|period*", "gen", "dati nobis temporis: ‘of time given to us’"],
+          ["decurrant,", "run|slip|flow|pass|speed|rush|race|glide|hurry|elapse|fly", "res", "decurrant: subjunctive in a quod-clause of alleged reason"],
           ["adeo ut", "so|such & that|extent", "res", "adeo ut + subjunctive: ‘so that, to such an extent that’"],
-          ["exceptis admodum paucis", "except*|with the exception|apart|excluding|barring|save & few|very few|a very small number", "abs", "ablative absolute: ‘a very few being excepted’"],
+          ["exceptis admodum paucis", "except*|apart|excluding|barring|save & few|a very small number", "abs", "ablative absolute: ‘a very few being excepted’"],
           ["ceteros", "rest|others|remainder|most|everyone else|everybody else", "acc"],
           ["in ipso vitae apparatu", "in & very|actual|itself|preparation|preparing|preparations|getting ready|equipment|outfitting|setting up|apparatus|trappings & life", "abl.p", "apparatus: ‘preparation, equipment’"],
-          ["vita destituat.", "life & abandon*|desert*|leave|forsake*|let down|fail*|desert|leaves|abandons", "res"],
+          ["vita destituat.", "life & abandon*|leave|forsake*|let down|fail*|desert|leaves", "res"],
         ]),
       ], "Seneca’s answer, which follows: life is long if you know how to use it. The treatise is addressed to Paulinus, probably the official in charge of Rome’s grain supply, a man who really was busy."),
   ]);
