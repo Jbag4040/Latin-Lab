@@ -39,9 +39,16 @@ Treat it as a strict study partner, not an examiner.
 ## File layout
 
 - `js/ll.js`, `js/grammar.js`, `js/engine.js` — authoring helpers, grammar notes, marking engine
+- `js/icons.js` — a small set of original line-art SVG icons (see below)
 - `js/app.js`, `css/styles.css`, `index.html` — the app
 - `js/data/*.js` — the passages. After adding a file run `node tools/update-index.js`, which rewrites the script tags in `index.html`.
 - `js/data/book-*.js` — books (see below)
+
+## Icons and photos
+
+`js/icons.js` draws about fifteen small classical icons (laurel, scroll, book, owl, column, quill, lyre, shield, torch, amphora, lock, a check and a cross, a direction compass) as inline SVG — `Icon(name, {cls, title})` returns a ready `<svg>` element, no icon font and no network request. They're used throughout `app.js`: nav links, path/streak/rank pills, genre tags, the direction toggle, result status, and a laurel flourish on a strong result or a finished passage.
+
+Three real historical photos — the Roman Forum, a Pompeian fresco of a couple holding a scroll and a wax tablet, and a Boscoreale cityscape fresco — illustrate the login hero, the About page and every book's cover. All three are public domain or CC0 and are hotlinked from Wikimedia Commons' stable `Special:FilePath` URLs rather than stored in the repo, each credited in a small caption. `photoBanner()` in `js/app.js` always draws an original SVG scene behind the photo first, so if a link ever breaks or the page is viewed offline, the banner still looks designed rather than broken.
 
 ## Books
 

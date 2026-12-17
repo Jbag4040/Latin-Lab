@@ -17,6 +17,56 @@
   const TIER_NAME = (l) => E.TIERS[l - 1].name;
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
+  const TYPE_ICON = { history: "shield", fiction: "lyre" };
+  const NAV_ICON = { home: "column", library: "scroll", books: "book", journal: "amphora", about: "owl" };
+  const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
+  /** A small inline icon, decorative unless a title is given. */
+  const ic = (name, cls, title) => (window.Icon ? window.Icon(name, { cls, title }) : document.createTextNode(""));
+
+  /**
+   * A banner photo. The real image is a real historical photo (public-domain or CC0,
+   * hotlinked from Wikimedia Commons' stable Special:FilePath endpoint, credited below
+   * the frame). If it can't load — offline, or the link ever goes stale — the original
+   * drawn scene behind it is what's left, so the banner never breaks.
+   */
+  function photoBanner(file, alt, credit, cls) {
+    const fig = h("figure", { class: "photo-banner" + (cls ? " " + cls : "") });
+    fig.append(fallbackArt());
+    const img = h("img", {
+      src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=1600`,
+      alt, loading: "lazy",
+      onerror: () => { img.remove(); cap.remove(); },
+    });
+    const cap = h("figcaption", {}, credit);
+    fig.append(img, cap);
+    return fig;
+  }
+  /** Original line-art scene: a sunrise over three columns, framed in laurel. Drawn once, never fetched. */
+  function fallbackArt() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 400 160");
+    svg.setAttribute("class", "fallback-art");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="fa-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--brand-2)"/><stop offset="1" stop-color="var(--brand)"/>
+        </linearGradient>
+      </defs>
+      <rect width="400" height="160" fill="url(#fa-sky)"/>
+      <circle cx="200" cy="92" r="46" fill="rgba(249,239,217,.16)"/>
+      <g fill="rgba(0,0,0,.22)">
+        <rect x="70" y="70" width="10" height="70"/><rect x="60" y="136" width="30" height="7"/>
+        <rect x="150" y="50" width="12" height="90"/><rect x="138" y="136" width="36" height="7"/>
+        <rect x="230" y="50" width="12" height="90"/><rect x="218" y="136" width="36" height="7"/>
+        <rect x="310" y="70" width="10" height="70"/><rect x="300" y="136" width="30" height="7"/>
+      </g>
+      <g fill="none" stroke="rgba(249,239,217,.5)" stroke-width="2" stroke-linecap="round">
+        <path d="M18 150c-2-14-1-30 3-44"/><path d="M21 132c-6-1-11-5-13-10"/><path d="M19 118c-6-1-10-5-12-10"/><path d="M18 104c-5-1-9-5-11-9"/>
+        <path d="M382 150c2-14 1-30-3-44"/><path d="M379 132c6-1 11-5 13-10"/><path d="M381 118c6-1 10-5 12-10"/><path d="M382 104c5-1 9-5 11-9"/>
+      </g>`;
+    return svg;
+  }
 
   /* ───────── tiny DOM helper ───────── */
   function h(tag, props, ...kids) {
@@ -105,14 +155,14 @@
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
     links.push(["journal", "#/journal", "Mistake Journal"], ["about", "#/about", "About"]);
     const active = routeName === "passage" ? "library" : routeName === "" ? "home" : routeName;
-    navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null }, text)));
+    navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null }, ic(NAV_ICON[k] || "column"), h("span", {}, text))));
     const r = E.rankFor(state.xp);
     const pct = r.next ? Math.min(100, Math.round(((state.xp - r.floor) / (r.next.at - r.floor)) * 100)) : 100;
     statsEl.replaceChildren(
-      h("a", { class: "pill", href: "#/", title: "Change difficulty path" }, "Path: " + (state.tier ? TIER_NAME(state.tier) : "choose")),
+      h("a", { class: "pill", href: "#/", title: "Change difficulty path" }, ic("column"), "Path: " + (state.tier ? TIER_NAME(state.tier) : "choose")),
       h("span", { class: "pill", title: r.next ? `${r.next.at - state.xp} XP to ${r.next.name}` : "Top rank" },
-        `${r.name} · ${state.xp} XP`, h("span", { class: "rankbar", "aria-hidden": "true" }, h("i", { style: `width:${pct}%` }))),
-      h("span", { class: "pill", title: "Consecutive days practiced" }, `Streak ${state.streak}`),
+        ic("wreath"), `${r.name} · ${state.xp} XP`, h("span", { class: "rankbar", "aria-hidden": "true" }, h("i", { style: `width:${pct}%` }))),
+      h("span", { class: "pill", title: "Consecutive days practiced" }, ic("torch"), `Streak ${state.streak}`),
       h("a", { class: "pill me", href: "#/profile", title: "Your profile" }, h("span", { class: "avatar sm", "aria-hidden": "true" }, me.name[0].toUpperCase()), me.name),
       h("button", { class: "pill linklike", type: "button", onclick: logout }, "Log out"));
   }
@@ -174,7 +224,7 @@
               picking = p.id; err = ""; draw();
               box.querySelector("input[name=pass]")?.focus();
             },
-          }, h("span", { class: "avatar" }, p.name[0].toUpperCase()), h("span", { class: "pname" }, p.name), p.hash ? h("span", { class: "lock" }, "passcode") : null));
+          }, h("span", { class: "avatar" }, p.name[0].toUpperCase()), h("span", { class: "pname" }, p.name), p.hash ? h("span", { class: "lock" }, ic("lock"), "passcode") : null));
         });
         box.append(list);
         if (picking) {
@@ -226,6 +276,8 @@
     draw();
 
     root.append(
+      photoBanner("Roman_Forum_(25854190723).jpg", "The Roman Forum, seen from the Palatine Hill",
+        "Photo: Alex Liivet (CC0) — Wikimedia Commons", "hero-photo"),
       h("div", { class: "hero" },
         h("h1", {}, "Translate the real thing."),
         h("p", {}, `Real Latin from generals, orators, novelists and poets, at four difficulty levels. Translate in your own words and the lab marks every chunk and explains every mistake. ${PASSAGES.length} passages and counting.`)),
@@ -343,9 +395,9 @@
       h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date}`),
       h("p", { class: "blurb" }, p.blurb),
       h("div", { class: "meta" },
-        h("span", { class: `tag ${p.type}` }, p.type === "history" ? "History" : "Fiction"),
+        h("span", { class: `tag ${p.type}` }, ic(TYPE_ICON[p.type]), p.type === "history" ? "History" : "Fiction"),
         h("span", { class: "level" }, `${p.sentences.length} sentence${p.sentences.length === 1 ? "" : "s"}`),
-        st.finished ? h("span", { class: "tag done" }, "Finished") : null),
+        st.finished ? h("span", { class: "tag done" }, ic("check"), "Finished") : null),
       h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.total), "aria-valuenow": String(st.done), "aria-label": "Sentences completed" }, h("i", { style: `width:${(100 * st.done) / st.total}%` })),
       h("div", { class: "small" }, `${st.done}/${st.total} done` + (st.avg != null ? ` · avg ${st.avg}%` : "")));
   }
@@ -363,14 +415,14 @@
 
   function booksView() {
     return h("div", {},
-      h("section", { class: "hero" }, h("h1", {}, "Books"), h("p", {}, "Whole works, taken a page at a time and in order.")),
+      h("section", { class: "hero" }, h("h1", {}, ic("book", "h1-icon"), "Books"), h("p", {}, "Whole works, taken a page at a time and in order.")),
       h("div", { class: "grid" }, BOOKS.map((b) => {
         const st = bookStats(b.id);
         return h("a", { class: "card", href: `#/book/${b.id}` },
           h("h3", {}, b.title),
           h("div", { class: "byline" }, `${b.author} · ${b.work} · ${b.date}`),
           h("p", { class: "blurb" }, b.blurb),
-          h("div", { class: "meta" }, h("span", { class: `tag ${b.type}` }, b.type === "history" ? "History" : "Fiction"),
+          h("div", { class: "meta" }, h("span", { class: `tag ${b.type}` }, ic(TYPE_ICON[b.type]), b.type === "history" ? "History" : "Fiction"),
             h("span", { class: "level" }, `${st.pages} page${st.pages === 1 ? "" : "s"}`)),
           h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.sents), "aria-valuenow": String(st.done), "aria-label": "Sentences completed" },
             h("i", { style: `width:${st.sents ? (100 * st.done) / st.sents : 0}%` })),
@@ -384,6 +436,8 @@
     const next = pages.find((p) => !passageStats(p).finished) || pages[0];
     const root = h("div", {});
     root.append(
+      photoBanner("Pompeii_Fresco_002.jpg", "A painted Roman cityscape, with porticoes, towers and a harbor",
+        "Fresco, Villa of P. Fannio Sinistore, Boscoreale, 1st c. BC — public domain (The Met)", "book-photo"),
       h("section", { class: "hero" },
         h("h1", {}, b.title),
         b.latinTitle ? h("p", { class: "latin-title", lang: "la" }, b.latinTitle) : null,
@@ -398,7 +452,7 @@
     pages.forEach((p) => {
       const ps = passageStats(p);
       list.append(h("li", {}, h("a", { class: "page-row" + (ps.finished ? " done" : ""), href: `#/passage/${p.id}` },
-        h("span", { class: "pno" }, String(p.page)),
+        h("span", { class: "pno" }, ps.finished ? ic("check") : String(p.page)),
         h("span", { class: "ptitle" }, p.title, h("span", { class: "pref" }, p.work)),
         h("span", { class: "pdone" }, `${ps.done}/${ps.total}`))));
     });
@@ -477,7 +531,7 @@
       onclick: () => set(v),
     }, text);
     return h("div", { class: "chips dir", role: "group", "aria-label": "Direction" },
-      h("span", {}, "Direction"),
+      h("span", {}, ic("compass"), "Direction"),
       mk("en2la", "English → Latin", "You are given the English and write the Latin"),
       mk("la2en", "Latin → English", "You are given the Latin and write the English"));
   }
@@ -495,7 +549,7 @@
       panel.append(h("div", { class: "earlier", lang: "la" }, h("span", { class: "k" }, "Earlier: "), p.sentences.slice(0, idx).map((x) => E.latinOf(x)).join(" ")));
     }
 
-    panel.append(h("h2", {}, `Sentence ${idx + 1} of ${p.sentences.length}`), directionToggle());
+    panel.append(h("h2", {}, ic(toLatin ? "quill" : "scroll", "h2-icon", toLatin ? "Composing" : "Reading"), `Sentence ${idx + 1} of ${p.sentences.length}`), directionToggle());
 
     // The prompt: the English to render into Latin, or the Latin to render into English.
     const line = h("p", { class: toLatin ? "prompt-en" : "latin", lang: toLatin ? "en" : "la" });
@@ -638,7 +692,9 @@
     wrap.append(
       h("hr", { class: "rule" }),
       h("div", { class: "result-top" },
-        h("div", { class: "ring", style: `--p:${percent};--c:${color}`, role: "img", "aria-label": `${percent} percent` }, h("span", {}, percent + "%")),
+        h("div", { class: "ring-wrap" },
+          percent >= 80 ? ic("wreath", "ring-wreath") : null,
+          h("div", { class: "ring", style: `--p:${percent};--c:${color}`, role: "img", "aria-label": `${percent} percent` }, h("span", {}, percent + "%"))),
         h("div", { class: "verdict" }, h("h2", {}, head), h("p", {}, sub),
           h("div", { class: "xp" }, ss.revealed ? "Model translation was revealed: no XP this time." : ss.lastGain ? `+${ss.lastGain} XP` : "No new XP (your best score for this sentence still stands)."))),
       h("p", { class: "mine" }, "You wrote: ", h("q", { lang: toLatin ? "la" : "en" }, ss.text.trim())));
@@ -659,7 +715,7 @@
       const status = over ? "overridden" : r.status;
       const label = over ? "Counted (your call)" : r.status === "ok" ? "Correct" : r.status === "wrong" ? "Mistake" : "Missing";
       const li = h("li", { class: `part ${status}`, id: `part-${s.id}-${i}` });
-      li.append(h("header", {}, h("span", { class: "la", lang: "la" }, part.la), h("span", { class: "status" }, label), h("span", { class: "cat" }, CATS[part.cat])));
+      li.append(h("header", {}, h("span", { class: "la", lang: "la" }, part.la), h("span", { class: "status" }, ic(STATUS_ICON[status] || STATUS_ICON[r.status]), label), h("span", { class: "cat" }, CATS[part.cat])));
       li.append(toLatin
         ? h("div", { class: "expect" }, "For: ", h("b", {}, cueOf(part)), " → ", h("b", { lang: "la" }, part.la))
         : h("div", { class: "expect" }, "Looking for: ", h("b", {}, part.concept)));
@@ -716,7 +772,7 @@
     const pages = inBook ? pagesOf(p.book) : null;
     const nxt = inBook ? pages[pages.findIndex((x) => x.id === p.id) + 1] || null : nextPassage(p);
     return h("section", { class: "panel complete" },
-      h("div", { class: "big" }, "Perfectum est."),
+      h("div", { class: "big-wrap" }, ic("laurel", "big-sprig l"), h("div", { class: "big" }, "Perfectum est."), ic("laurel", "big-sprig r")),
       h("p", {}, `${st.done}/${st.total} sentences passed` + (st.avg != null ? `, average ${st.avg}%.` : ".")),
       h("div", { class: "cols" },
         h("div", {}, h("h3", {}, "The Latin"), h("p", { lang: "la", class: "full" }, p.sentences.map((s) => E.latinOf(s)).join(" "))),
@@ -733,7 +789,7 @@
   /* ───────── journal ───────── */
   function journalView() {
     const root = h("div", {});
-    root.append(h("h1", {}, "Mistake Journal"), h("p", { class: "lede" }, "Every slip is logged here, grouped by what went wrong. A mistake leaves the list once you get that chunk right."));
+    root.append(h("h1", {}, ic("amphora", "h1-icon"), "Mistake Journal"), h("p", { class: "lede" }, "Every slip is logged here, grouped by what went wrong. A mistake leaves the list once you get that chunk right."));
     const rows = Object.keys(CATS).map((k) => {
       const { r, w } = state.stats[k]; const total = r + w;
       return { k, r, w, total, rate: total ? Math.round((100 * r) / total) : null };
@@ -776,7 +832,8 @@
     const r = E.rankFor(state.xp);
     const root = h("div", { class: "about" });
     root.append(
-      h("div", { class: "profile-head" }, h("span", { class: "avatar lg" }, me.name[0].toUpperCase()),
+      h("div", { class: "profile-head" },
+        h("span", { class: "avatar-ring" }, ic("wreath", "ring-wreath"), h("span", { class: "avatar lg" }, me.name[0].toUpperCase())),
         h("div", {}, h("h1", {}, me.name), h("p", { class: "lede" }, `${r.name} (${r.gloss}) · ${state.xp} XP · streak ${state.streak} day${state.streak === 1 ? "" : "s"}`))),
       h("h2", {}, "Progress by path"));
     const ul = h("ul", {});
@@ -821,7 +878,9 @@
   function aboutView() {
     const nS = PATH_PASSAGES.reduce((n, p) => n + p.sentences.length, 0);
     return h("div", { class: "about" },
-      h("h1", {}, "About Latin Lab"),
+      h("h1", {}, ic("owl", "h1-icon"), "About Latin Lab"),
+      photoBanner("MANNapoli_9058_couple_painting.jpg", "A Pompeian couple, the husband holding a papyrus scroll and the wife a wax tablet and stylus",
+        "Fresco, Pompeii, 1st c. AD — public domain (Naples Archaeological Museum)", "about-photo"),
       h("p", {}, `Latin Lab teaches Latin the slow, honest way: by composing real sentences. ${PASSAGES.length} passages and ${nS} sentences across four difficulty paths. There are no flashcards. You are given the English, you write the Latin, and the lab checks it chunk by chunk against what the author actually wrote.`),
       h("h2", {}, "Direction"),
       h("p", {}, "Every sentence works both ways, and the toggle sits above the answer box. ",

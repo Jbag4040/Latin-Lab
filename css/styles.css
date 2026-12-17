@@ -306,3 +306,48 @@ a.page-row.done .pno { background: var(--good); }
 a.page-row .ptitle { flex: 1; font: 600 1rem var(--serif); }
 a.page-row .pref { display: block; font: 400 .82rem var(--sans); color: var(--ink-2); }
 a.page-row .pdone { flex: none; font: .85rem var(--sans); color: var(--ink-2); }
+
+/* ───────── icons ───────── */
+.icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; flex: none; }
+.nav a .icon { width: 15px; height: 15px; margin-right: 6px; vertical-align: -3px; opacity: .85; }
+.nav a span { vertical-align: middle; }
+.pill .icon { width: 13px; height: 13px; margin-right: 5px; vertical-align: -2px; opacity: .9; }
+.lock .icon { width: 11px; height: 11px; margin-right: 3px; vertical-align: -1px; }
+.tag .icon { width: 11px; height: 11px; margin-right: 3px; vertical-align: -1px; }
+h1 .h1-icon { width: .8em; height: .8em; margin-right: .22em; vertical-align: -0.05em; color: var(--brand); }
+h2 .h2-icon { width: .78em; height: .78em; margin-right: .2em; vertical-align: -0.05em; color: var(--gold); }
+.part .status .icon { width: 10px; height: 10px; margin-right: 3px; vertical-align: -1px; }
+a.page-row .pno .icon { width: 1.1rem; height: 1.1rem; color: #f9efd9; }
+.chips.dir > span .icon { color: var(--brand); margin-right: 5px; }
+
+/* decorative laurel flourish around a result ring or avatar */
+.ring-wrap { position: relative; display: inline-flex; }
+.ring-wreath { position: absolute; inset: -14px; width: calc(100% + 28px); height: calc(100% + 28px); color: var(--gold); pointer-events: none; }
+.avatar-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.avatar-ring .ring-wreath { inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); }
+
+/* laurel sprigs flanking the passage-complete banner */
+.big-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.big-sprig { width: 34px; height: 34px; color: var(--gold); }
+.big-sprig.l { transform: scaleX(-1); }
+@media (max-width: 480px) { .big-sprig { display: none; } }
+
+/* ───────── photo banners ───────── */
+.photo-banner {
+  position: relative; margin: 0 0 20px; border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); border: 1px solid var(--line);
+  aspect-ratio: 400 / 120; background: var(--head);
+}
+.photo-banner .fallback-art, .photo-banner > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.photo-banner > img { object-position: center 35%; }
+.photo-banner figcaption {
+  position: absolute; right: 8px; bottom: 6px; font: 500 .68rem var(--sans);
+  color: rgba(255,255,255,.88); background: rgba(0,0,0,.38); padding: 2px 8px; border-radius: 999px;
+  letter-spacing: .01em; max-width: calc(100% - 16px);
+}
+.hero-photo { aspect-ratio: 400 / 110; }
+.about-photo, .book-photo { aspect-ratio: 400 / 100; }
+@media (max-width: 560px) { .photo-banner figcaption { font-size: .62rem; } }
+
