@@ -75,7 +75,7 @@ P("catullus-5", 1, "Let Us Live and Love", "Catullus", "Carmen 5.1–6", "c. 55 
       [
         S("It is sweet and fitting to die for one’s country.", [
           ["Dulce et decorum", "sweet|pleasant|pleasing|good & fitting|proper|honorable|glorious|seemly|beautiful|noble|right|becoming", "adj"],
-          ["est", "-", "be"],
+          ["est", "- is", "be"],
           ["pro patria", "country|fatherland|homeland|native land|nation", "prep"],
           ["mori.", "die|dying|death", "inf", "mori: present infinitive of the deponent verb"],
         ]),
@@ -186,7 +186,7 @@ P("catullus-5", 1, "Let Us Live and Love", "Catullus", "Carmen 5.1–6", "c. 55 
         S("The quarrels of lovers are the renewal of love.", [
           ["Amantium irae", "lover*|those who love|the loving & quarrel*|anger*|row*|fight*|rage*|wrath|tiff*", "gen", "amantium: genitive plural of a participle used as a noun"],
           ["amoris integratio", "love & renewal|restoration|renewing|refreshing|restitution|revival|rekindling|beginning again|making whole|starting over|new beginning|resumption|reestablishment|re-establishment", "nom"],
-          ["est.", "-", "be"],
+          ["est.", "- is", "be"],
         ]),
       ]),
 

@@ -18,7 +18,7 @@
           ["lux.", "light", "nom"],
         ]),
         S("And light was made.", [
-          ["Et", "-", "conj"],
+          ["Et", "- and", "conj"],
           ["facta est", "was made|came to be|came into being|came about|was created|appeared|there was ~ is made|will be made", "pf.p", "from fio / facere"],
           ["lux.", "light", "nom"],
         ]),
@@ -29,7 +29,7 @@
       [
         S("I hate and I love.", [
           ["Odi", "hate|loathe|detest|despise ~ hated", "pres", "odi: ‘I hate’ (perfect in form, present in meaning)", "Odi is perfect in form but present in meaning, like memini (‘I remember’) and novi (‘I know’)."],
-          ["et", "-", "conj"],
+          ["et", "- and", "conj"],
           ["amo.", "love ~ loved", "pres", "from amare"],
         ]),
         S("Perhaps you ask why I do it.", [
@@ -40,9 +40,9 @@
         ]),
         S("I don’t know, but I feel it happening, and I am tortured.", [
           ["Nescio,", "don't know|do not know|know not|can't say|cannot say", "pres", "from nescire, ‘not to know’"],
-          ["sed", "-", "conj"],
+          ["sed", "- but", "conj"],
           ["fieri sentio", "feel* & happen*|occur*|taking place|being done|going on", "ind", "fieri: ‘to happen, to be done’"],
-          ["et", "-", "conj"],
+          ["et", "- and", "conj"],
           ["excrucior.", "tortur*|tormented|agony|crucified|racked|torn apart|in torment", "pres.p", "excruciare: ‘to torture’ (the root of ‘excruciating’)"],
         ]),
       ], "Catullus (c. 84–54 BC) wrote about a woman he called Lesbia, now generally identified as Clodia Metelli. Poem 85 is the most compressed love poem in Latin."),

@@ -1,5 +1,6 @@
 // Run with: node tests/selftest.js            (add --dump to write tools/latin-dump.json for tools/verify-latin.py)
-// Verifies the content: tags valid, every model translation earns 100%, junk earns 0%,
+// Verifies the content in both directions: tags valid, every model translation earns 100%,
+// the author's own Latin earns 100%, junk earns 0%,
 // ids unique, and reports the library size per difficulty.
 const fs = require("fs");
 const path = require("path");
@@ -46,6 +47,16 @@ for (const p0 of passages) {
     checks++;
     const junk = Engine.gradeSentence(s, "banana pineapple xylophone");
     if (junk.percent > 0) fail(`${s.id}: junk scored ${junk.percent}%`);
+    // English -> Latin: the author's own Latin must score 100%, and nonsense 0%
+    checks++;
+    const la = Engine.gradeSentenceLatin(s, Engine.latinOf(s));
+    if (la.percent !== 100) {
+      const missed = la.results.map((r, i) => (r.status === "ok" || r.status === "skip" ? null : `${i}:${s.parts[i].la}(${r.status})`)).filter(Boolean);
+      fail(`${s.id}: own Latin scored ${la.percent}% — missed ${missed.join(", ")}`);
+    }
+    checks++;
+    const laJunk = Engine.gradeSentenceLatin(s, "banana pineapple xylophone");
+    if (laJunk.percent > 0) fail(`${s.id}: junk Latin scored ${laJunk.percent}%`);
     for (const t of s.tests || []) {
       checks++;
       const r = Engine.gradeSentence(s, t.ans);

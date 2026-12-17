@@ -50,6 +50,23 @@ for (let i = 0; i < sents.length; i++) {
   });
 }
 
+/* 2b. English -> Latin: a chunk whose Latin words are common enough to turn up unbidden */
+const latins = sents.map((x) => Engine.laTokens(Engine.latinOf(x.s)));
+for (let i = 0; i < sents.length; i++) {
+  const { s } = sents[i];
+  s.parts.forEach((part, pi) => {
+    const want = Engine.expectedTokens(part);
+    if (!want.length) return;
+    let hits = 0;
+    for (let j = 0; j < latins.length; j++) {
+      if (j === i) continue;
+      if (want.every((w) => latins[j].includes(w))) hits++;
+    }
+    const pct = Math.round((100 * hits) / (latins.length - 1));
+    if (pct >= 25) add("LOOSE-LA", s.id, `[${pi}] "${part.la}" is satisfied by ${pct}% of other passages' Latin`);
+  });
+}
+
 /* 3. stopword-soup test: how much of a sentence passes on function words alone */
 for (const { s } of sents) {
   const g = Engine.gradeSentence(s, STOP);
@@ -96,7 +113,7 @@ for (const p of passages) {
   if (/\bnc-\b/.test(p.id)) {/* fine */}
 }
 
-const order = ["DUP-LATIN", "DUP-OPEN", "DUP-TITLE", "LONG-MODEL", "SHORT-MODEL", "LOOSE", "SOUP", "BLOAT", "TINY", "THIN-BLURB"];
+const order = ["DUP-LATIN", "DUP-OPEN", "DUP-TITLE", "LONG-MODEL", "SHORT-MODEL", "LOOSE-LA", "LOOSE", "SOUP", "BLOAT", "TINY", "THIN-BLURB"];
 out.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 for (const o of out) console.log(`${o.kind.padEnd(12)} ${o.id.padEnd(34)} ${o.msg}`);
 console.log(`\n${out.length} findings across ${sents.length} sentences, ${passages.length} passages`);

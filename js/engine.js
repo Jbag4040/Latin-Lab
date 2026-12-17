@@ -70,7 +70,9 @@
     if (!tg) throw new Error(`unknown grammar tag "${tag}" on "${la}"`);
     const hint = tg.label + (note ? " — " + note : "");
     const why = (extra ? extra + " " : "") + tg.why;
-    if (spec === "-") return { la, hint, concept: "", cat: tg.cat, ungraded: true, why, tag };
+    if (spec === "-" || spec.startsWith("- ")) {
+      return { la, hint, concept: spec.slice(2).trim(), cat: tg.cat, ungraded: true, why, tag };
+    }
     const p = parseSpec(spec);
     const fill = (tpl) => tpl.replace("{label}", tg.label).replace("{why1}", firstSentence(tg.why)).replace("{e}", p.concept);
     const tpl = tg.trap || G._trap[tg.cat];
@@ -136,6 +138,106 @@
     return { results, right, total: graded.length, percent, words, modelWords, coverage, thin: coverage < 0.6 && percent >= 50 };
   }
 
+  /* ───────── English → Latin: matching a Latin answer ─────────
+   * Latin word order is free, so a chunk's words are looked for anywhere in the answer and
+   * never in sequence. What is graded is whether the learner produced the right words in the
+   * right forms. Spelling conventions the learner cannot be expected to guess (macrons, u/v,
+   * i/j, quicquid/quidquid, consili/consilii) are folded away; endings are not.
+   */
+  const laKey = (s) => String(s || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ").trim();
+
+  /** Words ending in -que that are not noun + enclitic. */
+  const QUE_WHOLE = new Set(["atque", "neque", "namque", "itaque", "usque", "denique", "quoque",
+    "quisque", "quaeque", "quodque", "quemque", "cuiusque", "uterque", "utraque", "utrumque",
+    "quinque", "undique", "ubique", "plerumque", "cumque", "quacumque", "quicumque", "absque",
+    "susque", "plerique", "aeque", "que"]);
+
+  const CONNECTIVE = new Set(["que", "et", "atque", "ac"]);
+
+  function foldWord(w) {
+    let x = w.replace(/j/g, "i").replace(/v/g, "u");
+    if (x === "nihil") x = "nil";
+    x = x.replace("quicqu", "quidqu").replace("uolg", "uulg").replace("uolt", "uult").replace("uoln", "uuln");
+    x = x.replace(/ii$/, "i");
+    return x;
+  }
+
+  /** Split a trailing enclitic -que into its own token, so "armaque" and "arma que" agree. */
+  function laTokens(s) {
+    const out = [];
+    for (const raw of laKey(s).split(" ")) {
+      if (!raw) continue;
+      const w = foldWord(raw);
+      if (w.length > 4 && w.endsWith("que") && !QUE_WHOLE.has(w)) { out.push(w.slice(0, -3), "que"); }
+      else out.push(w);
+    }
+    return out.map((w) => (CONNECTIVE.has(w) ? "que" : w));
+  }
+
+  const sharedPrefix = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; };
+
+  /** Edit distance, abandoned once it passes `max`. */
+  function within(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return false;
+    let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      const row = [i];
+      let best = i;
+      for (let j = 1; j <= b.length; j++) {
+        row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (row[j] < best) best = row[j];
+      }
+      if (best > max) return false;
+      prev = row;
+    }
+    return prev[b.length] <= max;
+  }
+
+  /** Same word, different ending or a slip of the finger — not a different word. */
+  const kin = (got, want) =>
+    (sharedPrefix(got, want) >= Math.min(4, want.length) && Math.abs(got.length - want.length) <= 4)
+    || (want.length >= 4 && within(got, want, want.length >= 7 ? 2 : 1));
+
+  /** Expected Latin tokens for a chunk, cached on the part. */
+  function expectedTokens(part) {
+    if (!part._la) part._la = laTokens(part.la);
+    return part._la;
+  }
+
+  function evalPartLatin(part, tokens, elsewhere) {
+    const want = expectedTokens(part);
+    if (!want.length) return { status: "skip", tips: [] };
+    const missing = want.filter((w) => !tokens.includes(w));
+    if (!missing.length) return { status: "ok", tips: [] };
+    // A word whose stem matches but whose ending does not is a form error, not a vocabulary gap.
+    const nearly = [];
+    for (const w of missing) {
+      // A token that belongs to another chunk of this sentence is not a botched form of this one.
+      const hit = tokens.find((t) => t !== w && !want.includes(t) && !(elsewhere && elsewhere.has(t)) && kin(t, w));
+      if (hit) nearly.push([hit, w]);
+    }
+    if (nearly.length) {
+      const list = nearly.map(([got, w]) => `“${got}” for “${w}”`).join(", ");
+      return { status: "wrong", tips: [], msg: `Right word, wrong form: you wrote ${list}. ${firstSentence(part.why)}` };
+    }
+    return { status: "miss", tips: [] };
+  }
+
+  function gradeSentenceLatin(sentence, rawAnswer) {
+    const tokens = laTokens(rawAnswer);
+    const elsewhere = new Set();
+    for (const p of sentence.parts) for (const w of expectedTokens(p)) elsewhere.add(w);
+    const results = sentence.parts.map((p) => evalPartLatin(p, tokens, elsewhere));
+    const graded = results.filter((r) => r.status !== "skip");
+    const right = graded.filter((r) => r.status === "ok").length;
+    const words = tokens.length, modelWords = laTokens(latinOf(sentence)).length;
+    const coverage = modelWords ? words / modelWords : 1;
+    const percent = graded.length ? Math.round((100 * right) / graded.length) : 0;
+    return { results, right, total: graded.length, percent, words, modelWords, coverage, thin: coverage < 0.6 && percent >= 50 };
+  }
+
   /** Flavour text. Tone: dry, adult, kind enough. */
   function verdict(percent) {
     if (percent === 100) return ["Flawless.", "Cicero would hire you as a speechwriter."];
@@ -166,7 +268,8 @@
     return { name: RANKS[idx][1], gloss: RANKS[idx][2], floor: RANKS[idx][0], next: next ? { at: next[0], name: next[1] } : null };
   }
 
-  const API = { norm, wordCount, parseSpec, expandPart, expandPassage, latinOf, evalPart, gradeSentence, verdict, rankFor, RANKS, TIERS, XP_PER_PART, HINT_COST };
+  const API = { norm, wordCount, parseSpec, expandPart, expandPassage, latinOf, evalPart, gradeSentence,
+    laKey, laTokens, expectedTokens, evalPartLatin, gradeSentenceLatin, verdict, rankFor, RANKS, TIERS, XP_PER_PART, HINT_COST };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Engine = API;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -235,7 +235,7 @@
   /* ───────── progress helpers ───────── */
   function passageStats(p) {
     let done = 0, sum = 0, n = 0;
-    p.sentences.forEach((s) => { const b = state.best[s.id]; if (b) { n++; sum += b.pct; if (b.pct >= 60) done++; } });
+    p.sentences.forEach((s) => { const b = bestOf(s); if (b) { n++; sum += b.pct; if (b.pct >= 60) done++; } });
     return { done, total: p.sentences.length, avg: n ? Math.round(sum / n) : null, finished: done === p.sentences.length };
   }
   function tierStats(level) {
@@ -244,12 +244,12 @@
     list.forEach((p) => {
       const st = passageStats(p);
       sents += st.total; doneS += st.done; if (st.finished) doneP++;
-      p.sentences.forEach((s) => { const b = state.best[s.id]; if (b) { sum += b.pct; n++; } });
+      p.sentences.forEach((s) => { const b = bestOf(s); if (b) { sum += b.pct; n++; } });
     });
     return { passages: list.length, sentences: sents, doneS, doneP, avg: n ? Math.round(sum / n) : null };
   }
   function firstTodo(p) {
-    const i = p.sentences.findIndex((s) => !state.best[s.id] || state.best[s.id].pct < 60);
+    const i = p.sentences.findIndex((s) => !bestOf(s) || bestOf(s).pct < 60);
     return i === -1 ? 0 : i;
   }
   function nextPassage(p) {
@@ -363,7 +363,7 @@
 
     const steps = h("ol", { class: "steps", "aria-label": "Sentences" });
     p.sentences.forEach((s, i) => {
-      const b = state.best[s.id];
+      const b = bestOf(s);
       steps.append(h("li", {}, h("button", {
         type: "button", class: b && b.pct >= 60 ? "done" : "",
         "aria-current": i === idx ? "step" : null,
@@ -375,6 +375,44 @@
     return root;
   }
 
+  /* ───────── direction ─────────
+   * en2la (the default) prompts with English and marks the Latin you write.
+   * la2en keeps the original direction for anyone who wants to read rather than compose.
+   */
+  const isToLatin = () => (state.dir || "en2la") === "en2la";
+
+  /**
+   * Progress is kept per direction: reading a sentence and composing it are different
+   * achievements. la2en keeps the bare sentence id so progress saved before now survives.
+   */
+  const bestKey = (s, dir) => ((dir || (isToLatin() ? "en2la" : "la2en")) === "en2la" ? s.id + "#la" : s.id);
+  const bestOf = (s, dir) => state.best[bestKey(s, dir)];
+
+  /** The English cue for a chunk: what this piece of the sentence has to say. */
+  function cueOf(part) {
+    if (part.concept) return part.concept;
+    const label = (part.hint || "").split(" — ")[0];
+    return label || "this chunk";
+  }
+
+  function directionToggle() {
+    const set = (v) => {
+      if ((state.dir || "en2la") === v) return;
+      state.dir = v; save();
+      // The draft, hints and result belong to the direction they were made in.
+      for (const k of Object.keys(session)) delete session[k];
+      route();
+    };
+    const mk = (v, text, title) => h("button", {
+      class: "chip", type: "button", title, "aria-pressed": String((state.dir || "en2la") === v),
+      onclick: () => set(v),
+    }, text);
+    return h("div", { class: "chips dir", role: "group", "aria-label": "Direction" },
+      h("span", {}, "Direction"),
+      mk("en2la", "English → Latin", "You are given the English and write the Latin"),
+      mk("la2en", "Latin → English", "You are given the Latin and write the English"));
+  }
+
   function sentencePanel(p, idx) {
     const s = p.sentences[idx];
     const ss = sess(s.id);
@@ -382,51 +420,77 @@
     const panel = h("section", { class: "panel" });
     const lv = p.level;
 
+    const toLatin = isToLatin();
+
     if (idx > 0) {
       panel.append(h("div", { class: "earlier", lang: "la" }, h("span", { class: "k" }, "Earlier: "), p.sentences.slice(0, idx).map((x) => E.latinOf(x)).join(" ")));
     }
 
-    const line = h("p", { class: "latin", lang: "la" });
+    panel.append(h("h2", {}, `Sentence ${idx + 1} of ${p.sentences.length}`), directionToggle());
+
+    // The prompt: the English to render into Latin, or the Latin to render into English.
+    const line = h("p", { class: toLatin ? "prompt-en" : "latin", lang: toLatin ? "en" : "la" });
     const hintBox = h("div", { class: "hintbox", "aria-live": "polite" });
     const hintNote = h("div", { class: "hint-note" });
     const updateHintCount = () => { hintNote.textContent = ss.hints.size ? `Hints used: ${ss.hints.size} (−${E.HINT_COST[lv - 1] * ss.hints.size} XP)` : ""; };
-    const showHint = (i) => { const part = s.parts[i]; hintBox.replaceChildren(h("span", { class: "la" }, part.la), " — ", part.hint); };
-    if (ss.openHint != null) showHint(ss.openHint);
-    else hintBox.textContent = checked ? "Tap any chunk of the Latin to jump to its explanation." : `Tap any underlined chunk for a hint. The first hint on a chunk costs ${E.HINT_COST[lv - 1]} XP.`;
+    const showHint = (i) => {
+      const part = s.parts[i];
+      // Going into Latin, the Latin itself is the answer, so a hint gives the parse, not the word.
+      hintBox.replaceChildren(toLatin
+        ? h("span", { class: "cue" }, cueOf(part))
+        : h("span", { class: "la" }, part.la), " — ", part.hint);
+    };
+
+    if (toLatin) {
+      panel.append(h("p", { class: "prompt-label" }, "Put this into Latin:"), h("blockquote", { class: "prompt-en", lang: "en" }, s.model));
+      line.append(h("span", { class: "k" }, "Chunks, in Latin word order: "));
+    }
 
     s.parts.forEach((part, i) => {
       const st = checked ? ss.result.results[i].status : null;
       const cls = "chunk" + (checked ? ` static ${ss.over.has(i) ? "ok" : st}` : ss.openHint === i ? " open" : "");
       line.append(h("button", {
-        type: "button", class: cls,
+        type: "button", class: cls, lang: toLatin && !checked ? "en" : "la",
         onclick: () => {
           if (checked) {
             const target = document.getElementById(`part-${s.id}-${i}`);
             if (target) { target.scrollIntoView({ behavior: "smooth", block: "center" }); target.querySelector("summary")?.focus({ preventScroll: true }); }
             return;
           }
-          if (!part.ungraded) ss.hints.add(i);
+          if (toLatin || !part.ungraded) ss.hints.add(i);
           ss.openHint = i; showHint(i);
           line.querySelectorAll(".chunk").forEach((c, j) => c.classList.toggle("open", j === i));
           updateHintCount();
         },
-      }, part.la), " ");
+        // Once checked, the Latin is no longer a secret, so show it on the chunk either way.
+      }, toLatin && !checked ? cueOf(part) : part.la), " ");
     });
-    panel.append(h("h2", {}, `Sentence ${idx + 1} of ${p.sentences.length}`), line, hintBox, hintNote);
+
+    if (ss.openHint != null) showHint(ss.openHint);
+    else if (checked) hintBox.textContent = "Tap any chunk to jump to its explanation.";
+    else hintBox.textContent = toLatin
+      ? `Tap a chunk for its grammar: which form the Latin needs. The first tap on a chunk costs ${E.HINT_COST[lv - 1]} XP.`
+      : `Tap any underlined chunk for a hint. The first hint on a chunk costs ${E.HINT_COST[lv - 1]} XP.`;
+
+    panel.append(line, hintBox, hintNote);
     updateHintCount();
 
     const ta = h("textarea", {
-      id: "answer", rows: "4", spellcheck: "true", autocomplete: "off", autocapitalize: "sentences",
-      placeholder: "Write your English translation here…", "aria-label": "Your English translation",
+      id: "answer", rows: "4", spellcheck: String(!toLatin), autocomplete: "off", autocapitalize: "sentences",
+      lang: toLatin ? "la" : "en",
+      placeholder: toLatin ? "Write your Latin here…" : "Write your English translation here…",
+      "aria-label": toLatin ? "Your Latin" : "Your English translation",
       oninput: (e) => (ss.text = e.target.value),
       onkeydown: (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); doCheck(); } },
     });
     ta.value = ss.text;
-    panel.append(h("label", { class: "ans", for: "answer" }, "Your translation"), ta);
+    panel.append(h("label", { class: "ans", for: "answer" }, toLatin ? "Your Latin" : "Your translation"), ta);
+    if (toLatin) panel.append(h("p", { class: "note-small" }, "Macrons are optional, and u/v and i/j are treated the same. Word order does not matter: endings do."));
 
     const doCheck = () => {
-      if (E.norm(ss.text).split(" ").filter(Boolean).length < 2) { toast("Write a translation first."); ta.focus(); return; }
-      ss.result = E.gradeSentence(s, ss.text);
+      if (E.norm(ss.text).split(" ").filter(Boolean).length < 2) { toast(toLatin ? "Write some Latin first." : "Write a translation first."); ta.focus(); return; }
+      ss.result = toLatin ? E.gradeSentenceLatin(s, ss.text) : E.gradeSentence(s, ss.text);
+      ss.dir = toLatin ? "en2la" : "la2en";
       ss.over = new Set();
       recordAttempt(s, ss, lv);
       state.last = s.id; save();
@@ -435,17 +499,24 @@
     };
 
     const btns = h("div", { class: "btns" });
-    btns.append(h("button", { class: "btn", type: "button", onclick: doCheck }, checked ? "Check again" : "Check translation"));
-    if (!checked) btns.append(h("button", { class: "btn ghost", type: "button", onclick: () => { ss.revealed = true; route(); } }, "Show a model translation (0 XP)"));
+    btns.append(h("button", { class: "btn", type: "button", onclick: doCheck }, checked ? "Check again" : toLatin ? "Check my Latin" : "Check translation"));
+    if (!checked) btns.append(h("button", { class: "btn ghost", type: "button", onclick: () => { ss.revealed = true; route(); } },
+      toLatin ? "Show the Latin (0 XP)" : "Show a model translation (0 XP)"));
     if (idx > 0) btns.append(h("span", { class: "grow" }), h("a", { class: "btn ghost small", href: `#/passage/${p.id}/${idx - 1}` }, "← Previous"));
     panel.append(btns);
 
-    if (ss.revealed && !checked) panel.append(modelBox(s, "Model translation. No XP for this attempt, but you can still write your own and see what it missed."));
+    if (ss.revealed && !checked) {
+      panel.append(modelBox(s, toLatin
+        ? "The Latin. No XP for this attempt, but you can still write your own and see what it missed."
+        : "Model translation. No XP for this attempt, but you can still write your own and see what it missed."));
+    }
     if (checked) panel.append(resultView(p, idx, s, ss, lv));
     return panel;
   }
 
-  const modelBox = (s, label) => h("div", { class: "model" }, h("h3", {}, label || "A good translation"), h("p", {}, s.model));
+  const modelBox = (s, label) => isToLatin()
+    ? h("div", { class: "model" }, h("h3", {}, label || "The Latin"), h("p", { lang: "la" }, E.latinOf(s)))
+    : h("div", { class: "model" }, h("h3", {}, label || "A good translation"), h("p", {}, s.model));
 
   function xpFor(res, ss, lv) {
     const per = E.XP_PER_PART[lv - 1], hc = E.HINT_COST[lv - 1];
@@ -478,15 +549,17 @@
     const res = ss.result;
     const pct = Math.min(100, Math.round((100 * (res.right + ss.over.size)) / res.total));
     const xp = xpFor(res, ss, lv);
-    const prev = state.best[s.id] || { pct: 0, xp: 0, attempts: 0 };
+    const key = bestKey(s, ss.dir);
+    const prev = state.best[key] || { pct: 0, xp: 0, attempts: 0 };
     const gain = Math.max(0, xp - prev.xp);
     state.xp += gain;
-    state.best[s.id] = { pct: Math.max(prev.pct, pct), xp: Math.max(prev.xp, xp), attempts: prev.attempts + 1 };
+    state.best[key] = { pct: Math.max(prev.pct, pct), xp: Math.max(prev.xp, xp), attempts: prev.attempts + 1 };
     ss.lastGain = gain;
   }
 
   function resultView(p, idx, s, ss, lv) {
     const res = ss.result;
+    const toLatin = (ss.dir || (isToLatin() ? "en2la" : "la2en")) === "en2la";
     const right = res.right + ss.over.size;
     const percent = Math.round((100 * right) / res.total);
     const [head, sub] = E.verdict(percent);
@@ -499,14 +572,14 @@
         h("div", { class: "ring", style: `--p:${percent};--c:${color}`, role: "img", "aria-label": `${percent} percent` }, h("span", {}, percent + "%")),
         h("div", { class: "verdict" }, h("h2", {}, head), h("p", {}, sub),
           h("div", { class: "xp" }, ss.revealed ? "Model translation was revealed: no XP this time." : ss.lastGain ? `+${ss.lastGain} XP` : "No new XP (your best score for this sentence still stands)."))),
-      h("p", { class: "mine" }, "You wrote: ", h("q", {}, ss.text.trim())));
+      h("p", { class: "mine" }, "You wrote: ", h("q", { lang: toLatin ? "la" : "en" }, ss.text.trim())));
 
     // Chunks are found anywhere in the answer, so a part-translation can still collect marks.
     if (res.thin) {
       wrap.append(h("p", { class: "thin" },
         h("b", {}, "Heads up: "),
-        `your answer is ${res.words} words where a full translation runs to about ${res.modelWords}. `,
-        "Chunks are matched anywhere in what you wrote, so a clause you left out can still score if its key words turn up elsewhere. Check that every clause is actually rendered."));
+        `your answer is ${res.words} words where the full ${toLatin ? "Latin" : "translation"} runs to about ${res.modelWords}. `,
+        "Chunks are matched anywhere in what you wrote, so a clause you left out can still score if its words turn up elsewhere. Check that every clause is actually there."));
     }
 
     const list = h("ol", { class: "parts" });
@@ -518,14 +591,21 @@
       const label = over ? "Counted (your call)" : r.status === "ok" ? "Correct" : r.status === "wrong" ? "Mistake" : "Missing";
       const li = h("li", { class: `part ${status}`, id: `part-${s.id}-${i}` });
       li.append(h("header", {}, h("span", { class: "la", lang: "la" }, part.la), h("span", { class: "status" }, label), h("span", { class: "cat" }, CATS[part.cat])));
-      li.append(h("div", { class: "expect" }, "Looking for: ", h("b", {}, part.concept)));
+      li.append(toLatin
+        ? h("div", { class: "expect" }, "For: ", h("b", {}, cueOf(part)), " → ", h("b", { lang: "la" }, part.la))
+        : h("div", { class: "expect" }, "Looking for: ", h("b", {}, part.concept)));
       if (r.status === "wrong") li.append(h("div", { class: "problem" }, r.msg));
-      if (r.status === "miss") li.append(h("div", { class: "problem" }, `I couldn’t find “${part.concept}” in your answer. Hint: ${part.hint}.`));
+      if (r.status === "miss") {
+        const hint = String(part.hint || "").replace(/\.+$/, "");
+        li.append(h("div", { class: "problem" }, toLatin
+          ? `Nothing in your Latin matched “${part.la}”. Hint: ${hint}.`
+          : `I couldn’t find “${part.concept}” in your answer. Hint: ${hint}.`));
+      }
       (r.tips || []).forEach((t) => li.append(h("div", { class: "tip" }, "Style note: " + t)));
       li.append(h("details", { open: r.status !== "ok" }, h("summary", {}, "Why?"), h("p", {}, part.why)));
       if (r.status !== "ok" && !over) {
         li.append(h("div", { class: "btns", style: "margin-top:6px" },
-          h("button", { class: "btn ghost small", type: "button", title: "Use this if your wording is right but the grader didn’t recognize it", onclick: () => override(s, ss, i, lv) }, "My wording is right: count it")));
+          h("button", { class: "btn ghost small", type: "button", title: "Use this if your answer is right but the grader didn’t recognize it", onclick: () => override(s, ss, i, lv) }, toLatin ? "My Latin is right: count it" : "My wording is right: count it")));
       }
       list.append(li);
     });
@@ -546,14 +626,15 @@
     state.stats[part.cat].r++;
     const k = `${s.id}:${i}`;
     if (state.weak[k]) state.weak[k].resolved = true;
-    const prev = state.best[s.id];
+    const key = bestKey(s, ss.dir);
+    const prev = state.best[key];
     const res = ss.result;
     const pct = Math.min(100, Math.round((100 * (res.right + ss.over.size)) / res.total));
     const xp = xpFor(res, ss, lv);
     const gain = Math.max(0, xp - (prev ? prev.xp : 0));
     state.xp += gain;
     ss.lastGain = (ss.lastGain || 0) + gain;
-    state.best[s.id] = { pct: Math.max(prev ? prev.pct : 0, pct), xp: Math.max(prev ? prev.xp : 0, xp), attempts: prev ? prev.attempts : 1 };
+    state.best[key] = { pct: Math.max(prev ? prev.pct : 0, pct), xp: Math.max(prev ? prev.xp : 0, xp), attempts: prev ? prev.attempts : 1 };
     save();
     route();
     document.getElementById(`part-${s.id}-${i}`)?.scrollIntoView({ block: "center" });
@@ -667,19 +748,25 @@
     const nS = PASSAGES.reduce((n, p) => n + p.sentences.length, 0);
     return h("div", { class: "about" },
       h("h1", {}, "About Latin Lab"),
-      h("p", {}, `Latin Lab teaches Latin the slow, honest way: by translating real sentences. ${PASSAGES.length} passages and ${nS} sentences across four difficulty paths. There are no flashcards. You write an English translation and the lab checks it chunk by chunk.`),
+      h("p", {}, `Latin Lab teaches Latin the slow, honest way: by composing real sentences. ${PASSAGES.length} passages and ${nS} sentences across four difficulty paths. There are no flashcards. You are given the English, you write the Latin, and the lab checks it chunk by chunk against what the author actually wrote.`),
+      h("h2", {}, "Direction"),
+      h("p", {}, "Every sentence works both ways, and the toggle sits above the answer box. ",
+        h("b", {}, "English → Latin"), " is the default: composition, where getting the endings right is the whole exercise. ",
+        h("b", {}, "Latin → English"), " gives you the Latin to read instead, which is gentler and useful when a passage is new to you."),
       h("h2", {}, "How the marking works"),
       h("ul", {},
-        h("li", {}, "Each sentence is cut into chunks (a verb, a noun phrase, a clause). Every chunk has acceptable English renderings and a grammar explanation, and many have traps: wrong tense, wrong case role, false friends."),
-        h("li", {}, "Correct chunks turn green; mistakes turn red with a specific explanation; chunks that are missing say what the Latin was asking for."),
-        h("li", {}, "Because it is keyword-based rather than a language model, it can miss valid phrasings. If you’re confident you’re right, press ‘My wording is right: count it’. It’s an honor system."),
+        h("li", {}, "Each sentence is cut into chunks (a verb, a noun phrase, a clause). Every chunk carries a grammar explanation, and in the reading direction a set of acceptable English renderings plus traps: wrong tense, wrong case role, false friends."),
+        h("li", {}, "Writing Latin, a chunk is right when you produce its words in the right forms. Word order is not graded, because Latin word order is free. Macrons are optional and u/v and i/j count as the same letters, so only the endings you chose are being tested."),
+        h("li", {}, "Use a word the author used but inflect it wrongly, and the lab says so: it names the form you wrote, the form it wanted, and why."),
+        h("li", {}, "Correct chunks turn green; mistakes turn red with a specific explanation; chunks that are missing say what was being asked for."),
+        h("li", {}, "The target is the author’s own wording. A different word that means the same thing is often perfectly good Latin and will still be marked missing, so if you are confident, press ‘My wording is right: count it’. It’s an honor system."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
       h("h2", {}, "The four paths"),
       h("ul", {}, E.TIERS.map((t) => h("li", {}, h("b", {}, t.name + ". "), t.blurb))),
       h("h2", {}, "Ranks"),
       h("p", {}, "You earn XP for each chunk you get right; harder paths pay more, and hints or revealing the model cost XP. Ranks run ", E.RANKS.map((r) => r[1]).join(" → "), ". XP for a sentence counts once, for your best attempt."),
       h("h2", {}, "Texts"),
-      h("p", {}, "All passages are ancient Latin, in the public domain, from historians, orators, letter-writers, novelists, poets and playwrights. Spelling follows the common classroom style (u/v, i/j normalized). English explanations and model translations are original."),
+      h("p", {}, "All passages are ancient Latin, in the public domain, from historians, orators, letter-writers, novelists, poets and playwrights. Spelling follows the common classroom style (u/v, i/j normalized). English prompts, hints and explanations are original."),
       h("h2", {}, "Your data"),
       h("p", {}, canSave ? "Profiles and progress are stored only in this browser (localStorage). Nothing is sent anywhere. Passcodes are a convenience lock, not real security." : "Your browser is blocking storage, so progress won’t persist after you close the tab."));
   }
