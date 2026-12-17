@@ -1,0 +1,7 @@
+# Sentences that cannot be checked against the Perseus corpus. Format:  sentence-id  # reason
+cicero-sayings-law.1   # De Legibus is not in canonical-latinLit
+roman-comedy-wisdom.2  # Terence wording (Phormio 203) not matched in the corpus; checked by hand
+livy-second-punic.1  # Perseus text carries a variant-reading duplication at gessere
+ovid-fair-weather-friends.1  # Tristia is not in canonical-latinLit; checked by hand
+seneca-life-like-a-play.1  # Epistulae 77 not in the corpus subset; checked by hand
+caesar-orgetorix.2  # Perseus prints an editorial insertion [et P.] in the text

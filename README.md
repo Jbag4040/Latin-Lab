@@ -1,12 +1,13 @@
 # Latin Lab
 
-Practice Latin by translating real passages from Caesar, Cicero, Tacitus, Pliny, Suetonius, Augustine, Apuleius, Virgil and Ovid. Write your own English translation and the lab marks it **chunk by chunk**, shows exactly which parts went wrong, and explains *why* (tense, case, false friends, constructions).
+Practice Latin by translating real passages from Caesar, Cicero, Tacitus, Pliny, Livy, Sallust, Virgil, Ovid, Horace, Catullus, Lucretius, Juvenal and more. Write your own English translation and the lab marks it **chunk by chunk**, shows exactly which parts went wrong, and explains *why* (tense, case, false friends, constructions).
 
-- 10 passages, 18 sentences, history and fiction/epic, three difficulty levels
-- Tap any chunk of Latin for a hint (costs XP)
+- **200 passages, 273 sentences** across four difficulty tiers: Beginner (22), Intermediate (32), Advanced (43) and Expert (103, about half the library)
+- **Local profiles**: pick a name (optional passcode), and your XP, streak and mistake journal are saved per profile in this browser. Export and import profiles as JSON. This is a convenience, not real security.
+- Tap any chunk of Latin for a hint (costs XP; more at higher tiers)
 - Every mistake is explained; correct chunks get a grammar note too
-- **Mistake Journal** tracks accuracy by skill (vocabulary, verb forms, cases, constructions) and lists chunks to review
-- XP, ranks (Tiro → Imperator) and a daily streak, saved in your browser only
+- **Mistake Journal** tracks accuracy by skill and lists chunks to review
+- XP, ranks (Tiro → Imperator) and a daily streak
 - Light and dark mode, works on phones
 - Static site: plain HTML/CSS/JS, no build step, no server, no tracking
 
@@ -17,73 +18,41 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-(Opening `index.html` directly from disk also works in most browsers.)
-
 ## Put it on GitHub Pages
 
-1. Create a new GitHub repository and push this folder to the `main` branch.
-2. In the repository go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Push (or re-run the workflow). The included workflow `.github/workflows/pages.yml` runs the content self-test and then deploys. Your site appears at `https://<your-username>.github.io/<repo-name>/`.
+Push this folder to the `main` branch. In **Settings → Pages → Source** choose **GitHub Actions**. The workflow `.github/workflows/pages.yml` runs `node tests/selftest.js` and deploys. Site: `https://<user>.github.io/<repo>/`.
 
-Prefer no Actions? Choose **Deploy from a branch → main → / (root)** instead; the `.nojekyll` file is already included.
+## File layout
 
-## How the marking works
+- `js/ll.js`, `js/grammar.js`, `js/engine.js`: helpers, grammar notes, marking engine
+- `js/app.js`, `css/styles.css`, `index.html`: the app
+- `js/data/*.js`: the passages (batch files). After adding a data file run `node tools/update-index.js`, which rewrites the script tags in `index.html`.
+- `tests/selftest.js`: checks ids, tiers, grammar tags, that every model translation scores 100% and nonsense scores 0%
+- `tools/verify-latin.py`: checks the Latin against the Perseus corpus (see below)
 
-Each sentence is split into *parts* (a verb, a noun phrase, a clause). Every part has:
+## Adding a passage
 
-- `accept`: a regular expression for acceptable English renderings
-- `mistakes`: known traps, each with an explanatory message (wrong tense, wrong person, `appello` ≠ "appeal", ablative of respect read as "by", `hic` as "here" …)
-- `why`: the grammar explanation shown after checking
-- optional `tips`: style notes that never cost points
-
-This is keyword-based, **not** a language model, so it can miss valid phrasings. Learners can press **"My wording is right: count it"** (worth half XP). Treat it as a strict but fair study partner, not an examiner.
-
-## Add a passage
-
-Edit `js/passages.js` and append an object to the array. Minimal shape:
+In a file in `js/data/`:
 
 ```js
-{
-  id: "my-passage",              // unique, URL-safe
-  title: "Friendly title",
-  author: "Seneca", work: "Epistulae 1.1", date: "c. AD 63",
-  type: "history",               // "history" or "fiction"
-  level: 2,                      // 1 beginner, 2 intermediate, 3 advanced
-  blurb: "One or two lines for the library card.",
-  setup: "Context shown before the first sentence.",
-  afterword: "Shown when the passage is finished.",
-  sentences: [{
-    id: "sen-1",                 // unique across the whole file
-    model: "A model English translation.",
-    parts: [
-      { la: "Ita", hint: "ita: so, thus.", concept: "so",
-        cat: "vocab",            // vocab | verb | case | syntax
-        accept: /\b(so|thus)\b/,
-        mistakes: [{ first: true, re: /\bit\b/, msg: "Ita is an adverb, not a pronoun." }],
-        why: "Explanation shown after checking." },
-      // …more parts, in Latin word order
-    ],
-    tests: [{ ans: "A deliberately wrong answer", wrong: [0] }]  // optional regression test
-  }]
-}
+LL.add([
+  LL.P("my-id", 3, "Title", "Author", "Work 1.1", "c. 50 BC", "h",   // level 1-4, 'h' history / 'f' fiction & poetry
+    "Blurb for the library card.",
+    [
+      LL.S("Model English translation.", [
+        // [latin chunk, spec, grammar tag, optional note]
+        ["Latin chunk", "alt one|alt two|stem* & other|group", "pres", "optional note"],
+      ]),
+    ]),
+]);
 ```
 
-Then run the self-test:
+Spec rules: alternatives are separated by `|` and match whole words, unless they end in `*` (any ending, e.g. `start*`). Groups joined by ` & ` must **all** match something in the learner's answer. Do not use regex characters; write both spellings (`color|colour`). `~ trap` and `~~ trap` add known-mistake checks; `-` leaves a chunk ungraded. Grammar tags must exist in `js/grammar.js` or the self-test fails.
 
-```bash
-node tests/selftest.js
-```
+Learners can press **"My wording is right: count it"** (half XP), because keyword marking can miss valid phrasings.
 
-It checks that every model translation scores 100%, that gibberish scores 0%, and that each `tests` entry flags the parts it claims to. The GitHub workflow runs this on every push, so a broken passage can't be deployed.
+## About the texts
 
-Tips: `first: true` mistakes run *before* `accept` (use them for traps where the right and wrong answers overlap, e.g. a wrong person: `he came` also contains `came`). Use lookaheads like `/^(?=.*\bchain)(?=.*\brattl)/` when a part needs two ideas present in any order.
+Latin was checked against the Perseus Digital Library text with `tools/verify-latin.py` (needs a local copy of the corpus in `tools/.corpus`). Sentences not found there are listed with a reason in `tools/verify-skip.txt`. Passages whose ids begin `nc-` (Vulgate, Augustine, Boethius, Descartes, Newton) are not in that corpus and were checked by hand. Please still proofread against a standard edition. Spelling follows the classroom convention.
 
-## A note on the texts
-
-The Latin is ancient and in the public domain. It was typed out by hand rather than machine-copied from an edition, so **please proofread each passage against a standard text** (for example [Perseus](https://www.perseus.tufts.edu/) or [The Latin Library](https://www.thelatinlibrary.com/)) before relying on it, especially the longer Pliny line and the Apuleius passages. Spelling conventions (`u`/`v`, `i`/`j`) are normalized to the common classroom style. Corrections are very welcome.
-
-English explanations, hints and model translations are original to this project.
-
-## License
-
-MIT for the code and original English content (see `LICENSE`).
+English explanations, hints and model translations are original to this project. MIT license for code and original content.

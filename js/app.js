@@ -2,9 +2,10 @@
 (function () {
   "use strict";
 
-  const PASSAGES = window.PASSAGES;
   const E = window.Engine;
+  const PASSAGES = window.LL.passages.map(E.expandPassage);
   const app = document.getElementById("app");
+  const navEl = document.getElementById("nav");
   const statsEl = document.getElementById("stats");
 
   const CATS = {
@@ -13,8 +14,9 @@
     case: "Cases & agreement",
     syntax: "Clauses & constructions",
   };
-  const LEVELS = ["", "Beginner", "Intermediate", "Advanced"];
-  const TYPES = { history: "History & letters", fiction: "Fiction & epic" };
+  const TIER_NAME = (l) => E.TIERS[l - 1].name;
+  const NUMERAL = ["I", "II", "III", "IV"];
+  const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
 
   /* ───────── tiny DOM helper ───────── */
   function h(tag, props, ...kids) {
@@ -36,139 +38,323 @@
 
   /* ───────── lookup tables ───────── */
   const byId = new Map(PASSAGES.map((p) => [p.id, p]));
-  const sentenceIndex = new Map(); // sid -> {passage, idx}
+  const sentenceIndex = new Map();
   for (const p of PASSAGES) p.sentences.forEach((s, i) => sentenceIndex.set(s.id, { passage: p, idx: i, sentence: s }));
 
-  /* ───────── persistence ───────── */
-  const KEY = "latinlab.v1";
-  const blank = () => ({ xp: 0, streak: 0, lastDay: null, best: {}, weak: {}, stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } } });
-  let state = blank();
+  /* ───────── storage ───────── */
+  const REG_KEY = "latinlab.profiles.v2";
+  const OLD_KEY = "latinlab.v1";
+  const pk = (id) => "latinlab.p." + id;
   let canSave = true;
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) state = Object.assign(blank(), JSON.parse(raw));
-  } catch (e) { canSave = false; }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { canSave = false; }
+  const rd = (k, d) => { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { canSave = false; return d; } };
+  const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { canSave = false; } };
+
+  const blank = () => ({
+    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {},
+    stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
+  });
+
+  let reg = rd(REG_KEY, { list: [], current: null });
+  let me = null;
+  let state = blank();
+  function loadSession() {
+    me = reg.list.find((p) => p.id === reg.current) || null;
+    state = me ? Object.assign(blank(), rd(pk(me.id), {})) : blank();
   }
+  const save = () => { if (me) wr(pk(me.id), state); };
+  const saveReg = () => wr(REG_KEY, reg);
+  loadSession();
+
+  /* ───────── passcodes (convenience, not security) ───────── */
+  async function sha(s) {
+    try {
+      const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+      return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+    } catch (e) {
+      let x = 2166136261;
+      for (const c of s) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619); }
+      return "f" + (x >>> 0).toString(16);
+    }
+  }
+  const rid = () => Array.from(crypto.getRandomValues ? crypto.getRandomValues(new Uint8Array(6)) : [Math.random() * 255, Math.random() * 255], (b) => Math.floor(b).toString(16).padStart(2, "0")).join("");
+
+  function startSession(id) {
+    reg.current = id; saveReg(); loadSession();
+    if (location.hash !== "#/" && location.hash !== "") location.hash = "#/"; else route();
+  }
+  function logout() { reg.current = null; saveReg(); loadSession(); location.hash = "#/login"; route(); }
+
+  /* ───────── streak, header, toast ───────── */
   const dayStr = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   function touchStreak() {
-    const now = new Date();
-    const today = dayStr(now);
+    const now = new Date(), today = dayStr(now);
     if (state.lastDay === today) return;
     const y = new Date(now); y.setDate(y.getDate() - 1);
     state.streak = state.lastDay === dayStr(y) ? state.streak + 1 : 1;
     state.lastDay = today;
   }
 
-  /* ───────── session (in-memory, per sentence) ───────── */
-  const session = {};
-  const sess = (sid) => (session[sid] = session[sid] || { text: "", result: null, hints: new Set(), over: new Set(), revealed: false, openHint: null });
-
-  /* ───────── header stats ───────── */
-  function renderStats() {
+  function renderHeader(routeName) {
+    if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
+    const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"], ["journal", "#/journal", "Mistake Journal"], ["about", "#/about", "About"]];
+    const active = routeName === "passage" ? "library" : routeName === "" ? "home" : routeName;
+    navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null }, text)));
     const r = E.rankFor(state.xp);
     const pct = r.next ? Math.min(100, Math.round(((state.xp - r.floor) / (r.next.at - r.floor)) * 100)) : 100;
     statsEl.replaceChildren(
+      h("a", { class: "pill", href: "#/", title: "Change difficulty path" }, "Path: " + (state.tier ? TIER_NAME(state.tier) : "choose")),
       h("span", { class: "pill", title: r.next ? `${r.next.at - state.xp} XP to ${r.next.name}` : "Top rank" },
         `${r.name} · ${state.xp} XP`, h("span", { class: "rankbar", "aria-hidden": "true" }, h("i", { style: `width:${pct}%` }))),
-      h("span", { class: "pill", title: "Consecutive days practiced" }, `Streak ${state.streak}`)
-    );
+      h("span", { class: "pill", title: "Consecutive days practiced" }, `Streak ${state.streak}`),
+      h("a", { class: "pill me", href: "#/profile", title: "Your profile" }, h("span", { class: "avatar sm", "aria-hidden": "true" }, me.name[0].toUpperCase()), me.name),
+      h("button", { class: "pill linklike", type: "button", onclick: logout }, "Log out"));
   }
 
   function toast(msg) {
     const t = h("div", { class: "toast", role: "status" }, msg);
     document.body.append(t);
-    setTimeout(() => t.remove(), 2400);
+    setTimeout(() => t.remove(), 2600);
   }
 
   /* ───────── routing ───────── */
   function parse() {
     const parts = (location.hash || "#/").replace(/^#\/?/, "").split("/").filter(Boolean);
-    return { name: parts[0] || "library", a: parts[1], b: parts[2] };
+    return { name: parts[0] || "", a: parts[1], b: parts[2] };
   }
   let lastRoute = "";
   function route() {
     const r = parse();
-    // Pin the sentence number into the URL so re-renders never jump to a different sentence.
-    if (r.name === "passage" && byId.has(r.a) && r.b === undefined) {
-      location.replace(`#/passage/${r.a}/${firstTodo(byId.get(r.a))}`);
-      return;
+    let view, name = r.name;
+    if (!me) { view = loginView(); name = "login"; }
+    else if (r.name === "login") { location.replace("#/"); return; }
+    else if (r.name === "passage" && byId.has(r.a)) {
+      if (r.b === undefined) { location.replace(`#/passage/${r.a}/${firstTodo(byId.get(r.a))}`); return; }
+      view = passageView(byId.get(r.a), r.b);
     }
-    const key = r.name + "/" + (r.a || "");
+    else if (r.name === "library") view = libraryView();
+    else if (r.name === "journal") view = journalView();
+    else if (r.name === "profile") view = profileView();
+    else if (r.name === "about") view = aboutView();
+    else { view = homeView(); name = ""; }
+    const key = name + "/" + (r.a || "");
     const changed = key !== lastRoute;
     lastRoute = key;
-    document.querySelectorAll("[data-nav]").forEach((a) => {
-      const on = a.dataset.nav === (r.name === "passage" ? "library" : r.name);
-      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-    let view;
-    if (r.name === "passage" && byId.has(r.a)) view = passageView(byId.get(r.a), r.b);
-    else if (r.name === "journal") view = journalView();
-    else if (r.name === "about") view = aboutView();
-    else view = libraryView();
     app.replaceChildren(view);
-    renderStats();
+    renderHeader(name);
     if (changed) { window.scrollTo(0, 0); app.focus({ preventScroll: true }); }
   }
   window.addEventListener("hashchange", route);
 
+  /* ───────── login ───────── */
+  function loginView() {
+    const root = h("div", { class: "login" });
+    const box = h("div", {});
+    let picking = null, err = "";
+
+    const draw = () => {
+      box.replaceChildren();
+      if (reg.list.length) {
+        box.append(h("h2", {}, "Who’s practicing?"));
+        const list = h("div", { class: "profiles" });
+        reg.list.forEach((p) => {
+          list.append(h("button", {
+            class: "pcard", type: "button",
+            "aria-pressed": String(picking === p.id),
+            onclick: async () => {
+              if (!p.hash) { startSession(p.id); return; }
+              picking = p.id; err = ""; draw();
+              box.querySelector("input[name=pass]")?.focus();
+            },
+          }, h("span", { class: "avatar" }, p.name[0].toUpperCase()), h("span", { class: "pname" }, p.name), p.hash ? h("span", { class: "lock" }, "passcode") : null));
+        });
+        box.append(list);
+        if (picking) {
+          const p = reg.list.find((x) => x.id === picking);
+          const pass = h("input", { name: "pass", type: "password", autocomplete: "current-password", "aria-label": `Passcode for ${p.name}`, placeholder: "Passcode" });
+          const form = h("form", { class: "inline-form", onsubmit: async (e) => {
+            e.preventDefault();
+            if ((await sha(p.salt + pass.value)) === p.hash) startSession(p.id);
+            else { err = "That passcode doesn’t match."; draw(); box.querySelector("input[name=pass]")?.focus(); }
+          } },
+            pass, h("button", { class: "btn", type: "submit" }, "Enter"),
+            h("button", { class: "btn ghost", type: "button", onclick: () => { picking = null; err = ""; draw(); } }, "Cancel"));
+          box.append(form);
+          if (err) box.append(h("p", { class: "form-err", role: "alert" }, err));
+          box.append(h("p", { class: "small-note" }, "Forgot it? ", h("button", { class: "linklike dark", type: "button", onclick: () => {
+            if (confirm(`Delete the profile “${p.name}” and all its progress? This can’t be undone.`)) deleteProfile(p.id);
+          } }, "Delete this profile"), "."));
+        }
+        box.append(h("hr", { class: "rule" }));
+      }
+
+      box.append(h("h2", {}, reg.list.length ? "New profile" : "Create your profile"));
+      const hasOld = !!localStorage.getItem(OLD_KEY) && !localStorage.getItem(OLD_KEY + ".imported");
+      const name = h("input", { name: "name", type: "text", maxlength: "24", autocomplete: "username", required: true, "aria-label": "Display name", placeholder: "Display name" });
+      const pass = h("input", { name: "newpass", type: "password", autocomplete: "new-password", "aria-label": "Optional passcode", placeholder: "Passcode (optional)" });
+      const imp = hasOld ? h("input", { type: "checkbox", id: "imp", checked: true }) : null;
+      const msg = h("p", { class: "form-err", role: "alert" });
+      const form = h("form", { class: "create", onsubmit: async (e) => {
+        e.preventDefault();
+        const n = name.value.trim();
+        if (n.length < 2) { msg.textContent = "Pick a name with at least 2 characters."; return; }
+        if (reg.list.some((p) => p.name.toLowerCase() === n.toLowerCase())) { msg.textContent = "That name is already taken on this browser."; return; }
+        if (pass.value && pass.value.length < 4) { msg.textContent = "Use at least 4 characters for a passcode, or leave it blank."; return; }
+        const id = rid(), salt = rid();
+        const hash = pass.value ? await sha(salt + pass.value) : null;
+        reg.list.push({ id, name: n, salt, hash, created: Date.now() });
+        saveReg();
+        const data = imp && imp.checked ? Object.assign(blank(), rd(OLD_KEY, {})) : blank();
+        if (imp && imp.checked) localStorage.setItem(OLD_KEY + ".imported", "1");
+        wr(pk(id), data);
+        startSession(id);
+      } },
+        h("div", { class: "row" }, name, pass),
+        imp ? h("label", { class: "check", for: "imp" }, imp, " Import the progress already saved in this browser") : null,
+        h("div", { class: "btns" }, h("button", { class: "btn", type: "submit" }, "Create profile and start")),
+        msg);
+      box.append(form);
+    };
+    draw();
+
+    root.append(
+      h("div", { class: "hero" },
+        h("h1", {}, "Translate the real thing."),
+        h("p", {}, `Real Latin from generals, orators, novelists and poets, at four difficulty levels. Translate in your own words and the lab marks every chunk and explains every mistake. ${PASSAGES.length} passages and counting.`)),
+      h("section", { class: "panel login-box" }, box),
+      h("p", { class: "small-note" }, "Profiles are stored only in this browser. A passcode keeps casual snoopers out of your progress on a shared computer; it is not strong security, and there is no account recovery. Use Profile → Download progress to back up or move to another device."));
+    return root;
+  }
+
+  function deleteProfile(id) {
+    reg.list = reg.list.filter((p) => p.id !== id);
+    if (reg.current === id) reg.current = null;
+    try { localStorage.removeItem(pk(id)); } catch (e) { /* ignore */ }
+    saveReg(); loadSession(); route();
+  }
+
+  /* ───────── progress helpers ───────── */
+  function passageStats(p) {
+    let done = 0, sum = 0, n = 0;
+    p.sentences.forEach((s) => { const b = state.best[s.id]; if (b) { n++; sum += b.pct; if (b.pct >= 60) done++; } });
+    return { done, total: p.sentences.length, avg: n ? Math.round(sum / n) : null, finished: done === p.sentences.length };
+  }
+  function tierStats(level) {
+    const list = PASSAGES.filter((p) => p.level === level);
+    let sents = 0, doneS = 0, doneP = 0, sum = 0, n = 0;
+    list.forEach((p) => {
+      const st = passageStats(p);
+      sents += st.total; doneS += st.done; if (st.finished) doneP++;
+      p.sentences.forEach((s) => { const b = state.best[s.id]; if (b) { sum += b.pct; n++; } });
+    });
+    return { passages: list.length, sentences: sents, doneS, doneP, avg: n ? Math.round(sum / n) : null };
+  }
+  function firstTodo(p) {
+    const i = p.sentences.findIndex((s) => !state.best[s.id] || state.best[s.id].pct < 60);
+    return i === -1 ? 0 : i;
+  }
+  function nextPassage(p) {
+    const tier = PASSAGES.filter((x) => x.level === p.level);
+    const i = tier.indexOf(p);
+    return [...tier.slice(i + 1), ...tier.slice(0, i)].find((x) => !passageStats(x).finished) || null;
+  }
+  const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
+
+  /* ───────── home: choose a path ───────── */
+  function homeView() {
+    const root = h("div", {});
+    root.append(h("section", { class: "hero" },
+      h("h1", {}, `Salve, ${me.name}.`),
+      h("p", {}, state.tier ? "Pick a difficulty path. You can switch whenever you like; progress on every path is kept." : "Choose a difficulty path to begin. You can switch whenever you like.")));
+
+    const last = state.last && sentenceIndex.get(state.last);
+    if (last) {
+      const st = passageStats(last.passage);
+      if (!st.finished) root.append(h("a", { class: "resume", href: `#/passage/${last.passage.id}/${last.idx}` },
+        h("span", { class: "k" }, "Continue"), h("b", {}, last.passage.title), h("span", { class: "sub" }, `${last.passage.author} · sentence ${last.idx + 1} of ${last.passage.sentences.length}`), h("span", { class: "go" }, "→")));
+    }
+
+    const grid = h("div", { class: "tiers" });
+    E.TIERS.forEach((t) => {
+      const s = tierStats(t.level);
+      const started = s.doneS > 0;
+      grid.append(h("button", {
+        class: "tier-card" + (state.tier === t.level ? " current" : ""), type: "button", "aria-pressed": String(state.tier === t.level),
+        onclick: () => { state.tier = t.level; save(); go("#/library"); },
+      },
+        h("span", { class: "numeral", "aria-hidden": "true" }, NUMERAL[t.level - 1]),
+        h("h3", {}, t.name),
+        h("p", {}, t.blurb),
+        h("div", { class: "tier-meta" }, `${s.passages} passages · ${s.sentences} sentences`),
+        h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(s.sentences), "aria-valuenow": String(s.doneS), "aria-label": `${t.name} sentences completed` }, h("i", { style: `width:${s.sentences ? (100 * s.doneS) / s.sentences : 0}%` })),
+        h("div", { class: "small" }, `${s.doneS}/${s.sentences} sentences done` + (s.avg != null ? ` · avg ${s.avg}%` : "")),
+        h("span", { class: "tier-go" }, state.tier === t.level ? "Current path →" : started ? "Continue →" : "Choose →")));
+    });
+    root.append(grid);
+    return root;
+  }
+
   /* ───────── library ───────── */
-  const filter = { type: "all", level: 0 };
+  const view = { q: "", type: "all", hide: false };
   function chipRow(label, opts, current, onPick) {
     return h("div", { class: "chips", role: "group", "aria-label": label },
       h("span", {}, label),
-      opts.map(([val, text]) =>
-        h("button", { class: "chip", type: "button", "aria-pressed": String(current === val), onclick: () => { onPick(val); route(); } }, text)));
-  }
-  function passageStats(p) {
-    let done = 0, sum = 0, n = 0;
-    p.sentences.forEach((s) => {
-      const b = state.best[s.id];
-      if (b) { n++; sum += b.pct; if (b.pct >= 60) done++; }
-    });
-    return { done, total: p.sentences.length, avg: n ? Math.round(sum / n) : null };
+      opts.map(([val, text]) => h("button", { class: "chip", type: "button", "aria-pressed": String(current === val), onclick: () => { onPick(val); route(); } }, text)));
   }
   function libraryView() {
-    const list = PASSAGES.filter((p) => (filter.type === "all" || p.type === filter.type) && (!filter.level || p.level === filter.level));
-    const sentences = PASSAGES.reduce((n, p) => n + p.sentences.length, 0);
+    const tier = state.tier || 1;
+    const t = E.TIERS[tier - 1];
+    const s = tierStats(tier);
+    const grid = h("div", { class: "grid" });
+    const count = h("p", { class: "count", "aria-live": "polite" });
+    const fill = () => {
+      const q = view.q.trim().toLowerCase();
+      const list = PASSAGES.filter((p) => p.level === tier && (view.type === "all" || p.type === view.type)
+        && (!view.hide || !passageStats(p).finished)
+        && (!q || (p.title + " " + p.author + " " + p.work + " " + p.blurb).toLowerCase().includes(q)));
+      count.textContent = `${list.length} passage${list.length === 1 ? "" : "s"} shown`;
+      grid.replaceChildren(...(list.length ? list.map(card) : [h("div", { class: "empty" }, "Nothing matches those filters.")]));
+    };
+    const search = h("input", { class: "search", type: "search", placeholder: "Search title, author or work…", "aria-label": "Search passages", value: view.q, oninput: (e) => { view.q = e.target.value; fill(); } });
+    const hide = h("label", { class: "check" }, h("input", { type: "checkbox", checked: view.hide, onchange: (e) => { view.hide = e.target.checked; fill(); } }), " Hide finished");
+    fill();
     return h("div", {},
       h("section", { class: "hero" },
-        h("h1", {}, "Translate the real thing."),
-        h("p", {}, `Real Latin from the people who wrote it: generals, orators, novelists and poets. Translate a sentence in your own words and the lab marks it chunk by chunk, showing exactly what went wrong and why. ${PASSAGES.length} passages, ${sentences} sentences, no flashcards.`)),
+        h("h1", {}, `${t.name} path`),
+        h("p", {}, `${t.blurb} ${s.passages} passages, ${s.sentences} sentences · ${s.doneP} passages finished.`)),
       h("div", { class: "filters" },
-        chipRow("Genre", [["all", "All"], ["history", TYPES.history], ["fiction", TYPES.fiction]], filter.type, (v) => (filter.type = v)),
-        chipRow("Level", [[0, "Any"], [1, "Beginner"], [2, "Intermediate"], [3, "Advanced"]], filter.level, (v) => (filter.level = v))),
-      list.length
-        ? h("div", { class: "grid" }, list.map(card))
-        : h("div", { class: "empty" }, "Nothing matches those filters yet."));
+        chipRow("Path", E.TIERS.map((x) => [x.level, x.name]), tier, (v) => { state.tier = v; save(); }),
+        chipRow("Genre", [["all", "All"], ["history", TYPES.history], ["fiction", TYPES.fiction]], view.type, (v) => (view.type = v))),
+      h("div", { class: "toolbar" }, search, hide, count),
+      grid);
   }
   function card(p) {
     const st = passageStats(p);
-    return h("a", { class: "card", href: `#/passage/${p.id}` },
+    return h("a", { class: "card" + (st.finished ? " done" : ""), href: `#/passage/${p.id}` },
       h("h3", {}, p.title),
       h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date}`),
       h("p", { class: "blurb" }, p.blurb),
       h("div", { class: "meta" },
         h("span", { class: `tag ${p.type}` }, p.type === "history" ? "History" : "Fiction"),
-        h("span", { class: "level", title: LEVELS[p.level] }, "●".repeat(p.level) + "○".repeat(3 - p.level), " ", h("span", { style: "letter-spacing:0" }, LEVELS[p.level]))),
-      h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.total), "aria-valuenow": String(st.done), "aria-label": "Sentences completed" },
-        h("i", { style: `width:${(100 * st.done) / st.total}%` })),
-      h("div", { class: "small" }, `${st.done}/${st.total} sentences done` + (st.avg != null ? ` · avg ${st.avg}%` : "")));
+        h("span", { class: "level" }, `${p.sentences.length} sentence${p.sentences.length === 1 ? "" : "s"}`),
+        st.finished ? h("span", { class: "tag done" }, "Finished") : null),
+      h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.total), "aria-valuenow": String(st.done), "aria-label": "Sentences completed" }, h("i", { style: `width:${(100 * st.done) / st.total}%` })),
+      h("div", { class: "small" }, `${st.done}/${st.total} done` + (st.avg != null ? ` · avg ${st.avg}%` : "")));
   }
 
   /* ───────── passage view ───────── */
+  const session = {};
+  const sess = (sid) => (session[sid] = session[sid] || { text: "", result: null, hints: new Set(), over: new Set(), revealed: false, openHint: null });
+
   function passageView(p, idxRaw) {
-    let idx = parseInt(idxRaw, 10);
     const complete = idxRaw === "done";
+    let idx = parseInt(idxRaw, 10);
     if (isNaN(idx) || idx < 0 || idx >= p.sentences.length) idx = firstTodo(p);
     const root = h("div", {});
     root.append(
-      h("div", { class: "crumb" }, h("a", { href: "#/" }, "← Library")),
+      h("div", { class: "crumb" }, h("a", { href: "#/library" }, `← ${TIER_NAME(p.level)} library`)),
       h("header", { class: "passage-head" },
         h("h1", {}, p.title),
-        h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${LEVELS[p.level]}`)));
-
+        h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${TIER_NAME(p.level)} · ${p.sentences.length} sentence${p.sentences.length === 1 ? "" : "s"}`)));
     if (complete) { root.append(completeView(p)); return root; }
 
     root.append(idx === 0
@@ -179,8 +365,7 @@
     p.sentences.forEach((s, i) => {
       const b = state.best[s.id];
       steps.append(h("li", {}, h("button", {
-        type: "button",
-        class: b && b.pct >= 60 ? "done" : "",
+        type: "button", class: b && b.pct >= 60 ? "done" : "",
         "aria-current": i === idx ? "step" : null,
         "aria-label": `Sentence ${i + 1}` + (b ? `, best ${b.pct}%` : ""),
         onclick: () => (location.hash = `#/passage/${p.id}/${i}`),
@@ -189,32 +374,30 @@
     root.append(steps, sentencePanel(p, idx));
     return root;
   }
-  function firstTodo(p) {
-    const i = p.sentences.findIndex((s) => !state.best[s.id] || state.best[s.id].pct < 60);
-    return i === -1 ? 0 : i;
-  }
 
   function sentencePanel(p, idx) {
     const s = p.sentences[idx];
     const ss = sess(s.id);
     const checked = !!ss.result;
     const panel = h("section", { class: "panel" });
+    const lv = p.level;
 
-    /* Latin line */
+    if (idx > 0) {
+      panel.append(h("div", { class: "earlier", lang: "la" }, h("span", { class: "k" }, "Earlier: "), p.sentences.slice(0, idx).map((x) => E.latinOf(x)).join(" ")));
+    }
+
     const line = h("p", { class: "latin", lang: "la" });
     const hintBox = h("div", { class: "hintbox", "aria-live": "polite" });
-    const showHint = (i) => {
-      const part = s.parts[i];
-      hintBox.replaceChildren(h("span", { class: "la" }, part.la), " — ", part.hint);
-    };
+    const hintNote = h("div", { class: "hint-note" });
+    const updateHintCount = () => { hintNote.textContent = ss.hints.size ? `Hints used: ${ss.hints.size} (−${E.HINT_COST[lv - 1] * ss.hints.size} XP)` : ""; };
+    const showHint = (i) => { const part = s.parts[i]; hintBox.replaceChildren(h("span", { class: "la" }, part.la), " — ", part.hint); };
     if (ss.openHint != null) showHint(ss.openHint);
-    else hintBox.textContent = checked ? "Tap any chunk of the Latin to jump to its explanation." : "Tap any underlined chunk for a hint. The first time you open a hint on a chunk costs 2 XP.";
+    else hintBox.textContent = checked ? "Tap any chunk of the Latin to jump to its explanation." : `Tap any underlined chunk for a hint. The first hint on a chunk costs ${E.HINT_COST[lv - 1]} XP.`;
 
     s.parts.forEach((part, i) => {
       const st = checked ? ss.result.results[i].status : null;
-      const overridden = ss.over.has(i);
-      const cls = "chunk" + (checked ? ` static ${overridden ? "ok" : st}` : ss.openHint === i ? " open" : "");
-      const btn = h("button", {
+      const cls = "chunk" + (checked ? ` static ${ss.over.has(i) ? "ok" : st}` : ss.openHint === i ? " open" : "");
+      line.append(h("button", {
         type: "button", class: cls,
         onclick: () => {
           if (checked) {
@@ -223,28 +406,18 @@
             return;
           }
           if (!part.ungraded) ss.hints.add(i);
-          ss.openHint = i;
-          showHint(i);
+          ss.openHint = i; showHint(i);
           line.querySelectorAll(".chunk").forEach((c, j) => c.classList.toggle("open", j === i));
           updateHintCount();
         },
-      }, part.la);
-      line.append(btn, " ");
+      }, part.la), " ");
     });
-    panel.append(h("h2", {}, `Sentence ${idx + 1} of ${p.sentences.length}`), line, hintBox);
-
-    const hintNote = h("div", { class: "hint-note" });
-    const updateHintCount = () => {
-      hintNote.textContent = ss.hints.size ? `Hints used: ${ss.hints.size} (−${2 * ss.hints.size} XP)` : "";
-    };
+    panel.append(h("h2", {}, `Sentence ${idx + 1} of ${p.sentences.length}`), line, hintBox, hintNote);
     updateHintCount();
-    panel.append(hintNote);
 
-    /* input */
     const ta = h("textarea", {
-      id: "answer", rows: "3", spellcheck: "true", autocomplete: "off", autocapitalize: "sentences",
-      placeholder: "Write your English translation here…",
-      "aria-label": "Your English translation",
+      id: "answer", rows: "4", spellcheck: "true", autocomplete: "off", autocapitalize: "sentences",
+      placeholder: "Write your English translation here…", "aria-label": "Your English translation",
       oninput: (e) => (ss.text = e.target.value),
       onkeydown: (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); doCheck(); } },
     });
@@ -255,38 +428,35 @@
       if (E.norm(ss.text).split(" ").filter(Boolean).length < 2) { toast("Write a translation first."); ta.focus(); return; }
       ss.result = E.gradeSentence(s, ss.text);
       ss.over = new Set();
-      recordAttempt(s, ss);
+      recordAttempt(s, ss, lv);
+      state.last = s.id; save();
       route();
       requestAnimationFrame(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }));
     };
 
     const btns = h("div", { class: "btns" });
     btns.append(h("button", { class: "btn", type: "button", onclick: doCheck }, checked ? "Check again" : "Check translation"));
-    if (!checked) {
-      btns.append(h("button", { class: "btn ghost", type: "button", onclick: () => { ss.revealed = true; route(); } }, "Show a model translation (0 XP)"));
-    }
+    if (!checked) btns.append(h("button", { class: "btn ghost", type: "button", onclick: () => { ss.revealed = true; route(); } }, "Show a model translation (0 XP)"));
     if (idx > 0) btns.append(h("span", { class: "grow" }), h("a", { class: "btn ghost small", href: `#/passage/${p.id}/${idx - 1}` }, "← Previous"));
     panel.append(btns);
 
     if (ss.revealed && !checked) panel.append(modelBox(s, "Model translation. No XP for this attempt, but you can still write your own and see what it missed."));
-    if (checked) panel.append(resultView(p, idx, s, ss));
+    if (checked) panel.append(resultView(p, idx, s, ss, lv));
     return panel;
   }
 
-  function modelBox(s, label) {
-    return h("div", { class: "model" }, h("h3", {}, label || "A good translation"), h("p", {}, s.model));
-  }
+  const modelBox = (s, label) => h("div", { class: "model" }, h("h3", {}, label || "A good translation"), h("p", {}, s.model));
 
-  function xpFor(res, ss) {
+  function xpFor(res, ss, lv) {
+    const per = E.XP_PER_PART[lv - 1], hc = E.HINT_COST[lv - 1];
     const auto = res.results.filter((r, i) => r.status === "ok" && !ss.over.has(i)).length;
-    const raw = 10 * auto + 5 * ss.over.size - 2 * ss.hints.size;
+    const raw = per * auto + Math.round(per / 2) * ss.over.size - hc * ss.hints.size;
     return ss.revealed ? 0 : Math.max(0, raw);
   }
 
-  function recordAttempt(s, ss) {
+  function recordAttempt(s, ss, lv) {
     touchStreak();
-    const res = ss.result;
-    res.results.forEach((r, i) => {
+    ss.result.results.forEach((r, i) => {
       const part = s.parts[i];
       if (r.status === "skip") return;
       const k = `${s.id}:${i}`;
@@ -296,28 +466,26 @@
       } else {
         state.stats[part.cat].w++;
         const w = state.weak[k] || { sid: s.id, idx: i, misses: 0, resolved: false };
-        w.misses++; w.resolved = false;
-        state.weak[k] = w;
+        w.misses++; w.resolved = false; state.weak[k] = w;
       }
     });
-    awardXp(s, ss);
+    awardXp(s, ss, lv);
     save();
-    renderStats();
+    renderHeader(parse().name);
   }
 
-  function awardXp(s, ss) {
+  function awardXp(s, ss, lv) {
     const res = ss.result;
     const pct = Math.min(100, Math.round((100 * (res.right + ss.over.size)) / res.total));
-    const xp = xpFor(res, ss);
+    const xp = xpFor(res, ss, lv);
     const prev = state.best[s.id] || { pct: 0, xp: 0, attempts: 0 };
     const gain = Math.max(0, xp - prev.xp);
     state.xp += gain;
-    state.best[s.id] = { pct: Math.max(prev.pct, pct), xp: Math.max(prev.xp, xp), attempts: prev.attempts + (ss._counted === res ? 0 : 1) };
-    ss._counted = res;
+    state.best[s.id] = { pct: Math.max(prev.pct, pct), xp: Math.max(prev.xp, xp), attempts: prev.attempts + 1 };
     ss.lastGain = gain;
   }
 
-  function resultView(p, idx, s, ss) {
+  function resultView(p, idx, s, ss, lv) {
     const res = ss.result;
     const right = res.right + ss.over.size;
     const percent = Math.round((100 * right) / res.total);
@@ -326,13 +494,11 @@
 
     const wrap = h("div", { id: "result", tabindex: "-1" });
     wrap.append(
-      h("hr", { style: "border:none;border-top:1px solid var(--line);margin:22px 0 16px" }),
+      h("hr", { class: "rule" }),
       h("div", { class: "result-top" },
         h("div", { class: "ring", style: `--p:${percent};--c:${color}`, role: "img", "aria-label": `${percent} percent` }, h("span", {}, percent + "%")),
-        h("div", { class: "verdict" },
-          h("h2", {}, head), h("p", {}, sub),
-          h("div", { class: "xp" }, ss.revealed ? "Model translation was revealed: no XP this time." : ss.lastGain ? `+${ss.lastGain} XP` : "No new XP (your best score for this sentence still stands).")),
-      ),
+        h("div", { class: "verdict" }, h("h2", {}, head), h("p", {}, sub),
+          h("div", { class: "xp" }, ss.revealed ? "Model translation was revealed: no XP this time." : ss.lastGain ? `+${ss.lastGain} XP` : "No new XP (your best score for this sentence still stands)."))),
       h("p", { class: "mine" }, "You wrote: ", h("q", {}, ss.text.trim())));
 
     const list = h("ol", { class: "parts" });
@@ -343,18 +509,15 @@
       const status = over ? "overridden" : r.status;
       const label = over ? "Counted (your call)" : r.status === "ok" ? "Correct" : r.status === "wrong" ? "Mistake" : "Missing";
       const li = h("li", { class: `part ${status}`, id: `part-${s.id}-${i}` });
-      li.append(h("header", {},
-        h("span", { class: "la", lang: "la" }, part.la),
-        h("span", { class: "status" }, label),
-        h("span", { class: "cat" }, CATS[part.cat])));
+      li.append(h("header", {}, h("span", { class: "la", lang: "la" }, part.la), h("span", { class: "status" }, label), h("span", { class: "cat" }, CATS[part.cat])));
       li.append(h("div", { class: "expect" }, "Looking for: ", h("b", {}, part.concept)));
       if (r.status === "wrong") li.append(h("div", { class: "problem" }, r.msg));
-      if (r.status === "miss") li.append(h("div", { class: "problem" }, `I couldn’t find “${part.concept}” in your answer. ${part.hint}`));
+      if (r.status === "miss") li.append(h("div", { class: "problem" }, `I couldn’t find “${part.concept}” in your answer. Hint: ${part.hint}.`));
       (r.tips || []).forEach((t) => li.append(h("div", { class: "tip" }, "Style note: " + t)));
       li.append(h("details", { open: r.status !== "ok" }, h("summary", {}, "Why?"), h("p", {}, part.why)));
       if (r.status !== "ok" && !over) {
         li.append(h("div", { class: "btns", style: "margin-top:6px" },
-          h("button", { class: "btn ghost small", type: "button", title: "Use this if your wording is right but the grader didn’t recognize it", onclick: () => override(s, ss, i) }, "My wording is right: count it")));
+          h("button", { class: "btn ghost small", type: "button", title: "Use this if your wording is right but the grader didn’t recognize it", onclick: () => override(s, ss, i, lv) }, "My wording is right: count it")));
       }
       list.append(li);
     });
@@ -368,18 +531,17 @@
     return wrap;
   }
 
-  function override(s, ss, i) {
+  function override(s, ss, i, lv) {
     ss.over.add(i);
     const part = s.parts[i];
     state.stats[part.cat].w = Math.max(0, state.stats[part.cat].w - 1);
     state.stats[part.cat].r++;
     const k = `${s.id}:${i}`;
     if (state.weak[k]) state.weak[k].resolved = true;
-    // recompute best/xp using the override-aware formula
     const prev = state.best[s.id];
     const res = ss.result;
     const pct = Math.min(100, Math.round((100 * (res.right + ss.over.size)) / res.total));
-    const xp = xpFor(res, ss);
+    const xp = xpFor(res, ss, lv);
     const gain = Math.max(0, xp - (prev ? prev.xp : 0));
     state.xp += gain;
     ss.lastGain = (ss.lastGain || 0) + gain;
@@ -391,28 +553,30 @@
 
   function completeView(p) {
     const st = passageStats(p);
+    const nxt = nextPassage(p);
     return h("section", { class: "panel complete" },
       h("div", { class: "big" }, "Perfectum est."),
-      h("p", {}, `${p.title} done: ${st.done}/${st.total} sentences passed` + (st.avg != null ? `, average ${st.avg}%.` : ".")),
-      h("div", { class: "setup", style: "text-align:left" }, h("b", {}, "Afterword. "), p.afterword),
+      h("p", {}, `${st.done}/${st.total} sentences passed` + (st.avg != null ? `, average ${st.avg}%.` : ".")),
+      h("div", { class: "cols" },
+        h("div", {}, h("h3", {}, "The Latin"), h("p", { lang: "la", class: "full" }, p.sentences.map((s) => E.latinOf(s)).join(" "))),
+        h("div", {}, h("h3", {}, "A good translation"), h("p", { class: "full" }, p.sentences.map((s) => s.model).join(" ")))),
+      p.afterword ? h("div", { class: "setup", style: "text-align:left" }, h("b", {}, "Afterword. "), p.afterword) : null,
       h("div", { class: "btns", style: "justify-content:center" },
         h("a", { class: "btn ghost", href: `#/passage/${p.id}/0` }, "Replay"),
-        h("a", { class: "btn", href: "#/" }, "Pick another passage")));
+        nxt ? h("a", { class: "btn", href: `#/passage/${nxt.id}` }, "Next passage →") : null,
+        h("a", { class: nxt ? "btn ghost" : "btn", href: "#/library" }, "Back to library")));
   }
 
   /* ───────── journal ───────── */
   function journalView() {
     const root = h("div", {});
-    root.append(h("h1", {}, "Mistake Journal"), h("p", { class: "hero" }, "Every slip is logged here, grouped by what went wrong. A mistake leaves the list once you get that chunk right."));
-
+    root.append(h("h1", {}, "Mistake Journal"), h("p", { class: "lede" }, "Every slip is logged here, grouped by what went wrong. A mistake leaves the list once you get that chunk right."));
     const rows = Object.keys(CATS).map((k) => {
-      const { r, w } = state.stats[k];
-      const total = r + w;
+      const { r, w } = state.stats[k]; const total = r + w;
       return { k, r, w, total, rate: total ? Math.round((100 * r) / total) : null };
     });
-    const any = rows.some((x) => x.total);
-    if (!any) {
-      root.append(h("div", { class: "empty" }, "Nothing yet. Translate a sentence and your accuracy by skill will appear here.", h("div", { class: "btns", style: "justify-content:center" }, h("a", { class: "btn", href: "#/" }, "Start translating"))));
+    if (!rows.some((x) => x.total)) {
+      root.append(h("div", { class: "empty" }, "Nothing yet. Translate a sentence and your accuracy by skill will appear here.", h("div", { class: "btns", style: "justify-content:center" }, h("a", { class: "btn", href: "#/library" }, "Start translating"))));
       return root;
     }
     root.append(h("h2", {}, "Accuracy by skill"));
@@ -422,7 +586,6 @@
       h("div", { class: "track", "aria-hidden": "true" }, h("i", { class: "r", style: `width:${x.total ? (100 * x.r) / x.total : 0}%` }), h("i", { class: "w", style: `width:${x.total ? (100 * x.w) / x.total : 0}%` })),
       h("span", { class: "num" }, x.total ? `${x.rate}% (${x.total})` : "—"))));
     root.append(bars);
-
     const worst = rows.filter((x) => x.total >= 4).sort((a, b) => a.rate - b.rate)[0];
     if (worst && worst.rate < 100) root.append(h("p", {}, "Biggest weak spot so far: ", h("b", {}, CATS[worst.k]), ` (${worst.rate}% correct).`));
 
@@ -436,7 +599,7 @@
         const part = sentence.parts[w.idx];
         list.append(h("div", { class: "part wrong" },
           h("header", {}, h("span", { class: "la", lang: "la" }, part.la), h("span", { class: "status" }, `missed ×${w.misses}`), h("span", { class: "cat" }, CATS[part.cat])),
-          h("div", { class: "expect" }, `${passage.author}, ${passage.work} · should be: `, h("b", {}, part.concept)),
+          h("div", { class: "expect" }, `${passage.author}, ${passage.work} · ${TIER_NAME(passage.level)} · should be: `, h("b", {}, part.concept)),
           h("details", {}, h("summary", {}, "Why?"), h("p", {}, part.why)),
           h("div", { class: "btns", style: "margin-top:6px" }, h("a", { class: "btn small", href: `#/passage/${passage.id}/${idx}` }, "Practice this sentence"))));
       });
@@ -445,26 +608,72 @@
     return root;
   }
 
+  /* ───────── profile ───────── */
+  function profileView() {
+    const r = E.rankFor(state.xp);
+    const root = h("div", { class: "about" });
+    root.append(
+      h("div", { class: "profile-head" }, h("span", { class: "avatar lg" }, me.name[0].toUpperCase()),
+        h("div", {}, h("h1", {}, me.name), h("p", { class: "lede" }, `${r.name} (${r.gloss}) · ${state.xp} XP · streak ${state.streak} day${state.streak === 1 ? "" : "s"}`))),
+      h("h2", {}, "Progress by path"));
+    const ul = h("ul", {});
+    E.TIERS.forEach((t) => { const s = tierStats(t.level); ul.append(h("li", {}, `${t.name}: ${s.doneP}/${s.passages} passages finished, ${s.doneS}/${s.sentences} sentences` + (s.avg != null ? `, average ${s.avg}%` : ""))); });
+    root.append(ul);
+
+    root.append(h("h2", {}, "Back up or move your progress"),
+      h("p", {}, "Progress lives only in this browser. Download it as a file to keep a backup or to continue on another device."),
+      h("div", { class: "btns" },
+        h("button", { class: "btn", type: "button", onclick: () => {
+          const blob = new Blob([JSON.stringify({ app: "latinlab", version: 2, name: me.name, state }, null, 1)], { type: "application/json" });
+          const a = h("a", { href: URL.createObjectURL(blob), download: `latinlab-${me.name.replace(/[^\w-]+/g, "_")}.json` });
+          document.body.append(a); a.click(); a.remove();
+        } }, "Download progress"),
+        h("label", { class: "btn ghost" }, "Import progress…", h("input", { type: "file", accept: "application/json,.json", hidden: true, onchange: (e) => {
+          const f = e.target.files[0]; if (!f) return;
+          f.text().then((t) => {
+            const d = JSON.parse(t);
+            if (!d || d.app !== "latinlab" || !d.state || typeof d.state.best !== "object") throw new Error("bad file");
+            if (!confirm("Replace this profile’s progress with the file’s contents?")) return;
+            state = Object.assign(blank(), d.state); save(); route(); toast("Progress imported.");
+          }).catch(() => toast("That doesn’t look like a Latin Lab progress file."));
+        } }))));
+
+    const pass = h("input", { type: "password", autocomplete: "new-password", placeholder: "New passcode", "aria-label": "New passcode" });
+    root.append(h("h2", {}, "Passcode"),
+      h("p", {}, me.hash ? "This profile has a passcode." : "This profile has no passcode."),
+      h("form", { class: "inline-form", onsubmit: async (e) => {
+        e.preventDefault();
+        if (pass.value.length < 4) { toast("Use at least 4 characters."); return; }
+        me.salt = rid(); me.hash = await sha(me.salt + pass.value); saveReg(); toast("Passcode saved."); route();
+      } }, pass, h("button", { class: "btn", type: "submit" }, me.hash ? "Change passcode" : "Set passcode"),
+        me.hash ? h("button", { class: "btn ghost", type: "button", onclick: () => { me.hash = null; saveReg(); toast("Passcode removed."); route(); } }, "Remove passcode") : null));
+
+    root.append(h("div", { class: "danger" },
+      h("button", { class: "btn ghost", type: "button", onclick: () => { if (confirm("Erase XP, streak and mistakes for this profile?")) { state = blank(); save(); route(); toast("Progress erased."); } } }, "Reset my progress"), " ",
+      h("button", { class: "btn ghost", type: "button", onclick: () => { if (confirm(`Delete the profile “${me.name}” entirely? This can’t be undone.`)) deleteProfile(me.id); } }, "Delete this profile")));
+    return root;
+  }
+
   /* ───────── about ───────── */
   function aboutView() {
+    const nS = PASSAGES.reduce((n, p) => n + p.sentences.length, 0);
     return h("div", { class: "about" },
       h("h1", {}, "About Latin Lab"),
-      h("p", {}, "Latin Lab teaches Latin the slow, honest way: by translating real sentences. There are no flashcards and no gamified word-matching. You write an English translation, and the lab checks it chunk by chunk."),
+      h("p", {}, `Latin Lab teaches Latin the slow, honest way: by translating real sentences. ${PASSAGES.length} passages and ${nS} sentences across four difficulty paths. There are no flashcards. You write an English translation and the lab checks it chunk by chunk.`),
       h("h2", {}, "How the marking works"),
       h("ul", {},
-        h("li", {}, "Each sentence is cut into chunks (a verb, a noun phrase, a clause). Every chunk has a list of acceptable English renderings and a list of known traps: wrong tense, wrong person, false friends, ablative of respect read as ‘by’, and so on."),
-        h("li", {}, "Your answer is searched for each chunk. Correct chunks turn green; mistakes turn red with a specific explanation; chunks that are simply missing say what the Latin was asking for."),
-        h("li", {}, "Because it is keyword-based, not a language model, it can miss valid phrasings. If you’re confident you’re right, press ‘My wording is right: count it’. It’s an honor system."),
-        h("li", {}, "The Mistake Journal tracks which kinds of errors you make most, so you can see whether you are weak on cases, verb forms, vocabulary or clause structure.")),
+        h("li", {}, "Each sentence is cut into chunks (a verb, a noun phrase, a clause). Every chunk has acceptable English renderings and a grammar explanation, and many have traps: wrong tense, wrong case role, false friends."),
+        h("li", {}, "Correct chunks turn green; mistakes turn red with a specific explanation; chunks that are missing say what the Latin was asking for."),
+        h("li", {}, "Because it is keyword-based rather than a language model, it can miss valid phrasings. If you’re confident you’re right, press ‘My wording is right: count it’. It’s an honor system."),
+        h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
+      h("h2", {}, "The four paths"),
+      h("ul", {}, E.TIERS.map((t) => h("li", {}, h("b", {}, t.name + ". "), t.blurb))),
       h("h2", {}, "Ranks"),
-      h("p", {}, "You earn XP for each chunk you get right (hints and revealing the model answer cost XP). Ranks run from ", E.RANKS.map((r) => r[1]).join(" → "), ". XP for a sentence only counts once, for your best attempt, so retrying is for learning rather than farming."),
+      h("p", {}, "You earn XP for each chunk you get right; harder paths pay more, and hints or revealing the model cost XP. Ranks run ", E.RANKS.map((r) => r[1]).join(" → "), ". XP for a sentence counts once, for your best attempt."),
       h("h2", {}, "Texts"),
-      h("p", {}, "All passages are short excerpts of ancient Latin, in the public domain. English explanations and model translations are original. Passages are chosen from both history (Caesar, Cicero, Tacitus, Pliny, Suetonius, Augustine) and fiction and epic (Apuleius, Virgil, Ovid)."),
+      h("p", {}, "All passages are ancient Latin, in the public domain, from historians, orators, letter-writers, novelists, poets and playwrights. Spelling follows the common classroom style (u/v, i/j normalized). English explanations and model translations are original."),
       h("h2", {}, "Your data"),
-      h("p", {}, canSave ? "Your progress is stored only in this browser (localStorage). Nothing is sent anywhere." : "Your browser is blocking storage, so progress won’t persist after you close the tab."),
-      h("div", { class: "danger" }, h("button", { class: "btn ghost", type: "button", onclick: () => {
-        if (confirm("Erase all progress, XP and mistakes stored in this browser?")) { state = blank(); Object.keys(session).forEach((k) => delete session[k]); save(); route(); toast("Progress erased."); }
-      } }, "Reset all progress")));
+      h("p", {}, canSave ? "Profiles and progress are stored only in this browser (localStorage). Nothing is sent anywhere. Passcodes are a convenience lock, not real security." : "Your browser is blocking storage, so progress won’t persist after you close the tab."));
   }
 
   route();
