@@ -358,10 +358,26 @@
     return fig;
   }
 
+  /**
+   * The page backdrop: the section's artwork held behind everything at low
+   * opacity and heavily softened, so the margins carry some weight instead of
+   * being bare colour. It sits under the solid reading panels, so it furnishes
+   * the page without touching the legibility of a single line of Latin.
+   * A failed load simply leaves the plain background — nothing to handle.
+   */
+  let backdropKey = null;
+  function setBackdrop(key) {
+    const node = document.getElementById("backdrop");
+    if (!node || key === backdropKey) return;
+    backdropKey = key;
+    const a = ART[key];
+    node.style.backgroundImage = a ? `url("${src(a.file, 1200)}")` : "";
+  }
+
   window.Art = {
     keys: () => Object.keys(ART),
     get: (k) => ART[k],
-    portraitFor, banner, medallion, tile, drawnScene,
+    portraitFor, banner, medallion, tile, drawnScene, setBackdrop,
     open: openLightbox, close: closeLightbox,
   };
 })();

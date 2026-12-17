@@ -519,3 +519,33 @@ body.no-scroll { overflow: hidden; }
   .rail-item { padding: 11px 4px; font-size: .62rem; }
   .rail-item .icon { width: 20px; height: 20px; }
 }
+
+/* ═════════ the page backdrop ═════════
+   The section's artwork, held far back: softened, drained of colour and set to
+   a low opacity so the page has some weight in its margins. Every reading
+   surface is an opaque panel laid over it, so no line of Latin loses contrast. */
+#backdrop {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-size: cover; background-position: center 30%; background-repeat: no-repeat;
+  opacity: .14; filter: grayscale(.55) blur(2px);
+  /* fade it out through the middle, where the text panels sit */
+  -webkit-mask-image: radial-gradient(130% 95% at 50% 0%, #000 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.12) 75%);
+  mask-image: radial-gradient(130% 95% at 50% 0%, #000 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.12) 75%);
+}
+.top, main, .foot { position: relative; z-index: 1; }
+@media (prefers-color-scheme: dark) {
+  #backdrop { opacity: .2; filter: grayscale(.4) blur(2px) brightness(.75); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #backdrop { transition: opacity .3s ease; }
+}
+
+/* a slim decorative strip for the practice page: image, no title over it */
+.art-banner.slim { aspect-ratio: 1000 / 112; margin-bottom: 18px; }
+.art-banner.slim::after {
+  background: linear-gradient(to top, rgba(18,13,8,.5), rgba(18,13,8,.18));
+}
+.art-banner.slim > img { object-position: center 42%; }
+@media (max-width: 620px) {
+  .art-banner.slim { aspect-ratio: 3 / 1; max-height: 120px; }
+}

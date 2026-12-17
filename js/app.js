@@ -41,6 +41,12 @@
   };
   /** Per-tier art, so each path reads as its own room. */
   const TIER_ART = ["forum", "couple", "hoplite", "virgil"];
+  /** The scene behind a passage — chosen by what it is, not who wrote it. */
+  function sceneFor(p) {
+    if (!p) return SECTION_ART.home;
+    if (p.book) return "cityscape";
+    return p.type === "history" ? "forum" : p.level >= 3 ? "priam" : "virgil";
+  }
 
   /**
    * The icon rail: the same clickable row of destinations on every page, so a
@@ -191,6 +197,12 @@
     else if (r.name === "about") view = aboutView();
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
+    if (window.Art) {
+      const p = r.name === "passage" && byId.has(r.a) ? byId.get(r.a) : null;
+      window.Art.setBackdrop(p ? sceneFor(p)
+        : r.name === "book" && bookById.has(r.a) ? SECTION_ART.books
+        : SECTION_ART[name === "" ? "home" : name] || SECTION_ART.home);
+    }
     const key = name + "/" + (r.a || "");
     const changed = key !== lastRoute;
     lastRoute = key;
@@ -483,6 +495,7 @@
         ? h("div", { class: "crumb" }, h("a", { href: `#/book/${p.book}` }, `← ${bookById.get(p.book).title}`),
             h("span", { class: "crumb-page" }, `Page ${p.page} of ${pagesOf(p.book).length}`))
         : h("div", { class: "crumb" }, h("a", { href: "#/library" }, `← ${TIER_NAME(p.level)} library`)),
+      banner(sceneFor(p), { cls: "slim" }),
       h("header", { class: "passage-head" },
         medallion(window.Art ? window.Art.portraitFor(p.author) : null, TYPE_ICON[p.type], "head-art"),
         h("div", {},

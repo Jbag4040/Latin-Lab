@@ -55,6 +55,7 @@ Treat it as a strict study partner, not an examiner.
 - Files are hotlinked from Commons' stable `Special:FilePath` endpoint, not stored in this repository. All are public domain, CC0, or CC BY-SA with attribution shown on the label.
 - `Art.banner(key, {overlay, eyebrow, title, text})` heads each section; `Art.medallion(key, fallbackIcon)` is the circular likeness on cards, tier cards and passage headers; `Art.tile(key)` builds the Antiquities grid at `#/gallery`.
 - Behind every photograph sits an original drawn scene. If an image cannot load — offline, or a link gone stale years from now — the drawn panel is what remains and the frame stops being clickable. Nothing renders as a broken image.
+- `Art.setBackdrop(key)` holds the section's artwork behind the whole page — softened, drained of colour, masked to fade through the middle, and lifted a little in dark mode. Every reading surface is an opaque panel over it, so nothing costs legibility. The practice page additionally gets a slim clickable strip (`Art.banner(key, {cls:"slim"})`) chosen by `sceneFor(passage)`: the setting, not the author, since the medallion already carries the face.
 - `Art.portraitFor(author)` returns a likeness **only** where the collection genuinely holds one (Cicero, Caesar, Augustus, Seneca, Virgil). Everyone else gets a drawn emblem rather than a photograph of somebody else, since a mosaic of Virgil is not a portrait of Ovid.
 
 ## Books
