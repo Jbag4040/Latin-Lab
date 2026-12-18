@@ -7,3 +7,8 @@ seneca-life-like-a-play.1  # Epistulae 77 not in the corpus subset; checked by h
 caesar-orgetorix.2  # Perseus prints an editorial insertion [et P.] in the text
 ga-1-p29.1  # Perseus prints the corrupt "qua maximi; patebat"; we print the standard reading "qua maxime patebat"
 ga-1-p48.2  # Perseus prints the corrupt "prater"; we print the standard reading "praeter"
+ga-2-p26.2  # Perseus prints a stray "I" in "Milo I risu secutus"; we print the standard "Milo risu secutus"
+ga-2-p31.2  # Perseus prints a stray "I" in "mercedi I destinaverat"; we print the standard "mercedi destinaverat"
+ga-2-p36.1  # Perseus prints the corrupt "Neci mora"; we print the standard "Nec mora"
+ga-2-p40.2  # Perseus splits calamistrati into "calami strati"; we print the single standard word
+ga-2-p47.1  # Perseus prints the corrupt "Nee tamen"; we print the standard "Nec tamen"

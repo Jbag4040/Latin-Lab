@@ -34,6 +34,8 @@
   T("pur", "syntax", "purpose clause", "ut / ne + subjunctive expresses purpose: ‘so that’, ‘in order to’, ‘to’. English does not mirror the subjunctive.");
   T("res", "syntax", "result clause", "ut + subjunctive after tam, ita, tantus, adeo: ‘so… that’. It describes a consequence, not an aim.");
   T("cum", "syntax", "cum clause", "cum + subjunctive: ‘when’, ‘since’ or ‘although’. Context decides the sense; the subjunctive itself is not translated specially.");
+  T("conc", "syntax", "concessive clause", "Concessive: licet, quamvis, etsi and quamquam grant a point before overturning it — ‘though’, ‘granted that’, ‘however much’. licet and quamvis take the subjunctive; quamquam takes the indicative.");
+  T("caus", "syntax", "causal clause", "Causal: quod, quia and quoniam give a reason — ‘because’, ‘since’. The indicative gives the writer’s own reason; the subjunctive reports someone else’s, or one the writer does not vouch for.");
   T("iq", "syntax", "indirect question", "Indirect question: a question word + subjunctive, translated with an ordinary English verb (‘he asked what I was doing’).");
   T("cond", "syntax", "conditional clause", "si / nisi clauses: mood and tense show how real the condition is (‘if he does’, ‘if he were to’, ‘if he had’).");
   T("fear", "syntax", "fearing clause", "After verbs of fearing, ne = ‘that’ (the feared event) and ut / ne non = ‘that… not’.");

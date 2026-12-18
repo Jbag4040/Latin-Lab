@@ -13,6 +13,26 @@ Practice Latin composition against real passages from Caesar, Cicero, Tacitus, L
 - Light and dark mode, works on phones
 - Static site: plain HTML/CSS/JS, no build step, no server, no tracking
 
+## Accounts
+
+Latin Lab sits beside Linux Lab under one origin (`jmayo-dev.com/Latin-Lab/` and
+`jmayo-dev.com/linux-lab/`), so the two share one `localStorage` and therefore one signed-in
+session. The account belongs to Linux Lab; `js/vendor/linuxlab/` is a **verbatim copy** of its
+`auth.js`, `config.js` and `words.js`, so one username and password works in both, with the
+same PBKDF2 derivation and the same Worker. Keep that copy in step when those files change
+upstream — they are vendored rather than imported so that neither deploy can break the other.
+
+`js/account.js` is the thin classic-script wrapper the app uses: it reads the session
+synchronously and only pulls in the vendored module when a sign-in actually has to happen.
+
+A signed-in account is just a profile whose id is `acct:<username>`, so progress keys, the
+profile page and deletion all work on it unchanged. Browser-only profiles still work for
+anyone who wants one; they are listed under the account card on the login screen.
+
+Progress stays in this browser either way. The Worker's `progress` table is Linux-Lab-shaped,
+so there is nowhere to sync a Latin tally yet; see the hub repo's README for the migration
+that would change that.
+
 ## Run it locally
 
 ```bash
@@ -68,9 +88,11 @@ book({ id, title, latinTitle, author, work, date, type, level, unit, blurb, abou
 
 **Units.** `unit: "paragraph"` in the book meta makes each graded unit a whole paragraph: you are shown an English paragraph and you compose the entire Latin paragraph in one box. Nothing in the engine changes — a unit has always been "a model translation plus an ordered list of chunks", and a paragraph is simply a longer one — but the app then says *Paragraph 2 of 2* rather than *Sentence*, gives the answer box room for prose, and labels the prompt accordingly. Leave `unit` out and pages are marked a sentence at a time.
 
+**Several books of one work.** Give a book `series`, `volume` and `volumeLabel` and the Books tab groups its volumes under one heading, with a combined page and paragraph count, and each book's contents page gets previous/next links to its neighbours. A book with no `series` still shows as its own card. The Books tab goes straight to the only book when there is just one, and shows the shelf as soon as there are two.
+
 The chunk strip under a paragraph prompt is the order Apuleius puts things in, not a list of separate exercises. Because chunks are matched anywhere in the answer, a short answer can score deceptively well by accident; the engine's thin-answer check catches that and says so, which matters far more at paragraph length than at sentence length.
 
-**The Golden Ass.** `js/data/book-golden-ass.js` carries the whole of Book 1 — all 26 chapters — as 58 pages of two paragraphs each (116 paragraphs, 873 chunks). Two sentences are skipped by the Perseus check and the reason is recorded in `tools/verify-skip.txt`: the corpus prints the corruptions `qua maximi; patebat` and `prater`, and the pages give the standard readings `maxime` and `praeter` instead of teaching a typo. Apuleius writes periods of fifty and seventy words; the chunking follows his clause boundaries, so the Perseus check still matches on substrings. `tools/extract-apuleius.py N` pulls any book of the Metamorphoses out of the Perseus TEI chapter by chapter, which is where further pages come from.
+**The Golden Ass.** `js/data/book-golden-ass.js` carries the whole of Book 1 — all 26 chapters — as 58 pages of two paragraphs each (116 paragraphs, 873 chunks). `js/data/book-golden-ass-2.js` carries Book 2, chapters 1–25 so far, as 53 pages (106 paragraphs). Seven sentences are skipped by the Perseus check and the reason is recorded in `tools/verify-skip.txt`: the corpus prints the corruptions `qua maximi; patebat` and `prater` in Book 1, and in Book 2 a stray `I` inside `Milo I risu secutus` and `mercedi I destinaverat`, `Neci mora` for `Nec mora`, `Nee tamen` for `Nec tamen`, and `calamistrati` split into two words; the pages give the standard readings instead of teaching a typo. `tools/extract-apuleius.py N` pulls any book of the Metamorphoses out of the Perseus TEI chapter by chapter.
 
 One trap worth knowing if you extract further: Perseus marks an editorial footnote twice, with a self-closing `<note target="..."/>` anchor sitting inline in the Latin and the note body further down under a matching `xml:id`. A regex that pairs the anchor with the body's `</note>` swallows every word of Latin in between — silently, and the verifier had the same bug, so a corrupted chapter would still have reported as verified. Both tools now strip the anchors first.
 

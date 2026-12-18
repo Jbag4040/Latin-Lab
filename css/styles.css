@@ -558,3 +558,40 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .prompt-en.many .chunk, .latin.many .chunk { margin: 0 2px; }
 .prompt-en.many, .latin.many { line-height: 2.1; }
 .steps.para a { min-width: 2.6rem; }
+
+/* ═════════ a work in several books ═════════ */
+.series { margin: 0 0 32px; }
+.series > header { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.series > header h2 { font-size: 1.5rem; margin: 0 0 4px; }
+.series > header .lede { margin: 0; font-size: .88rem; color: var(--ink-2); }
+.grid.vols { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.book-card .vol-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.book-card .vol-no {
+  font: 700 .66rem var(--sans); text-transform: uppercase; letter-spacing: .14em; color: var(--brand);
+}
+.book-card .vol-done { width: 16px; height: 16px; color: var(--good); }
+.book-card h3 { font-style: italic; }
+.book-card.done { border-color: var(--good); }
+.vol-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 26px; }
+@media (max-width: 520px) { .vol-nav { flex-wrap: wrap; } }
+
+/* ───────── shared account (js/account.js) ───────── */
+.acct-card { margin: 0 0 4px; }
+.acct-card h2 { margin: 0 0 6px; }
+.acct-card .phrase {
+  font: 1.05rem/1.7 var(--serif); letter-spacing: .02em; word-spacing: .3em;
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 14px; margin: 10px 0;
+}
+.authtabs { display: inline-flex; gap: 4px; padding: 3px; margin: 0 0 10px;
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.authtabs .authtab {
+  font: 600 .92rem/1 var(--sans); cursor: pointer; padding: 8px 14px;
+  border: 0; border-radius: calc(var(--radius) - 2px); background: transparent; color: var(--ink-2);
+}
+.authtabs .authtab:hover { color: var(--ink); }
+.authtabs .authtab[aria-pressed="true"] { background: var(--paper); color: var(--brand);
+  box-shadow: var(--shadow); }
+.acct-dot { display: inline-block; width: 6px; height: 6px; margin-left: 5px; border-radius: 50%;
+  background: var(--good); vertical-align: middle; }
+.acct-card .form-err:empty, .login .form-err:empty { display: none; }

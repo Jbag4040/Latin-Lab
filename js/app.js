@@ -126,6 +126,44 @@
     me = reg.list.find((p) => p.id === reg.current) || null;
     state = me ? Object.assign(blank(), rd(pk(me.id), {})) : blank();
   }
+
+  /* ───────── shared account (see js/account.js) ─────────
+     A signed-in account is just a profile whose id is "acct:<username>", so every piece of
+     machinery below — progress keys, the profile page, deletion — works on it unchanged.
+     Progress still lives in this browser: the account server's schema belongs to Linux Lab,
+     so it has nowhere to put a Latin tally yet (worker/ has the migration that would). */
+  const ACCT = (id) => typeof id === "string" && id.indexOf("acct:") === 0;
+  const acctUser = () => (window.LabAccount ? window.LabAccount.user() : null);
+
+  function profileForAccount(user) {
+    const id = "acct:" + user;
+    let p = reg.list.find((x) => x.id === id);
+    if (!p) {
+      p = { id, name: user, salt: null, hash: null, acct: true, created: Date.now() };
+      reg.list.push(p);
+      saveReg();
+    }
+    return p;
+  }
+
+  /* Signing in from the other lab, or in another tab, should take effect here too. A local
+     profile chosen deliberately is left alone: having an account does not mean you cannot
+     also keep a browser-only profile on the same machine. */
+  function syncAccount() {
+    /* Registration signs you in at once, but the six recovery words are shown only once and
+       only here. Stay on the login screen until they have been acknowledged. */
+    if (acctHold || acctPhrase) return;
+    const user = acctUser();
+    if (!user) {
+      if (me && ACCT(me.id)) { reg.current = null; saveReg(); loadSession(); route(); }
+      return;
+    }
+    const wanted = "acct:" + user;
+    if (me && !ACCT(me.id)) return;          // a local profile is in use; respect it
+    if (reg.current === wanted) return;
+    profileForAccount(user);
+    reg.current = wanted; saveReg(); loadSession(); route();
+  }
   const save = () => { if (me) wr(pk(me.id), state); };
   const saveReg = () => wr(REG_KEY, reg);
   loadSession();
@@ -147,7 +185,17 @@
     reg.current = id; saveReg(); loadSession();
     if (location.hash !== "#/" && location.hash !== "") location.hash = "#/"; else route();
   }
-  function logout() { reg.current = null; saveReg(); loadSession(); location.hash = "#/login"; route(); }
+  /* Where the lab chooser lives. Relative, so it is right whether this is served from
+     jmayo-dev.com/Latin-Lab/, jbag4040.github.io/Latin-Lab/ or a folder on a laptop. */
+  const LABS_HOME = "../";
+
+  function logout() {
+    const leaving = me;
+    reg.current = null; saveReg(); loadSession(); location.hash = "#/login"; route();
+    /* Signing out of a shared account ends it for Linux Lab too, which is what someone
+       pressing "sign out" means. A browser-only profile is just deselected. */
+    if (leaving && ACCT(leaving.id) && window.LabAccount) window.LabAccount.signOut().then(route);
+  }
 
   /* ───────── streak, header, toast ───────── */
   const dayStr = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -173,8 +221,11 @@
       h("span", { class: "pill", title: r.next ? `${r.next.at - state.xp} XP to ${r.next.name}` : "Top rank" },
         ic("wreath"), `${r.name} · ${state.xp} XP`, h("span", { class: "rankbar", "aria-hidden": "true" }, h("i", { style: `width:${pct}%` }))),
       h("span", { class: "pill", title: "Consecutive days practiced" }, ic("sundial"), `Streak ${state.streak}`),
-      h("a", { class: "pill me", href: "#/profile", title: "Your profile" }, h("span", { class: "avatar sm", "aria-hidden": "true" }, me.name[0].toUpperCase()), me.name),
-      h("button", { class: "pill linklike", type: "button", onclick: logout }, "Log out"));
+      h("a", { class: "pill me", href: "#/profile", title: ACCT(me.id) ? `Signed in as ${me.name} — the same account as Linux Lab` : "Your profile" },
+        h("span", { class: "avatar sm", "aria-hidden": "true" }, me.name[0].toUpperCase()), me.name,
+        ACCT(me.id) ? h("span", { class: "acct-dot", title: "Shared account", "aria-hidden": "true" }) : null),
+      h("a", { class: "pill", href: LABS_HOME, title: "Switch to the other lab" }, ic("compass"), "Labs"),
+      h("button", { class: "pill linklike", type: "button", onclick: logout }, ACCT(me.id) ? "Sign out" : "Log out"));
   }
 
   function toast(msg) {
@@ -222,6 +273,109 @@
   window.addEventListener("hashchange", route);
 
   /* ───────── login ───────── */
+  /* ───────── shared-account card on the login screen ─────────
+     The account is Linux Lab's; this is the same sign-in, so one username works in both. */
+  const ACCT_ERR = {
+    userBad: "Use lowercase letters, numbers, - or _, starting with a letter or _ (max 20).",
+    userTaken: "That username is taken. Try another one.",
+    signinBad: "That username and password do not match.",
+    recoverBad: "That recovery phrase does not match that username.",
+    passShort: "Use a password of at least 8 characters.",
+    tooMany: "Too many attempts. Wait about fifteen minutes and try again.",
+    offline: "Can’t reach the account server. Check your connection and try again.",
+    session: "Your session has expired. Sign in again.",
+    bad: "Something in that request wasn’t right. Try again.",
+  };
+  const acctErr = (code) => ACCT_ERR[code] || "The account server had a problem. Try again in a moment.";
+  let acctMode = "signin";   // signin | signup | recover
+  let acctPhrase = null;     // the six words, shown once after signing up
+  let acctHold = false;      // a sign-up is in flight; do not leave the login screen yet
+
+  function accountCard(redraw) {
+    const wrap = h("section", { class: "acct-card" });
+    if (!window.LabAccount) return wrap;
+
+    if (acctPhrase) {
+      wrap.append(
+        h("h2", {}, "Write these six words down"),
+        h("p", { class: "small-note" }, "They are the only way back into the account if the password is forgotten. They are shown once."),
+        h("p", { class: "phrase" }, acctPhrase),
+        h("div", { class: "btns" }, h("button", { class: "btn", type: "button", onclick: () => { acctPhrase = null; syncAccount(); } }, "I’ve written them down")));
+      return wrap;
+    }
+
+    const user = acctUser();
+    if (user) {
+      wrap.append(
+        h("h2", {}, "Signed in as ", h("strong", {}, user)),
+        h("p", { class: "small-note" }, "The same account as Linux Lab. Your Latin progress is saved under it on this device."),
+        h("div", { class: "btns" },
+          h("button", { class: "btn", type: "button", onclick: () => { syncAccount(); } }, "Continue as " + user),
+          h("button", { class: "btn ghost", type: "button", onclick: () => { window.LabAccount.signOut().then(redraw); } }, "Sign out")));
+      return wrap;
+    }
+
+
+    const tab = (key, label) => h("button", {
+      class: "authtab", type: "button", "aria-pressed": String(acctMode === key),
+      onclick: () => { acctMode = key; redraw(); },
+    }, label);
+
+    const msg = h("p", { class: "form-err", role: "alert" });
+    const name = h("input", { name: "acctuser", type: "text", maxlength: "20", autocomplete: "username", autocapitalize: "off", spellcheck: "false", "aria-label": "Username", placeholder: "Username" });
+    const pass = h("input", { name: "acctpass", type: "password", maxlength: "200", autocomplete: acctMode === "signin" ? "current-password" : "new-password", "aria-label": "Password", placeholder: "Password" });
+    const phrase = acctMode === "recover" ? h("input", { name: "acctphrase", type: "text", autocomplete: "off", "aria-label": "Six-word recovery phrase", placeholder: "Six-word recovery phrase" }) : null;
+
+    const busy = (on, btn) => { btn.disabled = on; btn.textContent = on ? "Working…" : btn.dataset.label; };
+    const go = h("button", { class: "btn", type: "submit" }, acctMode === "signup" ? "Create account" : acctMode === "recover" ? "Reset password" : "Sign in");
+    go.dataset.label = go.textContent;
+
+    const form = h("form", {
+      class: "create", onsubmit: async (e) => {
+        e.preventDefault();
+        msg.textContent = "";
+        const u = name.value.trim().toLowerCase();
+        if (!window.LabAccount.USER_RE.test(u)) { msg.textContent = ACCT_ERR.userBad; return; }
+        if (acctMode !== "signin" && pass.value.length < window.LabAccount.MIN_PASSWORD) { msg.textContent = ACCT_ERR.passShort; return; }
+        if (acctMode === "recover" && phrase.value.trim().split(/\s+/).length < 6) { msg.textContent = "Type your six-word recovery phrase."; return; }
+        busy(true, go);
+        acctHold = acctMode === "signup";
+        try {
+          if (acctMode === "signup") {
+            const out = await window.LabAccount.register(u, pass.value);
+            acctPhrase = out.phrase || null;
+            acctHold = false;
+            if (acctPhrase) redraw(); else syncAccount();
+          } else if (acctMode === "recover") {
+            await window.LabAccount.recover(u, phrase.value, pass.value);
+            syncAccount();
+          } else {
+            await window.LabAccount.signIn(u, pass.value);
+            syncAccount();
+          }
+        } catch (ex) {
+          acctHold = false;
+          busy(false, go);
+          msg.textContent = acctErr(ex && ex.code);
+        }
+      },
+    },
+      h("div", { class: "row" }, name, pass),
+      phrase ? h("div", { class: "row" }, phrase) : null,
+      h("div", { class: "btns" }, go),
+      msg,
+      h("p", { class: "small-note" },
+        acctMode === "recover"
+          ? h("button", { class: "linklike dark", type: "button", onclick: () => { acctMode = "signin"; redraw(); } }, "Back to signing in")
+          : h("button", { class: "linklike dark", type: "button", onclick: () => { acctMode = "recover"; redraw(); } }, "Forgot your password?")));
+
+    wrap.append(
+      h("div", { class: "authtabs", role: "group", "aria-label": "Account" }, tab("signin", "Sign in"), tab("signup", "Create account")),
+      h("p", { class: "small-note" }, "One account for both labs — the same username and password work in Linux Lab. No email address is asked for."),
+      form);
+    return wrap;
+  }
+
   function loginView() {
     const root = h("div", { class: "login" });
     const box = h("div", {});
@@ -229,10 +383,11 @@
 
     const draw = () => {
       box.replaceChildren();
-      if (reg.list.length) {
+      box.append(accountCard(draw), h("hr", { class: "rule" }));
+      if (reg.list.filter((p) => !ACCT(p.id)).length) {
         box.append(h("h2", {}, "Who’s practicing?"));
         const list = h("div", { class: "profiles" });
-        reg.list.forEach((p) => {
+        reg.list.filter((p) => !ACCT(p.id)).forEach((p) => {
           list.append(h("button", {
             class: "pcard", type: "button",
             "aria-pressed": String(picking === p.id),
@@ -263,7 +418,7 @@
         box.append(h("hr", { class: "rule" }));
       }
 
-      box.append(h("h2", {}, reg.list.length ? "New profile" : "Create your profile"));
+      box.append(h("h2", {}, reg.list.some((p) => !ACCT(p.id)) ? "New browser-only profile" : "Or use a browser-only profile"));
       const hasOld = !!localStorage.getItem(OLD_KEY) && !localStorage.getItem(OLD_KEY + ".imported");
       const name = h("input", { name: "name", type: "text", maxlength: "24", autocomplete: "username", required: true, "aria-label": "Display name", placeholder: "Display name" });
       const pass = h("input", { name: "newpass", type: "password", autocomplete: "new-password", "aria-label": "Optional passcode", placeholder: "Passcode (optional)" });
@@ -301,7 +456,7 @@
         text: `Latin from generals, orators, novelists and poets, at four levels. You write the Latin; the lab marks every chunk and explains every mistake. ${PASSAGES.length} passages and counting.`,
       }),
       h("section", { class: "panel login-box" }, box),
-      h("p", { class: "small-note" }, "Profiles are stored only in this browser. A passcode keeps casual snoopers out of your progress on a shared computer; it is not strong security, and there is no account recovery. Use Profile → Download progress to back up or move to another device."));
+      h("p", { class: "small-note" }, "A browser-only profile is stored on this machine and nowhere else: a passcode keeps casual snoopers out on a shared computer, but it is not strong security and there is no way to recover it. An account is the one that travels — and it can be recovered with its six words. Either way, Profile → Download progress backs your work up."));
     return root;
   }
 
@@ -443,22 +598,61 @@
     return { pages: pages.length, sents, done, donePages };
   }
 
+  /** Books grouped by the work they belong to, so volumes of one work read as one shelf. */
+  function seriesGroups() {
+    const groups = [];
+    const byName = new Map();
+    for (const b of BOOKS) {
+      const key = b.series || null;
+      if (!key) { groups.push({ series: null, books: [b] }); continue; }
+      if (!byName.has(key)) { const g = { series: key, books: [] }; byName.set(key, g); groups.push(g); }
+      byName.get(key).books.push(b);
+    }
+    for (const g of groups) g.books.sort((a, b) => (a.volume || 0) - (b.volume || 0));
+    return groups;
+  }
+
+  /** One card for a book, or for one volume of a work. */
+  function bookCard(b, asVolume) {
+    const st = bookStats(b.id);
+    const pct = st.sents ? (100 * st.done) / st.sents : 0;
+    return h("a", { class: "card book-card" + (st.done && st.done === st.sents ? " done" : ""), href: `#/book/${b.id}` },
+      asVolume
+        ? h("div", { class: "vol-head" },
+            h("span", { class: "vol-no" }, b.volumeLabel || `Book ${b.volume || ""}`),
+            st.done === st.sents && st.sents ? ic("check", "vol-done") : null)
+        : null,
+      h("h3", {}, asVolume ? (b.latinTitle || b.work) : b.title),
+      h("div", { class: "byline" }, asVolume ? `${b.work} · ${st.pages} pages` : `${b.author} · ${b.work} · ${b.date}`),
+      h("p", { class: "blurb" }, b.blurb),
+      asVolume ? null : h("div", { class: "meta" },
+        h("span", { class: `tag ${b.type}` }, ic(TYPE_ICON[b.type]), b.type === "history" ? "History" : "Fiction"),
+        h("span", { class: "level" }, `${st.pages} page${st.pages === 1 ? "" : "s"}`)),
+      h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.sents), "aria-valuenow": String(st.done), "aria-label": "Paragraphs completed" },
+        h("i", { style: `width:${pct}%` })),
+      h("div", { class: "small" }, `${st.done}/${st.sents} done`),
+      h("span", { class: "tier-go" }, st.done ? "Continue" : "Start", ic("chevron")));
+  }
+
   function booksView() {
-    return h("div", {},
-      banner(SECTION_ART.books, { overlay: true, eyebrow: "Books", title: "Whole works", text: "A work taken a page at a time and in order, instead of excerpted." }),
-      h("div", { class: "grid" }, BOOKS.map((b) => {
-        const st = bookStats(b.id);
-        return h("a", { class: "card", href: `#/book/${b.id}` },
-          h("h3", {}, b.title),
-          h("div", { class: "byline" }, `${b.author} · ${b.work} · ${b.date}`),
-          h("p", { class: "blurb" }, b.blurb),
-          h("div", { class: "meta" }, h("span", { class: `tag ${b.type}` }, ic(TYPE_ICON[b.type]), b.type === "history" ? "History" : "Fiction"),
-            h("span", { class: "level" }, `${st.pages} page${st.pages === 1 ? "" : "s"}`)),
-          h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.sents), "aria-valuenow": String(st.done), "aria-label": "Sentences completed" },
-            h("i", { style: `width:${st.sents ? (100 * st.done) / st.sents : 0}%` })),
-          h("div", { class: "small" }, `${st.done}/${st.sents} done`));
-      })),
-      iconRail("books"));
+    const root = h("div", {});
+    root.append(banner(SECTION_ART.books, {
+      overlay: true, eyebrow: "Books", title: "Whole works",
+      text: "A work taken a page at a time and in order, instead of excerpted. Pick a book to translate.",
+    }));
+    for (const g of seriesGroups()) {
+      if (!g.series) { root.append(h("div", { class: "grid" }, g.books.map((b) => bookCard(b, false)))); continue; }
+      const first = g.books[0];
+      const tot = g.books.reduce((a, b) => { const st = bookStats(b.id); a.p += st.pages; a.d += st.done; a.s += st.sents; return a; }, { p: 0, d: 0, s: 0 });
+      root.append(h("section", { class: "series" },
+        h("header", {},
+          h("p", { class: "eyebrow" }, `${first.author} · ${first.date}`),
+          h("h2", {}, g.series),
+          h("p", { class: "lede" }, `${g.books.length} book${g.books.length === 1 ? "" : "s"} available · ${tot.p} pages · ${tot.d}/${tot.s} paragraphs done`)),
+        h("div", { class: "grid vols" }, g.books.map((b) => bookCard(b, true)))));
+    }
+    root.append(iconRail("books"));
+    return root;
   }
 
   function bookView(b) {
@@ -486,6 +680,22 @@
     });
     root.append(list);
     if (b.sourceNote) root.append(h("p", { class: "note-small" }, b.sourceNote));
+    // Move between volumes of the same work without going back to the shelf.
+    if (b.series) {
+      const sibs = BOOKS.filter((x) => x.series === b.series).sort((x, y) => (x.volume || 0) - (y.volume || 0));
+      const i = sibs.indexOf(b);
+      if (sibs.length > 1) {
+        const nav = h("nav", { class: "vol-nav", "aria-label": "Other books of this work" });
+        nav.append(i > 0
+          ? h("a", { class: "btn ghost", href: `#/book/${sibs[i - 1].id}` }, "← " + (sibs[i - 1].volumeLabel || sibs[i - 1].title))
+          : h("span", {}));
+        nav.append(h("a", { class: "btn ghost", href: "#/books" }, "All books"));
+        nav.append(i < sibs.length - 1
+          ? h("a", { class: "btn ghost", href: `#/book/${sibs[i + 1].id}` }, (sibs[i + 1].volumeLabel || sibs[i + 1].title) + " →")
+          : h("span", {}));
+        root.append(nav);
+      }
+    }
     root.append(iconRail("books"));
     return root;
   }
@@ -958,6 +1168,15 @@
       grid,
       h("p", { class: "note-small" }, "Files are hotlinked from Wikimedia Commons under the licence shown on each label; they are not stored in this repository. If a picture cannot load, a drawn panel stands in its place."),
       iconRail("gallery"));
+  }
+
+  /* A shared-account session, here or set in the other lab, decides who is practicing. */
+  if (window.LabAccount) {
+    window.LabAccount.onChange(syncAccount);
+    const u = acctUser();
+    if (u && !me) { profileForAccount(u); reg.current = "acct:" + u; saveReg(); loadSession(); }
+    /* Signed out in the other lab since this tab last ran: do not reopen their account. */
+    else if (!u && me && ACCT(me.id)) { reg.current = null; saveReg(); loadSession(); }
   }
 
   route();
