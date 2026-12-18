@@ -5,3 +5,5 @@ livy-second-punic.1  # Perseus text carries a variant-reading duplication at ges
 ovid-fair-weather-friends.1  # Tristia is not in canonical-latinLit; checked by hand
 seneca-life-like-a-play.1  # Epistulae 77 not in the corpus subset; checked by hand
 caesar-orgetorix.2  # Perseus prints an editorial insertion [et P.] in the text
+ga-1-p29.1  # Perseus prints the corrupt "qua maximi; patebat"; we print the standard reading "qua maxime patebat"
+ga-1-p48.2  # Perseus prints the corrupt "prater"; we print the standard reading "praeter"

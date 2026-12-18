@@ -20,6 +20,15 @@
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
   const NAV_ICON = { home: "column", library: "temple", books: "book", gallery: "frame", journal: "lamp", about: "owl" };
   const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
+  /**
+   * What one graded unit is called here. Most passages are marked a sentence at
+   * a time; a book may instead set unit:"paragraph", where you compose a whole
+   * paragraph in one go. Only the wording changes — the engine is the same.
+   */
+  const unitOf = (p) => (p && p.unit) || "sentence";
+  const unitWord = (p, n) => unitOf(p) + (n === 1 ? "" : "s");
+  const Unit = (p) => { const u = unitOf(p); return u[0].toUpperCase() + u.slice(1); };
+
   /** A small inline icon, decorative unless a title is given. */
   const ic = (name, cls, title) => (window.Icon ? window.Icon(name, { cls, title }) : document.createTextNode(""));
 
@@ -344,7 +353,7 @@
     if (last) {
       const st = passageStats(last.passage);
       if (!st.finished) root.append(h("a", { class: "resume", href: `#/passage/${last.passage.id}/${last.idx}` },
-        h("span", { class: "k" }, "Continue"), h("b", {}, last.passage.title), h("span", { class: "sub" }, `${last.passage.author} · sentence ${last.idx + 1} of ${last.passage.sentences.length}`), h("span", { class: "go" }, "→")));
+        h("span", { class: "k" }, "Continue"), h("b", {}, last.passage.title), h("span", { class: "sub" }, `${last.passage.author} · ${unitWord(last.passage, 1)} ${last.idx + 1} of ${last.passage.sentences.length}`), h("span", { class: "go" }, "→")));
     }
 
     const grid = h("div", { class: "tiers" });
@@ -417,9 +426,9 @@
       h("p", { class: "blurb" }, p.blurb),
       h("div", { class: "meta" },
         h("span", { class: `tag ${p.type}` }, ic(TYPE_ICON[p.type]), p.type === "history" ? "History" : "Fiction"),
-        h("span", { class: "level" }, `${p.sentences.length} sentence${p.sentences.length === 1 ? "" : "s"}`),
+        h("span", { class: "level" }, `${p.sentences.length} ${unitWord(p, p.sentences.length)}`),
         st.finished ? h("span", { class: "tag done" }, ic("check"), "Finished") : null),
-      h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.total), "aria-valuenow": String(st.done), "aria-label": "Sentences completed" }, h("i", { style: `width:${(100 * st.done) / st.total}%` })),
+      h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.total), "aria-valuenow": String(st.done), "aria-label": `${Unit(p)}s completed` }, h("i", { style: `width:${(100 * st.done) / st.total}%` })),
       h("div", { class: "small" }, `${st.done}/${st.total} done` + (st.avg != null ? ` · avg ${st.avg}%` : "")));
   }
 
@@ -461,7 +470,7 @@
       banner(SECTION_ART.books, { overlay: true, eyebrow: "Book", title: b.title, text: b.blurb }),
       h("section", { class: "hero compact" },
         b.latinTitle ? h("p", { class: "latin-title", lang: "la" }, b.latinTitle) : null,
-        h("p", {}, `${b.author} · ${b.work} · ${b.date} · ${TIER_NAME(b.level)} · ${st.pages} pages, ${st.sents} sentences`)),
+        h("p", {}, `${b.author} · ${b.work} · ${b.date} · ${TIER_NAME(b.level)} · ${st.pages} pages, ${st.sents} ${b.unit ? b.unit + "s" : "sentences"}`)),
       b.about ? h("details", { class: "setup" }, h("summary", {}, "About this book"), h("p", { style: "margin-top:8px" }, b.about)) : null,
       h("div", { class: "btns", style: "margin:12px 0" },
         next ? h("a", { class: "btn", href: `#/passage/${next.id}` }, st.done ? "Continue reading" : "Start at page 1") : null,
@@ -501,20 +510,20 @@
         h("div", {},
           h("p", { class: "eyebrow" }, p.book && bookById.has(p.book) ? `Page ${p.page} of ${pagesOf(p.book).length}` : `${TIER_NAME(p.level)} path`),
           h("h1", {}, p.title),
-          h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${TIER_NAME(p.level)} · ${p.sentences.length} sentence${p.sentences.length === 1 ? "" : "s"}`))));
+          h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${TIER_NAME(p.level)} · ${p.sentences.length} ${unitWord(p, p.sentences.length)}`))));
     if (complete) { root.append(completeView(p)); return root; }
 
     root.append(idx === 0
       ? h("div", { class: "setup" }, p.setup)
       : h("details", { class: "setup" }, h("summary", {}, "Background"), h("p", { style: "margin-top:8px" }, p.setup)));
 
-    const steps = h("ol", { class: "steps", "aria-label": "Sentences" });
+    const steps = h("ol", { class: "steps" + (unitOf(p) === "paragraph" ? " para" : ""), "aria-label": `${Unit(p)}s` });
     p.sentences.forEach((s, i) => {
       const b = bestOf(s);
       steps.append(h("li", {}, h("button", {
         type: "button", class: b && b.pct >= 60 ? "done" : "",
         "aria-current": i === idx ? "step" : null,
-        "aria-label": `Sentence ${i + 1}` + (b ? `, best ${b.pct}%` : ""),
+        "aria-label": `${Unit(p)} ${i + 1}` + (b ? `, best ${b.pct}%` : ""),
         onclick: () => (location.hash = `#/passage/${p.id}/${i}`),
       }, String(i + 1))));
     });
@@ -573,10 +582,11 @@
       panel.append(h("div", { class: "earlier", lang: "la" }, h("span", { class: "k" }, "Earlier: "), p.sentences.slice(0, idx).map((x) => E.latinOf(x)).join(" ")));
     }
 
-    panel.append(h("h2", {}, ic(toLatin ? "quill" : "scroll", "h2-icon", toLatin ? "Composing" : "Reading"), `Sentence ${idx + 1} of ${p.sentences.length}`), directionToggle());
+    panel.append(h("h2", {}, ic(toLatin ? "quill" : "scroll", "h2-icon", toLatin ? "Composing" : "Reading"), `${Unit(p)} ${idx + 1} of ${p.sentences.length}`), directionToggle());
 
     // The prompt: the English to render into Latin, or the Latin to render into English.
-    const line = h("p", { class: toLatin ? "prompt-en" : "latin", lang: toLatin ? "en" : "la" });
+    const longUnit = unitOf(p) === "paragraph";
+    const line = h("p", { class: (toLatin ? "prompt-en" : "latin") + (longUnit ? " many" : ""), lang: toLatin ? "en" : "la" });
     const hintBox = h("div", { class: "hintbox", "aria-live": "polite" });
     const hintNote = h("div", { class: "hint-note" });
     const updateHintCount = () => { hintNote.textContent = ss.hints.size ? `Hints used: ${ss.hints.size} (−${E.HINT_COST[lv - 1] * ss.hints.size} XP)` : ""; };
@@ -589,7 +599,8 @@
     };
 
     if (toLatin) {
-      panel.append(h("p", { class: "prompt-label" }, "Put this into Latin:"), h("blockquote", { class: "prompt-en", lang: "en" }, s.model));
+      panel.append(h("p", { class: "prompt-label" }, longUnit ? "Put this whole paragraph into Latin:" : "Put this into Latin:"),
+        h("blockquote", { class: "prompt-en" + (longUnit ? " para" : ""), lang: "en" }, s.model));
       line.append(h("span", { class: "k" }, "Chunks, in Latin word order: "));
     }
 
@@ -623,7 +634,7 @@
     updateHintCount();
 
     const ta = h("textarea", {
-      id: "answer", rows: "4", spellcheck: String(!toLatin), autocomplete: "off", autocapitalize: "sentences",
+      id: "answer", rows: unitOf(p) === "paragraph" ? "9" : "4", spellcheck: String(!toLatin), autocomplete: "off", autocapitalize: "sentences",
       lang: toLatin ? "la" : "en",
       placeholder: toLatin ? "Write your Latin here…" : "Write your English translation here…",
       "aria-label": toLatin ? "Your Latin" : "Your English translation",
@@ -763,7 +774,7 @@
     const next = h("div", { class: "btns", style: "margin-top:18px" });
     next.append(h("button", { class: "btn ghost", type: "button", onclick: () => { ss.result = null; route(); document.getElementById("answer")?.focus(); } }, "Edit & try again"));
     const last = idx === p.sentences.length - 1;
-    next.append(h("a", { class: "btn", href: last ? `#/passage/${p.id}/done` : `#/passage/${p.id}/${idx + 1}` }, last ? "Finish passage →" : "Next sentence →"));
+    next.append(h("a", { class: "btn", href: last ? `#/passage/${p.id}/done` : `#/passage/${p.id}/${idx + 1}` }, last ? "Finish passage →" : `Next ${unitWord(p, 1)} →`));
     wrap.append(next);
     return wrap;
   }
@@ -797,7 +808,7 @@
     const nxt = inBook ? pages[pages.findIndex((x) => x.id === p.id) + 1] || null : nextPassage(p);
     return h("section", { class: "panel complete" },
       h("div", { class: "big-wrap" }, ic("laurel", "big-sprig l"), h("div", { class: "big" }, "Perfectum est."), ic("laurel", "big-sprig r")),
-      h("p", {}, `${st.done}/${st.total} sentences passed` + (st.avg != null ? `, average ${st.avg}%.` : ".")),
+      h("p", {}, `${st.done}/${st.total} ${unitWord(p, st.total)} passed` + (st.avg != null ? `, average ${st.avg}%.` : ".")),
       h("div", { class: "cols" },
         h("div", {}, h("h3", {}, "The Latin"), h("p", { lang: "la", class: "full" }, p.sentences.map((s) => E.latinOf(s)).join(" "))),
         h("div", {}, h("h3", {}, "A good translation"), h("p", { class: "full" }, p.sentences.map((s) => s.model).join(" ")))),

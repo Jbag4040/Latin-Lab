@@ -22,7 +22,12 @@
    */
   LL.book = (meta, pages) => {
     LL.books.push(meta);
-    pages.forEach((p, i) => { p.book = meta.id; p.page = i + 1; });
+    pages.forEach((p, i) => {
+      p.book = meta.id; p.page = i + 1;
+      // meta.unit = "paragraph" makes each graded unit a whole paragraph rather
+      // than a single sentence; it only changes what the app calls them.
+      if (meta.unit) p.unit = meta.unit;
+    });
     LL.add(pages);
   };
 })(typeof window !== "undefined" ? window : globalThis);

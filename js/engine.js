@@ -56,7 +56,9 @@
     const accept = groups.length === 1
       ? new RegExp(groupRe(groups[0]), "i")
       : new RegExp("^" + groups.map((g) => "(?=.*" + groupRe(g) + ")").join(""), "i");
-    const concept = groups.map((g) => g.slice(0, 2).map((x) => x.replace(/\*$/, "")).join(" / ")).join(" + ");
+    // Wildcards are matching syntax, not something to show a reader: strip them
+    // all, not merely a trailing one, or a cue reads "work* out".
+    const concept = groups.map((g) => g.slice(0, 2).map((x) => x.replace(/\*/g, "").replace(/\s+/g, " ").trim()).join(" / ")).join(" + ");
     const trap = (str) => (str ? new RegExp(groupRe(splitAlts(str)), "i") : null);
     return { accept, concept, after: trap(afterStr), first: trap(firstStr) };
   }

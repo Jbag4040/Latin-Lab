@@ -60,25 +60,19 @@ Treat it as a strict study partner, not an examiner.
 
 ## Books
 
-A book is one work read page by page, in order, instead of excerpted. Pages are ordinary passages, so grading, hints, the journal and XP all work unchanged; they simply also know which book they belong to and where they sit in it. Book pages are kept out of the difficulty paths and the library grid so they don't flood them, and they get their own section and progress.
+A book is a whole work read in order, page by page, instead of excerpted. Pages are ordinary passages — grading, hints, the journal and XP all work unchanged — so they are registered with `LL.book(meta, pages)`, which tags each page with its book and position and keeps it out of the four difficulty paths.
 
 ```js
-LL.book({
-  id: "golden-ass", title: "The Golden Ass, Book One", latinTitle: "Metamorphoseon Liber Primus",
-  author: "Apuleius", work: "Metamorphoses, Book 1", date: "c. AD 170",
-  type: "fiction", level: 4,
-  blurb: "Shown on the book card.",
-  about: "Optional longer note, collapsed on the book page.",
-  sourceNote: "Optional line about the text used.",
-}, [
-  LL.P("ga-1-01", 4, "The Prologue", "Apuleius", "Metamorphoses 1.1", "c. AD 170", "f", "…", [ /* sentences */ ]),
-  // …pages in order; `page` numbers are assigned automatically
-]);
+book({ id, title, latinTitle, author, work, date, type, level, unit, blurb, about, sourceNote }, [ P(...), P(...) ])
 ```
 
-`tools/extract-apuleius.py <book>` pulls a book of the *Metamorphoses* out of the Perseus TEI as chapter-by-chapter text to author from.
+**Units.** `unit: "paragraph"` in the book meta makes each graded unit a whole paragraph: you are shown an English paragraph and you compose the entire Latin paragraph in one box. Nothing in the engine changes — a unit has always been "a model translation plus an ordered list of chunks", and a paragraph is simply a longer one — but the app then says *Paragraph 2 of 2* rather than *Sentence*, gives the answer box room for prose, and labels the prompt accordingly. Leave `unit` out and pages are marked a sentence at a time.
 
-Authors like Apuleius write periods of fifty to seventy words. Split them at clause boundaries into separate sentences: the Perseus verifier matches substrings, so a clause still verifies, and a learner gets something they can actually compose.
+The chunk strip under a paragraph prompt is the order Apuleius puts things in, not a list of separate exercises. Because chunks are matched anywhere in the answer, a short answer can score deceptively well by accident; the engine's thin-answer check catches that and says so, which matters far more at paragraph length than at sentence length.
+
+**The Golden Ass.** `js/data/book-golden-ass.js` carries the whole of Book 1 — all 26 chapters — as 58 pages of two paragraphs each (116 paragraphs, 873 chunks). Two sentences are skipped by the Perseus check and the reason is recorded in `tools/verify-skip.txt`: the corpus prints the corruptions `qua maximi; patebat` and `prater`, and the pages give the standard readings `maxime` and `praeter` instead of teaching a typo. Apuleius writes periods of fifty and seventy words; the chunking follows his clause boundaries, so the Perseus check still matches on substrings. `tools/extract-apuleius.py N` pulls any book of the Metamorphoses out of the Perseus TEI chapter by chapter, which is where further pages come from.
+
+One trap worth knowing if you extract further: Perseus marks an editorial footnote twice, with a self-closing `<note target="..."/>` anchor sitting inline in the Latin and the note body further down under a matching `xml:id`. A regex that pairs the anchor with the body's `</note>` swallows every word of Latin in between — silently, and the verifier had the same bug, so a corrupted chapter would still have reported as verified. Both tools now strip the anchors first.
 
 ## Tools
 

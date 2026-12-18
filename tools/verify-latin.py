@@ -39,7 +39,8 @@ def load_corpus():
         x = open(p, encoding="utf-8", errors="ignore").read()
         t = re.search(r"<title[^>]*>([^<]+)</title>", x); a = re.search(r"<author[^>]*>([^<]+)</author>", x)
         body = x.split("<text", 1)[-1] if "<text" in x else x
-        body = re.sub(r"<note\b.*?</note>", " ", body, flags=re.S)
+        body = re.sub(r"<note\b[^>]*/>", " ", body)
+        body = re.sub(r"<note\b[^>]*>.*?</note>", " ", body, flags=re.S)
         body = re.sub(r"<(del|surplus)\b.*?</\1>", " ", body, flags=re.S)
         body = html.unescape(re.sub(r"<[^>]+>", " ", body))
         works.append((f"{(a.group(1) if a else '?').strip()}: {(t.group(1) if t else '?').strip()}", norm(body)))

@@ -9,6 +9,12 @@ out = []
 for ch in re.finditer(r'<div type="textpart" n="(\d+)" subtype="chapter">(.*?)</div>', body, re.S):
     n, txt = ch.group(1), ch.group(2)
     txt = re.sub(r"<pb[^>]*/>", " ", txt)
+    # Perseus marks a footnote twice: a self-closing <note target="..."/> anchor
+    # sitting inline in the Latin, and the note body later under a matching
+    # xml:id. Strip the anchors first — pairing an anchor with the body's
+    # </note> would swallow every word of Latin in between.
+    txt = re.sub(r"<note\b[^>]*/>", " ", txt)
+    txt = re.sub(r"<note\b[^>]*>.*?</note>", " ", txt, flags=re.S)
     txt = re.sub(r"<[^>]+>", " ", txt)
     txt = txt.replace("&amp;", "&")
     txt = re.sub(r"\s+", " ", txt).strip()

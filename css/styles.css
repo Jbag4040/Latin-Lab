@@ -549,3 +549,12 @@ body.no-scroll { overflow: hidden; }
 @media (max-width: 620px) {
   .art-banner.slim { aspect-ratio: 3 / 1; max-height: 120px; }
 }
+
+/* ═════════ paragraph units ═════════
+   A book page may be composed a paragraph at a time rather than a sentence at
+   a time. The prompt then reads as a block of prose, the chunk strip is longer,
+   and the answer box has room for the whole thing. */
+blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
+.prompt-en.many .chunk, .latin.many .chunk { margin: 0 2px; }
+.prompt-en.many, .latin.many { line-height: 2.1; }
+.steps.para a { min-width: 2.6rem; }
