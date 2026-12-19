@@ -1144,7 +1144,7 @@
       [
         S("And turning she looks for Philodespotus her steward: she orders him to give the good guard his reward without delay, and, when it had been handed over at once: ‘We give you the greatest thanks, young man,’ she says, ‘and by Hercules, for that diligent service we shall count you from now on among our other servants.’", [
           ["Et conversa Philodespotum requirit actorem:", "and & turn*|facing about & philodespotum|philodespotus & look* for|seek*|ask* for|call* for|want*|search* & steward|agent|manager|bailiff|overseer", "pres"],
-          ["ei praecipit, bono custodi redderet sine mora praemium,", "him & order*|bid*|direct*|instruct*|tell*|command* & good & guard*|watch*|keeper* & giv*|hand*|pay*|deliver*|render*|let .* have & without & delay & reward|prize|payment|fee|pay", "pur"],
+          ["ei praecipit, bono custodi redderet sine mora praemium,", "him & order*|bid*|direct*|instruct*|tell*|command* & good & guard*|watch*|keeper* & giv*|hand*|pay*|deliver*|render* & without & delay & reward|prize|payment|fee|pay", "pur"],
           ["et oblato statim Summas inquit Tibi, iuvenis, gratias agimus", "and & handed over|offer*|brought|produc*|paid|presented & at once|immediately|straight away|instantly|on the spot & greatest|highest|warmest|utmost|the fullest & say*|said|cri*|tell*|told & you & young man|youth|lad|young fellow & thanks|gratitude & giv*|render*|offer*|owe*|express*", "pres"],
           ["et Hercule ob sedulum istud ministerium inter ceteros familiares dehinc numerabimus.", "and & hercules|heaven & for|on account of|because of & diligent|careful|attentive|painstaking|conscientious|faithful & that|this|the & service|duty|attendance|work|ministry & among|amongst|with & other|the rest of|remaining & servant*|household*|retainer*|domestics & from now on|henceforth|hereafter|in future|after this & count*|number*|reckon*|includ*|list*", "fut"],
         ]),
@@ -1358,6 +1358,78 @@
         ]),
       ],
       "The linen patch has been on his face all through the dinner, which is why the table laughed when Byrrhena asked for the story. Thelyphron’s tale ends; Lucius has one chapter of the Festival of Laughter left before the same joke is played on him."),
+
+    P("ga-2-p67", 4, "The Festival of Laughter", "Apuleius", "Metamorphoses 2.31", "c. AD 170", "f",
+      "Byrrhena invites Lucius to tomorrow’s festival, and asks him to invent something funny for the god.",
+      [
+        S("As soon as Thelyphron set down this story, the fellow drinkers, soaked in wine, renew their laughter again. And while they ask for the drinks customary to Laughter, and so Byrrhena says to me: ‘Tomorrow comes a solemn day, founded from the first cradle of this city, on which day we alone of mortals propitiate the most holy god Laughter with a cheerful and joyful rite.", [
+          ["Cum primum Thelyphron hanc fabulam posuit", "as soon as|when|the moment|once & thelyphron & this & stor*|tale*|yarn* & set down|put down|laid down|finish*|ended|clos*", "pf"],
+          ["compotores vino madidi rursum cachinnum integrant.", "fellow drinker*|drinking companion*|the drinkers|the company|topers & wine & soak*|drench*|wet|awash|sodden|steep* & again|once more|anew|afresh & laugh*|guffaw*|cackl*|roar* & renew*|start* up|tak* up|resum*|begin* again|set* going", "pres"],
+          ["Dumque bibere solita Risui postulant,", "and & while|as|when & drink* & customary|usual|accustomed|traditional & laughter|risus & ask*|demand*|call* for|request*", "pres"],
+          ["sic ad me Byrrhaena: Solemnis inquit Dies a primis cunabulis huius urbis conditus crastinus advenit,", "so|thus|in this way & me & byrrhena|byrrhaena & solemn|festival|holy|sacred|appointed & say*|said|cri*|tell*|told & day & first|earliest & cradle|infancy|beginnings|birth|very founding & this & city|town & found*|establish*|institut*|set up|ordain* & tomorrow|the next day & com*|arriv*|approach*|is at hand", "pres"],
+          ["quo die soli mortalium sanctissimum deum Risum hilaro atque gaudiali ritu propitiamus.", "which|that & day & alone|only & mortals|men|mankind|the human race & most holy|holiest|most sacred|most revered & god & laughter|risus & cheerful|merry|glad|happy|blithe & and & joyful|joyous|gladsome|festive|of rejoicing & rite|ritual|ceremony|observance|worship & propitiat*|appeas*|win over|please|do honour|do honor|conciliat*", "pres", "Risus, Laughter, is a god Apuleius seems to have invented for Hypata — and the festival is the trap of Book 3"],
+        ]),
+        S("You will make it more welcome to us by your presence; and would that you might think up something cheerful out of your own wit for the god being honoured, so that we may sacrifice the more and the more fully to so great a divinity.’ ‘Very well,’ I say, ‘and it shall be done as you order. And by Hercules I should like to find some material which so great a god might put on abundantly.’", [
+          ["Hunc tua praesentia nobis efficies gratiorem;", "this|it & your & presence|being here|company|attendance & us & mak*|render* & more welcome|more pleasing|more agreeable|pleasanter|more delightful", "fut"],
+          ["atque utinam aliquid de proprio lepore laetificum honorando deo comminiscaris,", "and & would that|if only|I wish|may you|how I hope & something|some|anything & own|private|personal & wit|charm|humour|humor|grace|pleasantry & cheerful|gladdening|merry|joyful|delightful & honour*|honor* & god & think up|devis*|invent*|contriv*|mak* up|concoct*", "opt"],
+          ["quo magis pleniusque tanto numini litemus.", "that & more & and & more fully|fuller|more completely|more amply & so great|such & divinity|divine power|deity|godhead|god & sacrifice|offer*|propitiat*|pay worship", "pur"],
+          ["Bene inquam Et fiet ut iubes.", "good|well|fine|excellent & say|said|cry|cried|tell*|told & and & don*|happen*|it shall be|will be|com* about & as & order*|bid*|command*|direct*|say", "fut"],
+          ["Et vellem Hercule materiam repperire aliquam, quam deus tantus affluenter indueret.", "and & should like|wish|would like|want & hercules|heaven & material|matter|subject|theme|stuff & find*|discover*|com* upon|hit on|light on & some|any & which|that & god & such|great & abundant*|richly|amply|generously|lavishly|fully & put on|cloth*|wear*|tak* on|dress*|invest*", "rels"],
+        ]),
+      ],
+      "Lucius promises to supply the festival with something funny. He will, though not in the way either of them expects: Book 3 opens with him on trial as the entertainment."),
+
+    P("ga-2-p68", 4, "Home in the Dark", "Apuleius", "Metamorphoses 2.31–32", "c. AD 170", "f",
+      "He leaves the party drunk, and the lamp blows out on the way home.",
+      [
+        S("After this, at the reminder of my servant, who was pointing out the night, now stuffed with drink myself too, I get up at once and, having bidden Byrrhena a good night, with a staggering step I set out on the way home.", [
+          ["Post haec monitu famuli mei, qui noctis admonebat,", "after|following & this|these things|that & reminder|warning|prompting|advice|urging & servant|slave|man|attendant & my & who|that & night|the hour|how late it was|the lateness & point* out|remind*|warn*|mention*|call* attention", "impf"],
+          ["iam et ipse crapula distentus,", "now|already & too|also|myself|for my part & drink|wine|the drinking|tipsiness|liquor & stuff*|full|swollen|loaded|bloated|distend*", "pp"],
+          ["protinus exsurgo", "at once|immediately|straight away|forthwith|directly & get* up|ris*|rose|stood up|start* up", "pres"],
+          ["et appellata prospere Byrrhaena titubante vestigio domuitionem capesso.", "and & bidden|address*|greet*|saying|taking leave|called & good night|well|prosperous*|favourable|favorable & byrrhena|byrrhaena & stagger*|unsteady|wavering|tottering|lurching|reeling & step|foot|footing|gait|tread & homeward|home & set out|tak*|mak*|start*|head*|seiz*", "pres"],
+        ]),
+        S("But when we enter the first street, by a sudden wind the light we were going by is put out, so that, scarcely freed from the darkness of the unforeseeing night, our toes bruised on the stones, we were getting back worn out to our lodging.", [
+          ["Sed cum primam plateam invadimus,", "but & when|as|once & first & street|square|thoroughfare & enter*|com* into|set foot|turn* into|burst* into|reach*", "pres"],
+          ["vento repentino lumen, quo nitebamur, extinguitur,", "wind & sudden & light|lamp|torch & which|that & going by|reli*|depend*|guiding us|we were using|was shining & put out|extinguish*|blown out|quench*|went out", "pres.p"],
+          ["ut vix improvidae noctis caligine liberati,", "that & scarcely|hardly|barely|only just|with difficulty & unforeseeing|unprovided|unexpected|heedless|improvident & night & darkness|gloom|murk|blackness|mist & free*|releas*|escap*|deliver*|rid|extricat*", "pp"],
+          ["digitis pedum detunsis ob lapides, hospitium defessi rediremus,", "toe*|fingers of the feet & bruis*|stub*|batter*|knock*|bash*|pound* & stone*|rock*|cobble* & lodging|inn|house|quarters & worn out|exhausted|tired|weary|spent & get* back|return*|com* back|mad* our way back|reach*", "res"],
+        ]),
+      ],
+      "Everything that follows depends on it being dark, Lucius being drunk, and his having brought a sword."),
+
+    P("ga-2-p69", 4, "Three Men at the Door", "Apuleius", "Metamorphoses 2.32", "c. AD 170", "f",
+      "Three big men are hurling themselves at Milo’s door, and are not in the least put off by being seen.",
+      [
+        S("And while we are now drawing near together, see, three men, lively and with hefty bodies, rushing at our doors with all their strength, and not in the least frightened even by our presence,", [
+          ["dumque iam iunctim proximamus,", "and & while|as|when & now|already & together|side by side|in company|arm in arm & approach*|near*|get* close", "pres"],
+          ["ecce tres quidam vegetes et vastulis corporibus fores nostras ex summis viribus irruentes", "see|look|behold|lo & three & certain|some|men & lively|vigorous|strapping|sturdy|brisk|hearty & and & hefty|biggish|large|bulky|great & bod*|frames|build* & door* & our & all their|utmost|the top of their|greatest|full & strength|force|might|power & rush*|charg*|hurl*|batter*|throw* themselves|assault*", "pa"],
+          ["ac ne praesentia quidem nostra tantillum conterriti,", "and & even & presence|being there|arrival & our & in the least|the least bit|a bit|in the slightest|at all|one jot & frighten*|terrifi*|alarm*|scared|daunted|disturb*", "pp"],
+        ]),
+        S("but rather attacking the more often with a rivalry of strength, so that to us, and to me especially, they seemed not without reason to be robbers, and indeed the most savage ones.", [
+          ["sed magis cum aemulatione virium crebrius insultantes,", "but & rather|more|instead & rivalry|competition|emulation|contest|vying & strength|force|might|their powers & more often|more frequently|again and again|the more repeatedly|thicker and faster & attack*|assault*|leap*|batter*|hammer*|set* on|lunging", "pa"],
+          ["ut nobis ac mihi potissimum non immerito latrones esse, et quidem saevissimi, viderentur.", "that & us & and & me & especially|above all|most of all|particularly|chiefly & not & without reason|undeservedly|unjustly|unreasonably|groundlessly & robber*|brigand*|bandit*|thieves & be & and & indeed|what is more|at that|too|moreover & most savage|fiercest|most ferocious|very savage|most violent & seem*|appear*|look*", "res"],
+        ]),
+      ],
+      "Not without reason, Lucius says, and for once he is right about the evidence and wrong about everything else."),
+
+    P("ga-2-p70", 4, "Geryon Slain", "Apuleius", "Metamorphoses 2.32", "c. AD 170", "f",
+      "He draws the sword, kills all three, and goes to bed pleased with himself. Book Two ends here.",
+      [
+        S("Then at once I snatch the sword, which I had brought out covered by my clothes for these uses, freed from its fold, and without hesitating I fly at the middle of the robbers and plunge it as deep as I can into each one, as I met him struggling, until at last, pierced with huge and repeated wounds, they breathed out their spirits before my very feet.", [
+          ["Statim denique gladium, quem veste mea contectum ad hos usus extuleram,", "at once|immediately|straight away|instantly & then|so|in short|accordingly|finally & sword|blade & which|that & clothes|cloak|dress|garment|clothing & my & cover*|hidden|conceal*|wrapp*|veil* & these & use*|purpose*|occasion*|need*|emergenc* & brought out|carri*|taken out|brought along|fetch*", "plpf"],
+          ["sinu liberatum arripio,", "fold|breast|bosom|cloak|the folds & free*|releas*|got out|drawn|disengag*|clear* & snatch*|seiz*|grabb*|catch*|took|whipp*", "pres"],
+          ["nec cunctatus medios latrones involo", "not|nor|no|without & hesitat*|delay*|pausing|waiting|lingering & middle|the midst|the thick|the centre|the center & robber*|brigand*|bandit*|thieves & fly*|flew|rush*|hurl*|charg*|fall* on|lung*", "dep", "Perseus prints the corrupt ‘nee cunctatus’; the standard text has nec cunctatus"],
+          ["ac singulis, ut quemque colluctantem offenderam, altissime demergo,", "and & each|one by one|every one|singly & as|when|wherever & whichever|each|every one|any one|him & struggl*|wrestl*|grappl*|fighting|at grips & met|encounter*|found|cam* upon|ran into|light* on & as deep as|deepest|very deep|right in|to the hilt|deeply & plung*|sink*|sank|driv*|bury|thrust*|run* in", "plpf"],
+          ["quoad tandem ante ipsa vestigia mea vastis et crebris perforati vulneribus spiritus efflaverint.", "until|till & at last|finally|at length & before|in front of|at & very & feet|footsteps|tracks|steps & my & huge|vast|great|gaping|massive & and & repeated|frequent|many|close|numerous|thick & pierc*|perforat*|bor*|punctur*|run through|riddl* & wound*|gash*|stab*|cut* & spirit*|breath|life & breath* out|gasp* out|pour* out|gav* up|exhal*|expir*", "pur"],
+        ]),
+        S("Having fought in this way, with Photis already roused by that uproar, I creep into the opened house panting and drenched with sweat, and at once, worn out as I was by a fight with three robbers in place of the slaying of Geryon, I gave myself to bed and sleep at the same time.", [
+          ["Sic proeliatus, iam tumultu eo Fotide suscitata,", "so|thus|in this way|like this & fought|battl*|engag*|contend* & now|already & uproar|commotion|din|noise|tumult|racket & that|this|the & photis|fotis|fotide & rous*|wak*|awaken*|stirr*|brought out|alert*", "abs"],
+          ["patefactis aedibus anhelans et sudore perlutus irrepo,", "open*|unbarr*|unlock* & house|doors|building|the place & pant*|gasp*|out of breath|breathing hard|heaving & and & sweat & drench*|soak*|wash*|bathed|wet through|running & creep*|crawl*|slip*|steal*|slunk", "pres"],
+          ["meque statim utpote pugna trium latronum in vicem Geryoneae caedis fatigatum,", "me|myself & at once|immediately|straight away|instantly & as|since|seeing that|being & fight|battle|combat|struggle & three & robber*|brigand*|bandit*|thieves & in place of|instead of|like|after the manner of|in the stead & geryon & slaying|slaughter|killing|butchery|the death & worn out|exhausted|tired|wearied|spent|fatigu*", "pp", "Hercules killed Geryon, who had three bodies; Lucius has killed three attackers, and rates it the same labour"],
+          ["lecto simul et somno tradidi.", "bed|couch & at the same time|together|both|at once & and & sleep|slumber & gav*|hand*|deliver*|surrender*|consign*|commit*", "pf"],
+        ]),
+      ],
+      "Book Two ends with Lucius asleep, pleased with himself, having compared his night to a labour of Hercules. What he actually killed, and what the Festival of Laughter is for, is the first thing Book Three tells him."),
 
   ]);
 })();

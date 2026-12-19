@@ -12,3 +12,4 @@ ga-2-p31.2  # Perseus prints a stray "I" in "mercedi I destinaverat"; we print t
 ga-2-p36.1  # Perseus prints the corrupt "Neci mora"; we print the standard "Nec mora"
 ga-2-p40.2  # Perseus splits calamistrati into "calami strati"; we print the single standard word
 ga-2-p47.1  # Perseus prints the corrupt "Nee tamen"; we print the standard "Nec tamen"
+ga-2-p70.1  # Perseus prints the corrupt "nee cunctatus"; we print the standard "nec cunctatus"
