@@ -116,6 +116,77 @@ silence (no syllables at all, rather than one imaginary one).
 The model layer cannot be exercised offline and is written to fail soft: if the download or
 the pipeline fails, the page says so and the rhythm checks carry on working.
 
+## The journey
+
+`#/speak` is a route through the empire: 24 cities in 6 legs, each city one lesson, each
+opening when the one before it is cleared. `#/speak/<city>` is a lesson, `#/speak/practice`
+the older free drills.
+
+The curriculum is ordered by what the grader can actually mark. Layer 1 marks syllable
+count and stress and needs no download; layer 2 marks individual sounds and needs the
+model. So quantity and the stress rule come first — they are gradeable for everyone, and
+the stress rule depends on vowel length anyway — and the consonant lessons follow. A city
+declares `graded: "sounds" | "rhythm" | "both"`, and a sounds lesson prints a line saying
+the sound itself is only machine-checked with the model loaded. It still marks the rhythm:
+the subject needing the model is no reason to stop marking what can be marked.
+
+| Leg | Cities | Teaches |
+| --- | --- | --- |
+| I Latium | Roma, Ostia, Tibur, Praeneste | vowels, quantity, diphthongs, syllables |
+| II Via Appia | Aricia, Anxur, Capua, Beneventum | the stress rule, in its three branches |
+| III Graecia | Brundisium, Dyrrachium, Athenae, Corinthus | the consonants, and the Greek layer |
+| IV Oriens | Ephesus, Antiochia, Alexandria, Cyrene | longer words, prefixes, enclitics |
+| V Africa and Hispania | Carthago, Madauros, Gades, Corduba | phrases, elision, breath groups |
+| VI Reditus | Verona, Mantua, Arpinum, Roma | verse, prose rhythm, the return |
+
+Madauros, Corduba and Arpinum are chosen for who lived there: the lesson is reading
+Apuleius, Seneca and Cicero aloud. Madauros ties back to the Golden Ass the lab already
+reads. Places the road passes without stopping — Formiae, Tarentum, Delphi and the rest —
+are drawn as small marks; one whose city is not on the road yet is simply not drawn, so a
+half-built route never shows a waypoint beside a road that does not exist.
+
+### The map
+
+Hand-drawn SVG. Cities sit at their true longitude and latitude through an equirectangular
+projection squeezed by cos(38°), so the road has the shape it really had; the coastline is
+a schematic of my own, traced from no one's map. It is one closed ring drawn as the water,
+with the land left as the background behind it and the islands laid back on top — far less
+work than outlining every country, and it cannot leave a gap where two coasts should meet.
+
+The map does not zoom to a leg. It used to, and that was wrong twice over: Latium's four
+cities sit within half a degree of each other and still collided at any useful zoom, and a
+coastline this coarse is honest at basin scale and merely crude close up. So the map shows
+where you are in the empire and the list underneath does the navigating. Labels are placed
+only where they fit — four names stacked on one another is worse than none, since the dot
+still marks the place and the list names it.
+
+### Clearing a city
+
+Seven items in ten, counted on syllables and stress. Not ten in ten: the grader hears
+syllables, and a cough or a clipped recording should not strand anyone on a city they can
+plainly say. Progress lives in the profile beside everything else, so it follows the
+account.
+
+### Macrons are the risk
+
+Every drill item is macronised, and an unmarked vowel is a claim that it is short, not an
+omission — `js/phon.js` reads it that way and places the stress accordingly. A macron I
+leave off makes the lab mark a *correct* pronunciation wrong, which is the worst failure
+this feature can have and a silent one.
+
+So `tests/journeytest.js` writes out the syllable division and stressed syllable of every
+single item by hand, from the rule, and checks them against what the engine derives. It
+also fails a stale pin for an item that no longer exists, an item with no gloss, a contrast
+pointing at a word that is not in the same city, and — the subtle one — a minimal pair
+whose two halves are rhythmically identical sitting in a lesson that claims to mark it.
+That last check is what keeps Ostia honest: `malus` and `mālus` are both two syllables
+stressed on the first, so layer 1 cannot tell them apart, and the lesson has to say so
+rather than award a false pass.
+
+```
+node tests/journeytest.js
+```
+
 ## Accounts
 
 Latin Lab sits beside Linux Lab under one origin (`jmayo-dev.com/Latin-Lab/` and
@@ -168,6 +239,7 @@ Treat it as a strict study partner, not an examiner.
 - `js/data/*.js` — the passages. After adding a file run `node tools/update-index.js`, which rewrites the script tags in `index.html`.
 - `js/data/book-*.js` — books (see below)
 - `js/phon.js`, `js/speak.js`, `js/speak-data.js`, `js/speak-view.js` — the speaking trainer (see above)
+- `js/journey.js`, `js/journey-leg<N>.js`, `js/journey-view.js` — the journey: map, lessons, route
 
 ## Icons and photographs
 
@@ -212,6 +284,7 @@ One trap worth knowing if you extract further: Perseus marks an editorial footno
 | `node tools/setspec.js` / `rm-passage.js` | rewrite one chunk's spec, or delete whole passages, by id |
 | `node tests/phontest.js` | Latin phonology: phonemes, syllable division, the stress rule |
 | `node tests/speaktest.js` | the syllable detector, against synthetic audio |
+| `node tests/journeytest.js` | the route's integrity, and every drill item's pronunciation |
 
 The first three run in CI on every push, so a broken or sloppy passage cannot deploy.
 

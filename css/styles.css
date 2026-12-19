@@ -920,3 +920,141 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   .gtabs::-webkit-scrollbar { display: none; }
   .gtab { white-space: nowrap; flex: none; }
 }
+
+/* ───────── the journey (#/speak) ───────── */
+
+.jtop { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.jtop .lede { margin: 0 0 14px; flex: 1 1 22rem; }
+.btn.small { padding: 6px 12px; font-size: .85rem; }
+
+.jm-wrap { margin: 0 0 24px; }
+.jm {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--paper);
+}
+.jm-land { fill: var(--paper); }
+.jm-sea  { fill: #b9ccd4; opacity: .5; stroke: var(--line); stroke-width: .6; }
+.jm-isle { fill: var(--paper); stroke: var(--line); stroke-width: .6; }
+@media (prefers-color-scheme: dark) {
+  .jm-sea { fill: #2d4650; opacity: .75; }
+}
+.jm-road {
+  fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .22;
+  stroke-dasharray: 4 4; vector-effect: non-scaling-stroke;
+}
+.jm-road.done { stroke: var(--brand); opacity: .85; stroke-width: 2; stroke-dasharray: none; }
+.jm-way { fill: var(--ink); opacity: .3; }
+.jm-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.4; opacity: .45; vector-effect: non-scaling-stroke; }
+.jm-city.open .jm-dot { stroke: var(--brand); opacity: 1; stroke-width: 2; }
+.jm-city.done .jm-dot { fill: var(--brand); stroke: var(--brand); opacity: 1; }
+.jm-city.here .jm-dot { fill: var(--gold); stroke: var(--brand); opacity: 1; stroke-width: 2.4; }
+.jm-tick { fill: none; stroke: var(--paper); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.jm-label {
+  font: 600 7px var(--sans); fill: var(--ink); opacity: .75;
+  paint-order: stroke; stroke: var(--paper); stroke-width: 2.5px; stroke-linejoin: round;
+}
+.jm-city.shut .jm-label { opacity: .4; font-weight: 400; }
+.jm.compact .jm-label { font-size: 8.5px; }
+.jm-city:focus { outline: none; }
+.jm-city:focus-visible .jm-dot { stroke: var(--gold); stroke-width: 3; }
+
+.jm-wrap figcaption {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  margin: 9px 0 0; font-size: .82rem; font-family: var(--sans); opacity: .75;
+}
+.jm-key { display: inline-flex; gap: 6px; align-items: center; }
+.jm-key .k { width: 10px; height: 10px; border-radius: 50%; display: inline-block; border: 1.5px solid var(--ink); opacity: .45; }
+.jm-key .k.done { background: var(--brand); border-color: var(--brand); opacity: 1; }
+.jm-key .k.open { border-color: var(--brand); border-width: 2px; opacity: 1; }
+
+.jlegs { display: grid; gap: 14px; margin: 0 0 24px; }
+.jleg { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; }
+.jleg.shut { opacity: .62; }
+.jleg > header {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 16px 18px; cursor: pointer;
+}
+.jleg.on > header { background: var(--bg); }
+.jleg-n {
+  flex: none; font: 700 .95rem var(--display); color: var(--brand);
+  border: 1.5px solid var(--gold); border-radius: 50%;
+  width: 2rem; height: 2rem; display: grid; place-items: center;
+}
+.jleg h3 { margin: 0 0 3px; font-family: var(--display); font-size: 1.05rem; color: var(--headtext); }
+.jleg h3 small { font-family: var(--sans); font-size: .76rem; font-weight: 400; opacity: .6; margin-left: 9px; letter-spacing: .04em; text-transform: uppercase; }
+.jleg header p { margin: 0; font-size: .89rem; line-height: 1.55; opacity: .82; }
+.jleg-count { flex: none; font: 600 .82rem var(--sans); opacity: .6; }
+
+.jcities { list-style: none; margin: 0; padding: 0 0 6px; }
+.jcities li { border-top: 1px solid var(--line); }
+.jcities a, .jcities span.shutrow, .jcities li > span {
+  display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap;
+  padding: 11px 18px; text-decoration: none; color: inherit;
+}
+.jcities a:hover { background: var(--bg); }
+.jcities b { font-family: var(--serif); font-size: 1rem; min-width: 7.5rem; }
+.jc-teach { flex: 1 1 12rem; font-size: .87rem; opacity: .75; }
+.jc-state {
+  display: inline-flex; gap: 5px; align-items: center;
+  font: 600 .78rem var(--sans); opacity: .6; white-space: nowrap;
+}
+.jcities li.done .jc-state { color: var(--good); opacity: 1; }
+.jcities li.shut { opacity: .55; }
+.jcities svg { width: .9em; height: .9em; }
+
+/* ── a city's lesson ── */
+
+.jcrumb {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  font: .82rem var(--sans); opacity: .7; margin: 0 0 14px;
+}
+.jcrumb a { display: inline-flex; gap: 5px; align-items: center; color: inherit; }
+.jcrumb svg { width: .95em; height: .95em; }
+
+.jhead {
+  display: flex; gap: 18px; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; margin: 0 0 14px;
+}
+.jhead h1 { margin: 0; font-family: var(--display); color: var(--headtext); }
+.jhead h1 small { font-family: var(--sans); font-size: .5em; font-weight: 400; opacity: .55; margin-left: 11px; }
+.jteach { margin: 4px 0 0; font-size: .95rem; opacity: .78; }
+.jprog { flex: none; text-align: right; font: 600 .8rem var(--sans); opacity: .75; }
+.jbar { width: 9rem; height: 7px; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin: 0 0 5px; }
+.jbar i { display: block; height: 100%; background: var(--brand); transition: width .3s ease; }
+
+.jnote {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--bg); border-left: 3px solid var(--gold);
+  padding: 13px 15px; border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 0 0 20px; font-size: .92rem; line-height: 1.6;
+}
+.jnote svg { flex: none; margin-top: 3px; opacity: .6; }
+
+.jdots { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; margin: 16px 0 0; padding: 0; justify-content: center; }
+.jdot {
+  width: 13px; height: 13px; border-radius: 50%; padding: 0; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--paper); appearance: none;
+}
+.jdot:hover { border-color: var(--gold); }
+.jdot.done { background: var(--good); border-color: var(--good); }
+.jdot.on { box-shadow: 0 0 0 3px var(--gold); border-color: var(--brand); }
+
+.jfoot {
+  display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  margin: 18px 0 24px; font: .85rem var(--sans); opacity: .8;
+}
+
+.jcleared {
+  background: var(--good-bg); border: 1px solid var(--good);
+  border-radius: var(--radius); padding: 20px 22px; margin: 22px 0 0;
+}
+.jcleared h3 { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; font-family: var(--display); color: var(--good); }
+.jcleared p { margin: 0 0 14px; font-size: .93rem; }
+.jcleared .spk-controls { justify-content: flex-start; margin: 0; }
+
+@media (max-width: 640px) {
+  .jhead { align-items: flex-start; }
+  .jprog { text-align: left; }
+  .jcities b { min-width: 0; }
+}

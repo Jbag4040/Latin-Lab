@@ -1,0 +1,434 @@
+/* The journey's two screens: the map, and a city's lesson.
+ *
+ * app.js calls window.JourneyView(h, X) for the map and window.CityView(h, X, id) for a
+ * lesson. X carries the same helpers the other views use, plus the profile's progress object
+ * and a save function, since clearing a city has to persist.
+ */
+(function (global) {
+  "use strict";
+
+  const SVGNS = "http://www.w3.org/2000/svg";
+  function sv(tag, props, ...kids) {
+    const el = document.createElementNS(SVGNS, tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v == null || v === false) continue;
+      el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) if (kid) el.append(kid);
+    return el;
+  }
+
+  /* replaceChildren is a DOM method, not h(): it turns a null child into the text "null"
+     rather than skipping it. Everything that paints a root goes through this. */
+  function put(root, ...kids) {
+    root.replaceChildren(...kids.flat().filter((k) => k != null && k !== false));
+    return root;
+  }
+
+  /* ── the map ─────────────────────────────────────────────────────────────────────── */
+
+  /* The map is always the whole basin.
+   *
+   * It used to zoom to the current leg, which was a mistake twice over: the four cities of
+   * Latium sit within half a degree of each other and still collided at any useful zoom,
+   * and the coastline here is a deliberate schematic whose straight facets are honest at
+   * basin scale and merely crude close up. So the map does what a map is for — showing
+   * where you are in the empire — and the list underneath does the navigating. */
+  function drawMap(LJ, prog, opts) {
+    const o = Object.assign({ current: null, onPick: null }, opts || {});
+    const reached = LJ.reached(prog);
+    const box = [0, 0, LJ.WIDTH, LJ.HEIGHT];
+
+    const road = [];
+    LJ.CITIES.forEach((c, i) => {
+      road.push({ x: c.at[0], y: c.at[1], done: i <= reached });
+    });
+    const line = (from, to) => `M${from.x} ${from.y} L${to.x} ${to.y}`;
+
+    const kids = [
+      sv("rect", { x: box[0], y: box[1], width: box[2], height: box[3], class: "jm-land" }),
+      sv("path", { d: LJ.pathOf(LJ.SEA), class: "jm-sea" }),
+      ...Object.keys(LJ.ISLANDS).map((k) => sv("path", { d: LJ.pathOf(LJ.ISLANDS[k]), class: "jm-isle" })),
+    ];
+
+    /* The road: travelled behind you, dashed ahead. */
+    for (let i = 0; i < road.length - 1; i++) {
+      kids.push(sv("path", {
+        d: line(road[i], road[i + 1]),
+        class: "jm-road" + (i + 1 <= reached ? " done" : ""),
+      }));
+    }
+
+    /* Waypoints: places the road passes but does not stop at. One whose city is not on the
+       road yet belongs to a leg still being built, so it is left off rather than floating
+       beside a road that does not exist. */
+    for (const w of LJ.WAYPOINTS) {
+      if (w.after && !LJ.BY_ID.has(w.after)) continue;
+      kids.push(sv("circle", { cx: w.at[0], cy: w.at[1], r: 1.8, class: "jm-way" }));
+    }
+
+    /* Cities. The one you are at goes last so its label always wins a collision. */
+    const placed = [];
+    LJ.CITIES.forEach((c, i) => {
+      const open = LJ.isOpen(c.id, prog);
+      const done = !!(prog[c.id] && prog[c.id].cleared);
+      const here = c.id === o.current;
+      const cls = "jm-city" + (done ? " done" : open ? " open" : " shut") + (here ? " here" : "");
+      const g = sv("g", { class: cls, tabindex: open ? "0" : null, role: open ? "button" : null,
+        "aria-label": open ? `${c.name} — ${c.teaches}` : `${c.name} — not yet reached` });
+      g.append(sv("circle", { cx: c.at[0], cy: c.at[1], r: here ? 7 : 5, class: "jm-dot" }));
+      if (done) g.append(sv("path", { d: tick(c.at[0], c.at[1]), class: "jm-tick" }));
+      /* Labels are placed only where they fit. At basin scale Latium's cities are a few
+         pixels apart, and four names stacked on one another is worse than none: the dot
+         still marks the place and the list below names it. */
+      const w = c.name.length * 4.1 + 10, hgt = 9;
+      const bx = [c.at[0] + 8, c.at[1] - 4.5, w, hgt];
+      const clash = placed.some((q) => bx[0] < q[0] + q[2] && bx[0] + bx[2] > q[0] &&
+                                       bx[1] < q[1] + q[3] && bx[1] + bx[3] > q[1]);
+      if (!clash || here) {
+        placed.push(bx);
+        g.append(sv("text", { x: bx[0], y: c.at[1] + 3.5, class: "jm-label" }, document.createTextNode(c.name)));
+      }
+      if (open && o.onPick) {
+        g.style.cursor = "pointer";
+        g.addEventListener("click", () => o.onPick(c));
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); o.onPick(c); } });
+      }
+      kids.push(g);
+    });
+
+    return sv("svg", {
+      viewBox: box.join(" "), class: "jm",
+      role: "img", "aria-label": "The route through the Roman empire",
+    }, ...kids);
+  }
+
+  const tick = (x, y) => `M${x - 2.4} ${y} l1.7 1.8 l3.1 -3.6`;
+
+  /* ── screen one: the map and the itinerary ───────────────────────────────────────── */
+
+  global.JourneyView = function (h, X) {
+    const LJ = global.LJ;
+    const prog = X.progress();
+    const root = h("div", { class: "wrap journey" });
+
+    /* Which leg to show: the one you are on. */
+    const reached = LJ.reached(prog);
+    const at = LJ.CITIES[Math.min(reached, LJ.CITIES.length - 1)];
+    let focus = at ? at.leg : LJ.LEGS[0].id;
+
+    const go = (c) => { location.hash = "#/speak/" + c.id; };
+
+    function mapCard() {
+      return h("figure", { class: "jm-wrap" },
+        drawMap(LJ, prog, { current: at ? at.id : null, onPick: go }),
+        h("figcaption", {},
+          h("span", {}, "A schematic of the empire, not a survey map: the cities sit at their true positions, the coast is drawn."),
+          h("span", { class: "jm-key" },
+            h("i", { class: "k done" }), " travelled ",
+            h("i", { class: "k open" }), " open ",
+            h("i", { class: "k shut" }), " ahead")));
+    }
+
+    function legList() {
+      return h("div", { class: "jlegs" }, ...LJ.LEGS.map((leg) => {
+        const cs = LJ.citiesOfLeg(leg.id);
+        if (!cs.length) return null;
+        const doneN = cs.filter((c) => prog[c.id] && prog[c.id].cleared).length;
+        const anyOpen = cs.some((c) => LJ.isOpen(c.id, prog));
+        return h("section", { class: "jleg" + (leg.id === focus ? " on" : "") + (anyOpen ? "" : " shut") },
+          h("header", { onclick: () => { focus = leg.id; draw(); } },
+            h("span", { class: "jleg-n" }, roman(leg.n)),
+            h("div", {},
+              h("h3", {}, leg.name, h("small", {}, leg.sub)),
+              h("p", {}, leg.blurb)),
+            h("span", { class: "jleg-count" }, doneN + "/" + cs.length)),
+          h("ol", { class: "jcities" }, ...cs.map((c) => {
+            const open = LJ.isOpen(c.id, prog);
+            const done = !!(prog[c.id] && prog[c.id].cleared);
+            const p = prog[c.id] || {};
+            return h("li", { class: done ? "done" : open ? "open" : "shut" },
+              open
+                ? h("a", { href: "#/speak/" + c.id },
+                    h("b", {}, c.name), h("span", { class: "jc-teach" }, c.teaches),
+                    h("span", { class: "jc-state" },
+                      done ? X.ic("check") : null,
+                      done ? "cleared" : (p.done || []).length
+                        ? `${(p.done || []).length} of ${c.items.length}`
+                        : `${c.items.length} to say`))
+                : h("span", {},
+                    h("b", {}, c.name), h("span", { class: "jc-teach" }, c.teaches),
+                    h("span", { class: "jc-state" }, X.ic("padlock"), "ahead")));
+          })));
+      }).filter(Boolean));
+    }
+
+    function draw() {
+      const next = LJ.CITIES.find((c) => LJ.isOpen(c.id, prog) && !(prog[c.id] && prog[c.id].cleared));
+      put(root,
+        X.banner(X.art, { cls: "tall", overlay: true,
+          eyebrow: "Speaking",
+          title: "Iter \u2014 the journey",
+          text: "Twenty-four cities along the roads and sea lanes of the empire, each one a lesson in saying Latin aloud. The road opens as you go." }),
+        h("div", { class: "jtop" },
+          h("p", { class: "lede" },
+            `${LJ.reached(prog)} of ${LJ.CITIES.length} cities behind you.`,
+            next ? h("span", {}, " Next: ", h("a", { href: "#/speak/" + next.id }, next.name), ".") : " The road is finished."),
+          h("a", { class: "btn ghost small", href: "#/speak/practice" }, "Free practice")),
+        mapCard(),
+        legList(),
+        X.iconRail("speak"));
+      return root;
+    }
+    return draw();
+  };
+
+  const roman = (n) => ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"][n] || String(n);
+
+  /* ── screen two: one city, one lesson ────────────────────────────────────────────── */
+
+  global.CityView = function (h, X, id) {
+    const LJ = global.LJ, Phon = global.Phon, Speak = global.Speak;
+    const c = LJ.BY_ID.get(id);
+    const prog = X.progress();
+
+    if (!c) return h("div", { class: "wrap" }, h("p", {}, "No such city."));
+    if (!LJ.isOpen(c.id, prog)) {
+      return h("div", { class: "wrap" },
+        h("p", { class: "lede" }, `${c.name} is further along the road. Clear the city before it first.`),
+        h("a", { class: "btn", href: "#/speak" }, "Back to the map"));
+    }
+
+    const mine = prog[c.id] || (prog[c.id] = { done: [], cleared: false });
+    const root = h("div", { class: "wrap city" });
+
+    const ui = { i: 0, phase: "idle", rhythm: null, phones: null, error: null };
+    /* A sounds lesson cannot be marked on the sound itself without the optional model, so it
+       is marked on rhythm and honesty about that is printed on the page. */
+    const soundsOnly = c.graded === "sounds";
+
+    const item = () => c.items[ui.i];
+    const isDone = (k) => mine.done.indexOf(k) !== -1;
+
+    function markDone(k) {
+      if (!isDone(k)) {
+        mine.done.push(k);
+        if (!mine.cleared && mine.done.length >= LJ.needed(c)) {
+          mine.cleared = true;
+          ui.justCleared = true;
+        }
+        X.save();
+      }
+    }
+
+    /* ── recording ───────────────────────────────────────────────────────────────── */
+
+    async function record() {
+      ui.error = null; ui.rhythm = null; ui.phones = null;
+      if (!(await Speak.micAvailable())) {
+        ui.error = "This browser cannot record audio. Chrome, Edge, Firefox and Safari all can, on a page served over https.";
+        return draw();
+      }
+      try { await Speak.start(); ui.phase = "recording"; draw(); }
+      catch (err) {
+        ui.error = /denied|NotAllowed/i.test(String(err && err.name) + String(err && err.message))
+          ? "The microphone was blocked. Allow it for this site in your browser\u2019s address bar, then try again."
+          : "The microphone could not be opened: " + (err && err.message ? err.message : err);
+        ui.phase = "idle"; draw();
+      }
+    }
+
+    async function finish() {
+      ui.phase = "scoring"; draw();
+      try {
+        const audio = await Speak.stop();
+        const r = Speak.scoreRhythm(audio, item().text, Speak.SAMPLE_RATE);
+        ui.rhythm = r;
+        if (Speak.modelReady() && !r.silent) {
+          try { ui.phones = await Speak.scorePhones(audio, item().text); } catch (e) { ui.phones = null; }
+        }
+        /* What counts as said: the syllables were right, and the stress too wherever the
+           grader judged it. A "sounds" lesson is one whose *subject* needs the model — that
+           is no reason to stop marking the rhythm, which is gradeable on every word here.
+           Nothing in this test depends on the optional model. */
+        const ok = r.countOk && (!r.stressJudged || r.stressOk);
+        if (ok) markDone(ui.i);
+      } catch (err) {
+        ui.error = "The recording could not be read: " + (err && err.message ? err.message : err);
+      }
+      ui.phase = "done"; draw();
+    }
+
+    function step(d) {
+      if (ui.phase === "recording") { try { Speak.stop(); } catch (e) {} }
+      ui.i = Math.max(0, Math.min(c.items.length - 1, ui.i + d));
+      ui.phase = "idle"; ui.rhythm = null; ui.phones = null; ui.error = null; ui.justCleared = false;
+      draw();
+    }
+
+    /* ── pieces ──────────────────────────────────────────────────────────────────── */
+
+    function target() {
+      const it = item();
+      const words = Phon.sentence(it.text);
+      const r = Phon.rhythm(it.text);
+      return h("div", { class: "spk-target" },
+        h("div", { class: "spk-latin" }, ...words.map((w, i) =>
+          h("span", { class: "spk-word" },
+            ...w.syllables.map((s, k) => h("span", { class: "spk-syl" + (k === w.stress ? " on" : "") }, s.text)),
+            i < words.length - 1 ? h("span", { class: "spk-gap" }, " ") : null))),
+        h("p", { class: "spk-gloss" }, it.gloss || ""),
+        h("p", { class: "spk-ipa" }, "/" + words.map((w) => w.ipa).join(" ") + "/"),
+        it.note ? h("p", { class: "spk-note" }, X.ic("scroll"), it.note) : null,
+        it.pair ? h("p", { class: "spk-pair" }, "Contrast with ",
+          h("button", { class: "linklike", type: "button", onclick: () => {
+            const k = c.items.findIndex((x) => x.text === it.pair);
+            if (k >= 0) { ui.i = k; ui.phase = "idle"; ui.rhythm = null; ui.error = null; draw(); }
+          } }, it.pair)) : null,
+        h("p", { class: "spk-count" },
+          r.count + (r.count === 1 ? " syllable" : " syllables") + " \u00b7 ",
+          words.length > 1 ? "stress on each underlined syllable"
+            : h("span", {}, "stress on ", h("strong", {}, words[0].syllables[words[0].stress].text))));
+    }
+
+    function controls() {
+      const rec = ui.phase === "recording";
+      return h("div", { class: "spk-controls" },
+        h("button", { class: "btn spk-rec" + (rec ? " live" : ""), type: "button",
+          onclick: rec ? finish : record, disabled: ui.phase === "scoring" ? "" : null },
+          rec ? X.ic("check") : X.ic("lamp"),
+          rec ? "Stop and score" : ui.phase === "scoring" ? "Listening\u2026" : "Record"),
+        Speak.canSpeak()
+          ? h("button", { class: "btn ghost", type: "button", onclick: () => Speak.speak(item().text) }, X.ic("lyre"), "Hear it")
+          : null,
+        h("button", { class: "btn ghost", type: "button", onclick: () => step(1),
+          disabled: ui.i >= c.items.length - 1 ? "" : null }, "Skip"));
+    }
+
+    function verdict() {
+      if (ui.error) return h("p", { class: "spk-err" }, X.ic("cross"), ui.error);
+      const r = ui.rhythm;
+      if (!r) return null;
+      if (r.silent) {
+        return h("div", { class: "spk-report" },
+          h("p", { class: "spk-err" }, X.ic("cross"),
+            "Nothing came through. Check the microphone is the one you are speaking into, and say it a little louder."));
+      }
+      const lines = [];
+      lines.push(h("li", { class: r.countOk ? "ok" : "bad" }, X.ic(r.countOk ? "check" : "cross"),
+        r.countOk ? `${r.expected} syllables, as it should have.`
+          : `You said ${r.heard}; this has ${r.expected}. ` +
+            (r.heard < r.expected ? "Give every vowel its own beat." : "Something extra crept in \u2014 often a vowel pushed into a consonant cluster.")));
+
+      if (r.multiword) {
+        lines.push(h("li", { class: "info" }, X.ic("scroll"),
+          "Stress is graded on single words only: in a phrase, which word you lean on is emphasis, not error."));
+      } else if (r.countOk) {
+        const want = r.syllables[r.wantedStress], got = r.syllables[r.heardStress];
+        lines.push(h("li", { class: r.stressOk ? "ok" : "bad" }, X.ic(r.stressOk ? "check" : "cross"),
+          r.stressOk
+            ? h("span", {}, "Stress on ", h("strong", {}, want.text), ", which is right.")
+            : h("span", {}, "The loudest syllable was ", h("strong", {}, got ? got.text : "?"),
+                "; it should be ", h("strong", {}, want ? want.text : "?"), ". ", why(r))));
+      }
+
+      /* The honest footnote on a sounds lesson. */
+      if (soundsOnly && !ui.phones) {
+        lines.push(h("li", { class: "info" }, X.ic("owl"),
+          "This city is about a sound, and sounds are only machine-checked with the optional model loaded. " +
+          "What is marked here is the rhythm. Use \u201cHear it\u201d and the note to judge the sound itself."));
+      }
+
+      return h("div", { class: "spk-report" },
+        h("h3", {}, isDone(ui.i) ? "Said" : "Not yet"),
+        h("ul", { class: "spk-lines" }, ...lines),
+        ui.phones ? phoneReport(ui.phones) : null,
+        ui.justCleared ? clearedCard() : nextBtn());
+    }
+
+    function why(r) {
+      if (r.expected < 3) return "A word of two syllables is always stressed on the first.";
+      const pen = r.syllables[r.syllables.length - 2];
+      if (!pen) return "";
+      if (pen.heavy) {
+        return pen.long
+          ? "The next-to-last syllable has a long vowel, so it is heavy and takes the stress."
+          : "The next-to-last syllable is closed by a consonant, so it is heavy and takes the stress.";
+      }
+      return "The next-to-last syllable is light, so the stress moves back one further.";
+    }
+
+    function phoneReport(p) {
+      return h("div", { class: "spk-phones" },
+        h("h4", {}, `Sounds: ${p.score}% matched`),
+        h("div", { class: "spk-row" }, ...p.marks.map((m) =>
+          h("span", { class: "spk-ph" + (m.ok ? " ok" : " bad"),
+            title: m.ok ? "matched" : m.got ? "heard " + m.got : "not heard" }, m.want))));
+    }
+
+    function nextBtn() {
+      if (ui.i >= c.items.length - 1) return null;
+      return h("div", { class: "spk-controls" },
+        h("button", { class: "btn", type: "button", onclick: () => step(1) }, "Next", X.ic("chevron")));
+    }
+
+    function clearedCard() {
+      const nxt = LJ.CITIES[c.order + 1];
+      return h("div", { class: "jcleared" },
+        h("h3", {}, X.ic("wreath"), c.name + " is behind you"),
+        h("p", {}, `${mine.done.length} of ${c.items.length} said. `,
+          nxt ? `The road runs on to ${nxt.name}.` : "That is the last city on the road."),
+        h("div", { class: "spk-controls" },
+          nxt ? h("a", { class: "btn", href: "#/speak/" + nxt.id }, "On to " + nxt.name) : null,
+          h("a", { class: "btn ghost", href: "#/speak" }, "Back to the map")));
+    }
+
+    function dots() {
+      return h("ol", { class: "jdots", "aria-label": "Items in this lesson" },
+        ...c.items.map((it, k) => h("li", {},
+          h("button", {
+            class: "jdot" + (isDone(k) ? " done" : "") + (k === ui.i ? " on" : ""),
+            type: "button", title: it.text, "aria-label": it.text,
+            onclick: () => { ui.i = k; ui.phase = "idle"; ui.rhythm = null; ui.phones = null; ui.error = null; draw(); },
+          }))));
+    }
+
+    function draw() {
+      const leg = LJ.legOf(c);
+      const n = mine.done.length, need = LJ.needed(c);
+      put(root,
+        h("nav", { class: "jcrumb" },
+          h("a", { href: "#/speak" }, X.ic("compass"), "The journey"),
+          h("span", {}, "\u203a"), h("span", {}, leg ? leg.name : ""),
+          h("span", {}, "\u203a"), h("b", {}, c.name)),
+
+        h("header", { class: "jhead" },
+          h("div", {},
+            h("h1", {}, c.name, c.modern && c.modern !== c.name ? h("small", {}, c.modern) : null),
+            h("p", { class: "jteach" }, c.teaches)),
+          h("div", { class: "jprog", title: `${n} of ${c.items.length} said; ${need} clears the city` },
+            h("div", { class: "jbar" }, h("i", { style: `width:${Math.min(100, (n / need) * 100)}%` })),
+            h("span", {}, mine.cleared ? "cleared" : `${n} / ${need}`))),
+
+        h("p", { class: "lede" }, c.lede),
+        c.note ? h("p", { class: "jnote" }, X.ic("scroll"), c.note) : null,
+
+        h("div", { class: "spk-stage" }, target(), controls(), verdict()),
+        dots(),
+
+        h("div", { class: "jfoot" },
+          h("button", { class: "btn ghost small", type: "button", onclick: () => step(-1),
+            disabled: ui.i === 0 ? "" : null }, "Previous"),
+          h("span", {}, `${ui.i + 1} of ${c.items.length}`),
+          h("button", { class: "btn ghost small", type: "button", onclick: () => step(1),
+            disabled: ui.i >= c.items.length - 1 ? "" : null }, "Next")),
+
+        mine.cleared && !ui.justCleared ? clearedCard() : null,
+        X.iconRail("speak"));
+      return root;
+    }
+    return draw();
+  };
+
+  global.JourneyMap = drawMap;
+})(typeof window !== "undefined" ? window : globalThis);

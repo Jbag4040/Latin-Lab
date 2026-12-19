@@ -326,7 +326,8 @@
     /* ── assembly ────────────────────────────────────────────────────────────────── */
 
     function draw() {
-      root.replaceChildren(
+      /* filter: replaceChildren renders a null child as the text "null". */
+      root.replaceChildren(...[
         X.banner(X.art, {
           cls: "tall", overlay: true,
           eyebrow: "Practice",
@@ -359,7 +360,8 @@
             : null),
 
         aiPanel(),
-        X.iconRail("verbs"));
+        X.iconRail("verbs"),
+      ].filter((k) => k != null && k !== false));
       return root;
     }
 

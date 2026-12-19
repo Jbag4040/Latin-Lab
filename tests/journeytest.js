@@ -1,0 +1,197 @@
+/* Checks the journey: the route's integrity, and the pronunciation of every drill item.
+ *
+ * The second half is the important one. The lab tells a learner which syllable to stress,
+ * and it works that out from the macrons I typed. A macron I left off makes the lab mark a
+ * correct pronunciation wrong — the worst failure this feature can have, and a silent one.
+ * So every item's syllable division and stressed syllable is written out here by hand,
+ * checked against what js/phon.js derives, and frozen.
+ *
+ *   node tests/journeytest.js
+ */
+"use strict";
+
+global.window = global;
+require("../js/phon.js");
+require("../js/journey.js");
+require("../js/journey-leg1.js");
+const LJ = window.LJ, Phon = window.Phon;
+
+let checks = 0;
+const fails = [];
+const eq = (got, want, what) => {
+  checks++;
+  if (got !== want) fails.push(`${what}\n      got:  ${got}\n      want: ${want}`);
+};
+
+/* ── the route ─────────────────────────────────────────────────────────────────────── */
+
+eq(LJ.CITIES.length > 0, true, "cities are registered");
+
+{
+  const seen = new Set();
+  for (const c of LJ.CITIES) {
+    checks++;
+    if (seen.has(c.id)) fails.push(`duplicate city id: ${c.id}`);
+    seen.add(c.id);
+    checks++;
+    if (!LJ.LEGS.some((l) => l.id === c.leg)) fails.push(`${c.id}: unknown leg "${c.leg}"`);
+    checks++;
+    if (!c.items.length) fails.push(`${c.id}: no drill items`);
+    checks++;
+    if (!c.teaches || !c.lede) fails.push(`${c.id}: missing teaches/lede`);
+    checks++;
+    if (c.lat < 29 || c.lat > 47 || c.lon < -8 || c.lon > 37) {
+      fails.push(`${c.id}: coordinates outside the map (${c.lon}, ${c.lat})`);
+    }
+    checks++;
+    if (["sounds", "rhythm", "both"].indexOf(c.graded) === -1) fails.push(`${c.id}: bad graded "${c.graded}"`);
+  }
+}
+
+/* Cities must be in road order within their leg, and legs must not interleave. */
+{
+  const order = LJ.CITIES.map((c) => c.leg);
+  const firstSeen = new Map();
+  order.forEach((leg, i) => { if (!firstSeen.has(leg)) firstSeen.set(leg, i); });
+  let ok = true;
+  for (let i = 1; i < order.length; i++) {
+    if (order[i] !== order[i - 1] && firstSeen.get(order[i]) < i) ok = false;
+  }
+  eq(ok, true, "legs run in unbroken blocks along the road");
+}
+
+/* A waypoint hangs off a city. While the road is still being built, legs that have not
+   landed yet leave some waypoints dangling — that is expected, and they are simply not
+   drawn. Once all 24 cities are in, a dangling waypoint is a typo and fails. */
+const FULL_ROUTE = 24;
+{
+  const pending = LJ.WAYPOINTS.filter((w) => w.after && !LJ.BY_ID.has(w.after));
+  if (LJ.CITIES.length >= FULL_ROUTE) {
+    for (const w of pending) { checks++; fails.push(`waypoint ${w.name}: unknown city "${w.after}"`); }
+  } else if (pending.length) {
+    console.log(`  (${pending.length} waypoints awaiting later legs: ${pending.map((w) => w.name).join(", ")})`);
+  }
+  checks++;
+  if (LJ.CITIES.length > FULL_ROUTE) fails.push(`${LJ.CITIES.length} cities registered; the route is meant to be ${FULL_ROUTE}`);
+}
+
+/* Projection sanity: the map is wider than it is tall, and Rome lands inside it. */
+eq(LJ.WIDTH > LJ.HEIGHT, true, "the map is landscape");
+{
+  const [x, y] = LJ.project(12.5, 41.9);
+  checks++;
+  if (x < 0 || x > LJ.WIDTH || y < 0 || y > LJ.HEIGHT) fails.push(`Rome projects off the map: ${x},${y}`);
+}
+
+/* ── unlocking ─────────────────────────────────────────────────────────────────────── */
+
+{
+  const first = LJ.CITIES[0], second = LJ.CITIES[1];
+  eq(LJ.isOpen(first.id, {}), true, "the first city is open from the start");
+  eq(LJ.isOpen(second.id, {}), false, "the second is not");
+  const p = {}; p[first.id] = { done: [], cleared: true };
+  eq(LJ.isOpen(second.id, p), true, "clearing the first opens the second");
+  eq(LJ.reached(p), 1, "one city behind you");
+  eq(LJ.reached({}), 0, "none at the start");
+  /* The gate must not be reachable by doing nothing. */
+  eq(LJ.needed(first) > 0, true, "clearing a city needs at least one item");
+  eq(LJ.needed(first), Math.ceil(first.items.length * 0.7), "seven in ten clears a city");
+}
+
+/* ── every item, pinned ────────────────────────────────────────────────────────────── */
+
+/* city -> text -> "syllables|stressed". Written out by hand from the stress rule, not
+   copied from the engine's output. */
+const PINS = {
+  roma: {
+    "aqua": "a-qua|a", "amat": "a-mat|a", "canis": "ca-nis|ca", "mare": "ma-re|ma",
+    "bene": "be-ne|be", "tenet": "te-net|te", "genus": "ge-nus|ge", "ego": "e-go|e",
+    "liber": "li-ber|li", "timet": "ti-met|ti", "piscis": "pis-cis|pis", "nisi": "ni-si|ni",
+    "bonus": "bo-nus|bo", "novus": "no-vus|no", "rogat": "ro-gat|ro", "modus": "mo-dus|mo",
+    "lupus": "lu-pus|lu", "humus": "hu-mus|hu", "puer": "pu-er|pu", "super": "su-per|su",
+  },
+  ostia: {
+    "malus": "ma-lus|ma", "mālus": "mā-lus|mā",
+    "liber": "li-ber|li", "līber": "lī-ber|lī",
+    "levis": "le-vis|le", "lēvis": "lē-vis|lē",
+    "os": "os|os", "ōs": "ōs|ōs",
+    "venit": "ve-nit|ve", "vēnit": "vē-nit|vē",
+    "fugit": "fu-git|fu", "fūgit": "fū-git|fū",
+    "latus": "la-tus|la", "lātus": "lā-tus|lā",
+    "solum": "so-lum|so", "sōlum": "sō-lum|sō",
+    "rosa": "ro-sa|ro", "rosā": "ro-sā|ro",
+    "puella": "pu-el-la|el", "puellā": "pu-el-lā|el",
+  },
+  tibur: {
+    "aequus": "ae-quus|ae", "equus": "e-quus|e", "caelum": "cae-lum|cae",
+    "Caesar": "Cae-sar|Cae", "saepe": "sae-pe|sae", "quaerit": "quae-rit|quae",
+    "praeda": "prae-da|prae", "aestās": "aes-tās|aes", "aurum": "au-rum|au",
+    "audit": "au-dit|au", "causa": "cau-sa|cau", "nauta": "nau-ta|nau",
+    "pauper": "pau-per|pau", "laus": "laus|laus", "poena": "poe-na|poe",
+    "foedus": "foe-dus|foe", "coepit": "coe-pit|coe", "proelium": "proe-li-um|proe",
+    "Eurōpa": "Eu-rō-pa|rō", "heu": "heu|heu",
+  },
+  praeneste: {
+    "aqua": "a-qua|a", "mare": "ma-re|ma", "castra": "cas-tra|cas", "patrem": "pa-trem|pa",
+    "templum": "tem-plum|tem", "annus": "an-nus|an", "ille": "il-le|il", "mittit": "mit-tit|mit",
+    "stella": "stel-la|stel", "rēx": "rēx|rēx", "pāx": "pāx|pāx", "urbs": "urbs|urbs",
+    "puella": "pu-el-la|el", "magister": "ma-gis-ter|gis", "fīlius": "fī-li-us|fī",
+    "omnia": "om-ni-a|om", "audiō": "au-di-ō|au", "puerī": "pu-e-rī|pu",
+    "tenebrae": "te-ne-brae|te", "cōnsilium": "cōn-si-li-um|si",
+  },
+};
+
+for (const c of LJ.CITIES) {
+  const pins = PINS[c.id];
+  checks++;
+  if (!pins) { fails.push(`${c.id}: no pinned pronunciations — add them to tests/journeytest.js`); continue; }
+
+  for (const it of c.items) {
+    const words = Phon.sentence(it.text);
+    const syl = words.map((w) => w.syllables.map((s) => s.text).join("-")).join(" ");
+    const str = words.map((w) => w.syllables[w.stress].text).join(" ");
+    eq(`${syl}|${str}`, pins[it.text], `${c.id} / ${it.text}`);
+
+    /* Each item must carry a gloss, or the learner is saying a noise. */
+    checks++;
+    if (!it.gloss) fails.push(`${c.id} / ${it.text}: no gloss`);
+    /* A named contrast must exist in the same city, or the button goes nowhere. */
+    if (it.pair) {
+      checks++;
+      if (!c.items.some((x) => x.text === it.pair)) {
+        fails.push(`${c.id} / ${it.text}: pair "${it.pair}" is not in this city`);
+      }
+    }
+  }
+
+  /* Pins for items that no longer exist are stale and would hide a deletion. */
+  for (const text of Object.keys(pins)) {
+    checks++;
+    if (!c.items.some((x) => x.text === text)) fails.push(`${c.id}: pinned "${text}" is no longer an item`);
+  }
+}
+
+/* A minimal pair whose two halves cannot be told apart by the rhythm grader must sit in a
+   lesson that says so, rather than in one that claims to mark it. */
+for (const c of LJ.CITIES) {
+  for (const it of c.items) {
+    if (!it.pair) continue;
+    const a = Phon.rhythm(it.text), b = Phon.rhythm(it.pair);
+    const same = a.count === b.count &&
+      a.syllables.findIndex((s) => s.stressed) === b.syllables.findIndex((s) => s.stressed);
+    if (same) {
+      checks++;
+      if (c.graded === "rhythm") {
+        fails.push(`${c.id} / ${it.text}: pair is rhythmically identical, so a "rhythm" lesson cannot mark it`);
+      }
+    }
+  }
+}
+
+console.log(`${checks} checks`);
+if (fails.length) {
+  console.log(`${fails.length} failure(s):`);
+  for (const f of fails) console.log("  FAIL: " + f);
+  process.exit(1);
+}
+console.log("All good.");

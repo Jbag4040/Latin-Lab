@@ -118,7 +118,7 @@
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { canSave = false; } };
 
   const blank = () => ({
-    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {},
+    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {},
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
@@ -262,7 +262,7 @@
     else if (r.name === "about") view = aboutView();
     else if (r.name === "verbs") view = verbsView(r.a);
     else if (r.name === "nouns") view = nounsView(r.a);
-    else if (r.name === "speak") view = speakView();
+    else if (r.name === "speak") view = speakView(r.a);
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     if (window.Art) {
@@ -1429,13 +1429,25 @@
    * model download and so keeps its own state between redraws. It is handed the same helpers
    * the other views use, so the page matches the rest of the lab.
    */
-  function speakView() {
+  /* The speaking section has three screens: the map (#/speak), one city's lesson
+     (#/speak/<city>), and the old free drills (#/speak/practice). */
+  function speakView(a) {
+    const X = () => ({
+      ic, banner, medallion, iconRail, art: SECTION_ART.speak, toast,
+      progress: () => (state.journey || (state.journey = {})),
+      save,
+    });
+    if (window.LJ && window.JourneyView && a !== "practice") {
+      if (!a) return window.JourneyView(h, X());
+      if (window.LJ.BY_ID.has(a)) return window.CityView(h, X(), a);
+      location.replace("#/speak"); return h("div", {});
+    }
     if (!window.SpeakView) {
       return h("div", { class: "wrap" },
         banner(SECTION_ART.speak, { cls: "tall", overlay: true, eyebrow: "Practice", title: "Speaking Latin aloud" }),
         h("p", { class: "lede" }, "The speaking trainer failed to load."));
     }
-    return window.SpeakView(h, { ic, banner, medallion, iconRail, art: SECTION_ART.speak, toast });
+    return window.SpeakView(h, X());
   }
 
   function galleryView() {

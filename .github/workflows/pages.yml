@@ -28,6 +28,7 @@ jobs:
       - run: node tests/nountest.js
       - run: node tests/phontest.js
       - run: node tests/speaktest.js
+      - run: node tests/journeytest.js
       - run: node tools/lint-specs.js
       - run: node tools/audit.js
 
