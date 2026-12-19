@@ -1220,3 +1220,26 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   margin: 0; font-size: .8rem; line-height: 1.55; opacity: .7;
 }
 .tk-voice-note svg { flex: none; margin-top: 3px; }
+
+/* ── Colloquia sections ───────────────────────────────────────────────────────────── */
+.tk-group { margin: 0 0 2.4rem; }
+.tk-group + .tk-group { padding-top: 1.8rem; border-top: 1px solid var(--rule); }
+.tk-group-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; margin: 0 0 .35rem;
+}
+.tk-group-head h2 {
+  margin: 0; font-size: 1.32rem; letter-spacing: .01em; color: var(--headtext);
+}
+.tk-group-head h2 small {
+  display: block; font-size: .78rem; font-weight: 400; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); margin-top: .2rem;
+}
+.tk-group-count {
+  font-size: .82rem; color: var(--muted); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: .3rem;
+}
+.tk-group-count.all { color: var(--accent); }
+.tk-group-count svg { width: 1em; height: 1em; }
+.tk-group-blurb { margin: 0 0 1rem; color: var(--muted); max-width: 54ch; font-size: .93rem; }
+@media (max-width: 640px) { .tk-group-head h2 { font-size: 1.16rem; } }

@@ -226,6 +226,16 @@ const PINS = {
   "de-missione":         [7, 10, 12, 11, 11],
   "apud-ludiam":         [11, 7, 6, 5, 7],
   "de-sponsione":        [9, 12, 12, 6, 12],
+  "sub-fenestra":        [6, 5, 9, 4, 4],
+  "primum-colloquium":   [5, 7, 8, 4, 7],
+  "de-confessione":      [9, 10, 7, 11, 6],
+  "epistula":            [10, 5, 8, 7, 16],
+  "de-rivale":           [6, 10, 10, 12, 8],
+  "post-rixam":          [8, 6, 9, 9, 5],
+  "de-memoria":          [10, 8, 12, 11, 8],
+  "discessus":           [9, 9, 7, 8, 10],
+  "de-nuptiis":          [5, 6, 8, 8, 10],
+  "de-rumoribus":        [11, 14, 15, 11, 9],
 };
 for (const t of TALKS) {
   const pin = PINS[t.id];
@@ -237,6 +247,44 @@ for (const t of TALKS) {
     eq(Phon.rhythm(turn.say).count, pin[i], `${t.id} turn ${i + 1} "${turn.say}"`);
   });
 }
+
+
+/* ── the group table ─────────────────────────────────────────────────────────────── */
+
+/* Fifty dialogues are shown in sections. A dialogue whose group is missing from the table
+   falls into the catch-all section on the page rather than vanishing, but it should not
+   happen at all, so it fails here. */
+const GROUPS = require("../js/talk-data.js") && global.TALK_GROUPS;
+checks++;
+if (!Array.isArray(GROUPS) || !GROUPS.length) bad("no group table was exported");
+
+const groupIds = new Set((GROUPS || []).map((g) => g.id));
+for (const g of GROUPS || []) {
+  checks += 3;
+  if (!g.id || !/^[a-z-]+$/.test(g.id)) bad(`group id ${JSON.stringify(g.id)} is not a slug`);
+  if (!g.title) bad(`group ${g.id} has no Latin title`);
+  if (!g.english) bad(`group ${g.id} has no English gloss`);
+}
+checks++;
+if (groupIds.size !== (GROUPS || []).length) bad("two groups share an id");
+
+for (const t of TALKS) {
+  checks++;
+  if (!t.group) bad(`${t.id} has no group, so it would fall out of its section`);
+  else if (!groupIds.has(t.group)) bad(`${t.id} is in group ${t.group}, which the table does not define`);
+}
+
+/* Every group must actually hold something, or the page draws an empty heading. */
+for (const g of GROUPS || []) {
+  checks++;
+  const n = TALKS.filter((t) => t.group === g.id).length;
+  if (!n) bad(`group ${g.id} is empty, so its heading would stand alone`);
+}
+
+/* And the sections must add up to the whole set, with nothing counted twice. */
+checks++;
+const placed = (GROUPS || []).reduce((a, g) => a + TALKS.filter((t) => t.group === g.id).length, 0);
+if (placed !== TALKS.length) bad(`${placed} dialogues are placed in sections, but there are ${TALKS.length}`);
 
 console.log(`${checks} checks`);
 if (fails.length) {

@@ -15,10 +15,27 @@
 (function (global) {
   "use strict";
 
+  /* The fifty are shown in five sections rather than one long list. The order here is the
+     order on the page: everyday life first, because it is the easiest, and the hardest
+     grammar last. A dialogue with no group would vanish from the page entirely, so
+     tests/talktest.js checks that every one of them is accounted for. */
+  const GROUPS = [
+    { id: "cotidiana", title: "V\u012Bta cot\u012Bdi\u0101na", english: "Everyday life",
+      blurb: "The road, the inn, the baths, the market and the kitchen. Cases, persons and the verbs that take a dative." },
+    { id: "negotium", title: "Neg\u014Dtium et doctr\u012Bna", english: "Out in the world",
+      blurb: "Travelling, banking, school, the library and the temple. Purpose, indirect questions, the gerund and the locative." },
+    { id: "militaris", title: "R\u0113s m\u012Blit\u0101ris", english: "The army",
+      blurb: "From the levy to the shrine. The ablative absolute, the impersonal passive, fearing clauses and the Roman calendar." },
+    { id: "ludi", title: "L\u016Bd\u012B gladi\u0101t\u014Dri\u012B", english: "The arena",
+      blurb: "The school, the armoury and the sand. Deponents with the ablative, the supine, and the subjunctive used for politeness." },
+    { id: "amores", title: "Am\u014Dr\u0113s", english: "Lovers",
+      blurb: "Under the window, after the quarrel, at the parting. Exclamation, wishes, sequence of tenses and reported gossip." },
+  ];
+
   const TALKS = [
     {
       id: "in-via", title: "In vi\u0101", english: "On the road", level: 1,
-      other: "Mārcus", voice: "m1",
+      other: "Mārcus", voice: "m1", group: "cotidiana",
       blurb: "The first exchange anyone learns: hello, where are you going, and may I come too.",
       turns: [
         {
@@ -79,7 +96,7 @@
 
     {
       id: "apud-cauponem", title: "Apud caup\u014Dnem", english: "At the innkeeper's", level: 2,
-      other: "Lūcilla", voice: "f1",
+      other: "Lūcilla", voice: "f1", group: "cotidiana",
       blurb: "Asking for a room, agreeing a price, and getting fed. Most of it is the accusative.",
       turns: [
         {
@@ -137,7 +154,7 @@
 
     {
       id: "in-thermis", title: "In therm\u012Bs", english: "At the baths", level: 2,
-      other: "Quīntus", voice: "m2",
+      other: "Quīntus", voice: "m2", group: "cotidiana",
       blurb: "Hot or cold, where to leave your clothes, and a warning about thieves \u2014 the daily business of a Roman afternoon.",
       turns: [
         {
@@ -195,7 +212,7 @@
 
     {
       id: "in-foro", title: "In for\u014D", english: "At the market", level: 2,
-      other: "Prīma", voice: "f2",
+      other: "Prīma", voice: "f2", group: "cotidiana",
       blurb: "You are behind the counter. The price of a thing is an ablative, which is the one piece of grammar nobody expects.",
       turns: [
         {
@@ -253,7 +270,7 @@
 
     {
       id: "apud-medicum", title: "Apud medicum", english: "At the doctor's", level: 3,
-      other: "Antōnia", voice: "f3",
+      other: "Antōnia", voice: "f3", group: "cotidiana",
       blurb: "Where it hurts, how long for, and a promise about tomorrow you may not believe.",
       turns: [
         {
@@ -311,7 +328,7 @@
 
     {
       id: "iter-faciens", title: "Iter faci\u0113ns", english: "On the journey", level: 3,
-      other: "Viātor", voice: "m3",
+      other: "Viātor", voice: "m3", group: "negotium",
       blurb: "A stranger on the road to Hypata asks where you are heading, and warns you about the wood.",
       turns: [
         {
@@ -368,7 +385,7 @@
     },
     {
       id: "in-ludo", title: "In lūdō", english: "At school", level: 2,
-      other: "Orbilius", voice: "m1",
+      other: "Orbilius", voice: "m1", group: "negotium",
       blurb: "The schoolmaster gives orders all morning. Every one of them is an imperative, and not one of them may be given back.",
       turns: [
         {
@@ -426,7 +443,7 @@
 
     {
       id: "apud-tonsorem", title: "Apud tōnsōrem", english: "At the barber's", level: 3,
-      other: "Faustus", voice: "m2",
+      other: "Faustus", voice: "m2", group: "cotidiana",
       blurb: "Longer, shorter, better, best. The barber talks in comparatives and expects them back.",
       turns: [
         {
@@ -484,7 +501,7 @@
 
     {
       id: "ad-portum", title: "Ad portum", english: "At the harbour", level: 4,
-      other: "Clōdia", voice: "f1",
+      other: "Clōdia", voice: "f1", group: "negotium",
       blurb: "Nobody at a harbour knows anything for certain, so everything is asked indirectly — and an indirect question takes the subjunctive.",
       turns: [
         {
@@ -542,7 +559,7 @@
 
     {
       id: "in-cena", title: "In cēnā", english: "At dinner", level: 2,
-      other: "Iūlia", voice: "f2",
+      other: "Iūlia", voice: "f2", group: "cotidiana",
       blurb: "Reclining, eating, and saying no to a fourth helping. The subjunctive turns up as a wish rather than a rule.",
       turns: [
         {
@@ -600,7 +617,7 @@
 
     {
       id: "ad-ianuam", title: "Ad iānuam", english: "At the door", level: 4,
-      other: "Dāvus", voice: "m3",
+      other: "Dāvus", voice: "m3", group: "negotium",
       blurb: "The doorkeeper wants to know exactly who you are, and every answer hangs on getting the relative pronoun right.",
       turns: [
         {
@@ -658,7 +675,7 @@
 
     {
       id: "in-templo", title: "In templō", english: "At the temple", level: 4,
-      other: "Vibia", voice: "f3",
+      other: "Vibia", voice: "f3", group: "negotium",
       blurb: "The priestess asks why you have come, and everything you answer is a purpose — which in Latin means ut, nē, and the subjunctive.",
       turns: [
         {
@@ -716,7 +733,7 @@
 
     {
       id: "in-culina", title: "In culīnā", english: "In the kitchen", level: 3,
-      other: "Congriō", voice: "m1",
+      other: "Congriō", voice: "m1", group: "cotidiana",
       blurb: "The cook does not ask, he orders — and an order passed on to somebody else becomes ut with the subjunctive.",
       turns: [
         {
@@ -774,7 +791,7 @@
 
     {
       id: "apud-argentarium", title: "Apud argentārium", english: "At the banker's", level: 3,
-      other: "Eumolpus", voice: "m2",
+      other: "Eumolpus", voice: "m2", group: "negotium",
       blurb: "Banking is a matter of what is permitted and what must be done, and Latin says both with verbs that have no subject at all.",
       turns: [
         {
@@ -832,7 +849,7 @@
 
     {
       id: "in-horto", title: "In hortō", english: "In the garden", level: 4,
-      other: "Syra", voice: "f1",
+      other: "Syra", voice: "f1", group: "cotidiana",
       blurb: "Gardening is all purpose and all means — coming to pick, getting better by being tended — which in Latin is the gerund and the gerundive.",
       turns: [
         {
@@ -890,7 +907,7 @@
 
     {
       id: "ad-ludos", title: "Ad lūdōs", english: "At the games", level: 3,
-      other: "Fēlīcula", voice: "f2",
+      other: "Fēlīcula", voice: "f2", group: "negotium",
       blurb: "Everything at the games is so something that something follows — and that is a result clause, in the subjunctive.",
       turns: [
         {
@@ -948,7 +965,7 @@
 
     {
       id: "domi", title: "Domī", english: "At home", level: 2,
-      other: "Grātia", voice: "f3",
+      other: "Grātia", voice: "f3", group: "cotidiana",
       blurb: "Towns, home and the countryside keep their own old forms: no preposition, and a case all to themselves for where.",
       turns: [
         {
@@ -1006,7 +1023,7 @@
 
     {
       id: "in-bibliotheca", title: "In bibliothēcā", english: "At the library", level: 4,
-      other: "Hermēs", voice: "m3",
+      other: "Hermēs", voice: "m3", group: "negotium",
       blurb: "Nothing in a library is said outright. It is all reported — and what is reported goes into the accusative with an infinitive, in whichever tense the report needs.",
       turns: [
         {
@@ -1064,7 +1081,7 @@
 
     {
       id: "in-castris", title: "In castrīs", english: "In camp", level: 4,
-      other: "Gāius", voice: "m3",
+      other: "Gāius", voice: "m3", group: "militaris",
       blurb: "Soldiers date everything by what has already happened: the signal given, the city taken. Two words, both ablative, and the sentence moves on.",
       turns: [
         {
@@ -1122,7 +1139,7 @@
 
     {
       id: "apud-agricolam", title: "Apud agricolam", english: "At the farm", level: 4,
-      other: "Rūstica", voice: "f3",
+      other: "Rūstica", voice: "f3", group: "negotium",
       blurb: "Farming runs on ifs — if it rains, if it should rain, if it had rained — and Latin keeps those three apart by mood and tense.",
       turns: [
         {
@@ -1180,7 +1197,7 @@
 
     {
       id: "ad-delectum", title: "Ad dēlēctum", english: "At the levy", level: 3,
-      other: "Rūfīnus", voice: "m1",
+      other: "Rūfīnus", voice: "m1", group: "militaris",
       blurb: "The recruiting officer sizes you up, and Latin describes a man by hanging a noun on him — but never a noun without an adjective.",
       turns: [
         {
@@ -1238,7 +1255,7 @@
 
     {
       id: "ad-sacramentum", title: "Ad sacrāmentum", english: "Taking the oath", level: 4,
-      other: "Sabīnus", voice: "m2",
+      other: "Sabīnus", voice: "m2", group: "militaris",
       blurb: "An oath turns on exactly whose commander is meant. suus points back at the subject, eius at somebody else — and getting it wrong changes who you swore to.",
       turns: [
         {
@@ -1296,7 +1313,7 @@
 
     {
       id: "in-statione", title: "In statiōne", english: "On sentry duty", level: 3,
-      other: "Crispus", voice: "m3",
+      other: "Crispus", voice: "m3", group: "militaris",
       blurb: "A sentry forbids more than he permits. Latin has two ways to forbid — nōlī with an infinitive, or nē with the perfect subjunctive — and neither is the plain nōn.",
       turns: [
         {
@@ -1354,7 +1371,7 @@
 
     {
       id: "apud-centurionem", title: "Apud centuriōnem", english: "Before the centurion", level: 3,
-      other: "Vārus", voice: "m1",
+      other: "Vārus", voice: "m1", group: "militaris",
       blurb: "The army talks in double datives — a help to us, a guard for the camp, a worry to me — two datives at once, one for the purpose and one for the person.",
       turns: [
         {
@@ -1412,7 +1429,7 @@
 
     {
       id: "in-acie", title: "In aciē", english: "In the battle line", level: 4,
-      other: "Postumus", voice: "m2",
+      other: "Postumus", voice: "m2", group: "militaris",
       blurb: "In the line nobody has time to say who is doing what. Latin drops the subject altogether and leaves the verb passive and neuter: there is fighting, there is an advance.",
       turns: [
         {
@@ -1470,7 +1487,7 @@
 
     {
       id: "in-canabis", title: "In canabīs", english: "Outside the fort", level: 4,
-      other: "Secundilla", voice: "f1",
+      other: "Secundilla", voice: "f1", group: "militaris",
       blurb: "In the settlement by the walls everyone is afraid of something. Latin says what it fears with nē — and, strangely, says what it fears will not happen with ut.",
       turns: [
         {
@@ -1528,7 +1545,7 @@
 
     {
       id: "in-valetudinario", title: "In valētūdināriō", english: "In the hospital tent", level: 4,
-      other: "Faustīna", voice: "f2",
+      other: "Faustīna", voice: "f2", group: "militaris",
       blurb: "The camp's healer asks when and why, and both come out as cum — which in the past, and in giving a reason, drags the verb into the subjunctive.",
       turns: [
         {
@@ -1586,7 +1603,7 @@
 
     {
       id: "apud-lixam", title: "Apud lixam", english: "At the camp trader's", level: 3,
-      other: "Marcella", voice: "f3",
+      other: "Marcella", voice: "f3", group: "militaris",
       blurb: "The trader lives by the pay calendar. Roman dates hang off three fixed days a month, they take no preposition, and the counting runs backwards.",
       turns: [
         {
@@ -1644,7 +1661,7 @@
 
     {
       id: "in-praetorio", title: "In praetōriō", english: "At headquarters", level: 4,
-      other: "Lollia", voice: "f1",
+      other: "Lollia", voice: "f1", group: "militaris",
       blurb: "At headquarters people are sent to do things and described by what sort they are. Both put the relative pronoun with a subjunctive after it.",
       turns: [
         {
@@ -1702,7 +1719,7 @@
 
     {
       id: "ad-fanum", title: "Ad fānum", english: "At the shrine", level: 4,
-      other: "Vēnusta", voice: "f2",
+      other: "Vēnusta", voice: "f2", group: "militaris",
       blurb: "Vows for a soldier's safe return, and two words found almost nowhere else: quīn after doubting, quōminus after hindering. Both bring the subjunctive.",
       turns: [
         {
@@ -1760,7 +1777,7 @@
 
     {
       id: "in-ludo-gladiatorio", title: "In lūdō gladiātōriō", english: "At the training school", level: 3,
-      other: "Hilarus", voice: "m1",
+      other: "Hilarus", voice: "m1", group: "ludi",
       blurb: "Five deponent verbs run the whole school — you use a sword, perform a duty, enjoy a rest, feed on barley, win a prize — and every one of them takes the ablative.",
       turns: [
         {
@@ -1818,7 +1835,7 @@
 
     {
       id: "apud-lanistam", title: "Apud lanistam", english: "Before the lanista", level: 4,
-      other: "Batiātus", voice: "m2",
+      other: "Batiātus", voice: "m2", group: "ludi",
       blurb: "Most men in a school came through a courtroom, and Latin puts the charge and the penalty alike in the genitive: condemned of theft, condemned of a capital crime.",
       turns: [
         {
@@ -1876,7 +1893,7 @@
 
     {
       id: "in-armamentario", title: "In armāmentāriō", english: "In the armoury", level: 4,
-      other: "Crēscēns", voice: "m3",
+      other: "Crēscēns", voice: "m3", group: "ludi",
       blurb: "The armourer counts what you have not got. Lacking, needing, stripping and freeing all take the ablative of the thing you are parted from.",
       turns: [
         {
@@ -1934,7 +1951,7 @@
 
     {
       id: "in-arena", title: "In arēnā", english: "In the arena", level: 4,
-      other: "Flamma", voice: "m1",
+      other: "Flamma", voice: "m1", group: "ludi",
       blurb: "The poets describe a man by naming the part of him that matters — covered as to his head, bare as to his arms — with the part in the accusative and the adjective still agreeing with the man.",
       turns: [
         {
@@ -1992,7 +2009,7 @@
 
     {
       id: "de-rude", title: "Dē rude", english: "The wooden sword", level: 4,
-      other: "Vēlōx", voice: "m2",
+      other: "Vēlōx", voice: "m2", group: "ludi",
       blurb: "A veteran asking for discharge, in a form Latin keeps for exactly two jobs: after a verb of motion, to say what you came to do, and after an adjective, to say what it is wonderful or easy to do.",
       turns: [
         {
@@ -2050,7 +2067,7 @@
 
     {
       id: "ad-pompam", title: "Ad pompam", english: "At the procession", level: 3,
-      other: "Caecilia", voice: "f1",
+      other: "Caecilia", voice: "f1", group: "ludi",
       blurb: "Everything in the procession is as many, as great or as fine as something else, and Latin pairs each word with its own answering one: tot with quot, tālis with quālis, tantus with quantus.",
       turns: [
         {
@@ -2108,7 +2125,7 @@
 
     {
       id: "ante-pugnam", title: "Ante pugnam", english: "Before the fight", level: 4,
-      other: "Achillia", voice: "f2",
+      other: "Achillia", voice: "f2", group: "ludi",
       blurb: "She is not asking for information. What am I to do, where am I to go — a question with no answer expected takes the subjunctive, and so does the urging that answers it anyway.",
       turns: [
         {
@@ -2166,7 +2183,7 @@
 
     {
       id: "de-missione", title: "Dē missiōne", english: "On being spared", level: 4,
-      other: "Rubria", voice: "f3",
+      other: "Rubria", voice: "f3", group: "ludi",
       blurb: "Nothing here is asserted outright. I should like, you would say, one might deny — the subjunctive used not for doubt but for politeness, and it softens everything it touches.",
       turns: [
         {
@@ -2224,7 +2241,7 @@
 
     {
       id: "apud-ludiam", title: "Apud ludiam", english: "With the gladiator's woman", level: 3,
-      other: "Prīscilla", voice: "f1",
+      other: "Prīscilla", voice: "f1", group: "ludi",
       blurb: "She has watched them all and ranks them by how they fight, not by what they are — so every word she needs is an adverb, and adverbs compare in their own way.",
       turns: [
         {
@@ -2282,7 +2299,7 @@
 
     {
       id: "de-sponsione", title: "Dē sponsiōne", english: "The wager", level: 3,
-      other: "Pollia", voice: "f3",
+      other: "Pollia", voice: "f3", group: "ludi",
       blurb: "Betting is nothing but comparison, and Latin will do it two ways: quam with a matching case, or the plain ablative with no quam at all.",
       turns: [
         {
@@ -2338,7 +2355,588 @@
       ],
     },
 
+    {
+      id: "sub-fenestra", title: "Sub fenestrā", english: "Beneath the window", level: 3,
+      other: "Glycera", voice: "f1", group: "amores",
+      blurb: "The locked-out lover, standing in the rain. Latin cries out in the accusative — wretched me, cruel fortune — with no verb anywhere in sight.",
+      turns: [
+        {
+          say: "Quis sub fenestrā stat?", gloss: "Who is standing under the window?",
+          options: [
+            { text: "Ō mē miserum! Ego stō.", gloss: "Unhappy me! It is I.", ok: true,
+              why: "An exclamation puts the person in the accusative, with no verb at all. She asked who is there." },
+            { text: "Ō ego miser! Ego stō.", gloss: "", why: "The nominative. An exclamation takes the accusative." },
+            { text: "Ō mihi miserō! Ego stō.", gloss: "", why: "The dative, which exclamation never uses." },
+            { text: "Ō mē miser! Ego stō.", gloss: "", why: "miserum must agree with mē, so accusative." },
+          ],
+        },
+        {
+          say: "Nōn tē admittam.", gloss: "I shall not let you in.",
+          options: [
+            { text: "Ō crūdēlem fortūnam!", gloss: "Cruel fortune!", ok: true,
+              why: "Both words accusative, and still no verb: this is the whole construction." },
+            { text: "Ō crūdēlis fortūna!", gloss: "", why: "The nominative. Exclamation takes the accusative." },
+            { text: "Ō crūdēlī fortūnā!", gloss: "", why: "The ablative, which exclamation never uses." },
+            { text: "Ō crūdēlem fortūna!", gloss: "", why: "The two must match, so fortūnam." },
+          ],
+        },
+        {
+          say: "Pluit, et tū sine palliō.", gloss: "It is raining, and you have no cloak.",
+          options: [
+            { text: "Ō noctem longam!", gloss: "What a long night!", ok: true,
+              why: "noctem and longam, both accusative, agreeing with each other." },
+            { text: "Ō nox longa!", gloss: "", why: "The nominative. Exclamation takes the accusative." },
+            { text: "Ō noctis longae!", gloss: "", why: "The genitive, which this construction never uses." },
+            { text: "Ō noctem longa!", gloss: "", why: "longam must agree with noctem." },
+          ],
+        },
+        {
+          say: "Cūr nōn abīs?", gloss: "Why do you not go away?",
+          options: [
+            { text: "Ō fidem meam! Numquam abībō.", gloss: "My faithfulness! I shall never go.", ok: true,
+              why: "Even a virtue is exclaimed in the accusative, with the possessive agreeing." },
+            { text: "Ō fidēs mea! Numquam abībō.", gloss: "", why: "The nominative. Exclamation takes the accusative." },
+            { text: "Ō fideī meae! Numquam abībō.", gloss: "", why: "The dative or genitive, neither of which belongs here." },
+            { text: "Ō fidem mea! Numquam abībō.", gloss: "", why: "meam must agree with fidem." },
+          ],
+        },
+        {
+          say: "Tandem intrā.", gloss: "Come in, then.",
+          options: [
+            { text: "Ō mē fēlīcem!", gloss: "Happy me!", ok: true,
+              why: "The same cry as the first turn, turned the other way about." },
+            { text: "Ō ego fēlīx!", gloss: "", why: "The nominative. Exclamation takes the accusative." },
+            { text: "Ō mē fēlīx!", gloss: "", why: "fēlīcem must agree with mē." },
+            { text: "Ō mihi fēlīcī!", gloss: "", why: "The dative, which exclamation never uses." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "primum-colloquium", title: "Prīmum colloquium", english: "First words", level: 3,
+      other: "Sextus", voice: "m1", group: "amores",
+      blurb: "Two ways of asking a question, and they are not interchangeable: nōnne fishes for yes, num braces for no. Choosing wrong gets you the answer you dreaded.",
+      turns: [
+        {
+          say: "Nōnne mē amās?", gloss: "You do love me, don't you?",
+          options: [
+            { text: "Amō. Nōnne id scīs?", gloss: "I do. Don't you know it?", ok: true,
+              why: "nōnne asks for the answer yes, which is what you want from him." },
+            { text: "Amō. Num id scīs?", gloss: "", why: "num invites the answer no, so you would be asking him to deny it." },
+            { text: "Amō. Nōnne id scit?", gloss: "", why: "scit is he knows. He asked you, so the question goes back to him." },
+            { text: "Amō. Nōnne id scīre?", gloss: "", why: "An infinitive cannot head a question." },
+          ],
+        },
+        {
+          say: "Num tibi displiceō?", gloss: "I don't displease you, do I?",
+          options: [
+            { text: "Minimē! Num hoc crēdis?", gloss: "Not at all! Surely you don't believe that?", ok: true,
+              why: "num again, because the answer you are angling for is no." },
+            { text: "Minimē! Nōnne hoc crēdis?", gloss: "", why: "nōnne asks for yes, and you want him to say he does not believe it." },
+            { text: "Minimē! Num hoc crēdās?", gloss: "", why: "The subjunctive. A plain question takes the indicative." },
+            { text: "Minimē! Num hoc crēdere?", gloss: "", why: "An infinitive cannot head a question." },
+          ],
+        },
+        {
+          say: "Nōnne pulchra est Glycera?", gloss: "Glycera is beautiful, is she not?",
+          options: [
+            { text: "Pulchra est. Nōnne omnēs id dīcunt?", gloss: "She is. Doesn't everyone say so?", ok: true,
+              why: "You expect agreement, so nōnne, and omnēs is plural." },
+            { text: "Pulchra est. Num omnēs id dīcunt?", gloss: "", why: "num expects no, which is not what you mean." },
+            { text: "Pulchra est. Nōnne omnēs id dīcit?", gloss: "", why: "omnēs is plural, so dīcunt." },
+            { text: "Pulchra est. Nōnne omnēs id dīcās?", gloss: "", why: "dīcās asks it of you, not of everyone." },
+          ],
+        },
+        {
+          say: "Num mē fallis?", gloss: "You're not deceiving me, are you?",
+          options: [
+            { text: "Num mē tālem putās?", gloss: "Surely you don't think me that sort?", ok: true,
+              why: "num keeps the expected answer at no, and tālem agrees with mē." },
+            { text: "Nōnne mē tālem putās?", gloss: "", why: "nōnne would invite him to say yes, which you do not want." },
+            { text: "Num ego tālem putās?", gloss: "", why: "The nominative. You are the object of putās." },
+            { text: "Num mē tālis putās?", gloss: "", why: "tālem must agree with mē." },
+          ],
+        },
+        {
+          say: "Vīsne mēcum venīre?", gloss: "Will you come with me?",
+          options: [
+            { text: "Volō. Quid dubitās?", gloss: "I will. What are you waiting for?", ok: true,
+              why: "A plain -ne question invites either answer, and here you turn it back with a question of fact." },
+            { text: "Volō. Quid dubitō?", gloss: "", why: "dubitō asks it of yourself, and you have just said you will come." },
+            { text: "Vīs. Quid dubitās?", gloss: "", why: "vīs is you want. He asked what you want." },
+            { text: "Volō. Quid dubitāre?", gloss: "", why: "An infinitive cannot head a question." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "de-confessione", title: "Dē cōnfessiōne", english: "The confession", level: 4,
+      other: "Nēaera", voice: "f2", group: "amores",
+      blurb: "Shame, regret, pity and weariness all belong to a small family of verbs with no subject at all: the person goes in the accusative and the cause in the genitive.",
+      turns: [
+        {
+          say: "Pudetne tē amōris tuī?", gloss: "Are you ashamed of your love?",
+          options: [
+            { text: "Nōn mē pudet amōris.", gloss: "I am not ashamed of it.", ok: true,
+              why: "pudet has no personal subject: the one ashamed is accusative, the cause genitive." },
+            { text: "Nōn mihi pudet amōris.", gloss: "", why: "The dative. pudet takes the accusative of the person." },
+            { text: "Nōn mē pudet amōrem.", gloss: "", why: "The accusative. The cause goes in the genitive." },
+            { text: "Nōn pudeō amōris.", gloss: "", why: "There is no first person pudeō. The verb is impersonal." },
+          ],
+        },
+        {
+          say: "Mē paenitet verbōrum meōrum.", gloss: "I regret what I said.",
+          options: [
+            { text: "Et mē paenitet dictōrum.", gloss: "I regret mine too.", ok: true,
+              why: "paenitet works the same way, and dictōrum is the genitive of the cause." },
+            { text: "Et mihi paenitet dictōrum.", gloss: "", why: "The dative. paenitet takes the accusative of the person." },
+            { text: "Et mē paenitet dicta.", gloss: "", why: "The accusative. The cause is genitive: dictōrum." },
+            { text: "Et mē paeniteō dictōrum.", gloss: "", why: "There is no personal form of paenitet." },
+          ],
+        },
+        {
+          say: "Miseretne tē meī?", gloss: "Do you pity me?",
+          options: [
+            { text: "Mē tuī miseret valdē.", gloss: "I pity you greatly.", ok: true,
+              why: "The one pitying is accusative and the one pitied genitive. She asked whether you pity her." },
+            { text: "Mihi tuī miseret valdē.", gloss: "", why: "The dative. miseret takes the accusative of the person." },
+            { text: "Mē tē miseret valdē.", gloss: "", why: "The accusative. The one pitied goes in the genitive." },
+            { text: "Mē tuī miserent valdē.", gloss: "", why: "The verb has no plural. It is impersonal." },
+          ],
+        },
+        {
+          say: "Piget mē longae exspectātiōnis.", gloss: "The long wait wearies me.",
+          options: [
+            { text: "Nōn mē piget morae.", gloss: "The delay does not weary me.", ok: true,
+              why: "piget is the fourth of them, built exactly like the rest." },
+            { text: "Nōn mihi piget morae.", gloss: "", why: "The dative. piget takes the accusative of the person." },
+            { text: "Nōn mē piget moram.", gloss: "", why: "The accusative. The cause goes in the genitive." },
+            { text: "Nōn mē pigent morae.", gloss: "", why: "There is no plural of piget." },
+          ],
+        },
+        {
+          say: "Taedetne tē meī?", gloss: "Are you tired of me?",
+          options: [
+            { text: "Numquam mē tuī taedēbit.", gloss: "I shall never tire of you.", ok: true,
+              why: "The fifth, and even in the future it stays impersonal and third singular." },
+            { text: "Numquam mihi tuī taedēbit.", gloss: "", why: "The dative. taedet takes the accusative of the person." },
+            { text: "Numquam mē tē taedēbit.", gloss: "", why: "The accusative. The cause goes in the genitive: tuī." },
+            { text: "Numquam mē tuī taedēbunt.", gloss: "", why: "There is no plural of taedet." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "epistula", title: "Epistula", english: "The letter", level: 4,
+      other: "Gallus", voice: "m2", group: "amores",
+      blurb: "Writing about what you wrote. When the main verb moves into the past, every subjunctive hanging off it has to move with it — and when it stays in the present, they stay too.",
+      turns: [
+        {
+          say: "Scrībō ut sciās mē tē amāre.", gloss: "I am writing so that you may know I love you.",
+          options: [
+            { text: "Scrīpsī ut scīrēs mē vēnisse.", gloss: "I wrote so that you would know I had come.", ok: true,
+              why: "A past main verb pulls the subjunctive after it into the imperfect: scrīrem, scīrēs." },
+            { text: "Scrīpsī ut sciās mē vēnisse.", gloss: "", why: "The present subjunctive after a past main verb. The tenses must agree." },
+            { text: "Scrībō ut scīrēs mē vēnisse.", gloss: "", why: "The reverse mismatch: a present main verb takes the present subjunctive." },
+            { text: "Scrīpsī ut scīre mē vēnisse.", gloss: "", why: "An infinitive after ut." },
+          ],
+        },
+        {
+          say: "Rogō quid agās.", gloss: "I am asking what you are doing.",
+          options: [
+            { text: "Rogāvī quid agerēs.", gloss: "I asked what you were doing.", ok: true,
+              why: "rogāvī is past, so the indirect question goes into the imperfect subjunctive." },
+            { text: "Rogāvī quid agās.", gloss: "", why: "The present subjunctive behind a past main verb." },
+            { text: "Rogō quid agerēs.", gloss: "", why: "The imperfect behind a present main verb." },
+            { text: "Rogāvī quid agis.", gloss: "", why: "The indicative. An indirect question takes the subjunctive whatever the tense." },
+          ],
+        },
+        {
+          say: "Nesciēbam ubi essēs.", gloss: "I did not know where you were.",
+          options: [
+            { text: "Nunc sciō ubi sīs.", gloss: "Now I know where you are.", ok: true,
+              why: "Moving the main verb into the present pulls the subjunctive into the present too." },
+            { text: "Nunc sciō ubi essēs.", gloss: "", why: "The imperfect behind a present main verb." },
+            { text: "Nunc sciō ubi es.", gloss: "", why: "The indicative. An indirect question takes the subjunctive." },
+            { text: "Nunc sciēbam ubi sīs.", gloss: "", why: "A past main verb with a present subjunctive: the tenses disagree." },
+          ],
+        },
+        {
+          say: "Vēnī ut tē vidērem.", gloss: "I came to see you.",
+          options: [
+            { text: "Veniam ut tē videam.", gloss: "I shall come to see you.", ok: true,
+              why: "A future main verb counts as present for this purpose, so videam." },
+            { text: "Veniam ut tē vidērem.", gloss: "", why: "The imperfect. A future main verb takes the present subjunctive." },
+            { text: "Vēnī ut tē videam.", gloss: "", why: "A past main verb takes the imperfect: vidērem." },
+            { text: "Veniam ut tē vidēre.", gloss: "", why: "An infinitive after ut." },
+          ],
+        },
+        {
+          say: "Tam longē aberam ut litterās mittere nōn possem.", gloss: "I was so far away I could not send a letter.",
+          options: [
+            { text: "Tam prope sum ut tē vidēre possim.", gloss: "I am so near that I can see you.", ok: true,
+              why: "He said he was too far; you are near, so the present throughout: sum, possim." },
+            { text: "Tam prope sum ut tē vidēre possem.", gloss: "", why: "The imperfect behind a present main verb." },
+            { text: "Tam prope eram ut tē vidēre possim.", gloss: "", why: "A past main verb with a present subjunctive." },
+            { text: "Tam prope sum ut tē vidēre possum.", gloss: "", why: "The indicative. A result clause takes the subjunctive." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "de-rivale", title: "Dē rīvāle", english: "The rival", level: 4,
+      other: "Līvilla", voice: "f3", group: "amores",
+      blurb: "Reckoning what somebody is worth. An indefinite value goes in the genitive — of much, of little, of nothing — while a definite price goes in the ablative.",
+      turns: [
+        {
+          say: "Quantī mē aestimās?", gloss: "How highly do you value me?",
+          options: [
+            { text: "Plūrimī tē aestimō.", gloss: "I value you most highly.", ok: true,
+              why: "A value that names no sum goes in the genitive, answering her quantī." },
+            { text: "Plūrimō tē aestimō.", gloss: "", why: "The ablative, which is for a definite price." },
+            { text: "Plūrimī tū aestimō.", gloss: "", why: "The nominative. You are valuing her, so tē." },
+            { text: "Plūrimī tē aestimās.", gloss: "", why: "aestimās is you value. She asked what you think." },
+          ],
+        },
+        {
+          say: "Rīvālem meum parvī faciō.", gloss: "I think little of my rival.",
+          options: [
+            { text: "Ego eum nihilī faciō.", gloss: "I think nothing of him at all.", ok: true,
+              why: "nihilī is the genitive of nihil, matching her parvī." },
+            { text: "Ego eum nihil faciō.", gloss: "", why: "The value goes in the genitive: nihilī." },
+            { text: "Ego eum nihilō faciō.", gloss: "", why: "The ablative, which is for a fixed price." },
+            { text: "Ego is nihilī faciō.", gloss: "", why: "The nominative. He is the object: eum." },
+          ],
+        },
+        {
+          say: "Num tantī est ille quantī ego?", gloss: "Is he worth as much as I am?",
+          options: [
+            { text: "Minōris est quam tū.", gloss: "He is worth less than you.", ok: true,
+              why: "Another genitive of value, with quam carrying the comparison." },
+            { text: "Minus est quam tū.", gloss: "", why: "The value goes in the genitive: minōris." },
+            { text: "Minōre est quam tū.", gloss: "", why: "The ablative, which is for a definite price." },
+            { text: "Minōris es quam tū.", gloss: "", why: "es is you are. She asked about the rival." },
+          ],
+        },
+        {
+          say: "Amīcitiam tuam magnī habeō.", gloss: "I value your friendship highly.",
+          options: [
+            { text: "Et ego tuam plūris habeō.", gloss: "And I value yours more.", ok: true,
+              why: "plūris is the comparative genitive of value." },
+            { text: "Et ego tuam plūs habeō.", gloss: "", why: "The genitive of value is plūris." },
+            { text: "Et ego tuam plūre habeō.", gloss: "", why: "There is no such form." },
+            { text: "Et ego tua plūris habeō.", gloss: "", why: "Her friendship is the object, so tuam." },
+          ],
+        },
+        {
+          say: "Quantī cōnstat hic ānulus?", gloss: "What does this ring cost?",
+          options: [
+            { text: "Vīgintī dēnāriīs cōnstat.", gloss: "It costs twenty denarii.", ok: true,
+              why: "Here the sum is named, so the ablative — the one place the genitive will not do." },
+            { text: "Vīgintī dēnāriōrum cōnstat.", gloss: "", why: "The genitive is for a value with no sum named." },
+            { text: "Vīgintī dēnāriōs cōnstat.", gloss: "", why: "The accusative, which price never uses." },
+            { text: "Vīgintī dēnāriīs cōnstās.", gloss: "", why: "cōnstās is you cost. The ring is the subject." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "post-rixam", title: "Post rixam", english: "After the quarrel", level: 4,
+      other: "Hortēnsius", voice: "m3", group: "amores",
+      blurb: "Wishing it undone. Utinam takes three tenses and they mean three different things: may it be, would that it were, would that it had been.",
+      turns: [
+        {
+          say: "Utinam nē hoc dīxissem!", gloss: "Would that I had never said it!",
+          options: [
+            { text: "Utinam nē audīvissem.", gloss: "Would that I had never heard it.", ok: true,
+              why: "The pluperfect subjunctive wishes a past thing undone, as his did." },
+            { text: "Utinam nē audīvī.", gloss: "", why: "The indicative. utinam always takes the subjunctive." },
+            { text: "Utinam nē audīrem.", gloss: "", why: "The imperfect wishes about now. The hearing is over." },
+            { text: "Utinam nē audīvissēs.", gloss: "", why: "audīvissēs is you had heard. He is the one who spoke." },
+          ],
+        },
+        {
+          say: "Utinam adessēs!", gloss: "Would that you were here!",
+          options: [
+            { text: "Utinam tēcum essem.", gloss: "Would that I were with you.", ok: true,
+              why: "The imperfect subjunctive wishes about the present moment, matching his adessēs." },
+            { text: "Utinam tēcum sum.", gloss: "", why: "The indicative. utinam takes the subjunctive." },
+            { text: "Utinam tēcum fuissem.", gloss: "", why: "The pluperfect looks at the past. He means now." },
+            { text: "Utinam tēcum essēs.", gloss: "", why: "essēs would have you wishing you were with yourself." },
+          ],
+        },
+        {
+          say: "Utinam dī nōbīs faveant!", gloss: "May the gods favour us!",
+          options: [
+            { text: "Utinam pāx inter nōs sit.", gloss: "May there be peace between us.", ok: true,
+              why: "The present subjunctive wishes for something still possible, as his faveant does." },
+            { text: "Utinam pāx inter nōs est.", gloss: "", why: "The indicative. utinam takes the subjunctive." },
+            { text: "Utinam pāx inter nōs esset.", gloss: "", why: "The imperfect would say there is none and none can be." },
+            { text: "Utinam pācem inter nōs sit.", gloss: "", why: "Peace is the subject, so pāx." },
+          ],
+        },
+        {
+          say: "Vellem tē numquam offendisse.", gloss: "I wish I had never hurt you.",
+          options: [
+            { text: "Utinam nōs numquam rixātī essēmus.", gloss: "Would that we had never quarrelled.", ok: true,
+              why: "rixor is deponent, so its pluperfect subjunctive is rixātī essēmus." },
+            { text: "Utinam nōs numquam rixātī sumus.", gloss: "", why: "The indicative. utinam takes the subjunctive." },
+            { text: "Utinam nōs numquam rixārēmur.", gloss: "", why: "The imperfect wishes about now. The quarrel is past." },
+            { text: "Utinam nōs numquam rixātī essētis.", gloss: "", why: "essētis is you all. He said we." },
+          ],
+        },
+        {
+          say: "Ignōsce mihi.", gloss: "Forgive me.",
+          options: [
+            { text: "Ignōscō tibi libenter.", gloss: "I forgive you gladly.", ok: true,
+              why: "ignōscō takes the dative of the person forgiven." },
+            { text: "Ignōscō tē libenter.", gloss: "", why: "The accusative. ignōscō takes the dative." },
+            { text: "Ignōscit tibi libenter.", gloss: "", why: "ignōscit is he forgives. He asked you to forgive him." },
+            { text: "Ignōsce tibi libenter.", gloss: "", why: "That tells him to forgive himself." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "de-memoria", title: "Dē memoriā", english: "Remembering", level: 3,
+      other: "Phyllis", voice: "f2", group: "amores",
+      blurb: "Remembering and forgetting take the genitive of a person, and two of the verbs are odd in shape: one has no present at all, the other is deponent.",
+      turns: [
+        {
+          say: "Meministīne prīmī diēī?", gloss: "Do you remember the first day?",
+          options: [
+            { text: "Meminī eius diēī.", gloss: "I remember it.", ok: true,
+              why: "meminī is perfect in form and present in sense: I remember, not I remembered." },
+            { text: "Memineō eius diēī.", gloss: "", why: "There is no such form. meminī has no present tense at all." },
+            { text: "Meminī eius diēī sum.", gloss: "", why: "meminī is a complete verb and needs no sum." },
+            { text: "Meministī eius diēī.", gloss: "", why: "meministī is you remember. She asked whether you do." },
+          ],
+        },
+        {
+          say: "Oblīvīscerisne meī?", gloss: "Are you forgetting me?",
+          options: [
+            { text: "Numquam tuī oblīvīscar.", gloss: "I shall never forget you.", ok: true,
+              why: "Of a person Latin forgets in the genitive, and oblīvīscor is deponent: oblīvīscar." },
+            { text: "Numquam tuī oblīvīscam.", gloss: "", why: "A deponent has no active form. The future is oblīvīscar." },
+            { text: "Numquam tuī oblīvīscēris.", gloss: "", why: "oblīvīscēris is you will forget. She is afraid of being forgotten." },
+            { text: "Numquam tibi oblīvīscar.", gloss: "", why: "The dative. Of a person the case is genitive." },
+          ],
+        },
+        {
+          say: "Reminīscerisne verbōrum meōrum?", gloss: "Do you recall what I said?",
+          options: [
+            { text: "Reminīscor omnium.", gloss: "I recall all of it.", ok: true,
+              why: "A third verb of the same family: deponent, and governing the genitive." },
+            { text: "Reminīscō omnium.", gloss: "", why: "The verb is deponent: reminīscor." },
+            { text: "Reminīscor omnibus.", gloss: "", why: "The dative, which this verb never takes." },
+            { text: "Reminīsceris omnium.", gloss: "", why: "reminīsceris is you recall. She asked whether you do." },
+          ],
+        },
+        {
+          say: "Memoriā teneō tuam vōcem.", gloss: "I hold your voice in my memory.",
+          options: [
+            { text: "Et ego tuam memoriā teneō.", gloss: "And I hold yours.", ok: true,
+              why: "The idiom holds a thing in the memory, so memoriā is ablative, and tuam agrees with vōcem." },
+            { text: "Et ego tuam memoriam teneō.", gloss: "", why: "That would make the memory itself the thing held." },
+            { text: "Et ego tua memoriā teneō.", gloss: "", why: "tuam goes with vōcem, understood from her line." },
+            { text: "Et ego tuam memoriā tenēs.", gloss: "", why: "tenēs is you hold. She holds yours; you hold hers." },
+          ],
+        },
+        {
+          say: "Nē meī oblīvīscāris.", gloss: "Do not forget me.",
+          options: [
+            { text: "Tuī meminisse semper volam.", gloss: "I shall always want to remember you.", ok: true,
+              why: "The infinitive of meminī is meminisse, and of a person the case is genitive." },
+            { text: "Tē meminisse semper volam.", gloss: "", why: "Of a person Latin remembers in the genitive: tuī." },
+            { text: "Tuī meminēre semper volam.", gloss: "", why: "The infinitive is meminisse." },
+            { text: "Tuī meminisse semper volēs.", gloss: "", why: "volēs is you will want. She asked you not to forget." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "discessus", title: "Discessus", english: "The parting", level: 4,
+      other: "Aemilius", voice: "m1", group: "amores",
+      blurb: "Everything is being taken away, and Latin takes it away from the dative — not from ab with the ablative, as an English ear expects.",
+      turns: [
+        {
+          say: "Fortūna mihi tē ēripit.", gloss: "Fortune is snatching you from me.",
+          options: [
+            { text: "Nēmō mihi tē ēripiet.", gloss: "Nobody will snatch you from me.", ok: true,
+              why: "With verbs of taking away, the person robbed goes in the dative." },
+            { text: "Nēmō ā mē tē ēripiet.", gloss: "", why: "ab with the ablative. These verbs take the plain dative." },
+            { text: "Nēmō mē tē ēripiet.", gloss: "", why: "The accusative. The person robbed is dative." },
+            { text: "Nēmō mihi tē ēripiēs.", gloss: "", why: "ēripiēs is you will snatch. The subject is nēmō." },
+          ],
+        },
+        {
+          say: "Quis tibi gaudium abstulit?", gloss: "Who has taken your joy away?",
+          options: [
+            { text: "Discessus mihi gaudium abstulit.", gloss: "The parting has taken it.", ok: true,
+              why: "auferō takes the same dative, with the thing taken in the accusative." },
+            { text: "Discessus ā mē gaudium abstulit.", gloss: "", why: "The person is named in the dative, not with ab." },
+            { text: "Discessus mihi gaudiō abstulit.", gloss: "", why: "The joy is what is taken, so accusative." },
+            { text: "Discessus mihi gaudium abstulistī.", gloss: "", why: "abstulistī is you took. He asked who took your joy." },
+          ],
+        },
+        {
+          say: "Nihil tibi adimam.", gloss: "I shall take nothing from you.",
+          options: [
+            { text: "Nec ego tibi quicquam adimam.", gloss: "Nor shall I take anything from you.", ok: true,
+              why: "adimō behaves the same way, and quicquam is the neuter of quisquam." },
+            { text: "Nec ego ā tē quicquam adimam.", gloss: "", why: "The dative, not ab with the ablative." },
+            { text: "Nec ego tē quicquam adimam.", gloss: "", why: "The accusative. The person is dative: tibi." },
+            { text: "Nec ego tibi quicquam adimēs.", gloss: "", why: "adimēs is you will take. The promise is yours." },
+          ],
+        },
+        {
+          say: "Ānulum mihi dētrahis?", gloss: "Are you pulling the ring off me?",
+          options: [
+            { text: "Nōn tibi dētraham.", gloss: "I shall not take it off you.", ok: true,
+              why: "dētrahō joins the same family, dative and all." },
+            { text: "Nōn ā tē dētraham.", gloss: "", why: "The dative, not ab with the ablative." },
+            { text: "Nōn tē dētraham.", gloss: "", why: "The accusative. The person is dative." },
+            { text: "Nōn tibi dētrahēs.", gloss: "", why: "dētrahēs is you will pull off. He was asking about you." },
+          ],
+        },
+        {
+          say: "Valē. Spem mihi nōn ēripiēs.", gloss: "Goodbye. You will not take my hope from me.",
+          options: [
+            { text: "Spem tibi numquam adimam.", gloss: "I shall never take your hope from you.", ok: true,
+              why: "The last of them, with spem as the thing taken and tibi as the one it belongs to." },
+            { text: "Spem ā tē numquam adimam.", gloss: "", why: "The dative, not ab with the ablative." },
+            { text: "Spem tē numquam adimam.", gloss: "", why: "The accusative. The person is dative." },
+            { text: "Spē tibi numquam adimam.", gloss: "", why: "Hope is what is taken, so accusative: spem." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "de-nuptiis", title: "Dē nūptiīs", english: "About the wedding", level: 3,
+      other: "Tullia", voice: "f3", group: "amores",
+      blurb: "Latin rarely says somebody has something. It says the thing is to them — the owner in the dative and the thing itself the subject of the sentence.",
+      turns: [
+        {
+          say: "Estne tibi dōs?", gloss: "Do you have a dowry?",
+          options: [
+            { text: "Mihi dōs magna est.", gloss: "I have a large dowry.", ok: true,
+              why: "The dowry is the subject and the owner the dative: a large dowry is to me." },
+            { text: "Mē dōs magna est.", gloss: "", why: "The accusative. The owner goes in the dative." },
+            { text: "Mihi dōtem magnam est.", gloss: "", why: "The thing owned is the subject, so nominative." },
+            { text: "Mihi dōs magna sum.", gloss: "", why: "The subject is dōs, not you, so est." },
+          ],
+        },
+        {
+          say: "Quot frātrēs tibi sunt?", gloss: "How many brothers do you have?",
+          options: [
+            { text: "Duo mihi frātrēs sunt.", gloss: "I have two brothers.", ok: true,
+              why: "The brothers are the subject, so nominative and plural, with mihi as the owner." },
+            { text: "Duo mē frātrēs sunt.", gloss: "", why: "The accusative. The owner is dative." },
+            { text: "Duōs mihi frātrēs sunt.", gloss: "", why: "The brothers are the subject, so nominative." },
+            { text: "Duo mihi frātrēs est.", gloss: "", why: "Two brothers are plural, so sunt." },
+          ],
+        },
+        {
+          say: "Quod nōmen patrī tuō est?", gloss: "What is your father's name?",
+          options: [
+            { text: "Nōmen eī Mārcus est.", gloss: "His name is Marcus.", ok: true,
+              why: "The same pattern: the name is the subject and the man it belongs to is dative." },
+            { text: "Nōmen eum Mārcus est.", gloss: "", why: "The accusative. The person named goes in the dative." },
+            { text: "Nōmen eī Mārcum est.", gloss: "", why: "The name stands beside nōmen, so nominative." },
+            { text: "Nōmen eī Mārcus sum.", gloss: "", why: "nōmen is the subject, so est." },
+          ],
+        },
+        {
+          say: "Crās nūptiae futūrae sunt.", gloss: "Tomorrow there will be a wedding.",
+          options: [
+            { text: "Nōs fēlīcēs futūrī sumus.", gloss: "We are going to be happy.", ok: true,
+              why: "A man and a woman together take the masculine plural, so futūrī." },
+            { text: "Nōs fēlīcēs futūrae sumus.", gloss: "", why: "The feminine. A mixed pair goes masculine in Latin." },
+            { text: "Nōs fēlīcēs futūrum sumus.", gloss: "", why: "The participle is plural with nōs: futūrī." },
+            { text: "Nōs fēlīcēs futūrī estis.", gloss: "", why: "estis is you all will be. She said we, meaning the two of you." },
+          ],
+        },
+        {
+          say: "Quandō domum novam habēbimus?", gloss: "When shall we have a new house?",
+          options: [
+            { text: "Nōbīs domus iam est.", gloss: "We have one already.", ok: true,
+              why: "The house is the subject and nōbīs the owners, so est, not sumus." },
+            { text: "Nōs domus iam est.", gloss: "", why: "The nominative. The owner goes in the dative." },
+            { text: "Nōbīs domum iam est.", gloss: "", why: "The house is the subject, so nominative." },
+            { text: "Nōbīs domus iam sumus.", gloss: "", why: "The subject is domus, so est." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "de-rumoribus", title: "Dē rūmōribus", english: "The gossip", level: 4,
+      other: "Decimus", voice: "m3", group: "amores",
+      blurb: "Repeating what people say. Once a clause is inside reported speech, even the verbs tucked away in its corners are dragged into the subjunctive with it.",
+      turns: [
+        {
+          say: "Dīcunt tē mē amāre quod dīves sim.", gloss: "They say you love me because I am rich.",
+          options: [
+            { text: "Negō mē tē amāre quod dīves sīs.", gloss: "I deny I love you because you are rich.", ok: true,
+              why: "Inside the report even the quod clause turns subjunctive, and the rich one is now you." },
+            { text: "Negō mē tē amāre quod dīves es.", gloss: "", why: "The indicative. A clause inside reported speech goes subjunctive." },
+            { text: "Negō mē tē amāre quod dīves sum.", gloss: "", why: "sum makes you the rich one. He said the money was his." },
+            { text: "Negō ego tē amāre quod dīves sīs.", gloss: "", why: "The subject of the infinitive is accusative: mē." },
+          ],
+        },
+        {
+          say: "Nārrant tē abiisse quia īrātus essēs.", gloss: "They say you left because you were angry.",
+          options: [
+            { text: "Negō mē abiisse quia īrātus essem.", gloss: "I deny I left because I was angry.", ok: true,
+              why: "The quia clause is inside the denial, so it is subjunctive, and the anger is now mine." },
+            { text: "Negō mē abiisse quia īrātus eram.", gloss: "", why: "The indicative. Inside the report the verb is subjunctive." },
+            { text: "Negō mē abiisse quia īrātus essēs.", gloss: "", why: "essēs is you were angry. He said the rumour was about you." },
+            { text: "Negō mē abīre quia īrātus essem.", gloss: "", why: "The going is past, so the perfect infinitive abiisse." },
+          ],
+        },
+        {
+          say: "Putant nōs nūbere velle quod parentēs iubeant.", gloss: "They think we want to marry because our parents order it.",
+          options: [
+            { text: "Respondeō nōs velle quod amēmus.", gloss: "I answer that we want it because we are in love.", ok: true,
+              why: "quod amēmus sits inside the answer, so subjunctive, and we are the ones loving." },
+            { text: "Respondeō nōs velle quod amāmus.", gloss: "", why: "The indicative inside reported speech." },
+            { text: "Respondeō nōs velle quod amētis.", gloss: "", why: "amētis is you all love. He said we." },
+            { text: "Respondeō nōs vellēmus quod amēmus.", gloss: "", why: "What is reported takes an infinitive: velle." },
+          ],
+        },
+        {
+          say: "Scrīpsit sē ventūram esse cum posset.", gloss: "She wrote that she would come when she could.",
+          options: [
+            { text: "Scrīpsī mē mānsūrum esse dum redīrēs.", gloss: "I wrote that I would wait until you came back.", ok: true,
+              why: "dum redīrēs is inside the letter, so subjunctive, and in the imperfect to match scrīpsī." },
+            { text: "Scrīpsī mē mānsūrum esse dum redībās.", gloss: "", why: "The indicative inside reported speech." },
+            { text: "Scrīpsī mē mānsūrum esse dum redīrem.", gloss: "", why: "redīrem would have you waiting for yourself to come back." },
+            { text: "Scrīpsī mē mānsūrum dum redīrēs.", gloss: "", why: "The future infinitive needs esse." },
+          ],
+        },
+        {
+          say: "Nōlī rūmōribus crēdere.", gloss: "Do not believe the gossip.",
+          options: [
+            { text: "Nōn crēdam rūmōribus, sed tibi.", gloss: "I shall not believe the gossip, but you.", ok: true,
+              why: "crēdō takes the dative, so both the gossip and you stand in it." },
+            { text: "Nōn crēdam rūmōrēs, sed tē.", gloss: "", why: "The accusative. crēdō takes the dative." },
+            { text: "Nōn crēdam rūmōribus, sed tuī.", gloss: "", why: "The genitive. The dative of tū is tibi." },
+            { text: "Nōn crēdās rūmōribus, sed tibi.", gloss: "", why: "crēdās tells him not to believe, and he has just said that himself." },
+          ],
+        },
+      ],
+    },
+
   ];
 
   global.TALKS = TALKS;
+  global.TALK_GROUPS = GROUPS;
 })(typeof window !== "undefined" ? window : globalThis);

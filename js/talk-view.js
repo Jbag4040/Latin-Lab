@@ -21,6 +21,23 @@
 
   /* ── the list ────────────────────────────────────────────────────────────────────── */
 
+  /* Pair each group with its dialogues, in the table's order. Anything whose group is
+     missing from the table is gathered at the end under a plain heading, so a typo in a
+     group name costs you a tidy page and not a dialogue. */
+  function sections(TALKS) {
+    const table = global.TALK_GROUPS || [];
+    const out = [];
+    const seen = new Set();
+    for (const g of table) {
+      const list = TALKS.filter((t) => t.group === g.id);
+      list.forEach((t) => seen.add(t.id));
+      if (list.length) out.push([g, list]);
+    }
+    const rest = TALKS.filter((t) => !seen.has(t.id));
+    if (rest.length) out.push([{ id: "_rest", title: "Cetera", english: "The rest", blurb: "" }, rest]);
+    return out;
+  }
+
   global.TalkView = function (h, X) {
     const TALKS = global.TALKS || [];
     const prog = X.talkProgress();
@@ -37,17 +54,32 @@
         done === TALKS.length
           ? "All of them answered. They are worth going back through with the Latin hidden."
           : `${done} of ${TALKS.length} finished.`),
-      h("div", { class: "tk-list" }, ...TALKS.map((t) => {
-        const p = prog[t.id] || {};
-        return h("a", { class: "tk-card" + (p.cleared ? " done" : ""), href: "#/talk/" + t.id },
-          h("div", { class: "tk-card-top" },
-            h("h3", {}, t.title, h("small", {}, t.english)),
-            p.cleared
-              ? h("span", { class: "tk-score" }, X.ic("check"), `${p.first || 0}/${t.turns.length} first time`)
-              : h("span", { class: "tk-score muted" }, `${t.turns.length} turns`)),
-          h("p", {}, t.blurb),
-          h("p", { class: "tk-with" }, "With ", h("b", {}, t.other), " \u00b7 level ", String(t.level)));
-      })),
+
+      /* Fifty cards in one column is a wall. They are shown by section instead, each with
+         its own count so you can see where you are inside it. A dialogue carrying a group
+         that is not in the table would simply disappear, so anything unplaced is collected
+         into a last section rather than silently dropped. */
+      ...sections(TALKS).map(([g, list]) => {
+        const cleared = list.filter((t) => prog[t.id] && prog[t.id].cleared).length;
+        return h("section", { class: "tk-group" },
+          h("div", { class: "tk-group-head" },
+            h("h2", {}, g.title, h("small", {}, g.english)),
+            h("span", { class: "tk-group-count" + (cleared === list.length ? " all" : "") },
+              cleared === list.length ? X.ic("check") : null,
+              `${cleared} of ${list.length}`)),
+          g.blurb ? h("p", { class: "tk-group-blurb" }, g.blurb) : null,
+          h("div", { class: "tk-list" }, ...list.map((t) => {
+            const p = prog[t.id] || {};
+            return h("a", { class: "tk-card" + (p.cleared ? " done" : ""), href: "#/talk/" + t.id },
+              h("div", { class: "tk-card-top" },
+                h("h3", {}, t.title, h("small", {}, t.english)),
+                p.cleared
+                  ? h("span", { class: "tk-score" }, X.ic("check"), `${p.first || 0}/${t.turns.length} first time`)
+                  : h("span", { class: "tk-score muted" }, `${t.turns.length} turns`)),
+              h("p", {}, t.blurb),
+              h("p", { class: "tk-with" }, "With ", h("b", {}, t.other), " \u00b7 level ", String(t.level)));
+          })));
+      }),
       X.iconRail("speak"));
   };
 

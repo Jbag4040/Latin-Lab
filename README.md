@@ -273,7 +273,8 @@ node tests/journeytest.js
 
 ## Colloquia
 
-`#/talk` is a listening-and-answering module: forty short dialogues, five turns each. The
+`#/talk` is a listening-and-answering module: fifty short dialogues, five turns each,
+shown in five sections rather than one long list. The
 other speaker says a line, you hear it, and you choose your reply by dragging a card into
 the slot.
 
@@ -326,6 +327,19 @@ in a veteran's plea for discharge (*Dē rude*); the correlatives at the processi
 (*Ad pompam*); the deliberative subjunctive before a fight (*Ante pugnam*); the potential
 subjunctive in an appeal for mercy (*Dē missiōne*); the comparison of adverbs
 (*Apud ludiam*); and the ablative of comparison over a wager (*Dē spōnsiōne*).
+
+The last ten are between lovers, and take the constructions a reader meets most often in
+the elegists: the accusative of exclamation under a shut window (*Sub fenestrā*),
+*nōnne* against *num* (*Prīmum colloquium*), the five impersonal verbs of feeling
+(*Dē cōnfessiōne*), sequence of tenses in a letter (*Epistula*), the genitive of value
+(*Dē rīvāle*), the three tenses of *utinam* (*Post rixam*), *meminī* and *oblīvīscor*
+with the genitive (*Dē memoriā*), the dative of separation (*Discessus*), the dative of
+possession (*Dē nūptiīs*), and attraction of mood inside reported speech
+(*Dē rūmōribus*).
+
+The sections are `TALK_GROUPS` in `js/talk-data.js`, and each dialogue carries a `group`.
+A dialogue whose group is missing from the table falls into a catch-all section on the
+page rather than disappearing, and `tests/talktest.js` fails if one is unplaced.
 
 ### Six voices
 
