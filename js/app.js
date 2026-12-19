@@ -18,7 +18,7 @@
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
-  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", talk: "quill", gallery: "frame", journal: "lamp", about: "owl" };
+  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", talk: "quill", gallery: "frame", journal: "lamp", about: "owl", plan: "compass" };
   const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /**
    * What one graded unit is called here. Most passages are marked a sentence at
@@ -50,6 +50,7 @@
     nouns: "seneca",
     speak: "priam",
     talk: "caesar",
+    plan: "cityscape",
     login: "forum",
   };
   /** Per-tier art, so each path reads as its own room. */
@@ -68,6 +69,7 @@
   function iconRail(current) {
     const items = [
       ["home", "#/", "column", "Paths"],
+      ["plan", "#/plan", "compass", "Via R\u014Dm\u0101na"],
       ["library", "#/library", "temple", "Library"],
       ["books", "#/books", "book", "Books"],
       ["gallery", "#/gallery", "frame", "Antiquities"],
@@ -119,7 +121,7 @@
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { canSave = false; } };
 
   const blank = () => ({
-    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {}, talk: {}, voicePick: "auto",
+    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {}, talk: {}, voicePick: "auto", plan: { visits: {} },
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
@@ -213,7 +215,7 @@
 
   function renderHeader(routeName) {
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
-    const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"]];
+    const links = [["home", "#/", "Paths"], ["plan", "#/plan", "Via R\u014Dm\u0101na"], ["library", "#/library", "Library"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
     links.push(["grammar", "#/verbs", "Grammar"], ["speak", "#/speak", "Speaking"], ["talk", "#/talk", "Colloquia"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
     const active = routeName === "passage" ? "library"
@@ -265,6 +267,7 @@
     else if (r.name === "nouns") view = nounsView(r.a);
     else if (r.name === "speak") view = speakView(r.a);
     else if (r.name === "talk") view = talkView(r.a);
+    else if (r.name === "plan") view = planView(r.a);
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     if (window.Art) {
@@ -273,6 +276,14 @@
         : r.name === "book" && bookById.has(r.a) ? SECTION_ART.books
         : SECTION_ART[name === "" ? "home" : name] || SECTION_ART.home);
     }
+    /* The plan asks you to look at the cheat sheets, the gallery and the journal. That
+       is the only thing it stores for itself, and it is recorded here rather than inside
+       each view, so no view has to know the plan exists. */
+    if (me && ["verbs", "nouns", "gallery", "journal"].indexOf(name) >= 0) {
+      const v = (state.plan || (state.plan = { visits: {} })).visits || (state.plan.visits = {});
+      if (!v[name]) { v[name] = Date.now(); save(); }
+    }
+
     const key = name + "/" + (r.a || "");
     const changed = key !== lastRoute;
     lastRoute = key;
@@ -1438,10 +1449,21 @@
     ic, banner, medallion, iconRail, art, toast,
     progress: () => (state.journey || (state.journey = {})),
     talkProgress: () => (state.talk || (state.talk = {})),
+    best: () => (state.best || (state.best = {})),
+    planVisits: () => ((state.plan || (state.plan = { visits: {} })).visits || (state.plan.visits = {})),
     voicePick: () => state.voicePick || "auto",
     setVoicePick: (v) => { state.voicePick = v; save(); },
     save,
   });
+
+  /* Via Rōmāna: the plan, and one stage. */
+  function planView(a) {
+    if (!window.PlanView) return h("div", { class: "wrap" }, h("p", {}, "The plan failed to load."));
+    const X = helpers(SECTION_ART.plan || SECTION_ART.home);
+    if (!a) return window.PlanView(h, X);
+    if (window.Plan && window.Plan.BY_ID[a]) return window.PlanCityView(h, X, a);
+    location.replace("#/plan"); return h("div", {});
+  }
 
   /* Colloquia: the list, and one conversation. */
   function talkView(a) {

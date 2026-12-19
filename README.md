@@ -273,6 +273,32 @@ node tests/journeytest.js
 
 ## Colloquia
 
+## Via Rōmāna — the plan
+
+`#/plan` is the course: everything in the lab except the books, put in the order it is
+worth doing. Twelve stages named for Roman provincial capitals, in four regions, drawn as
+a bubble diagram rather than a map — the order has nothing to do with distance, so a real
+map would mislead. A stage opens when the one before it is cleared.
+
+The stages are defined in `js/plan.js` entirely in terms of work recorded elsewhere:
+passages answered at 80% or better in the composition direction, conversations cleared,
+legs of the speaking journey finished, and four pages visited. The plan therefore stores
+almost nothing of its own — only which of those four pages you have opened, recorded by
+the router — and cannot drift out of step with the rest of the lab. Clearing a stage earns
+an honour (the real Roman military decorations, in roughly their order of rarity, ending
+with the grass crown); clearing a region earns a standard.
+
+Between them the twelve stages require every conversation, every leg of the journey, both
+cheat sheets, the gallery, the journal, and 55 of the level-four passages.
+`tests/plantest.js` checks that each requirement points at work that exists and is
+finishable, that no stage asks for less than one before it, and that doing the work
+really does open the next gate.
+
+The books are deliberately outside the plan. They are long-form reading rather than graded
+practice, and pinning a chapter count to a stage would turn a pleasure into a chore.
+
+## Colloquia
+
 `#/talk` is a listening-and-answering module: fifty short dialogues, five turns each,
 shown in five sections rather than one long list. The
 other speaker says a line, you hear it, and you choose your reply by dragging a card into
