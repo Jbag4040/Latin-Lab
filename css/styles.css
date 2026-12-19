@@ -933,11 +933,16 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--paper);
 }
-.jm-land { fill: var(--paper); }
-.jm-sea  { fill: #b9ccd4; opacity: .5; stroke: var(--line); stroke-width: .6; }
-.jm-isle { fill: var(--paper); stroke: var(--line); stroke-width: .6; }
+.jm-sea  { fill: #cfe0e6; }
+.jm-isle { fill: #f3ead6; stroke: #9bb3bd; stroke-width: .4; vector-effect: non-scaling-stroke; }
+.jm-region {
+  font: 500 5.2px var(--sans); fill: #6c7f87; letter-spacing: .14em;
+  text-anchor: middle; pointer-events: none;
+}
 @media (prefers-color-scheme: dark) {
-  .jm-sea { fill: #2d4650; opacity: .75; }
+  .jm-sea { fill: #223a44; }
+  .jm-isle { fill: #3a3027; stroke: #5b7079; }
+  .jm-region { fill: #7d939c; }
 }
 .jm-road {
   fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .22;

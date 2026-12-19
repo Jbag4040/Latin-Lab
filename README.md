@@ -142,6 +142,13 @@ heavy, which happens either by a long vowel (Anxur) or by a closing consonant (C
 a light penult throws the stress back one further (Beneventum), including the muta cum
 liquida cases where a stop plus l or r runs forward and leaves the penult open.
 | III Graecia | Brundisium, Dyrrachium, Athenae, Corinthus | the consonants, and the Greek layer |
+
+Leg III is the first run of "sounds" lessons, and every word in it is chosen so its stress
+follows a rule already taught on the Via Appia: the point is to put an unfamiliar sound
+into a shape the learner can already hold. Brundisium does the single most useful consonant
+rule in Latin (c and g never soften), Dyrrachium does v-as-w and consonantal i, Athenae the
+Greek aspirates, and Corinthus the two letters Rome added to the end of its alphabet to
+spell Greek with — plus `gn` as /ŋn/ and `x` as /ks/.
 | IV Oriens | Ephesus, Antiochia, Alexandria, Cyrene | longer words, prefixes, enclitics |
 | V Africa and Hispania | Carthago, Madauros, Gades, Corduba | phrases, elision, breath groups |
 | VI Reditus | Verona, Mantua, Arpinum, Roma | verse, prose rhythm, the return |
@@ -154,11 +161,21 @@ half-built route never shows a waypoint beside a road that does not exist.
 
 ### The map
 
-Hand-drawn SVG. Cities sit at their true longitude and latitude through an equirectangular
-projection squeezed by cos(38°), so the road has the shape it really had; the coastline is
-a schematic of my own, traced from no one's map. It is one closed ring drawn as the water,
-with the land left as the background behind it and the islands laid back on top — far less
-work than outlining every country, and it cannot leave a gap where two coasts should meet.
+Cities sit at their true longitude and latitude through an equirectangular projection
+squeezed by cos(38°), so the road has the shape it really had.
+
+The coastline is real. `tools/build-map.js` takes Natural Earth 1:10m land (public domain,
+via the `world-atlas` npm package), clips it to the map's extent with Sutherland–Hodgman,
+projects it with the same function `js/journey.js` uses for the cities, simplifies it with
+Douglas–Peucker and writes `js/journey-map.js`. The output is checked in, so the site keeps
+its no-build-step promise and has no run-time dependency; re-run the tool only to change
+the resolution or the extent. 86 landmasses, about 3,400 points, 40 kB.
+
+The first version was a coastline I drew from memory — about a hundred points for the whole
+Mediterranean. It read as roughly the right shape at a glance and fell apart on inspection.
+
+Classical region names (HISPANIA, GRAECIA, AEGYPTVS …) are placed by hand in open country.
+Their boxes seed the label-collision list, so city labels steer around them.
 
 The map does not zoom to a leg. It used to, and that was wrong twice over: Latium's four
 cities sit within half a degree of each other and still collided at any useful zoom, and a

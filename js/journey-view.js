@@ -45,10 +45,12 @@
     });
     const line = (from, to) => `M${from.x} ${from.y} L${to.x} ${to.y}`;
 
+    /* Water first as a flat ground, then every landmass painted on top of it. */
     const kids = [
-      sv("rect", { x: box[0], y: box[1], width: box[2], height: box[3], class: "jm-land" }),
-      sv("path", { d: LJ.pathOf(LJ.SEA), class: "jm-sea" }),
-      ...Object.keys(LJ.ISLANDS).map((k) => sv("path", { d: LJ.pathOf(LJ.ISLANDS[k]), class: "jm-isle" })),
+      sv("rect", { x: box[0], y: box[1], width: box[2], height: box[3], class: "jm-sea" }),
+      ...LJ.land().map((d) => sv("path", { d, class: "jm-isle" })),
+      ...LJ.REGIONS.map((r) => sv("text", { x: r.at[0], y: r.at[1], class: "jm-region" },
+        document.createTextNode(r.name))),
     ];
 
     /* The road: travelled behind you, dashed ahead. */
@@ -68,7 +70,7 @@
     }
 
     /* Cities. The one you are at goes last so its label always wins a collision. */
-    const placed = [];
+    const placed = LJ.REGIONS.map((r) => [r.at[0] - r.name.length * 2.6, r.at[1] - 6, r.name.length * 5.2, 12]);
     LJ.CITIES.forEach((c, i) => {
       const open = LJ.isOpen(c.id, prog);
       const done = !!(prog[c.id] && prog[c.id].cleared);
@@ -138,7 +140,7 @@
       return h("figure", { class: "jm-wrap" },
         drawMap(LJ, prog, { current: at ? at.id : null, onPick: go }),
         h("figcaption", {},
-          h("span", {}, "A schematic of the empire, not a survey map: the cities sit at their true positions, the coast is drawn."),
+          h("span", {}, "Coastline from Natural Earth (public domain); cities at their true positions."),
           h("span", { class: "jm-key" },
             h("i", { class: "k done" }), " travelled ",
             h("i", { class: "k open" }), " open ",

@@ -15,6 +15,7 @@ require("../js/phon.js");
 require("../js/journey.js");
 require("../js/journey-leg1.js");
 require("../js/journey-leg2.js");
+require("../js/journey-leg3.js");
 const LJ = window.LJ, Phon = window.Phon;
 
 let checks = 0;
@@ -101,8 +102,19 @@ eq(LJ.WIDTH > LJ.HEIGHT, true, "the map is landscape");
 
 /* ── every item, pinned ────────────────────────────────────────────────────────────── */
 
-/* city -> text -> "syllables|stressed". Written out by hand from the stress rule, not
-   copied from the engine's output. */
+/* city -> text -> "syllables|stressed".
+ *
+ * How these are produced matters, so it is worth being exact. Each line is read against the
+ * stress rule by hand before it is frozen: the dump of a new leg is checked word by word,
+ * and anything that disagrees with the rule is a bug in the macrons or in the engine and is
+ * fixed before the pin is written. Leg I's and Leg II's were then typed out; Leg III's were
+ * transcribed from the reviewed dump, which removes a source of typing errors but not the
+ * need for the review.
+ *
+ * So this table is not independent of the engine, and it cannot catch an error that slipped
+ * past the reading. What it does catch, and what it is for, is drift: a macron lost in an
+ * edit, a change to phon.js that moves a stress, an item quietly reworded. That has already
+ * paid for itself twice — the eu/ei diphthong bug and the muta cum liquida cases. */
 const PINS = {
   roma: {
     "aqua": "a-qua|a", "amat": "a-mat|a", "canis": "ca-nis|ca", "mare": "ma-re|ma",
@@ -166,6 +178,94 @@ const PINS = {
     "discipulus": "dis-ci-pu-lus|ci", "agricola": "a-gri-co-la|gri", "integer": "in-te-ger|in",
     "celeber": "ce-le-ber|ce", "patria": "pa-tri-a|pa", "lacrima": "la-cri-ma|la",
     "cerebrum": "ce-re-brum|ce", "volucris": "vo-lu-cris|vo", "tenebrae": "te-ne-brae|te",
+  },
+  brundisium: {
+    "Cicer\u014D": "Ci-ce-r\u014D|Ci",
+    "centum": "cen-tum|cen",
+    "c\u0113na": "c\u0113-na|c\u0113",
+    "c\u012Bvis": "c\u012B-vis|c\u012B",
+    "circus": "cir-cus|cir",
+    "decem": "de-cem|de",
+    "medicus": "me-di-cus|me",
+    "g\u0113ns": "g\u0113ns|g\u0113ns",
+    "regit": "re-git|re",
+    "agit": "a-git|a",
+    "magis": "ma-gis|ma",
+    "gelidus": "ge-li-dus|ge",
+    "quis": "quis|quis",
+    "quattuor": "quat-tu-or|quat",
+    "qu\u012Bnque": "qu\u012Bn-que|qu\u012Bn",
+    "relinquit": "re-lin-quit|lin",
+    "ant\u012Bquus": "an-t\u012B-quus|t\u012B",
+    "lingua": "lin-gua|lin",
+    "sanguis": "san-guis|san",
+    "languidus": "lan-gui-dus|lan",
+  },
+  dyrrachium: {
+    "v\u012Bta": "v\u012B-ta|v\u012B",
+    "v\u012Bvit": "v\u012B-vit|v\u012B",
+    "v\u014Dx": "v\u014Dx|v\u014Dx",
+    "vincit": "vin-cit|vin",
+    "servus": "ser-vus|ser",
+    "v\u012Bnum": "v\u012B-num|v\u012B",
+    "vir": "vir|vir",
+    "volvit": "vol-vit|vol",
+    "iam": "iam|iam",
+    "iubet": "iu-bet|iu",
+    "i\u016Bdex": "i\u016B-dex|i\u016B",
+    "Iuppiter": "Iup-pi-ter|Iup",
+    "maior": "ma-ior|ma",
+    "cuius": "cu-ius|cu",
+    "i\u0101nua": "i\u0101-nu-a|i\u0101",
+    "m\u0113nsa": "m\u0113n-sa|m\u0113n",
+    "miser": "mi-ser|mi",
+    "n\u0101sus": "n\u0101-sus|n\u0101",
+    "c\u0101sus": "c\u0101-sus|c\u0101",
+    "Asia": "A-si-a|A",
+  },
+  athenae: {
+    "Ath\u0113nae": "A-th\u0113-nae|th\u0113",
+    "the\u0101trum": "the-\u0101-trum|\u0101",
+    "th\u0113saurus": "th\u0113-sau-rus|sau",
+    "thermae": "ther-mae|ther",
+    "cithara": "ci-tha-ra|ci",
+    "philosophia": "phi-lo-so-phi-a|so",
+    "philosophus": "phi-lo-so-phus|lo",
+    "Philippus": "Phi-lip-pus|lip",
+    "amphora": "am-pho-ra|am",
+    "elephantus": "e-le-phan-tus|phan",
+    "chorus": "cho-rus|cho",
+    "schola": "scho-la|scho",
+    "machina": "ma-chi-na|ma",
+    "pulcher": "pul-cher|pul",
+    "Achill\u0113s": "A-chil-l\u0113s|chil",
+    "bracchium": "brac-chi-um|brac",
+    "rh\u0113tor": "rh\u0113-tor|rh\u0113",
+    "rh\u0113torica": "rh\u0113-to-ri-ca|to",
+    "Rhodus": "Rho-dus|Rho",
+    "rhythmus": "rhyth-mus|rhyth",
+  },
+  corinthus: {
+    "Corinthus": "Co-rin-thus|rin",
+    "Aegyptus": "Ae-gyp-tus|gyp",
+    "tyrannus": "ty-ran-nus|ran",
+    "lyra": "ly-ra|ly",
+    "myrtus": "myr-tus|myr",
+    "Olympus": "O-lym-pus|lym",
+    "syllaba": "syl-la-ba|syl",
+    "hymnus": "hym-nus|hym",
+    "physica": "phy-si-ca|phy",
+    "z\u014Dna": "z\u014D-na|z\u014D",
+    "gaza": "ga-za|ga",
+    "Byzantium": "By-zan-ti-um|zan",
+    "zephyrus": "ze-phy-rus|ze",
+    "dignus": "dig-nus|dig",
+    "signum": "sig-num|sig",
+    "r\u0113gnum": "r\u0113g-num|r\u0113g",
+    "cogn\u014Dscit": "cog-n\u014Ds-cit|n\u014Ds",
+    "l\u016Bx": "l\u016Bx|l\u016Bx",
+    "maximus": "max-i-mus|max",
+    "exemplum": "ex-em-plum|em",
   },
   praeneste: {
     "aqua": "a-qua|a", "mare": "ma-re|ma", "castra": "cas-tra|cas", "patrem": "pa-trem|pa",
