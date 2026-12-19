@@ -163,7 +163,39 @@ which are cut from the cleaned text. `Phon.word()` reports `enclitic: true` when
 Alexandria's lesson puts both kinds side by side — *itaque* against *armaque* is the whole
 point of the city.
 | V Africa and Hispania | Carthago, Madauros, Gades, Corduba | phrases, elision, breath groups |
+
+From Carthago on, items are phrases and sentences, so only the syllable count is graded —
+in a phrase, which word a speaker leans on is emphasis rather than error.
+
+Madauros teaches elision, which is the one thing about connected Latin that changes what
+the lab counts: a word ending in a vowel, a diphthong, or a vowel plus m loses that ending
+before a word beginning with a vowel or h, and the line comes out a syllable shorter than
+the spelling. Marked in the source with `_`, as in `multum_ille`. Unlike the enclitic join
+this *is* readable from the spelling, but it stays explicit because elision is a convention
+of verse and careful speech rather than a law: the same two words may be said either way in
+prose, and the lab should test what the lesson asked for.
+
+`Phon.elidable(a, b)` says whether a join is legal, and `journeytest.js` checks every mark.
+That caught two of my own: `mors_est` and `līber_est`, where the first word ends in a
+consonant so nothing is lost. Without the check the engine just glued them into `morsest`
+and divided wrongly — and both happened to yield the right *total*, so the error would have
+survived a count-based test.
 | VI Reditus | Verona, Mantua, Arpinum, Roma | verse, prose rhythm, the return |
+
+Verse is where the whole journey pays off: it is built not from stress but from quantity,
+the long and short syllables Leg I spent four cities on, and it will not come out right
+unless Leg V's elisions are made too. A city with a `metre` shows the weight of every
+syllable above the text (— heavy, ∪ light), worked out from the macrons the same way the
+stress is, and suppresses the stress underline, because marking the accent under every word
+would contradict what the lesson says about it.
+
+The metre check in `journeytest.js` is the strongest test in the project. An item marked
+`line: true` in a city with a metre must come out to the right length — eleven syllables for
+a hendecasyllable, twelve to seventeen for a hexameter — and it only lands there if the
+macrons are right *and* every elision has been marked. On its first run it caught five bad
+lines: two that were not hendecasyllables at all, one missing elision, one line where I had
+marked two elisions that were both illegal, and a typo (`nequeeō`) that pushed a hexameter
+to eighteen syllables.
 
 Madauros, Corduba and Arpinum are chosen for who lived there: the lesson is reading
 Apuleius, Seneca and Cicero aloud. Madauros ties back to the Golden Ass the lab already

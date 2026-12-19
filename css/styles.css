@@ -1063,3 +1063,44 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   .jprog { text-align: left; }
   .jcities b { min-width: 0; }
 }
+
+/* numbered cities on the map, and their numbers in the list */
+.jm-num {
+  font: 700 7px var(--sans); fill: var(--paper); text-anchor: middle;
+  pointer-events: none; letter-spacing: 0;
+}
+.jm-city.shut .jm-num { fill: var(--ink); opacity: .55; }
+.jm-city.open .jm-num { fill: var(--brand); }
+.jm-city.here .jm-num { fill: var(--head); }
+.jm-label { font-size: 9.5px; font-weight: 700; }
+.jm-region { font-size: 6.4px; }
+.jm { min-height: 300px; }
+
+.jc-n {
+  flex: none; font: 600 .74rem var(--sans); font-style: normal;
+  width: 1.45rem; height: 1.45rem; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  border: 1px solid var(--line); opacity: .7;
+}
+.jcities li.done .jc-n { background: var(--brand); border-color: var(--brand); color: #fdfaf3; opacity: 1; }
+.jcities li.open .jc-n { border-color: var(--brand); border-width: 2px; color: var(--brand); opacity: 1; }
+
+/* an elided run is shown as written */
+.spk-elide { border-bottom: 2px dotted var(--gold); }
+
+/* quantities, for the verse cities */
+.spk-scan {
+  display: flex; flex-wrap: wrap; gap: 2px; align-items: flex-end;
+  justify-content: center; margin: 10px 0 4px;
+}
+.scan-gap { width: .7em; }
+.scan-syl { display: grid; justify-items: center; gap: 1px; }
+.scan-syl .q { font-style: normal; font-size: .78rem; line-height: 1; }
+.scan-syl .q.long { color: var(--brand); }
+.scan-syl .q.short { color: var(--ink); opacity: .45; }
+.scan-syl b {
+  font: 400 .88rem var(--serif); opacity: .8;
+  border-top: 1px solid var(--line); padding: 2px 3px 0;
+}
+.jm-tether { stroke: var(--ink); stroke-width: .5; opacity: .35; vector-effect: non-scaling-stroke; }
+.jm-true { fill: var(--ink); opacity: .45; }

@@ -39,10 +39,30 @@
     const reached = LJ.reached(prog);
     const box = [0, 0, LJ.WIDTH, LJ.HEIGHT];
 
-    const road = [];
-    LJ.CITIES.forEach((c, i) => {
-      road.push({ x: c.at[0], y: c.at[1], done: i <= reached });
-    });
+    /* Nine of the twenty-four cities are within a day's ride of Rome, and at basin scale
+       they land on top of one another. Markers are therefore relaxed apart until none
+       overlaps, and a hairline runs back to the true position of any that moved far. The
+       map is a schematic and says so; an unreadable knot would be worse than a nudge. */
+    const MIN_GAP = 17;
+    const pos = LJ.CITIES.map((c) => [c.at[0], c.at[1]]);
+    for (let pass = 0; pass < 80; pass++) {
+      let moved = false;
+      for (let i = 0; i < pos.length; i++) {
+        for (let j = i + 1; j < pos.length; j++) {
+          let dx = pos[j][0] - pos[i][0], dy = pos[j][1] - pos[i][1];
+          let d = Math.hypot(dx, dy);
+          if (d >= MIN_GAP) continue;
+          if (d < 0.01) { dx = (i % 2 ? 1 : -1) * 0.5; dy = 0.5; d = 0.71; }
+          const push = ((MIN_GAP - d) / 2) / d;
+          pos[i][0] -= dx * push; pos[i][1] -= dy * push;
+          pos[j][0] += dx * push; pos[j][1] += dy * push;
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+
+    const road = pos.map((p, i) => ({ x: p[0], y: p[1], done: i <= reached }));
     const line = (from, to) => `M${from.x} ${from.y} L${to.x} ${to.y}`;
 
     /* Water first as a flat ground, then every landmass painted on top of it. */
@@ -66,7 +86,7 @@
        beside a road that does not exist. */
     for (const w of LJ.WAYPOINTS) {
       if (w.after && !LJ.BY_ID.has(w.after)) continue;
-      kids.push(sv("circle", { cx: w.at[0], cy: w.at[1], r: 1.8, class: "jm-way" }));
+      kids.push(sv("circle", { cx: w.at[0], cy: w.at[1], r: 2.4, class: "jm-way" }));
     }
 
     /* Cities. The one you are at goes last so its label always wins a collision. */
@@ -78,19 +98,28 @@
       const cls = "jm-city" + (done ? " done" : open ? " open" : " shut") + (here ? " here" : "");
       const g = sv("g", { class: cls, tabindex: open ? "0" : null, role: open ? "button" : null,
         "aria-label": open ? `${c.name} — ${c.teaches}` : `${c.name} — not yet reached` });
-      g.append(sv("circle", { cx: c.at[0], cy: c.at[1], r: here ? 7 : 5, class: "jm-dot" }));
-      if (done) g.append(sv("path", { d: tick(c.at[0], c.at[1]), class: "jm-tick" }));
-      /* Labels are placed only where they fit, trying four sides before giving up. At basin
-         scale the cities of one leg sit close together, and a name stacked on another name
-         is worse than no name: the dot still marks the place and the list below names it.
-         Trying all four sides rather than only the right is the difference between most of
-         the route being labelled and almost none of it. */
-      const w = c.name.length * 4.1 + 8, hgt = 9;
+      g.append(sv("title", {}, document.createTextNode(`${i + 1}. ${c.name} — ${c.teaches}`)));
+      const [cx, cy] = pos[i];
+      /* A thread back to where the city actually is, when the marker had to move. */
+      if (Math.hypot(cx - c.at[0], cy - c.at[1]) > 4) {
+        g.append(sv("line", { x1: c.at[0], y1: c.at[1], x2: cx, y2: cy, class: "jm-tether" }));
+        g.append(sv("circle", { cx: c.at[0], cy: c.at[1], r: 1.2, class: "jm-true" }));
+      }
+      g.append(sv("circle", { cx, cy, r: here ? 9 : 7.5, class: "jm-dot" }));
+      /* Numbered rather than named. Twenty-four names cannot be fitted onto a basin this
+         size without most of them colliding, and a number that is always legible beats a
+         name that is usually missing — the list underneath carries the same numbers. */
+      g.append(sv("text", { x: cx, y: cy + 2.6, class: "jm-num" },
+        document.createTextNode(String(i + 1))));
+      /* Only the city you are at is named, and only if the name fits. Everything else is
+         identified by its number. */
+      if (!here) { kids.push(g); return; }
+      const w = c.name.length * 5.6 + 8, hgt = 12;
       const spots = [
-        [c.at[0] + 8, c.at[1] - 4.5, "start"],      /* right  */
-        [c.at[0] - 8 - w, c.at[1] - 4.5, "start"],  /* left   */
-        [c.at[0] - w / 2, c.at[1] - 15, "start"],   /* above  */
-        [c.at[0] - w / 2, c.at[1] + 7, "start"],    /* below  */
+        [cx + 12, cy - 6],     /* right  */
+        [cx - 12 - w, cy - 6], /* left   */
+        [cx - w / 2, cy - 20], /* above  */
+        [cx - w / 2, cy + 11], /* below  */
       ];
       const hits = (bx) => placed.some((q) => bx[0] < q[0] + q[2] && bx[0] + bx[2] > q[0] &&
                                               bx[1] < q[1] + q[3] && bx[1] + bx[3] > q[1]);
@@ -101,11 +130,9 @@
         if (bx[0] < 2 || bx[0] + bx[2] > LJ.WIDTH - 2 || bx[1] < 2 || bx[1] + bx[3] > LJ.HEIGHT - 2) continue;
         if (!hits(bx)) { spot = bx; break; }
       }
-      if (!spot && here) spot = [c.at[0] + 8, c.at[1] - 4.5, w, hgt];
-      if (spot) {
-        placed.push(spot);
-        g.append(sv("text", { x: spot[0], y: spot[1] + 7.5, class: "jm-label" }, document.createTextNode(c.name)));
-      }
+      if (!spot) spot = [cx + 12, cy - 6, w, hgt];
+      placed.push(spot);
+      g.append(sv("text", { x: spot[0], y: spot[1] + 9.5, class: "jm-label" }, document.createTextNode(c.name)));
       if (open && o.onPick) {
         g.style.cursor = "pointer";
         g.addEventListener("click", () => o.onPick(c));
@@ -119,8 +146,6 @@
       role: "img", "aria-label": "The route through the Roman empire",
     }, ...kids);
   }
-
-  const tick = (x, y) => `M${x - 2.4} ${y} l1.7 1.8 l3.1 -3.6`;
 
   /* ── screen one: the map and the itinerary ───────────────────────────────────────── */
 
@@ -140,7 +165,7 @@
       return h("figure", { class: "jm-wrap" },
         drawMap(LJ, prog, { current: at ? at.id : null, onPick: go }),
         h("figcaption", {},
-          h("span", {}, "Coastline from Natural Earth (public domain); cities at their true positions."),
+          h("span", {}, "Numbered as in the list below. Coastline from Natural Earth (public domain). Crowded cities are nudged apart, with a thread back to where they really are."),
           h("span", { class: "jm-key" },
             h("i", { class: "k done" }), " travelled ",
             h("i", { class: "k open" }), " open ",
@@ -167,6 +192,7 @@
             return h("li", { class: done ? "done" : open ? "open" : "shut" },
               open
                 ? h("a", { href: "#/speak/" + c.id },
+                    h("i", { class: "jc-n" }, String(c.order + 1)),
                     h("b", {}, c.name), h("span", { class: "jc-teach" }, c.teaches),
                     h("span", { class: "jc-state" },
                       done ? X.ic("check") : null,
@@ -174,6 +200,7 @@
                         ? `${(p.done || []).length} of ${c.items.length}`
                         : `${c.items.length} to say`))
                 : h("span", {},
+                    h("i", { class: "jc-n" }, String(c.order + 1)),
                     h("b", {}, c.name), h("span", { class: "jc-teach" }, c.teaches),
                     h("span", { class: "jc-state" }, X.ic("padlock"), "ahead")));
           })));
@@ -290,11 +317,23 @@
       const it = item();
       const words = Phon.sentence(it.text);
       const r = Phon.rhythm(it.text);
+      /* An elided run is shown as it is written, not as it is divided: the syllables of
+         "multum_ille" are mul-til-le, which is the truth about the sound but not about the
+         page. The division is given underneath instead. */
+      const anyElision = words.some((w) => w.elided);
+      const verse = c.metre && c.metre !== "prose";
       return h("div", { class: "spk-target" },
         h("div", { class: "spk-latin" }, ...words.map((w, i) =>
           h("span", { class: "spk-word" },
-            ...w.syllables.map((s, k) => h("span", { class: "spk-syl" + (k === w.stress ? " on" : "") }, s.text)),
+            w.elided
+              ? h("span", { class: "spk-elide" }, w.written)
+              : h("span", {}, ...w.syllables.map((s, k) =>
+                  /* In verse the stress is not what the metre is built from, and the city
+                     says so; marking it under every word would contradict the lesson. The
+                     quantities below carry the information instead. */
+                  h("span", { class: "spk-syl" + (k === w.stress && !verse ? " on" : "") }, s.text))),
             i < words.length - 1 ? h("span", { class: "spk-gap" }, " ") : null))),
+        c.metre ? scansion(words) : null,
         h("p", { class: "spk-gloss" }, it.gloss || ""),
         h("p", { class: "spk-ipa" }, "/" + words.map((w) => w.ipa).join(" ") + "/"),
         it.note ? h("p", { class: "spk-note" }, X.ic("scroll"), it.note) : null,
@@ -305,8 +344,30 @@
           } }, it.pair)) : null,
         h("p", { class: "spk-count" },
           r.count + (r.count === 1 ? " syllable" : " syllables") + " \u00b7 ",
-          words.length > 1 ? "stress on each underlined syllable"
+          verse && !anyElision
+            ? "weights marked above"
+            : anyElision
+            ? h("span", {}, "run together as ", h("strong", {},
+                words.map((w) => w.syllables.map((x) => x.text).join("-")).join(" ")))
+            : words.length > 1 ? "stress on each underlined syllable"
             : h("span", {}, "stress on ", h("strong", {}, words[0].syllables[words[0].stress].text))));
+    }
+
+    /* Quantities, for the verse cities: a heavy syllable is one with a long vowel or shut in
+       by a consonant, and in verse that weight is the whole structure \u2014 the metre is built
+       from it, not from the stress. */
+    function scansion(words) {
+      const all = [];
+      words.forEach((w, i) => {
+        w.syllables.forEach((syl) => all.push(syl));
+        if (i < words.length - 1) all.push(null);
+      });
+      return h("div", { class: "spk-scan", "aria-label": "syllable quantities" },
+        ...all.map((syl) => syl === null
+          ? h("span", { class: "scan-gap" })
+          : h("span", { class: "scan-syl" },
+              h("i", { class: "q " + (syl.heavy ? "long" : "short") }, syl.heavy ? "\u2014" : "\u222A"),
+              h("b", {}, syl.text))));
     }
 
     function controls() {

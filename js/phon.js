@@ -249,11 +249,55 @@
     };
   }
 
+  /* Elision: a word ending in a vowel, a diphthong, or a vowel plus m loses that ending
+   * before a word beginning with a vowel or h. Two words become one run of sound, and the
+   * line loses a syllable — which is exactly what the rhythm grader counts, so it cannot be
+   * ignored in anything longer than a word.
+   *
+   * Unlike the enclitic join, elision IS readable from the spelling. It is still marked
+   * explicitly, with "_", because it is a convention of verse and careful speech rather
+   * than a law of the language: in ordinary prose the same two words may be said either
+   * way, and the lab should test what the lesson asked for, not what a rule inferred.
+   *
+   * The join is done on the spelling, not on the syllables: strip the ending from the first
+   * word, strip a silent h from the second, concatenate, and run the result through the
+   * ordinary machinery. That way the syllable division, the weights and the IPA all come
+   * out right at the seam instead of being patched together.
+   */
+  const ELIDE_END = /(?:ae|au|oe|[aeiouy\u0101\u0113\u012B\u014D\u016B\u0233])m?$/i;
+
+  /* Whether a join is legal: the first word must end in a vowel, a diphthong, or a vowel
+     plus m, and the second must begin with a vowel or h. Marking "mors_est" is a mistake —
+     mors ends in a consonant and nothing is lost — and without this the join would quietly
+     concatenate into "morsest" and divide wrongly. tests/journeytest.js checks every mark. */
+  function elidable(a, b) {
+    const x = String(a).replace(/=/g, "");
+    const y = String(b).replace(/=/g, "").replace(/^h/i, "");
+    return ELIDE_END.test(x) && /^[aeiouy\u0101\u0113\u012B\u014D\u016B\u0233]/i.test(y);
+  }
+
+  function elideJoin(parts) {
+    let acc = parts[0].replace(/=/g, "");
+    for (let i = 1; i < parts.length; i++) {
+      acc = acc.replace(ELIDE_END, "") + parts[i].replace(/=/g, "").replace(/^h/i, "");
+    }
+    return acc;
+  }
+
   /* Splits on whitespace, keeps trailing punctuation out of the analysis. */
   function sentence(text) {
     return String(text).split(/\s+/).filter(Boolean).map((tok) => {
-      const bare = tok.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
-      const a = word(bare || tok);
+      const bare = tok.replace(/^[^\p{L}=_]+|[^\p{L}=_]+$/gu, "");
+      const src = bare || tok;
+      if (src.indexOf("_") > 0) {
+        const parts = src.split("_");
+        const a = word(elideJoin(parts));
+        a.elided = true;
+        a.written = parts.map((p) => p.replace(/=/g, "")).join(" ");
+        a.raw = tok;
+        return a;
+      }
+      const a = word(src);
       a.raw = tok;
       return a;
     });
@@ -275,5 +319,5 @@
     return { count: syls.length, syllables: syls };
   }
 
-  window.Phon = { word, sentence, phoneSeq, rhythm, phones, syllabify, stressOf, VOWEL, DIPH, rareIsDiphthong };
+  window.Phon = { word, sentence, phoneSeq, rhythm, phones, syllabify, stressOf, VOWEL, DIPH, rareIsDiphthong, elidable };
 })();
