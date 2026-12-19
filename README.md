@@ -82,9 +82,24 @@ of a whole phrase would fail correct readings, so it isn't done.
 **Sound by sound** is opt-in. `onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX` runs in the
 browser through transformers.js and emits eSpeak IPA phones. It was never trained on Latin
 and does not need to be: the lab supplies the expected phones from the spelling, so the job
-is alignment against a known target rather than open recognition. About 320 MB on first
-use, then cached; free, no key, no server. Length and stress marks are stripped before
-comparison, because quantity is layer one's business.
+is alignment against a known target rather than open recognition. 318 MB on first use
+(`onnx/model_quantized.onnx`), then cached; free, no key, no server. Length and stress
+marks are stripped before comparison, because quantity is layer one's business.
+
+Note that this does **not** go through the `automatic-speech-recognition` pipeline, even
+though the model card suggests it. That pipeline builds an `AutoTokenizer`, which needs
+`tokenizer.json` — the fast-tokenizer format. A wav2vec2 CTC model has no fast tokenizer;
+its vocabulary is a flat symbol list in `vocab.json`, and that repo ships `vocab.json`,
+`tokenizer_config.json` and `special_tokens_map.json` but no `tokenizer.json`. The pipeline
+therefore 404s before it ever reaches the weights. `js/speak.js` instead loads
+`AutoModelForCTC` directly, normalises the waveform to zero mean and unit variance (which
+is what lv-60 was trained on), and does the greedy CTC decode itself against `vocab.json`
+— blank is `<pad>`, id 0. That needs no tokenizer, and it is the better shape for the job:
+we want to know which sounds came out, not to read back a transcript.
+
+The decode and the normalisation are pure functions and are covered by `speaktest.js`
+against hand-built frames, so the rule being applied to the logits is tested even though
+the logits themselves need the download.
 
 Nothing is uploaded and nothing is kept. The audio is decoded, measured and dropped.
 

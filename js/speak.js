@@ -183,26 +183,100 @@
 
   /* ── layer 2: per-phone scoring, optional ────────────────────────────────────────── */
 
-  let pipe = null, loading = null;
+  let net = null, id2tok = null, loading = null, blankId = 0;
 
-  function modelReady() { return !!pipe; }
+  function modelReady() { return !!net; }
+
+  /* Why this does not use transformers.js's automatic-speech-recognition pipeline, which is
+     what the model card suggests:
+     *
+     * That pipeline builds an AutoTokenizer, and AutoTokenizer needs tokenizer.json — the
+     * fast-tokenizer format. A wav2vec2 CTC model has no fast tokenizer. Its vocabulary is a
+     * flat list of symbols in vocab.json, read by the slow Wav2Vec2CTCTokenizer, and this
+     * repo ships exactly that: vocab.json, tokenizer_config.json, special_tokens_map.json,
+     * and no tokenizer.json. So the pipeline 404s before it ever reaches the weights.
+     *
+     * The model itself loads fine. We take the logits straight from it and do the CTC decode
+     * here, which needs nothing but vocab.json. That is less code than it sounds, and it is
+     * the better shape for this job anyway: we want to know which sounds were produced, not
+     * to read back a transcript. */
+  const VOCAB = "https://huggingface.co/" + MODEL + "/resolve/main/vocab.json";
 
   /* Downloads and caches the phone model. onProgress gets transformers.js progress events,
      which carry a fraction so the page can show a bar for a download this size. */
   async function loadModel(onProgress) {
-    if (pipe) return pipe;
+    if (net) return net;
     if (loading) return loading;
     loading = (async () => {
       const t = await import(/* webpackIgnore: true */ TRANSFORMERS);
       t.env.allowLocalModels = false;
-      pipe = await t.pipeline("automatic-speech-recognition", MODEL, {
-        dtype: "q8",
-        device: (typeof navigator !== "undefined" && navigator.gpu) ? "webgpu" : "wasm",
-        progress_callback: onProgress,
+
+      /* vocab.json maps symbol -> id; we need the reverse to read the argmax back. */
+      const res = await fetch(VOCAB);
+      if (!res.ok) throw new Error("vocab.json could not be fetched (" + res.status + ")");
+      const vocab = await res.json();
+      const table = [];
+      for (const sym of Object.keys(vocab)) table[vocab[sym]] = sym;
+      /* The CTC blank is <pad>, which is id 0 in this vocabulary. Looking it up rather than
+         assuming 0 costs nothing and means a re-export that renumbers cannot silently turn
+         every frame's blank into a phone. */
+      blankId = typeof vocab["<pad>"] === "number" ? vocab["<pad>"] : 0;
+
+      /* q8 on wasm: 318 MB, and int8 matmul is what the wasm backend is good at. WebGPU
+         would want fp16, which is twice the download for clips this short. */
+      const model = await t.AutoModelForCTC.from_pretrained(MODEL, {
+        dtype: "q8", device: "wasm", progress_callback: onProgress,
       });
-      return pipe;
+
+      Tensor = t.Tensor;
+      id2tok = table;
+      net = model;
+      return net;
     })().catch((err) => { loading = null; throw err; });
     return loading;
+  }
+
+  let Tensor = null;
+
+  /* wav2vec2-lv-60 was trained on zero-mean, unit-variance waveforms. Skipping this does not
+     error, it just quietly makes the output worse, so it is not optional. */
+  function normalize(audio) {
+    let sum = 0;
+    for (let i = 0; i < audio.length; i++) sum += audio[i];
+    const mean = sum / (audio.length || 1);
+    let varsum = 0;
+    for (let i = 0; i < audio.length; i++) varsum += (audio[i] - mean) * (audio[i] - mean);
+    const sd = Math.sqrt(varsum / (audio.length || 1)) + 1e-7;
+    const out = new Float32Array(audio.length);
+    for (let i = 0; i < audio.length; i++) out[i] = (audio[i] - mean) / sd;
+    return out;
+  }
+
+  /* Greedy CTC: take the best symbol per frame, collapse runs, drop the blank. The blank in
+     this vocabulary is <pad>, id 0. The angle-bracket specials and the word delimiter are
+     not phones and come out too. */
+  const SPECIAL = /^<.*>$/;
+  function ctcDecode(logits, dims) {
+    const [, frames, classes] = dims;
+    const out = [];
+    let prev = -1;
+    for (let tIdx = 0; tIdx < frames; tIdx++) {
+      let best = 0, bestAt = 0;
+      const base = tIdx * classes;
+      for (let c = 0; c < classes; c++) {
+        const v = logits[base + c];
+        if (c === 0 || v > best) { best = v; bestAt = c; }
+      }
+      /* A symbol only counts when it differs from the previous frame: that is what makes
+         the blank meaningful, since it is how a genuine double letter is distinguished
+         from one sound held across several frames. */
+      if (bestAt !== prev && bestAt !== blankId) {
+        const sym = id2tok[bestAt];
+        if (sym && !SPECIAL.test(sym) && sym !== "|") out.push(sym);
+      }
+      prev = bestAt;
+    }
+    return out;
   }
 
   /* The model returns eSpeak IPA. We compare it with the phones js/phon.js derived from the
@@ -247,9 +321,15 @@
   }
 
   async function scorePhones(audio, text) {
-    if (!pipe) throw new Error("model not loaded");
-    const out = await pipe(audio);
-    const heard = String(out && out.text ? out.text : "").trim().split(/\s+/).filter(Boolean);
+    if (!net) throw new Error("model not loaded");
+    const x = normalize(audio);
+    const input = new Tensor("float32", x, [1, x.length]);
+    /* The lv-60 models were trained with an attention mask. transformers.js passes on only
+       the inputs the graph declares, so sending both is safe either way. */
+    const mask = new Tensor("int64", new BigInt64Array(x.length).fill(1n), [1, x.length]);
+    const out = await net({ input_values: input, attention_mask: mask });
+    const logits = out.logits;
+    const heard = ctcDecode(logits.data, logits.dims);
     const expected = global.Phon.phoneSeq(text);
     return Object.assign(alignPhones(expected, heard), { raw: heard.join(" ") });
   }
@@ -278,6 +358,10 @@
     micAvailable, start, stop, SAMPLE_RATE,
     envelope, smooth, nuclei, scoreRhythm,
     loadModel, modelReady, scorePhones, alignPhones,
+    /* exported for tests/speaktest.js: the decode is pure, so it can be checked without
+       the 318 MB download that produces real logits */
+    ctcDecode, normalize,
+    _setVocab: (v, blank) => { id2tok = v; blankId = blank || 0; },
     speak, canSpeak,
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -161,6 +161,60 @@ eq(a.marks.filter((x) => !x.ok).length, 1, "…with exactly one miss");
 a = S.alignPhones(["o\u02D0", "\u026A"], ["o", "i"]);
 eq(a.score, 100, "length and laxness do not count as wrong phones");
 
+/* ── CTC decoding ──────────────────────────────────────────────────────────── */
+
+/* The model repo has no tokenizer.json, so the lab decodes the logits itself. That decode is
+   pure, so it is checked here against frames built by hand — the 318 MB download only
+   supplies real logits, it does not change the rule being applied to them. */
+
+S._setVocab(["<pad>", "a", "m", "oː", "|", "<unk>"]);
+
+/* One row of logits per frame, naming the winning class. */
+const frames = (...wins) => {
+  const classes = 6, data = new Float32Array(wins.length * classes).fill(-10);
+  wins.forEach((c, t) => { data[t * classes + c] = 10; });
+  return { data, dims: [1, wins.length, classes] };
+};
+const dec = (...wins) => { const f = frames(...wins); return S.ctcDecode(f.data, f.dims).join(" "); };
+
+eq(dec(1, 2, 3), "a m oː", "one frame per phone decodes straight through");
+eq(dec(1, 1, 1, 2, 2, 3), "a m oː", "repeated frames collapse to one phone");
+eq(dec(0, 1, 0, 2, 0, 3, 0), "a m oː", "blanks are dropped");
+eq(dec(1, 0, 1), "a a", "a blank between repeats keeps both — the point of the CTC blank");
+eq(dec(1, 1), "a", "no blank between repeats collapses them");
+eq(dec(0, 0, 0), "", "all blank decodes to nothing");
+eq(dec(1, 4, 2), "a m", "the word delimiter is not a phone");
+eq(dec(1, 5, 2), "a m", "angle-bracket specials are not phones");
+eq(dec(), "", "no frames decodes to nothing");
+
+/* The blank is read from vocab.json rather than assumed to be 0, so a vocabulary that
+   numbers it elsewhere must still decode. */
+S._setVocab(["a", "m", "<pad>", "oː"], 2);
+eq(dec(0, 2, 1, 2, 3), "a m oː", "a blank at a non-zero id is still dropped");
+eq(dec(2, 2, 2), "", "…and all-blank is still nothing");
+S._setVocab(["<pad>", "a", "m", "oː", "|", "<unk>"], 0);
+
+/* ── waveform normalisation ────────────────────────────────────────────── */
+
+/* wav2vec2-lv-60 expects zero mean and unit variance. Getting this wrong does not throw,
+   it just quietly degrades the output, so it is worth pinning. */
+{
+  const raw = new Float32Array([1, 2, 3, 4, 5]);
+  const n = S.normalize(raw);
+  let sum = 0; for (const v of n) sum += v;
+  const mean = sum / n.length;
+  let vs = 0; for (const v of n) vs += (v - mean) * (v - mean);
+  const sd = Math.sqrt(vs / n.length);
+  checks++; if (Math.abs(mean) > 1e-5) fails.push(`normalize: mean is ${mean}, want 0`);
+  checks++; if (Math.abs(sd - 1) > 1e-3) fails.push(`normalize: sd is ${sd}, want 1`);
+  eq(n.length, 5, "normalize keeps the length");
+  /* A flat signal has no variance; it must not come back as NaN. */
+  const flat = S.normalize(new Float32Array([2, 2, 2, 2]));
+  checks++; if ([...flat].some(Number.isNaN)) fails.push("normalize: a flat signal produced NaN");
+  const empty = S.normalize(new Float32Array(0));
+  checks++; if (empty.length !== 0) fails.push("normalize: empty input should stay empty");
+}
+
 console.log(`${checks} checks`);
 if (fails.length) {
   console.log(`${fails.length} failure(s):`);
