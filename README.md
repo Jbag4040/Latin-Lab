@@ -134,6 +134,13 @@ the subject needing the model is no reason to stop marking what can be marked.
 | --- | --- | --- |
 | I Latium | Roma, Ostia, Tibur, Praeneste | vowels, quantity, diphthongs, syllables |
 | II Via Appia | Aricia, Anxur, Capua, Beneventum | the stress rule, in its three branches |
+
+Leg II follows the stops Horace made in *Satires* 1.5, the one Roman road trip we have a
+first-hand account of. Its four cities split the stress rule the way the rule itself
+splits: two syllables take the first (Aricia); three or more take the penult when it is
+heavy, which happens either by a long vowel (Anxur) or by a closing consonant (Capua); and
+a light penult throws the stress back one further (Beneventum), including the muta cum
+liquida cases where a stop plus l or r runs forward and leaves the penult open.
 | III Graecia | Brundisium, Dyrrachium, Athenae, Corinthus | the consonants, and the Greek layer |
 | IV Oriens | Ephesus, Antiochia, Alexandria, Cyrene | longer words, prefixes, enclitics |
 | V Africa and Hispania | Carthago, Madauros, Gades, Corduba | phrases, elision, breath groups |
@@ -166,6 +173,22 @@ Seven items in ten, counted on syllables and stress. Not ten in ten: the grader 
 syllables, and a cough or a clipped recording should not strand anyone on a city they can
 plainly say. Progress lives in the profile beside everything else, so it follows the
 account.
+
+### A bug the pins caught
+
+Writing Leg II turned up a real error in `js/phon.js`: `deus` came out as one syllable.
+Both `eu` and `ei` were in the diphthong table unconditionally, and in Latin they are
+diphthongs in only a handful of words — interjections and Greek borrowings. Everywhere
+else the vowels are separate: *deus*, *meus*, *eunt*, every `-eus` adjective, *meī*, *deī*.
+Treating every `eu` as one sound mis-syllabified a large slice of the language.
+
+They are now diphthongs only for an explicit list (`heu`, `seu`, `neu`, `deinde`, stems
+`neut-`, `eur-` and friends) checked by `Phon.rareIsDiphthong`. `ae`, `au` and `oe` keep
+their unconditional treatment, which is right: those really are diphthongs wherever they
+meet, and the exceptions are written with a diaeresis. `phontest.js` pins both directions.
+
+Adding to that list is cheap and safe precisely because every drill item is pinned — an
+omission fails a test rather than quietly teaching the wrong stress.
 
 ### Macrons are the risk
 

@@ -82,6 +82,29 @@ eq(P.word("mālus").phones[1], "aː", "long a");
 eq(P.word("liber").phones[1], "ɪ", "short i");
 eq(P.word("līber").phones[1], "iː", "long i");
 
+/* eu and ei are diphthongs in only a handful of words. Treating every one as a diphthong
+   made deus a monosyllable and meī a monosyllable, which is wrong for a large part of the
+   language — every -eus adjective, every e-us and e-ī ending. */
+
+eq(syls("deus"), "de-us", "deus is two syllables, not a diphthong");
+eq(syls("meus"), "me-us", "meus likewise");
+eq(syls("aureus"), "au-re-us", "aureus: au is a diphthong, eu is not");
+eq(syls("eunt"), "e-unt", "eunt is two syllables");
+eq(syls("ferreus"), "fer-re-us", "ferreus is three");
+eq(stressed("aureus"), "au", "…and its light penult throws the stress back to au");
+eq(syls("meī"), "me-ī", "meī is two syllables, not a diphthong");
+eq(syls("deī"), "de-ī", "deī likewise");
+
+eq(syls("heu"), "heu", "heu really is one sound");
+eq(syls("seu"), "seu", "so is seu");
+eq(syls("neuter"), "neu-ter", "and neuter");
+eq(syls("Eurōpa"), "Eu-rō-pa", "and Greek names in Eur-");
+eq(stressed("Eurōpa"), "rō", "…stressed on its long penult");
+eq(syls("deinde"), "dein-de", "deinde keeps its ei");
+eq(P.rareIsDiphthong("deus"), false, "the exception list rejects deus");
+eq(P.rareIsDiphthong("heu"), true, "…and accepts heu");
+eq(P.rareIsDiphthong("Neutrum"), true, "…case-insensitively, by stem");
+
 /* ── sentence level ────────────────────────────────────────────────────────────────── */
 
 const r = P.rhythm("arma virumque canō");

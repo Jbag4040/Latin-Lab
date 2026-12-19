@@ -30,11 +30,32 @@
     y: ["y", 1], "\u0233": ["y\u02D0", 2],
   };
 
-  /* Diphthongs count as one nucleus and are always heavy. */
+  /* Diphthongs count as one nucleus and are always heavy.
+   *
+   * ae, au and oe are reliable: where those letters meet they are nearly always one sound,
+   * and the exceptions are written with a diaeresis.
+   *
+   * eu and ei are not, and treating them as diphthongs by default was a real error. In
+   * Latin eu is a diphthong in a handful of interjections and Greek borrowings, and
+   * nowhere else: deus, meus, aureus and eunt are all two or three syllables, and calling
+   * every eu a diphthong made deus a monosyllable. ei is rarer still — meī, deī and reī
+   * are all two syllables. So those two are diphthongs only in the words listed below. */
   const DIPH = {
     ae: "a\u026A\u032F", au: "a\u028A\u032F", oe: "\u0254\u026A\u032F",
     eu: "\u025B\u028A\u032F", ei: "\u025B\u026A\u032F",
   };
+  const RARE = { eu: true, ei: true };
+
+  /* Words in which eu or ei really is one sound. Exact forms first, then stems that cover
+     inflections. Adding to this list is cheap and safe: every drill item in the journey has
+     its syllable count pinned by tests/journeytest.js, so an omission fails loudly. */
+  const ONE_SOUND = new Set(["heu", "heus", "eheu", "seu", "ceu", "neu", "euge", "hei", "dein", "deinde"]);
+  const ONE_SOUND_STEM = ["neut", "eur", "eub", "euph", "eucl", "eud"];
+  function rareIsDiphthong(word) {
+    const w = String(word).toLowerCase();
+    if (ONE_SOUND.has(w)) return true;
+    return ONE_SOUND_STEM.some((st) => w.indexOf(st) === 0);
+  }
 
   /* A diaeresis splits what would otherwise be read as a diphthong: po\u00EBta → po-e-ta. */
   const SPLIT = { "\u00EB": "e", "\u00EF": "i", "\u00F6": "o", "\u00FC": "u", "\u00E4": "a" };
@@ -82,8 +103,9 @@
       if (c2 === "th") { out.push({ p: "t\u02B0", nucleus: false, src: at(i, 2) }); i += 2; continue; }
       if (c2 === "rh") { out.push({ p: "r", nucleus: false, src: at(i, 2) }); i += 2; continue; }
 
-      /* diphthongs, but only where a third vowel does not pull them apart */
-      if (DIPH[c2] && !(c3 === "aeu")) {
+      /* diphthongs, but only where a third vowel does not pull them apart, and for eu and
+         ei only in the few words where they are genuinely one sound */
+      if (DIPH[c2] && !(c3 === "aeu") && !(RARE[c2] && !rareIsDiphthong(w))) {
         out.push({ p: DIPH[c2], nucleus: true, len: 2, src: at(i, 2) });
         i += 2; continue;
       }
@@ -227,5 +249,5 @@
     return { count: syls.length, syllables: syls };
   }
 
-  window.Phon = { word, sentence, phoneSeq, rhythm, phones, syllabify, stressOf, VOWEL, DIPH };
+  window.Phon = { word, sentence, phoneSeq, rhythm, phones, syllabify, stressOf, VOWEL, DIPH, rareIsDiphthong };
 })();

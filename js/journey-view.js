@@ -78,16 +78,31 @@
         "aria-label": open ? `${c.name} — ${c.teaches}` : `${c.name} — not yet reached` });
       g.append(sv("circle", { cx: c.at[0], cy: c.at[1], r: here ? 7 : 5, class: "jm-dot" }));
       if (done) g.append(sv("path", { d: tick(c.at[0], c.at[1]), class: "jm-tick" }));
-      /* Labels are placed only where they fit. At basin scale Latium's cities are a few
-         pixels apart, and four names stacked on one another is worse than none: the dot
-         still marks the place and the list below names it. */
-      const w = c.name.length * 4.1 + 10, hgt = 9;
-      const bx = [c.at[0] + 8, c.at[1] - 4.5, w, hgt];
-      const clash = placed.some((q) => bx[0] < q[0] + q[2] && bx[0] + bx[2] > q[0] &&
-                                       bx[1] < q[1] + q[3] && bx[1] + bx[3] > q[1]);
-      if (!clash || here) {
-        placed.push(bx);
-        g.append(sv("text", { x: bx[0], y: c.at[1] + 3.5, class: "jm-label" }, document.createTextNode(c.name)));
+      /* Labels are placed only where they fit, trying four sides before giving up. At basin
+         scale the cities of one leg sit close together, and a name stacked on another name
+         is worse than no name: the dot still marks the place and the list below names it.
+         Trying all four sides rather than only the right is the difference between most of
+         the route being labelled and almost none of it. */
+      const w = c.name.length * 4.1 + 8, hgt = 9;
+      const spots = [
+        [c.at[0] + 8, c.at[1] - 4.5, "start"],      /* right  */
+        [c.at[0] - 8 - w, c.at[1] - 4.5, "start"],  /* left   */
+        [c.at[0] - w / 2, c.at[1] - 15, "start"],   /* above  */
+        [c.at[0] - w / 2, c.at[1] + 7, "start"],    /* below  */
+      ];
+      const hits = (bx) => placed.some((q) => bx[0] < q[0] + q[2] && bx[0] + bx[2] > q[0] &&
+                                              bx[1] < q[1] + q[3] && bx[1] + bx[3] > q[1]);
+      let spot = null;
+      for (const sp of spots) {
+        const bx = [sp[0], sp[1], w, hgt];
+        /* Keep it on the map as well as clear of its neighbours. */
+        if (bx[0] < 2 || bx[0] + bx[2] > LJ.WIDTH - 2 || bx[1] < 2 || bx[1] + bx[3] > LJ.HEIGHT - 2) continue;
+        if (!hits(bx)) { spot = bx; break; }
+      }
+      if (!spot && here) spot = [c.at[0] + 8, c.at[1] - 4.5, w, hgt];
+      if (spot) {
+        placed.push(spot);
+        g.append(sv("text", { x: spot[0], y: spot[1] + 7.5, class: "jm-label" }, document.createTextNode(c.name)));
       }
       if (open && o.onPick) {
         g.style.cursor = "pointer";

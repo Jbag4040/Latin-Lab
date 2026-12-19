@@ -14,6 +14,7 @@ global.window = global;
 require("../js/phon.js");
 require("../js/journey.js");
 require("../js/journey-leg1.js");
+require("../js/journey-leg2.js");
 const LJ = window.LJ, Phon = window.Phon;
 
 let checks = 0;
@@ -130,6 +131,41 @@ const PINS = {
     "pauper": "pau-per|pau", "laus": "laus|laus", "poena": "poe-na|poe",
     "foedus": "foe-dus|foe", "coepit": "coe-pit|coe", "proelium": "proe-li-um|proe",
     "Eurōpa": "Eu-rō-pa|rō", "heu": "heu|heu",
+  },
+  aricia: {
+    "R\u014Dma": "R\u014D-ma|R\u014D", "am\u014D": "a-m\u014D|a", "d\u012Bc\u014D": "d\u012B-c\u014D|d\u012B", "scr\u012Bb\u014D": "scr\u012B-b\u014D|scr\u012B",
+    "pater": "pa-ter|pa", "m\u0101ter": "m\u0101-ter|m\u0101", "fr\u0101ter": "fr\u0101-ter|fr\u0101", "soror": "so-ror|so",
+    "deus": "de-us|de", "terra": "ter-ra|ter", "ventus": "ven-tus|ven", "ignis": "ig-nis|ig",
+    "n\u014Dmen": "n\u014D-men|n\u014D", "corpus": "cor-pus|cor", "tempus": "tem-pus|tem",
+    "virt\u016Bs": "vir-t\u016Bs|vir", "sal\u016Bs": "sa-l\u016Bs|sa", "amor": "a-mor|a", "labor": "la-bor|la",
+    "aud\u012Bs": "au-d\u012Bs|au",
+  },
+  anxur: {
+    "am\u012Bcus": "a-m\u012B-cus|m\u012B", "am\u0101re": "a-m\u0101-re|m\u0101", "voc\u0101re": "vo-c\u0101-re|c\u0101",
+    "laud\u0101re": "lau-d\u0101-re|d\u0101", "vid\u0113re": "vi-d\u0113-re|d\u0113", "hab\u0113re": "ha-b\u0113-re|b\u0113",
+    "mon\u0113re": "mo-n\u0113-re|n\u0113", "doc\u0113re": "do-c\u0113-re|c\u0113", "aud\u012Bre": "au-d\u012B-re|d\u012B",
+    "sent\u012Bre": "sen-t\u012B-re|t\u012B", "nat\u016Bra": "na-t\u016B-ra|t\u016B", "fort\u016Bna": "for-t\u016B-na|t\u016B",
+    "reg\u012Bna": "re-g\u012B-na|g\u012B", "sen\u0101tus": "se-n\u0101-tus|n\u0101", "R\u014Dm\u0101nus": "R\u014D-m\u0101-nus|m\u0101",
+    "d\u012Bv\u012Bnus": "d\u012B-v\u012B-nus|v\u012B", "mar\u012Btus": "ma-r\u012B-tus|r\u012B", "be\u0101tus": "be-\u0101-tus|\u0101",
+    "\u014Dr\u0101tor": "\u014D-r\u0101-tor|r\u0101", "imper\u0101tor": "im-pe-r\u0101-tor|r\u0101",
+  },
+  capua: {
+    "magister": "ma-gis-ter|gis", "sagitta": "sa-git-ta|git", "ancilla": "an-cil-la|cil",
+    "columna": "co-lum-na|lum", "taberna": "ta-ber-na|ber", "lucerna": "lu-cer-na|cer",
+    "caterva": "ca-ter-va|ter", "Minerva": "Mi-ner-va|ner", "fenestra": "fe-nes-tra|nes",
+    "sepulcrum": "se-pul-crum|pul", "argentum": "ar-gen-tum|gen", "adventus": "ad-ven-tus|ven",
+    "contentus": "con-ten-tus|ten", "perfectus": "per-fec-tus|fec", "superbus": "su-per-bus|per",
+    "modestus": "mo-des-tus|des", "honestus": "ho-nes-tus|nes", "venustus": "ve-nus-tus|nus",
+    "triumphus": "tri-um-phus|um", "experimentum": "ex-pe-ri-men-tum|men",
+  },
+  beneventum: {
+    "domina": "do-mi-na|do", "dominus": "do-mi-nus|do", "f\u0113mina": "f\u0113-mi-na|f\u0113",
+    "animus": "a-ni-mus|a", "\u012Bnsula": "\u012Bn-su-la|\u012Bn", "f\u012Blia": "f\u012B-li-a|f\u012B",
+    "gl\u014Dria": "gl\u014D-ri-a|gl\u014D", "memoria": "me-mo-ri-a|mo", "vict\u014Dria": "vic-t\u014D-ri-a|t\u014D",
+    "imperium": "im-pe-ri-um|pe", "per\u012Bculum": "pe-r\u012B-cu-lum|r\u012B",
+    "discipulus": "dis-ci-pu-lus|ci", "agricola": "a-gri-co-la|gri", "integer": "in-te-ger|in",
+    "celeber": "ce-le-ber|ce", "patria": "pa-tri-a|pa", "lacrima": "la-cri-ma|la",
+    "cerebrum": "ce-re-brum|ce", "volucris": "vo-lu-cris|vo", "tenebrae": "te-ne-brae|te",
   },
   praeneste: {
     "aqua": "a-qua|a", "mare": "ma-re|ma", "castra": "cas-tra|cas", "patrem": "pa-trem|pa",
