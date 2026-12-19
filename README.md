@@ -273,7 +273,7 @@ node tests/journeytest.js
 
 ## Colloquia
 
-`#/talk` is a listening-and-answering module: thirty short dialogues, five turns each. The
+`#/talk` is a listening-and-answering module: forty short dialogues, five turns each. The
 other speaker says a line, you hear it, and you choose your reply by dragging a card into
 the slot.
 
@@ -317,6 +317,15 @@ outside the fort (*In canabīs*), *cum* clauses in the hospital tent
 (*In valētūdināriō*), the Roman calendar at the trader's (*Apud līxam*), the subjunctive
 of characteristic at headquarters (*In praetōriō*), and *quīn* and *quōminus* at the
 shrine (*Ad fānum*).
+
+Another ten are set around the arena: the five deponents that take the ablative, at the
+training school (*In lūdō gladiātōriō*); the genitive of the charge and the penalty before
+the lanista (*Apud lanistam*); the ablative of separation in the armoury
+(*In armāmentāriō*); the poets' accusative of respect for wounds (*In arēnā*); both supines,
+in a veteran's plea for discharge (*Dē rude*); the correlatives at the procession
+(*Ad pompam*); the deliberative subjunctive before a fight (*Ante pugnam*); the potential
+subjunctive in an appeal for mercy (*Dē missiōne*); the comparison of adverbs
+(*Apud ludiam*); and the ablative of comparison over a wager (*Dē spōnsiōne*).
 
 ### Six voices
 

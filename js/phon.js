@@ -55,6 +55,19 @@
   /* Stems in which the u of su is consonantal. Deliberately short: these are the words the
      grammars list, and every other su + vowel keeps two syllables. */
   const CONSONANTAL_SU = ["su\u0101d", "su\u0101v", "su\u0113sc", "su\u0113t", "su\u0113v"];
+
+  /* A word-initial i before a vowel is consonantal, and it stays consonantal when a prefix
+     is bolted on in front of it: iuvat is iu-vat, and adiuvat is ad-iu-vat, which is how
+     Ovid scans it. Without this the i was read as a vowel the moment it stopped being the
+     first letter, giving a-di-u-vat. Both lists are kept to forms that can be checked
+     against the verse: coniunx is two syllables, ini\u016Bria four, adi\u016Btor three. */
+  const I_PREFIX = /^(ad|con|in|per|sub|dis|ob|prae|re|ex|\u0113|tr\u0101)/;
+  const I_STEM = ["iuv", "i\u016Bv", "iung", "iunx", "i\u016Bnx", "i\u016Br", "iug", "i\u016Bt", "i\u016Bd"];
+  function prefixedConsonantalI(w, at) {
+    const p = I_PREFIX.exec(w);
+    if (!p || p[1].length !== at) return false;
+    return I_STEM.some((st) => w.indexOf(st, at) === at);
+  }
   function rareIsDiphthong(word) {
     const w = String(word).toLowerCase();
     if (ONE_SOUND.has(w)) return true;
@@ -133,7 +146,8 @@
       if (c === "z") { out.push({ p: "dz", nucleus: false, src: at(i, 1) }); i += 1; continue; }
 
       /* consonantal i: initial before a vowel, or between vowels */
-      if (c === "i" && isVowelChar(nextChar(1)) && (out.length === 0 || prevIsVowel())) {
+      if (c === "i" && isVowelChar(nextChar(1)) &&
+          (out.length === 0 || prevIsVowel() || prefixedConsonantalI(w, i))) {
         out.push({ p: "j", nucleus: false, src: at(i, 1) }); i += 1; continue;
       }
 

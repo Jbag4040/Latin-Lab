@@ -216,6 +216,16 @@ const PINS = {
   "apud-lixam":         [10, 6, 14, 11, 10],
   "in-praetorio":       [10, 8, 5, 11, 12],
   "ad-fanum":           [13, 12, 11, 15, 6],
+  "in-ludo-gladiatorio": [6, 10, 9, 11, 10],
+  "apud-lanistam":       [5, 6, 9, 11, 10],
+  "in-armamentario":     [4, 6, 10, 6, 15],
+  "in-arena":            [13, 8, 10, 8, 8],
+  "de-rude":             [7, 9, 10, 9, 7],
+  "ad-pompam":           [10, 8, 5, 16, 8],
+  "ante-pugnam":         [7, 11, 8, 6, 7],
+  "de-missione":         [7, 10, 12, 11, 11],
+  "apud-ludiam":         [11, 7, 6, 5, 7],
+  "de-sponsione":        [9, 12, 12, 6, 12],
 };
 for (const t of TALKS) {
   const pin = PINS[t.id];

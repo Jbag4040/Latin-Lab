@@ -1758,6 +1758,586 @@
       ],
     },
 
+    {
+      id: "in-ludo-gladiatorio", title: "In lūdō gladiātōriō", english: "At the training school", level: 3,
+      other: "Hilarus", voice: "m1",
+      blurb: "Five deponent verbs run the whole school — you use a sword, perform a duty, enjoy a rest, feed on barley, win a prize — and every one of them takes the ablative.",
+      turns: [
+        {
+          say: "Quō tēlō ūteris?", gloss: "What weapon do you use?",
+          options: [
+            { text: "Gladiō brevī ūtor.", gloss: "I use a short sword.", ok: true,
+              why: "ūtor takes the ablative of what is used, and is deponent: passive in form, active in sense." },
+            { text: "Gladium brevem ūtor.", gloss: "", why: "The accusative. ūtor takes the ablative." },
+            { text: "Gladiō brevī ūtō.", gloss: "", why: "There is no active ūtō. The form is ūtor." },
+            { text: "Gladiō brevī ūteris.", gloss: "", why: "ūteris is you use. He asked which weapon is yours." },
+          ],
+        },
+        {
+          say: "Fungerisne officiō tuō?", gloss: "Do you do your duty?",
+          options: [
+            { text: "Officiō meō cotīdiē fungor.", gloss: "I do my duty every day.", ok: true,
+              why: "fungor takes the ablative too, and its first person is fungor." },
+            { text: "Officium meum cotīdiē fungor.", gloss: "", why: "The accusative. fungor takes the ablative." },
+            { text: "Officiō meō cotīdiē fungō.", gloss: "", why: "A deponent has no active form." },
+            { text: "Officiō meō cotīdiē fungeris.", gloss: "", why: "fungeris is you do. The duty asked about is yours." },
+          ],
+        },
+        {
+          say: "Nēmō hīc ōtiō fruitur.", gloss: "Nobody here enjoys any leisure.",
+          options: [
+            { text: "Nec ego quiēte fruor.", gloss: "Nor do I get any rest.", ok: true,
+              why: "fruor is a third verb of the same kind: ablative, deponent." },
+            { text: "Nec ego quiētem fruor.", gloss: "", why: "The accusative. fruor takes the ablative." },
+            { text: "Nec ego quiēte fruō.", gloss: "", why: "There is no active form of fruor." },
+            { text: "Nec ego quiēte fruitur.", gloss: "", why: "fruitur is he enjoys. You are speaking for yourself." },
+          ],
+        },
+        {
+          say: "Hodiē pāne et aquā vescēmur.", gloss: "Today we shall live on bread and water.",
+          options: [
+            { text: "Hordeō quoque vescimur.", gloss: "We eat barley too.", ok: true,
+              why: "vescor takes the ablative, and the first person plural is vescimur." },
+            { text: "Hordeum quoque vescimur.", gloss: "", why: "The accusative. vescor takes the ablative." },
+            { text: "Hordeō quoque vescīmus.", gloss: "", why: "A deponent form: vescimur, not vescīmus." },
+            { text: "Hordeō quoque vescitur.", gloss: "", why: "vescitur is he eats. He said we." },
+          ],
+        },
+        {
+          say: "Sī vincēs, praemiō potiēris.", gloss: "If you win, you will take the prize.",
+          options: [
+            { text: "Spērō mē praemiō potītūrum esse.", gloss: "I hope I shall take the prize.", ok: true,
+              why: "potior is the fifth of them, and a hope about the future takes the future infinitive." },
+            { text: "Spērō mē praemium potītūrum esse.", gloss: "", why: "The accusative. potior takes the ablative." },
+            { text: "Spērō mē praemiō potītum esse.", gloss: "", why: "The perfect infinitive, which would put the prize in the past." },
+            { text: "Spērō mē praemiō potīrī.", gloss: "", why: "The present infinitive. A hope looks forward: potītūrum esse." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "apud-lanistam", title: "Apud lanistam", english: "Before the lanista", level: 4,
+      other: "Batiātus", voice: "m2",
+      blurb: "Most men in a school came through a courtroom, and Latin puts the charge and the penalty alike in the genitive: condemned of theft, condemned of a capital crime.",
+      turns: [
+        {
+          say: "Cūr in lūdō es?", gloss: "Why are you in the school?",
+          options: [
+            { text: "Iūdex mē fūrtī damnāvit.", gloss: "A judge condemned me for theft.", ok: true,
+              why: "The charge goes in the genitive and the man charged in the accusative." },
+            { text: "Iūdex mē fūrtum damnāvit.", gloss: "", why: "The accusative. The charge is genitive: fūrtī." },
+            { text: "Iūdex mihi fūrtī damnāvit.", gloss: "", why: "damnō takes the accusative of the person: mē." },
+            { text: "Iūdex mē fūrtī damnāvī.", gloss: "", why: "damnāvī is I condemned. The judge did it." },
+          ],
+        },
+        {
+          say: "Quis tē accūsāvit?", gloss: "Who accused you?",
+          options: [
+            { text: "Vīcīnus mē sacrilegiī accūsāvit.", gloss: "A neighbour accused me of sacrilege.", ok: true,
+              why: "accūsō works like damnō: genitive for the charge, accusative for the man." },
+            { text: "Vīcīnus mē sacrilegium accūsāvit.", gloss: "", why: "The accusative. The charge goes in the genitive." },
+            { text: "Vīcīnus mē sacrilegiī accūsāvērunt.", gloss: "", why: "vīcīnus is singular, so accūsāvit." },
+            { text: "Vīcīnus mē sacrilegiī accūsāvistī.", gloss: "", why: "accūsāvistī is you accused. He asked who brought the charge." },
+          ],
+        },
+        {
+          say: "Nōnne capitis damnātus es?", gloss: "Were you not condemned to death?",
+          options: [
+            { text: "Capitis mē damnāvērunt.", gloss: "They condemned me to death.", ok: true,
+              why: "The penalty takes the genitive as well as the charge: capitis, of a capital crime." },
+            { text: "Caput mē damnāvērunt.", gloss: "", why: "The accusative. The penalty goes in the genitive." },
+            { text: "Capitis mihi damnāvērunt.", gloss: "", why: "damnō takes the accusative of the person condemned." },
+            { text: "Capitis mē damnāvimus.", gloss: "", why: "damnāvimus is we condemned. The court did it, not you." },
+          ],
+        },
+        {
+          say: "Tē prōditiōnis nēmō arguet.", gloss: "Nobody will charge you with treason.",
+          options: [
+            { text: "Nēminem prōditiōnis arguam.", gloss: "I shall charge nobody with treason.", ok: true,
+              why: "arguō takes the same pair, and nēminem is the accusative of nēmō." },
+            { text: "Nēminem prōditiōnem arguam.", gloss: "", why: "The accusative. The charge is genitive." },
+            { text: "Nēmō prōditiōnis arguam.", gloss: "", why: "The person charged goes in the accusative: nēminem." },
+            { text: "Nēminem prōditiōnis arguēs.", gloss: "", why: "arguēs is you will charge. He was speaking about you." },
+          ],
+        },
+        {
+          say: "Lanista tē ēmit. Nunc meus es.", gloss: "The lanista has bought you. Now you are mine.",
+          options: [
+            { text: "Officiī mē nēmō accūsābit.", gloss: "Nobody will charge me with shirking my duty.", ok: true,
+              why: "One last genitive of the charge, with nēmō as the singular subject." },
+            { text: "Officium mē nēmō accūsābit.", gloss: "", why: "The accusative. The charge goes in the genitive." },
+            { text: "Officiī mihi nēmō accūsābit.", gloss: "", why: "accūsō takes the accusative of the person." },
+            { text: "Officiī mē nēmō accūsābunt.", gloss: "", why: "nēmō is singular, so accūsābit." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-armamentario", title: "In armāmentāriō", english: "In the armoury", level: 4,
+      other: "Crēscēns", voice: "m3",
+      blurb: "The armourer counts what you have not got. Lacking, needing, stripping and freeing all take the ablative of the thing you are parted from.",
+      turns: [
+        {
+          say: "Scūtō carēs.", gloss: "You have no shield.",
+          options: [
+            { text: "Scūtō careō, nōn gladiō.", gloss: "I lack a shield, not a sword.", ok: true,
+              why: "careō takes the ablative of what is missing." },
+            { text: "Scūtum careō, nōn gladium.", gloss: "", why: "The accusative. careō takes the ablative." },
+            { text: "Scūtī careō, nōn gladiī.", gloss: "", why: "The genitive. careō takes the ablative." },
+            { text: "Scūtō carēs, nōn gladiō.", gloss: "", why: "carēs is you lack. He said it of you, so the answer is careō." },
+          ],
+        },
+        {
+          say: "Egēsne galeā?", gloss: "Do you need a helmet?",
+          options: [
+            { text: "Galeā egeō et ōcreīs.", gloss: "I need a helmet and greaves.", ok: true,
+              why: "Both nouns hang on egeō, so both are ablative." },
+            { text: "Galeam egeō et ōcreās.", gloss: "", why: "The accusative. egeō takes the ablative here." },
+            { text: "Galeā egeō et ōcreae.", gloss: "", why: "The two must match, so ōcreīs." },
+            { text: "Galeā egēs et ōcreīs.", gloss: "", why: "egēs is you need. He is asking after your kit." },
+          ],
+        },
+        {
+          say: "Tē armīs prīvābō sī fugiēs.", gloss: "I shall strip you of your arms if you run.",
+          options: [
+            { text: "Mē armīs numquam prīvābis.", gloss: "You will never strip me of them.", ok: true,
+              why: "prīvō takes the accusative of the person and the ablative of what is taken away." },
+            { text: "Mē arma numquam prīvābis.", gloss: "", why: "The accusative. What is taken goes in the ablative." },
+            { text: "Mihi armīs numquam prīvābis.", gloss: "", why: "prīvō takes the accusative of the person: mē." },
+            { text: "Mē armīs numquam prīvābō.", gloss: "", why: "prīvābō is I shall strip. He made the threat." },
+          ],
+        },
+        {
+          say: "Metūne līber es?", gloss: "Are you free from fear?",
+          options: [
+            { text: "Metū mē nēmō līberat.", gloss: "Nobody frees me from fear.", ok: true,
+              why: "līberō takes the ablative of what one is freed from, and the accusative of the person." },
+            { text: "Metum mē nēmō līberat.", gloss: "", why: "The accusative. What one is freed from is ablative." },
+            { text: "Metū mihi nēmō līberat.", gloss: "", why: "līberō takes the accusative of the person: mē." },
+            { text: "Metū mē nēmō līberant.", gloss: "", why: "nēmō is singular, so līberat." },
+          ],
+        },
+        {
+          say: "Hōc gladiō ūtēris. Cavē nē eō careās.", gloss: "You will use this sword. Mind you do not lose it.",
+          options: [
+            { text: "Eō numquam carēbō.", gloss: "I shall never be without it.", ok: true,
+              why: "careō again, and the pronoun for the sword is ablative to match." },
+            { text: "Eum numquam carēbō.", gloss: "", why: "The accusative. careō takes the ablative: eō." },
+            { text: "Eius numquam carēbō.", gloss: "", why: "The genitive, which careō never takes." },
+            { text: "Eō numquam carēbis.", gloss: "", why: "carēbis is you will lack. He handed it to you." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-arena", title: "In arēnā", english: "In the arena", level: 4,
+      other: "Flamma", voice: "m1",
+      blurb: "The poets describe a man by naming the part of him that matters — covered as to his head, bare as to his arms — with the part in the accusative and the adjective still agreeing with the man.",
+      turns: [
+        {
+          say: "Vidēsne illum? Caput galeā tēctus est.", gloss: "Do you see him? His head is covered by a helmet.",
+          options: [
+            { text: "Et pectus lōrīcā mūnītus est.", gloss: "And his chest is guarded by a cuirass.", ok: true,
+              why: "The part named goes in the accusative, while mūnītus agrees with the man it describes." },
+            { text: "Et pectus lōrīcā mūnītum est.", gloss: "", why: "mūnītum agrees with the chest. It must agree with the man: mūnītus." },
+            { text: "Et pectus lōrīcam mūnītus est.", gloss: "", why: "The thing he is guarded by goes in the ablative: lōrīcā." },
+            { text: "Et pectus lōrīcā mūnītus es.", gloss: "", why: "es is you are. He pointed at the other man." },
+          ],
+        },
+        {
+          say: "Retiārius nūdus est.", gloss: "The net-man has no armour.",
+          options: [
+            { text: "Nūdus bracchia pugnat.", gloss: "He fights bare-armed.", ok: true,
+              why: "nūdus stays nominative with the fighter; bracchia is the accusative of respect." },
+            { text: "Nūdum bracchia pugnat.", gloss: "", why: "nūdus describes the subject, so it is nominative." },
+            { text: "Nūdus bracchium pugnant.", gloss: "", why: "retiārius is singular, so pugnat." },
+            { text: "Nūdus bracchia pugnās.", gloss: "", why: "pugnās is you fight. The net-man is the subject." },
+          ],
+        },
+        {
+          say: "Ego umerum vulnerātus sum.", gloss: "I am wounded in the shoulder.",
+          options: [
+            { text: "Et ille femur ictus est.", gloss: "And he is struck in the thigh.", ok: true,
+              why: "femur is the part struck, in the accusative, and ictus agrees with ille." },
+            { text: "Et ille femur icta est.", gloss: "", why: "icta is feminine. ille is masculine." },
+            { text: "Et ille femur ictus es.", gloss: "", why: "ictus es is you are struck. He said it of the other man." },
+            { text: "Et ille femur ictī est.", gloss: "", why: "The plural. ille is one man." },
+          ],
+        },
+        {
+          say: "Manūs vinctus est captīvus.", gloss: "The captive is bound by the hands.",
+          options: [
+            { text: "Et pedēs vinctus est.", gloss: "And by the feet.", ok: true,
+              why: "Both parts are accusative, and vinctus keeps agreeing with captīvus." },
+            { text: "Et pedēs vincta est.", gloss: "", why: "vincta is feminine. captīvus is masculine." },
+            { text: "Et pedēs vinctī est.", gloss: "", why: "The plural. The captive is one man." },
+            { text: "Et pedēs vinctus sunt.", gloss: "", why: "captīvus is singular, so est." },
+          ],
+        },
+        {
+          say: "Nunc animum fortis estō!", gloss: "Now be brave in heart!",
+          options: [
+            { text: "Animum fortis erō.", gloss: "I shall be brave in heart.", ok: true,
+              why: "animum names the part, and fortis is the predicate, nominative with the subject." },
+            { text: "Animum fortem erō.", gloss: "", why: "The predicate after erō is nominative: fortis." },
+            { text: "Animum fortis eris.", gloss: "", why: "eris is you will be. He was telling you to be." },
+            { text: "Animum fortis esse.", gloss: "", why: "An infinitive with nothing to depend on." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "de-rude", title: "Dē rude", english: "The wooden sword", level: 4,
+      other: "Vēlōx", voice: "m2",
+      blurb: "A veteran asking for discharge, in a form Latin keeps for exactly two jobs: after a verb of motion, to say what you came to do, and after an adjective, to say what it is wonderful or easy to do.",
+      turns: [
+        {
+          say: "Vēnistīne spectātum?", gloss: "Have you come to watch?",
+          options: [
+            { text: "Nōn spectātum, sed pugnātum vēnī.", gloss: "Not to watch, but to fight.", ok: true,
+              why: "After a verb of motion the purpose is the supine in -um, built on the perfect stem." },
+            { text: "Nōn spectātū, sed pugnātū vēnī.", gloss: "", why: "That is the other supine, in -ū, which follows an adjective." },
+            { text: "Nōn spectātum, sed pugnātum vēnistī.", gloss: "", why: "vēnistī is you came. He asked why you are here." },
+            { text: "Nōn spectātum, sed pugnātum venīre.", gloss: "", why: "An infinitive with nothing to depend on." },
+          ],
+        },
+        {
+          say: "Mīrābile dictū, vīcistī!", gloss: "Wonderful to tell, you have won!",
+          options: [
+            { text: "Mīrābile vīsū fuit.", gloss: "It was wonderful to see.", ok: true,
+              why: "After an adjective the supine ends in -ū, exactly as his dictū does." },
+            { text: "Mīrābile vīsum fuit.", gloss: "", why: "vīsum is the supine of purpose, for verbs of motion." },
+            { text: "Mīrābile vidēre fuit.", gloss: "", why: "An infinitive. With an adjective Latin uses the supine in -ū." },
+            { text: "Mīrābilis vīsū fuit.", gloss: "", why: "The phrase is neuter: mīrābile." },
+          ],
+        },
+        {
+          say: "Facilene factū est vincere?", gloss: "Is winning easy to do?",
+          options: [
+            { text: "Nōn facile factū, sed necessārium.", gloss: "Not easy to do, but necessary.", ok: true,
+              why: "factū is the supine in -ū again, the form that answers easy or hard or wonderful." },
+            { text: "Nōn facile factum, sed necessārium.", gloss: "", why: "factum is the supine in -um, which belongs after a verb of motion." },
+            { text: "Nōn facile facere, sed necessārium.", gloss: "", why: "An infinitive where the supine belongs." },
+            { text: "Nōn facilem factū, sed necessārium.", gloss: "", why: "The phrase is neuter: facile." },
+          ],
+        },
+        {
+          say: "Crās cubitum ībimus sērō.", gloss: "Tomorrow we shall go to bed late.",
+          options: [
+            { text: "Ego cubitum statim ībō.", gloss: "I shall go to bed at once.", ok: true,
+              why: "cubitum is the supine of purpose after īre, the commonest example of all." },
+            { text: "Ego cubitū statim ībō.", gloss: "", why: "The supine in -ū, which follows an adjective, not a verb of motion." },
+            { text: "Ego cubāre statim ībō.", gloss: "", why: "An infinitive. After īre Latin uses the supine." },
+            { text: "Ego cubitum statim ībis.", gloss: "", why: "ībis is you will go. He spoke of his own bedtime." },
+          ],
+        },
+        {
+          say: "Rudem rogātum vēnī.", gloss: "I have come to ask for the wooden sword.",
+          options: [
+            { text: "Et ego lībertātem petītum veniam.", gloss: "And I shall come to ask for freedom.", ok: true,
+              why: "The supine still takes an object of its own, here lībertātem in the accusative." },
+            { text: "Et ego lībertātem petītū veniam.", gloss: "", why: "The supine of purpose is in -um: petītum." },
+            { text: "Et ego lībertātem petere veniam.", gloss: "", why: "An infinitive where the supine belongs." },
+            { text: "Et ego lībertāte petītum veniam.", gloss: "", why: "Freedom is what you ask for, so accusative." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "ad-pompam", title: "Ad pompam", english: "At the procession", level: 3,
+      other: "Caecilia", voice: "f1",
+      blurb: "Everything in the procession is as many, as great or as fine as something else, and Latin pairs each word with its own answering one: tot with quot, tālis with quālis, tantus with quantus.",
+      turns: [
+        {
+          say: "Tot gladiātōrēs numquam vīdī!", gloss: "I have never seen so many gladiators!",
+          options: [
+            { text: "Tot sunt quot herī.", gloss: "There are as many as yesterday.", ok: true,
+              why: "tot counts, and the word that answers it is quot. She named the number, not the size." },
+            { text: "Tot sunt quam herī.", gloss: "", why: "quam answers a comparative. tot is answered by quot." },
+            { text: "Tantī sunt quot herī.", gloss: "", why: "tantus measures how great; tot counts how many." },
+            { text: "Tot est quot herī.", gloss: "", why: "gladiātōrēs is plural, so sunt." },
+          ],
+        },
+        {
+          say: "Tālem pompam numquam vīdī.", gloss: "I have never seen such a procession.",
+          options: [
+            { text: "Tālis est quālem spērābam.", gloss: "It is just the sort I was hoping for.", ok: true,
+              why: "tālis is answered by quālis, and here it is the object of spērābam, so quālem." },
+            { text: "Tālis est quantam spērābam.", gloss: "", why: "quantus answers tantus. tālis is answered by quālis." },
+            { text: "Tālis est quālis spērābam.", gloss: "", why: "The relative is the object of spērābam, so quālem." },
+            { text: "Tāle est quālem spērābam.", gloss: "", why: "pompa is feminine, so tālis." },
+          ],
+        },
+        {
+          say: "Quanta est turba!", gloss: "What a crowd!",
+          options: [
+            { text: "Tanta quanta numquam fuit.", gloss: "A bigger one than there has ever been.", ok: true,
+              why: "quantus is answered by tantus, both feminine here to match turba." },
+            { text: "Tanta quālis numquam fuit.", gloss: "", why: "quālis answers tālis. quantus pairs with tantus." },
+            { text: "Tantum quantum numquam fuit.", gloss: "", why: "turba is feminine, so tanta quanta." },
+            { text: "Tanta quanta numquam fuērunt.", gloss: "", why: "turba is singular, so fuit." },
+          ],
+        },
+        {
+          say: "Īdem gladiātor quī herī vīcit hodiē pugnat.", gloss: "The same gladiator who won yesterday is fighting today.",
+          options: [
+            { text: "Nōn īdem est quī herī vīcit.", gloss: "He is not the same one who won yesterday.", ok: true,
+              why: "īdem is answered by quī, and the man did the winning, so quī is nominative." },
+            { text: "Nōn īdem est quālis herī vīcit.", gloss: "", why: "quālis answers tālis. īdem is answered by quī." },
+            { text: "Nōn īdem est quem herī vīcit.", gloss: "", why: "The gladiator is the one who won, so quī." },
+            { text: "Nōn eundem est quī herī vīcit.", gloss: "", why: "After est the word is nominative: īdem." },
+          ],
+        },
+        {
+          say: "Tot vōta quot spectātōrēs!", gloss: "As many prayers as spectators!",
+          options: [
+            { text: "Et tantus clāmor quantus tonitrus.", gloss: "And a shout as loud as thunder.", ok: true,
+              why: "tantus with quantus for size, both masculine to match clāmor and tonitrus." },
+            { text: "Et tantus clāmor quālis tonitrus.", gloss: "", why: "quālis answers tālis. tantus pairs with quantus." },
+            { text: "Et tanta clāmor quantus tonitrus.", gloss: "", why: "clāmor is masculine, so tantus." },
+            { text: "Et tantus clāmor quantum tonitrus.", gloss: "", why: "quantus agrees with tonitrus, which is masculine." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "ante-pugnam", title: "Ante pugnam", english: "Before the fight", level: 4,
+      other: "Achillia", voice: "f2",
+      blurb: "She is not asking for information. What am I to do, where am I to go — a question with no answer expected takes the subjunctive, and so does the urging that answers it anyway.",
+      turns: [
+        {
+          say: "Quid faciam? Timeō.", gloss: "What am I to do? I am afraid.",
+          options: [
+            { text: "Quid dīcam? Nesciō.", gloss: "What am I to say? I do not know.", ok: true,
+              why: "A question that expects no answer takes the subjunctive, as hers did." },
+            { text: "Quid dīcō? Nesciō.", gloss: "", why: "The indicative asks a plain question of fact." },
+            { text: "Quid dīcās? Nesciō.", gloss: "", why: "dīcās turns the question back on her. She asked what she should do." },
+            { text: "Quid dīcere? Nesciō.", gloss: "", why: "An infinitive cannot head a question." },
+          ],
+        },
+        {
+          say: "Quō fugiam? Nūsquam est effugium.", gloss: "Where am I to flee? There is no way out.",
+          options: [
+            { text: "Quō eāmus? Nūllum est iter.", gloss: "Where are we to go? There is no road.", ok: true,
+              why: "Same construction in the plural, since you are in it together." },
+            { text: "Quō īmus? Nūllum est iter.", gloss: "", why: "The indicative asks where we are actually going." },
+            { text: "Quō eātis? Nūllum est iter.", gloss: "", why: "eātis asks where you all are to go, leaving yourself out." },
+            { text: "Quō īre? Nūllum est iter.", gloss: "", why: "An infinitive where the question needs a finite verb." },
+          ],
+        },
+        {
+          say: "Utrum pugnem an moriar?", gloss: "Am I to fight or to die?",
+          options: [
+            { text: "Pugnēs! Nē dubitāverīs.", gloss: "Fight! Do not hesitate.", ok: true,
+              why: "The subjunctive urging her on, with the prohibition built as nē and the perfect." },
+            { text: "Pugnās! Nē dubitāverīs.", gloss: "", why: "The indicative states that she is fighting; it does not urge her to." },
+            { text: "Pugnem! Nē dubitāverīs.", gloss: "", why: "pugnem says let me fight. The urging is for her." },
+            { text: "Pugnāre! Nē dubitāverīs.", gloss: "", why: "An infinitive cannot urge." },
+          ],
+        },
+        {
+          say: "Quid agam sī cadō?", gloss: "What am I to do if I fall?",
+          options: [
+            { text: "Quid agās? Surgās et pugnēs.", gloss: "What are you to do? Get up and fight.", ok: true,
+              why: "Her question repeated back to her, then two subjunctives urging her on." },
+            { text: "Quid agis? Surgās et pugnēs.", gloss: "", why: "The indicative. A deliberative question takes the subjunctive." },
+            { text: "Quid agās? Surgis et pugnās.", gloss: "", why: "The indicative describes rather than urges." },
+            { text: "Quid agās? Surgere et pugnāre.", gloss: "", why: "Infinitives with nothing to depend on." },
+          ],
+        },
+        {
+          say: "Nōnne mē adiuvābis?", gloss: "Will you not help me?",
+          options: [
+            { text: "Cūr nōn adiuvem? Adiuvābō.", gloss: "Why should I not? I shall help.", ok: true,
+              why: "Why should I not is deliberative, so subjunctive; the promise after it is plain future." },
+            { text: "Cūr nōn adiuvō? Adiuvābō.", gloss: "", why: "The indicative asks why you are in fact not helping." },
+            { text: "Cūr nōn adiuvēs? Adiuvābō.", gloss: "", why: "adiuvēs asks it of her, and she is the one needing help." },
+            { text: "Cūr nōn adiuvāre? Adiuvābō.", gloss: "", why: "An infinitive cannot head a question." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "de-missione", title: "Dē missiōne", english: "On being spared", level: 4,
+      other: "Rubria", voice: "f3",
+      blurb: "Nothing here is asserted outright. I should like, you would say, one might deny — the subjunctive used not for doubt but for politeness, and it softens everything it touches.",
+      turns: [
+        {
+          say: "Velim eum servāre.", gloss: "I should like to spare him.",
+          options: [
+            { text: "Vellem lanista cōnsentīret.", gloss: "I wish the lanista would agree.", ok: true,
+              why: "vellem looks at what is not the case, and pulls the verb after it into the imperfect subjunctive." },
+            { text: "Vellem lanista cōnsentit.", gloss: "", why: "The indicative. After vellem the verb is subjunctive." },
+            { text: "Vellem lanista cōnsentiat.", gloss: "", why: "The present subjunctive is for what might yet be. vellem takes the imperfect." },
+            { text: "Volō lanista cōnsentīret.", gloss: "", why: "volō states a wish outright and will not govern this clause." },
+          ],
+        },
+        {
+          say: "Crēdās eum iam mortuum esse.", gloss: "You would think he was already dead.",
+          options: [
+            { text: "Dīcās eum dormīre.", gloss: "You would say he was asleep.", ok: true,
+              why: "The same polite subjunctive, with the report in the accusative and infinitive." },
+            { text: "Dīcis eum dormīre.", gloss: "", why: "The indicative asserts that you do say it." },
+            { text: "Dīcās eum dormit.", gloss: "", why: "A finite verb. What is reported takes the infinitive." },
+            { text: "Dīcās is dormīre.", gloss: "", why: "The subject of an infinitive is accusative: eum." },
+          ],
+        },
+        {
+          say: "Dīcat aliquis eum nōn meruisse.", gloss: "Somebody might say he did not deserve it.",
+          options: [
+            { text: "Negem id esse vērum.", gloss: "I should deny that was true.", ok: true,
+              why: "negem is the same softened first person, with its report in the infinitive." },
+            { text: "Negō id esse vērum.", gloss: "", why: "The indicative denies it flatly." },
+            { text: "Negem id est vērum.", gloss: "", why: "A finite verb. What is denied takes the infinitive." },
+            { text: "Negem id esse vērus.", gloss: "", why: "id is neuter, so vērum." },
+          ],
+        },
+        {
+          say: "Haud facile dīxerim quis vīcerit.", gloss: "I could not easily say who won.",
+          options: [
+            { text: "Nec ego dīxerim quis melior sit.", gloss: "Nor could I say who is the better.", ok: true,
+              why: "The perfect subjunctive does the same softening, and the indirect question needs sit." },
+            { text: "Nec ego dīxī quis melior sit.", gloss: "", why: "dīxī says you actually did say it." },
+            { text: "Nec ego dīxerim quis melior est.", gloss: "", why: "An indirect question takes the subjunctive." },
+            { text: "Nec ego dīxerim quis melior sīs.", gloss: "", why: "sīs asks whether you are the better of the two." },
+          ],
+        },
+        {
+          say: "Mālim eum vīvere quam perīre.", gloss: "I should prefer him to live than to die.",
+          options: [
+            { text: "Et ego māllem eum vīvere.", gloss: "I too would rather he lived.", ok: true,
+              why: "māllem is the past form of the same politeness, still governing an infinitive." },
+            { text: "Et ego māllem eum vīvit.", gloss: "", why: "A finite verb. mālō governs the infinitive." },
+            { text: "Et ego māllem is vīvere.", gloss: "", why: "The subject of the infinitive is accusative: eum." },
+            { text: "Et ego māllēs eum vīvere.", gloss: "", why: "māllēs is you would prefer. She already said so herself." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "apud-ludiam", title: "Apud ludiam", english: "With the gladiator's woman", level: 3,
+      other: "Prīscilla", voice: "f1",
+      blurb: "She has watched them all and ranks them by how they fight, not by what they are — so every word she needs is an adverb, and adverbs compare in their own way.",
+      turns: [
+        {
+          say: "Retiārius celeriter currit.", gloss: "The net-man runs fast.",
+          options: [
+            { text: "Secūtor celerius currit.", gloss: "The chaser runs faster.", ok: true,
+              why: "currit needs an adverb, and the comparative adverb is celerius." },
+            { text: "Secūtor celerior currit.", gloss: "", why: "celerior is the adjective. The verb needs the adverb celerius." },
+            { text: "Secūtor celerrimē currit quam ille.", gloss: "", why: "A superlative cannot take quam. For a comparison, celerius." },
+            { text: "Secūtor celerius currunt.", gloss: "", why: "secūtor is singular, so currit." },
+          ],
+        },
+        {
+          say: "Quis fortissimē pugnat?", gloss: "Who fights most bravely?",
+          options: [
+            { text: "Murmillō fortissimē pugnat.", gloss: "The murmillo fights most bravely.", ok: true,
+              why: "The superlative adverb ends in -ē, matching the form in her question." },
+            { text: "Murmillō fortissimus pugnat.", gloss: "", why: "An adjective where the verb wants an adverb." },
+            { text: "Murmillō fortiter pugnat quam cēterī.", gloss: "", why: "A comparison needs the comparative: fortius." },
+            { text: "Murmillō fortissimē pugnant.", gloss: "", why: "murmillō is singular, so pugnat." },
+          ],
+        },
+        {
+          say: "Bene rēte iacit.", gloss: "He throws the net well.",
+          options: [
+            { text: "Melius quam crēdēbam.", gloss: "Better than I expected.", ok: true,
+              why: "The comparative of bene is melius, an adverb, not the adjective melior." },
+            { text: "Melior quam crēdēbam.", gloss: "", why: "melior is the adjective. The adverb is melius." },
+            { text: "Bonus quam crēdēbam.", gloss: "", why: "An adjective, and a positive one, where a comparison is wanted." },
+            { text: "Optimē quam crēdēbam.", gloss: "", why: "A superlative cannot be followed by quam." },
+          ],
+        },
+        {
+          say: "Facile vincit.", gloss: "He wins easily.",
+          options: [
+            { text: "Facillimē omnium vincit.", gloss: "He wins most easily of them all.", ok: true,
+              why: "facile is its own adverb, and its superlative is facillimē." },
+            { text: "Facilissimē omnium vincit.", gloss: "", why: "There is no such form. The superlative is facillimē." },
+            { text: "Facillimus omnium vincit.", gloss: "", why: "An adjective where the verb needs an adverb." },
+            { text: "Facile omnium vincit.", gloss: "", why: "The positive. Of them all calls for the superlative." },
+          ],
+        },
+        {
+          say: "Magnopere timeō.", gloss: "I am very afraid.",
+          options: [
+            { text: "Ego magis timeō quam tū.", gloss: "I am more afraid than you.", ok: true,
+              why: "The comparative adverb of magnopere is magis, and quam carries the comparison." },
+            { text: "Ego maior timeō quam tū.", gloss: "", why: "maior is the adjective. The adverb is magis." },
+            { text: "Ego maximē timeō quam tū.", gloss: "", why: "A superlative with quam. For a comparison, magis." },
+            { text: "Ego magis timēs quam tū.", gloss: "", why: "timēs is you fear. She said she is afraid; you are agreeing." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "de-sponsione", title: "Dē sponsiōne", english: "The wager", level: 3,
+      other: "Pollia", voice: "f3",
+      blurb: "Betting is nothing but comparison, and Latin will do it two ways: quam with a matching case, or the plain ablative with no quam at all.",
+      turns: [
+        {
+          say: "Flamma fortior est quam Vēlōx.", gloss: "Flamma is braver than Velox.",
+          options: [
+            { text: "Immō Vēlōx fortior est Flammā.", gloss: "On the contrary, Velox is braver than Flamma.", ok: true,
+              why: "Drop quam and the thing compared goes into the ablative. She named Flamma first; now Flamma is Flammā." },
+            { text: "Immō Vēlōx fortior est Flamma.", gloss: "", why: "The nominative. Without quam the comparison takes the ablative." },
+            { text: "Immō Vēlōx fortior est Flammam.", gloss: "", why: "The accusative, which comparison never uses." },
+            { text: "Immō Vēlōx fortius est Flammā.", gloss: "", why: "fortius is neuter. Vēlōx is a man." },
+          ],
+        },
+        {
+          say: "Nēmō est celerior retiāriō.", gloss: "Nobody is faster than the net-man.",
+          options: [
+            { text: "Secūtor celerior est illō.", gloss: "The chaser is faster than he is.", ok: true,
+              why: "The pronoun goes into the ablative just as retiāriō did." },
+            { text: "Secūtor celerior est ille.", gloss: "", why: "The nominative. The ablative of comparison is illō." },
+            { text: "Secūtor celerior est illum.", gloss: "", why: "The accusative, which comparison never uses." },
+            { text: "Secūtor celerius est illō.", gloss: "", why: "celerius is the adverb. After est an adjective is wanted." },
+          ],
+        },
+        {
+          say: "Hic gladiātor melior est quam ille.", gloss: "This gladiator is better than that one.",
+          options: [
+            { text: "Vērum: nēmō illō melior est.", gloss: "True: nobody is better than he.", ok: true,
+              why: "The same comparison without quam, so illō in the ablative." },
+            { text: "Vērum: nēmō ille melior est.", gloss: "", why: "The nominative. Comparison without quam takes the ablative." },
+            { text: "Vērum: nēmō illō melius est.", gloss: "", why: "melius is neuter or adverbial. nēmō is masculine." },
+            { text: "Vērum: nēmō illō melior sunt.", gloss: "", why: "nēmō is singular, so est." },
+          ],
+        },
+        {
+          say: "Quid tē miserius?", gloss: "What is more wretched than you?",
+          options: [
+            { text: "Nihil mē miserius est.", gloss: "Nothing is more wretched than I.", ok: true,
+              why: "mē is the ablative here, matching her tē, and miserius agrees with nihil." },
+            { text: "Nihil ego miserius est.", gloss: "", why: "The nominative. The thing compared goes in the ablative." },
+            { text: "Nihil mē miserior est.", gloss: "", why: "nihil is neuter, so miserius." },
+            { text: "Nihil mē miserius sum.", gloss: "", why: "nihil is the subject, so est." },
+          ],
+        },
+        {
+          say: "Spērō mē plūs quam tē lucrātūram esse.", gloss: "I hope I win more than you do.",
+          options: [
+            { text: "Nēmō tē fēlīcior erit.", gloss: "Nobody will be luckier than you.", ok: true,
+              why: "tē in the ablative again, with fēlīcior agreeing with nēmō." },
+            { text: "Nēmō tū fēlīcior erit.", gloss: "", why: "The nominative. The ablative of comparison is tē." },
+            { text: "Nēmō tē fēlīcius erit.", gloss: "", why: "fēlīcius is neuter. nēmō is masculine." },
+            { text: "Nēmō tē fēlīcior eris.", gloss: "", why: "eris is you will be. The subject is nēmō." },
+          ],
+        },
+      ],
+    },
+
   ];
 
   global.TALKS = TALKS;

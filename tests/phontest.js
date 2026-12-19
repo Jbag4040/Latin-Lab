@@ -176,6 +176,33 @@ for (const [w, n, div] of [
   eq(o.syllables.map((s) => s.text).join("-"), div, `${w} divides ${div}`);
 }
 
+
+/* A word-initial consonantal i stays consonantal behind a prefix. iuvat is iu-vat and
+   adiuvat is ad-iu-vat, as Ovid scans it; before this the i turned back into a vowel the
+   moment it stopped being the first letter. The second half of the list is the words the
+   rule must leave alone. */
+for (const [w, n, div] of [
+  ["adiuv\u0101bis", 4, "ad-iu-v\u0101-bis"],
+  ["adiuvat", 3, "ad-iu-vat"],
+  ["coniunx", 2, "con-iunx"],
+  ["coniugis", 3, "con-iu-gis"],
+  ["ini\u016Bria", 4, "in-i\u016B-ri-a"],
+  ["peri\u016Brium", 4, "per-i\u016B-ri-um"],
+  ["adi\u016Btor", 3, "ad-i\u016B-tor"],
+  ["subiungit", 3, "sub-iun-git"],
+  ["iuvat", 2, "iu-vat"],
+  ["ade\u014D", 3, "a-de-\u014D"],
+  ["adest", 2, "a-dest"],
+  ["inim\u012Bcus", 4, "i-ni-m\u012B-cus"],
+  ["initium", 4, "i-ni-ti-um"],
+  ["exiit", 3, "ex-i-it"],
+  ["medius", 3, "me-di-us"],
+]) {
+  const o = Phon.word(w);
+  eq(o.syllables.length, n, `${w} has ${n} syllables`);
+  eq(o.syllables.map((s) => s.text).join("-"), div, `${w} divides ${div}`);
+}
+
 console.log(`${checks} checks`);
 if (fails.length) {
   console.log(`${fails.length} failure(s):`);
