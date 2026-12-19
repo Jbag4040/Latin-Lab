@@ -271,6 +271,37 @@ rather than award a false pass.
 node tests/journeytest.js
 ```
 
+## Colloquia
+
+`#/talk` is a listening-and-answering module: six short dialogues, five turns each. The
+other speaker says a line, you hear it, and you choose your reply by dragging a card into
+the slot.
+
+**Three ways in, not one.** HTML5 drag-and-drop does not work on touch screens — `dragstart`
+never fires on a phone — so dragging is the enhancement and tapping is the mechanism. Every
+option is a `<button>`: tap it, drag it, or focus it and press Enter. All three go through
+the same `play()`.
+
+**Word order is never the variable.** A drag-to-arrange exercise is the obvious thing to
+build here and it would contradict the rest of the lab, which grades endings and explicitly
+does not grade order. What you drag is a whole reply, and the twelve wrong replies in each
+dialogue are wrong in their *forms*: a case the verb does not govern, a person that does not
+match the question, an infinitive where a finite verb is needed, an adjective where the
+adverb belongs. Every one carries its reason, the right answer included — being told which
+card was correct teaches nothing.
+
+The Latin shows from the start when no voice is installed that can read it, because
+otherwise the exercise is impossible rather than hard; where there is a voice, the line is
+hidden until you ask for it, and there is a "listen again without the text" at the end.
+
+`tests/talktest.js` checks the part that cannot be left to chance: exactly one correct
+option per turn (zero makes the turn unanswerable, two makes the feedback a lie), no two
+options reading the same, every option carrying an explanation, and every line's syllable
+count pinned.
+
+> Those pins were written from memory the first time and **eleven of thirty were wrong** —
+> every one of them my arithmetic, not the engine's. They are now counted by hand.
+
 ## Accounts
 
 Latin Lab sits beside Linux Lab under one origin (`jmayo-dev.com/Latin-Lab/` and
@@ -370,6 +401,7 @@ One trap worth knowing if you extract further: Perseus marks an editorial footno
 | `node tests/phontest.js` | Latin phonology: phonemes, syllable division, the stress rule |
 | `node tests/speaktest.js` | the syllable detector, against synthetic audio |
 | `node tests/journeytest.js` | the route's integrity, and every drill item's pronunciation |
+| `node tests/talktest.js` | the dialogues: one answer per turn, reasons present, lines sayable |
 
 The first three run in CI on every push, so a broken or sloppy passage cannot deploy.
 

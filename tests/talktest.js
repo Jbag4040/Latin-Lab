@@ -1,0 +1,131 @@
+/* Checks the conversation data.
+ *
+ * The thing this has to protect against is a dialogue that cannot be answered: no correct
+ * option, or two of them, or a distractor that is accidentally identical to the answer. A
+ * learner meeting any of those has no way to tell it is the lab's fault and not theirs.
+ *
+ * It also pins every line's syllable count, as the journey's items are pinned, because
+ * these lines are meant to be heard and a dropped macron changes how they are said.
+ *
+ *   node tests/talktest.js
+ */
+"use strict";
+
+global.window = global;
+require("../js/phon.js");
+require("../js/talk-data.js");
+const TALKS = window.TALKS, Phon = window.Phon;
+
+let checks = 0;
+const fails = [];
+const eq = (got, want, what) => {
+  checks++;
+  if (got !== want) fails.push(`${what}: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`);
+};
+const bad = (msg) => { checks++; fails.push(msg); };
+
+eq(Array.isArray(TALKS) && TALKS.length > 0, true, "dialogues are registered");
+
+const ids = new Set();
+for (const t of TALKS) {
+  const at = `${t.id}`;
+  checks++;
+  if (ids.has(t.id)) bad(`duplicate dialogue id: ${t.id}`);
+  ids.add(t.id);
+
+  for (const field of ["title", "english", "other", "blurb"]) {
+    checks++;
+    if (!t[field]) bad(`${at}: missing ${field}`);
+  }
+  checks++;
+  if (!(t.level >= 1 && t.level <= 4)) bad(`${at}: level ${t.level} is outside 1-4`);
+  checks++;
+  if (!Array.isArray(t.turns) || t.turns.length < 2) bad(`${at}: needs at least two turns`);
+
+  t.turns.forEach((turn, i) => {
+    const where = `${at} turn ${i + 1}`;
+
+    checks++;
+    if (!turn.say) bad(`${where}: nothing is said`);
+    checks++;
+    if (!turn.gloss) bad(`${where}: the prompt has no gloss`);
+
+    /* Exactly one right answer. Zero makes the turn unanswerable; two makes the feedback
+       a lie, because only one of them will be accepted. */
+    const right = (turn.options || []).filter((o) => o.ok);
+    eq(right.length, 1, `${where}: correct answers`);
+
+    checks++;
+    if (!turn.options || turn.options.length < 3) bad(`${where}: fewer than three options`);
+
+    const seen = new Set();
+    for (const o of turn.options || []) {
+      checks++;
+      if (!o.text) bad(`${where}: an option has no text`);
+      checks++;
+      if (seen.has(o.text)) bad(`${where}: two options read "${o.text}"`);
+      seen.add(o.text);
+
+      /* Every option carries its reason — including the right one, which has to say why
+         it is right rather than merely being the one that lit up green. */
+      checks++;
+      if (!o.why) bad(`${where}: "${o.text}" has no explanation`);
+      checks++;
+      if (o.why && o.why.length < 20) bad(`${where}: the explanation for "${o.text}" is too short to be one`);
+    }
+
+    /* The right answer needs a gloss; it goes into the transcript, which is the record of
+       the conversation the learner just held. */
+    checks++;
+    if (right[0] && !right[0].gloss) bad(`${where}: the correct option has no gloss`);
+  });
+}
+
+/* ── the lines are sayable ─────────────────────────────────────────────────────────── */
+
+/* Every prompt and every option is run through the phonology engine. This does not prove
+   the Latin is right, but it does prove nothing is unpronounceable, and the pinned counts
+   below catch a macron lost in a later edit. */
+for (const t of TALKS) {
+  for (const turn of t.turns) {
+    for (const line of [turn.say, ...turn.options.map((o) => o.text)]) {
+      checks++;
+      const r = Phon.rhythm(line);
+      if (!r.count) bad(`${t.id}: "${line}" produced no syllables`);
+      checks++;
+      if (r.syllables.some((s) => !s.text)) bad(`${t.id}: "${line}" produced an empty syllable`);
+    }
+  }
+}
+
+/* Syllable counts of the prompts, pinned.
+ *
+ * Written from memory the first time, and eleven of the thirty were wrong — every one of
+ * them my arithmetic rather than the engine's. They are now counted by hand: e.g. Aqua
+ * calida an fr\u012Bgida tibi placet is a-qua ca-li-da an fr\u012B-gi-da ti-bi pla-cet, thirteen. */
+const PINS = {
+  "in-via":        [5, 2, 5, 6, 7],
+  "apud-cauponem": [4, 6, 8, 7, 4],
+  "in-thermis":    [9, 13, 9, 4, 9],
+  "in-foro":       [5, 7, 5, 9, 5],
+  "apud-medicum":  [5, 6, 4, 7, 7],
+  "iter-faciens":  [6, 9, 8, 7, 5],
+};
+for (const t of TALKS) {
+  const pin = PINS[t.id];
+  checks++;
+  if (!pin) { bad(`${t.id}: no pinned syllable counts — add them to tests/talktest.js`); continue; }
+  checks++;
+  if (pin.length !== t.turns.length) bad(`${t.id}: ${pin.length} pins for ${t.turns.length} turns`);
+  t.turns.forEach((turn, i) => {
+    eq(Phon.rhythm(turn.say).count, pin[i], `${t.id} turn ${i + 1} "${turn.say}"`);
+  });
+}
+
+console.log(`${checks} checks`);
+if (fails.length) {
+  console.log(`${fails.length} failure(s):`);
+  for (const f of fails) console.log("  FAIL: " + f);
+  process.exit(1);
+}
+console.log("All good.");

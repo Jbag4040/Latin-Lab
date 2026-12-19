@@ -1,0 +1,259 @@
+/* Colloquia: the list of dialogues, and one dialogue being worked through.
+ *
+ * The interaction is drag-and-drop, with two things worth saying about it.
+ *
+ * First, HTML5 drag-and-drop does not work on touch screens — dragstart never fires on a
+ * phone. So dragging is the enhancement and tapping is the mechanism: a card is a button,
+ * tapping it plays it, and the drag handlers do the same thing by another route. Keyboard
+ * users get the same button.
+ *
+ * Second, the lab grades endings and not word order everywhere else, so a drag-to-arrange
+ * exercise would teach the opposite of what the engine believes. What you drag is a whole
+ * reply, and the wrong replies are wrong in their forms.
+ */
+(function (global) {
+  "use strict";
+
+  function put(root, ...kids) {
+    root.replaceChildren(...kids.flat().filter((k) => k != null && k !== false));
+    return root;
+  }
+
+  /* ── the list ────────────────────────────────────────────────────────────────────── */
+
+  global.TalkView = function (h, X) {
+    const TALKS = global.TALKS || [];
+    const prog = X.talkProgress();
+    const root = h("div", { class: "wrap talks" });
+
+    const done = TALKS.filter((t) => prog[t.id] && prog[t.id].cleared).length;
+
+    return put(root,
+      X.banner(X.art, { cls: "tall", overlay: true,
+        eyebrow: "Speaking",
+        title: "Colloquia",
+        text: "Short exchanges to listen to and answer. You hear a line, and you choose your reply \u2014 the wrong answers are all wrong in a way worth knowing." }),
+      h("p", { class: "lede" },
+        done === TALKS.length
+          ? "All of them answered. They are worth going back through with the Latin hidden."
+          : `${done} of ${TALKS.length} finished.`),
+      h("div", { class: "tk-list" }, ...TALKS.map((t) => {
+        const p = prog[t.id] || {};
+        return h("a", { class: "tk-card" + (p.cleared ? " done" : ""), href: "#/talk/" + t.id },
+          h("div", { class: "tk-card-top" },
+            h("h3", {}, t.title, h("small", {}, t.english)),
+            p.cleared
+              ? h("span", { class: "tk-score" }, X.ic("check"), `${p.first || 0}/${t.turns.length} first time`)
+              : h("span", { class: "tk-score muted" }, `${t.turns.length} turns`)),
+          h("p", {}, t.blurb),
+          h("p", { class: "tk-with" }, "With ", h("b", {}, t.other), " \u00b7 level ", String(t.level)));
+      })),
+      X.iconRail("speak"));
+  };
+
+  /* ── one dialogue ────────────────────────────────────────────────────────────────── */
+
+  global.TalkOneView = function (h, X, id) {
+    const TALKS = global.TALKS || [];
+    const Speak = global.Speak;
+    const t = TALKS.find((x) => x.id === id);
+    if (!t) return h("div", { class: "wrap" }, h("p", {}, "No such conversation."));
+
+    const prog = X.talkProgress();
+    const mine = prog[t.id] || (prog[t.id] = { cleared: false, first: 0 });
+    const root = h("div", { class: "wrap talk" });
+
+    /* With no Latin voice installed the listening half is impossible, so the text shows
+       from the start instead of hiding something nobody can hear. */
+    const canHear = Speak && Speak.canSpeak();
+    const ui = {
+      i: 0,
+      reveal: !canHear,
+      placed: null,          /* the option currently in the slot */
+      wrong: [],             /* options already tried and rejected on this turn */
+      firstTry: 0,
+      log: [],               /* what has been said so far */
+      done: false,
+      spoke: false,
+    };
+
+    const turn = () => t.turns[ui.i];
+
+    /* Options are shuffled once per turn so the right answer does not sit in one place.
+       Seeded off the turn index so a redraw does not reshuffle under the user's hand. */
+    function order(n, seed) {
+      const a = [...Array(n).keys()];
+      let s = seed * 9301 + 49297;
+      for (let i = a.length - 1; i > 0; i--) {
+        s = (s * 9301 + 49297) % 233280;
+        const j = Math.floor((s / 233280) * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    let shuffled = order(turn().options.length, ui.i + 1);
+
+    const speak = () => { if (canHear) { Speak.speak(turn().say); ui.spoke = true; } };
+
+    /* ── playing a card ──────────────────────────────────────────────────────────── */
+
+    function play(k) {
+      if (ui.placed || ui.wrong.indexOf(k) !== -1) return;
+      const opt = turn().options[k];
+      ui.placed = k;
+      if (opt.ok) {
+        if (!ui.wrong.length) ui.firstTry++;
+      } else {
+        ui.wrong.push(k);
+        /* The card goes back to the hand, marked, so the reason can be read beside it. */
+        setTimeout(() => { ui.placed = null; draw(); }, 10);
+      }
+      draw();
+    }
+
+    function next() {
+      /* Written here rather than on the answer: a turn joins the transcript when you leave
+         it, so the one on the table is never also in the record above. */
+      const opt = ui.placed != null ? turn().options[ui.placed] : null;
+      if (opt && opt.ok) {
+        ui.log.push({ said: turn().say, saidGloss: turn().gloss, reply: opt.text, replyGloss: opt.gloss });
+      }
+      if (ui.i >= t.turns.length - 1) {
+        ui.done = true;
+        mine.cleared = true;
+        if (ui.firstTry > (mine.first || 0)) mine.first = ui.firstTry;
+        X.save();
+      } else {
+        ui.i++;
+        shuffled = order(turn().options.length, ui.i + 1);
+        ui.placed = null; ui.wrong = [];
+        if (ui.spoke) setTimeout(speak, 250);
+      }
+      draw();
+    }
+
+    function restart() {
+      ui.i = 0; ui.placed = null; ui.wrong = []; ui.firstTry = 0; ui.log = []; ui.done = false;
+      shuffled = order(turn().options.length, 1);
+      draw();
+    }
+
+    /* ── pieces ──────────────────────────────────────────────────────────────────── */
+
+    function transcript() {
+      if (!ui.log.length) return null;
+      return h("ol", { class: "tk-log" }, ...ui.log.map((l) =>
+        h("li", {},
+          h("p", { class: "tk-them" }, h("b", {}, t.other), l.said,
+            h("i", {}, l.saidGloss)),
+          h("p", { class: "tk-you" }, h("b", {}, "you"), l.reply,
+            l.replyGloss ? h("i", {}, l.replyGloss) : null))));
+    }
+
+    function prompt() {
+      const d = turn();
+      return h("div", { class: "tk-prompt" },
+        h("div", { class: "tk-who" }, X.ic("lyre"), t.other, " says:"),
+        h("div", { class: "tk-say" + (ui.reveal ? "" : " hidden") },
+          ui.reveal ? h("span", { class: "tk-latin" }, d.say) : h("span", { class: "tk-veil" }, "\u2014 listen \u2014")),
+        ui.reveal ? h("p", { class: "tk-gloss" }, d.gloss) : null,
+        h("div", { class: "tk-prompt-btns" },
+          canHear
+            ? h("button", { class: "btn", type: "button", onclick: speak }, X.ic("lyre"), "Listen")
+            : h("p", { class: "tk-novoice" }, X.ic("scroll"),
+                "No voice is installed that can read this, so the Latin is shown."),
+          canHear
+            ? h("button", { class: "btn ghost small", type: "button",
+                onclick: () => { ui.reveal = !ui.reveal; draw(); } },
+                ui.reveal ? "Hide the Latin" : "Show the Latin")
+            : null));
+    }
+
+    function slot() {
+      const opt = ui.placed != null ? turn().options[ui.placed] : null;
+      const good = opt && opt.ok;
+      const el = h("div", {
+        class: "tk-slot" + (good ? " ok" : "") + (ui.placed != null && !good ? " bad" : ""),
+        "aria-label": "Your reply",
+        ondragover: (e) => { e.preventDefault(); el.classList.add("over"); },
+        ondragleave: () => el.classList.remove("over"),
+        ondrop: (e) => {
+          e.preventDefault();
+          el.classList.remove("over");
+          const k = Number(e.dataTransfer.getData("text/plain"));
+          if (!Number.isNaN(k)) play(k);
+        },
+      });
+      put(el, good
+        ? h("div", { class: "tk-reply" },
+            h("span", { class: "tk-latin" }, opt.text),
+            opt.gloss ? h("i", {}, opt.gloss) : null,
+            h("p", { class: "tk-why ok" }, X.ic("check"), opt.why))
+        : h("span", { class: "tk-slot-hint" }, "Drop your reply here, or just tap one"));
+      return el;
+    }
+
+    function hand() {
+      const d = turn();
+      return h("div", { class: "tk-hand" }, ...shuffled.map((k) => {
+        const o = d.options[k];
+        const rejected = ui.wrong.indexOf(k) !== -1;
+        const taken = ui.placed === k && o.ok;
+        if (taken) return null;
+        const card = h("button", {
+          class: "tk-opt" + (rejected ? " no" : ""),
+          type: "button",
+          draggable: rejected ? "false" : "true",
+          disabled: rejected ? "" : null,
+          onclick: () => play(k),
+          ondragstart: (e) => e.dataTransfer.setData("text/plain", String(k)),
+        },
+          h("span", { class: "tk-latin" }, o.text),
+          rejected ? h("p", { class: "tk-why no" }, X.ic("cross"), o.why) : null);
+        return card;
+      }));
+    }
+
+    function ending() {
+      const n = t.turns.length;
+      return h("div", { class: "tk-end" },
+        h("h3", {}, X.ic("wreath"), "Conversation finished"),
+        h("p", {}, `${ui.firstTry} of ${n} answered first time.`,
+          ui.firstTry === n ? " Nothing to correct." : " The ones you missed are worth saying aloud."),
+        h("div", { class: "spk-controls" },
+          h("button", { class: "btn", type: "button", onclick: restart }, "Again"),
+          canHear && ui.reveal
+            ? h("button", { class: "btn ghost", type: "button",
+                onclick: () => { restart(); ui.reveal = false; draw(); } }, "Again, without the text")
+            : null,
+          h("a", { class: "btn ghost", href: "#/talk" }, "Back to the list")));
+    }
+
+    function draw() {
+      put(root,
+        h("nav", { class: "jcrumb" },
+          h("a", { href: "#/talk" }, X.ic("compass"), "Colloquia"),
+          h("span", {}, "\u203a"), h("b", {}, t.title)),
+        h("header", { class: "jhead" },
+          h("div", {},
+            h("h1", {}, t.title, h("small", {}, t.english)),
+            h("p", { class: "jteach" }, "With ", t.other)),
+          h("div", { class: "jprog" },
+            h("div", { class: "jbar" }, h("i", { style: `width:${(ui.i / t.turns.length) * 100}%` })),
+            h("span", {}, ui.done ? "finished" : `turn ${ui.i + 1} of ${t.turns.length}`))),
+        transcript(),
+        ui.done ? ending() : h("div", { class: "tk-stage" },
+          prompt(),
+          slot(),
+          hand(),
+          ui.placed != null && turn().options[ui.placed].ok
+            ? h("div", { class: "spk-controls" },
+                h("button", { class: "btn", type: "button", onclick: next },
+                  ui.i >= t.turns.length - 1 ? "Finish" : "Next", X.ic("chevron")))
+            : null),
+        X.iconRail("speak"));
+      return root;
+    }
+    return draw();
+  };
+})(typeof window !== "undefined" ? window : globalThis);

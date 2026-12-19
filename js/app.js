@@ -18,7 +18,7 @@
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
-  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", gallery: "frame", journal: "lamp", about: "owl" };
+  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", talk: "quill", gallery: "frame", journal: "lamp", about: "owl" };
   const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /**
    * What one graded unit is called here. Most passages are marked a sentence at
@@ -49,6 +49,7 @@
     verbs: "cicero",
     nouns: "seneca",
     speak: "priam",
+    talk: "caesar",
     login: "forum",
   };
   /** Per-tier art, so each path reads as its own room. */
@@ -118,7 +119,7 @@
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { canSave = false; } };
 
   const blank = () => ({
-    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {},
+    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {}, talk: {},
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
@@ -214,7 +215,7 @@
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
     const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
-    links.push(["grammar", "#/verbs", "Grammar"], ["speak", "#/speak", "Speaking"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
+    links.push(["grammar", "#/verbs", "Grammar"], ["speak", "#/speak", "Speaking"], ["talk", "#/talk", "Colloquia"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
     const active = routeName === "passage" ? "library"
       : routeName === "verbs" || routeName === "nouns" ? "grammar"
       : routeName === "" ? "home" : routeName;
@@ -263,6 +264,7 @@
     else if (r.name === "verbs") view = verbsView(r.a);
     else if (r.name === "nouns") view = nounsView(r.a);
     else if (r.name === "speak") view = speakView(r.a);
+    else if (r.name === "talk") view = talkView(r.a);
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     if (window.Art) {
@@ -1431,12 +1433,25 @@
    */
   /* The speaking section has three screens: the map (#/speak), one city's lesson
      (#/speak/<city>), and the old free drills (#/speak/practice). */
+  /* The helpers every one of the newer views is handed. */
+  const helpers = (art) => ({
+    ic, banner, medallion, iconRail, art, toast,
+    progress: () => (state.journey || (state.journey = {})),
+    talkProgress: () => (state.talk || (state.talk = {})),
+    save,
+  });
+
+  /* Colloquia: the list, and one conversation. */
+  function talkView(a) {
+    if (!window.TalkView) return h("div", { class: "wrap" }, h("p", {}, "Colloquia failed to load."));
+    const X = helpers(SECTION_ART.talk);
+    if (!a) return window.TalkView(h, X);
+    if ((window.TALKS || []).some((t) => t.id === a)) return window.TalkOneView(h, X, a);
+    location.replace("#/talk"); return h("div", {});
+  }
+
   function speakView(a) {
-    const X = () => ({
-      ic, banner, medallion, iconRail, art: SECTION_ART.speak, toast,
-      progress: () => (state.journey || (state.journey = {})),
-      save,
-    });
+    const X = () => helpers(SECTION_ART.speak);
     if (window.LJ && window.JourneyView && a !== "practice") {
       if (!a) return window.JourneyView(h, X());
       if (window.LJ.BY_ID.has(a)) return window.CityView(h, X(), a);
