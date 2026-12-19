@@ -105,6 +105,25 @@ eq(P.rareIsDiphthong("deus"), false, "the exception list rejects deus");
 eq(P.rareIsDiphthong("heu"), true, "…and accepts heu");
 eq(P.rareIsDiphthong("Neutrum"), true, "…case-insensitively, by stem");
 
+/* An enclitic drags the accent onto the host's last syllable, whatever it weighs. The join
+   is marked with "=" because it cannot be read off the spelling: plenty of ordinary words
+   end in -que, -ne or -ve without being compounds, and they keep the normal rule. */
+
+eq(stressed("arma=que"), "ma", "arma=que is stressed on the host's last syllable");
+eq(stressed("itaque"), "i", "\u2026but itaque, one word, keeps the ordinary rule");
+eq(syls("arma=que"), "ar-ma-que", "the marker does not change the syllables");
+eq(P.word("arma=que").text, "armaque", "\u2026and never reaches the reader");
+eq(P.word("arma=que").enclitic, true, "the join is reported");
+eq(P.word("itaque").enclitic, false, "\u2026and absent when there is none");
+eq(stressed("f\u012Blia=que"), "a", "a light final syllable still takes it: f\u012B-li-A-que");
+eq(stressed("populus=que"), "lus", "a heavy one likewise");
+eq(stressed("t\u016B=ne"), "t\u016B", "a one-syllable host takes it");
+eq(stressed("vid\u0113s=ne"), "d\u0113s", "-ne behaves like -que");
+eq(stressed("quoque"), "quo", "quoque is not a compound");
+eq(stressed("bene"), "be", "nor is bene");
+eq(stressed("grave"), "gra", "nor grave");
+eq(P.phoneSeq("arma=que").join(""), P.phoneSeq("armaque").join(""), "the marker leaves the phones alone");
+
 /* ── sentence level ────────────────────────────────────────────────────────────────── */
 
 const r = P.rhythm("arma virumque canō");

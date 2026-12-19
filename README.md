@@ -150,6 +150,18 @@ rule in Latin (c and g never soften), Dyrrachium does v-as-w and consonantal i, 
 Greek aspirates, and Corinthus the two letters Rome added to the end of its alphabet to
 spell Greek with — plus `gn` as /ŋn/ and `x` as /ks/.
 | IV Oriens | Ephesus, Antiochia, Alexandria, Cyrene | longer words, prefixes, enclitics |
+
+Leg IV put real work into `js/phon.js`. An enclitic — `-que`, `-ne`, `-ve` — drags the
+accent onto the last syllable of its host whatever that syllable weighs, so *arma* plus
+*-que* is ar-MA-que though *arma* alone is AR-ma. That cannot be read off the spelling:
+*quoque*, *neque*, *atque*, *itaque*, *dēnique*, *undique*, *bene*, *grave* all end the
+same way without being compounds, and a suffix test would wreck every one of them.
+
+So the join is marked in the source with `=`, as in `arma=que`. The mark is for the
+analysis only and never reaches the reader, because what gets displayed is the syllables,
+which are cut from the cleaned text. `Phon.word()` reports `enclitic: true` when it fires.
+Alexandria's lesson puts both kinds side by side — *itaque* against *armaque* is the whole
+point of the city.
 | V Africa and Hispania | Carthago, Madauros, Gades, Corduba | phrases, elision, breath groups |
 | VI Reditus | Verona, Mantua, Arpinum, Roma | verse, prose rhythm, the return |
 

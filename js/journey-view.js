@@ -225,6 +225,7 @@
     const soundsOnly = c.graded === "sounds";
 
     const item = () => c.items[ui.i];
+    const shown = (t) => String(t).replace(/=/g, "");
     const isDone = (k) => mine.done.indexOf(k) !== -1;
 
     function markDone(k) {
@@ -405,7 +406,8 @@
         ...c.items.map((it, k) => h("li", {},
           h("button", {
             class: "jdot" + (isDone(k) ? " done" : "") + (k === ui.i ? " on" : ""),
-            type: "button", title: it.text, "aria-label": it.text,
+            /* the "=" that marks an enclitic join is for the analysis, never for the reader */
+            type: "button", title: shown(it.text), "aria-label": shown(it.text),
             onclick: () => { ui.i = k; ui.phase = "idle"; ui.rhythm = null; ui.phones = null; ui.error = null; draw(); },
           }))));
     }

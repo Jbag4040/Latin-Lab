@@ -209,15 +209,41 @@
 
   /* ── public ──────────────────────────────────────────────────────────────────────── */
 
+  /* An enclitic — -que, -ne, -ve — is written onto the end of its host and drags the stress
+   * with it: the accent goes on the host's last syllable whatever that syllable weighs.
+   * arma becomes arm\u00E1que, not \u00E1rmaque.
+   *
+   * This cannot be detected from the spelling. Plenty of ordinary words end in those same
+   * letters without being compounds — quoque, neque, atque, itaque, d\u0113nique, undique,
+   * bene, sine, grave \u2014 and they follow the normal rule, so a suffix test would wreck them.
+   * So the join is marked in the source with "=", as in "arma=que". The mark is for the
+   * analysis only; it never reaches the reader, because what gets displayed is the
+   * syllables, which are cut from the cleaned text.
+   */
+  function hostSyllable(raw, syls) {
+    const cut = raw.indexOf("=");
+    if (cut <= 0) return -1;
+    let seen = 0;
+    for (let i = 0; i < syls.length; i++) {
+      seen += syls[i].text.length;
+      if (seen >= cut) return i;
+    }
+    return -1;
+  }
+
   function word(w) {
-    const ps = phones(w);
+    const raw = String(w);
+    const clean = raw.replace(/=/g, "");
+    const ps = phones(clean);
     const syls = syllabify(ps);
-    const stress = stressOf(syls);
+    const host = hostSyllable(raw, syls);
+    const stress = host >= 0 ? host : stressOf(syls);
     syls.forEach((s, k) => { s.stressed = k === stress; });
     return {
-      text: w,
+      text: clean,
       syllables: syls,
       stress,
+      enclitic: host >= 0,
       ipa: syls.map((s, k) => (k === stress && syls.length > 1 ? "\u02C8" : "") + s.ipa).join("."),
       phones: ps.map((p) => p.p),
     };
