@@ -119,7 +119,7 @@
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { canSave = false; } };
 
   const blank = () => ({
-    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {}, talk: {},
+    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {}, talk: {}, voicePick: "auto",
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
@@ -1438,6 +1438,8 @@
     ic, banner, medallion, iconRail, art, toast,
     progress: () => (state.journey || (state.journey = {})),
     talkProgress: () => (state.talk || (state.talk = {})),
+    voicePick: () => state.voicePick || "auto",
+    setVoicePick: (v) => { state.voicePick = v; save(); },
     save,
   });
 

@@ -55,7 +55,7 @@
 
   global.TalkOneView = function (h, X, id) {
     const TALKS = global.TALKS || [];
-    const Speak = global.Speak;
+    const V = global.Voices;
     const t = TALKS.find((x) => x.id === id);
     if (!t) return h("div", { class: "wrap" }, h("p", {}, "No such conversation."));
 
@@ -63,9 +63,12 @@
     const mine = prog[t.id] || (prog[t.id] = { cleared: false, first: 0 });
     const root = h("div", { class: "wrap talk" });
 
-    /* With no Latin voice installed the listening half is impossible, so the text shows
+    /* Voices arrive asynchronously: getVoices() is empty until the speech engine has
+       loaded them. The page is drawn either way and redrawn when they turn up. */
+    let canHear = !!(V && V.available());
+
+    /* With no voice installed at all the listening half is impossible, so the text shows
        from the start instead of hiding something nobody can hear. */
-    const canHear = Speak && Speak.canSpeak();
     const ui = {
       i: 0,
       reveal: !canHear,
@@ -78,6 +81,7 @@
     };
 
     const turn = () => t.turns[ui.i];
+
 
     /* Options are shuffled once per turn so the right answer does not sit in one place.
        Seeded off the turn index so a redraw does not reshuffle under the user's hand. */
@@ -93,7 +97,13 @@
     }
     let shuffled = order(turn().options.length, ui.i + 1);
 
-    const speak = () => { if (canHear) { Speak.speak(turn().say); ui.spoke = true; } };
+    /* Which of the six is talking: the dialogue's own casting unless the reader has
+       chosen one for everything. */
+    const chosen = () => {
+      const pick = X.voicePick();
+      return pick && pick !== "auto" ? pick : (t.voice || "m1");
+    };
+    const speak = () => { if (canHear && V.speak(turn().say, chosen())) ui.spoke = true; };
 
     /* ── playing a card ──────────────────────────────────────────────────────────── */
 
@@ -166,7 +176,38 @@
             ? h("button", { class: "btn ghost small", type: "button",
                 onclick: () => { ui.reveal = !ui.reveal; draw(); } },
                 ui.reveal ? "Hide the Latin" : "Show the Latin")
-            : null));
+            : null),
+        canHear ? voicePicker() : null);
+    }
+
+    /* The six speakers, with the dialogue's own first. Changing it here changes it
+       everywhere, because a reader who dislikes a voice dislikes it in every dialogue. */
+    function voicePicker() {
+      const pick = X.voicePick();
+      const now = chosen();
+      const set = (val) => { X.setVoicePick(val); draw(); setTimeout(speak, 60); };
+      return h("details", { class: "tk-voices" },
+        h("summary", {},
+          X.ic("lyre"), "Voice: ",
+          h("b", {}, (V.PERSONAS.find((p) => p.id === now) || {}).name || "—"),
+          pick === "auto" ? h("span", { class: "muted" }, " (this conversation’s own)") : null),
+        h("div", { class: "tk-voice-grid" },
+          ...V.list().map((p) => h("button", {
+            class: "tk-voice" + (p.id === now ? " on" : ""),
+            type: "button", onclick: () => set(p.id),
+          },
+            h("b", {}, p.name),
+            h("i", {}, p.note),
+            h("span", { class: "tk-voice-src" }, V.describe(p.id))))),
+        pick !== "auto"
+          ? h("button", { class: "btn ghost small", type: "button", onclick: () => set("auto") },
+              "Back to each conversation’s own voice")
+          : null,
+        h("p", { class: "tk-voice-note" }, X.ic("scroll"),
+          "There is no Latin voice on any platform — nobody has recorded enough spoken Latin to build one. " +
+          "These are the voices your device has, chosen for the languages that do Latin least harm: Italian first, " +
+          "for its doubled consonants, then Spanish for its five clean vowels. Where your device has fewer than six " +
+          "suitable voices, some of these are the same voice at a different pitch and pace."));
     }
 
     function slot() {
@@ -254,6 +295,19 @@
         X.iconRail("speak"));
       return root;
     }
+    /* Subscribed last of all. ready() calls its callback synchronously when the voices
+       are already loaded, and that callback runs draw(), which reads every function and
+       binding in this closure — so it cannot be set up before they exist. */
+    if (V) {
+      V.ready(() => {
+        const now = V.available();
+        if (now === canHear) return;
+        canHear = now;
+        ui.reveal = !now;
+        draw();
+      });
+    }
+
     return draw();
   };
 })(typeof window !== "undefined" ? window : globalThis);

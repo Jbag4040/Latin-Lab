@@ -30,6 +30,7 @@ jobs:
       - run: node tests/speaktest.js
       - run: node tests/journeytest.js
       - run: node tests/talktest.js
+      - run: node tests/voicetest.js
       - run: node tools/lint-specs.js
       - run: node tools/audit.js
 

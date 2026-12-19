@@ -18,7 +18,7 @@
   const TALKS = [
     {
       id: "in-via", title: "In vi\u0101", english: "On the road", level: 1,
-      other: "Mārcus",
+      other: "Mārcus", voice: "m1",
       blurb: "The first exchange anyone learns: hello, where are you going, and may I come too.",
       turns: [
         {
@@ -79,7 +79,7 @@
 
     {
       id: "apud-cauponem", title: "Apud caup\u014Dnem", english: "At the innkeeper's", level: 2,
-      other: "Caup\u014D",
+      other: "Lūcilla", voice: "f1",
       blurb: "Asking for a room, agreeing a price, and getting fed. Most of it is the accusative.",
       turns: [
         {
@@ -88,7 +88,7 @@
             { text: "Cubiculum quaer\u014D.", gloss: "I am looking for a room.", ok: true,
               why: "quaer\u014D takes a plain accusative object." },
             { text: "Cubicul\u014D quaer\u014D.", gloss: "", why: "The ablative. What you are looking for is the object: cubiculum." },
-            { text: "Cubiculum quaeris.", gloss: "", why: "quaeris is you are looking. He asked what you want." },
+            { text: "Cubiculum quaeris.", gloss: "", why: "quaeris is you are looking. She asked what you want." },
             { text: "Cubiculum quaerere.", gloss: "", why: "A bare infinitive with no verb to hang on." },
           ],
         },
@@ -96,10 +96,10 @@
           say: "Quot noct\u0113s man\u0113bis?", gloss: "How many nights will you stay?",
           options: [
             { text: "Tr\u0113s noct\u0113s man\u0113b\u014D.", gloss: "I shall stay three nights.", ok: true,
-              why: "Length of time goes in the accusative, and man\u0113b\u014D answers his future with yours." },
-            { text: "Tr\u0113s noct\u0113s man\u0113bis.", gloss: "", why: "man\u0113bis is you will stay \u2014 that was his question, not your answer." },
+              why: "Length of time goes in the accusative, and man\u0113b\u014D answers her future with yours." },
+            { text: "Tr\u0113s noct\u0113s man\u0113bis.", gloss: "", why: "man\u0113bis is you will stay \u2014 that was her question, not your answer." },
             { text: "Trium noctium man\u0113b\u014D.", gloss: "", why: "The genitive. How long something lasts is accusative: tr\u0113s noct\u0113s." },
-            { text: "Tr\u0113s noct\u0113s m\u0101ns\u012B.", gloss: "", why: "m\u0101ns\u012B is I stayed. He asked about the nights to come." },
+            { text: "Tr\u0113s noct\u0113s m\u0101ns\u012B.", gloss: "", why: "m\u0101ns\u012B is I stayed. She asked about the nights to come." },
           ],
         },
         {
@@ -108,7 +108,7 @@
             { text: "Decem d\u0113n\u0101ri\u014Ds habe\u014D.", gloss: "I have ten denarii.", ok: true,
               why: "What you have is the object, so the accusative plural d\u0113n\u0101ri\u014Ds." },
             { text: "Decem d\u0113n\u0101ri\u012B habe\u014D.", gloss: "", why: "d\u0113n\u0101ri\u012B is nominative \u2014 that would make the coins the ones doing the having." },
-            { text: "Decem d\u0113n\u0101ri\u014Ds hab\u0113s.", gloss: "", why: "hab\u0113s is you have. He is asking you." },
+            { text: "Decem d\u0113n\u0101ri\u014Ds hab\u0113s.", gloss: "", why: "hab\u0113s is you have. She is asking you." },
             { text: "Decem d\u0113n\u0101ri\u012Bs habe\u014D.", gloss: "", why: "The ablative. habe\u014D takes a direct object." },
           ],
         },
@@ -117,7 +117,7 @@
           options: [
             { text: "Ita v\u0113r\u014D, \u0113suri\u014D.", gloss: "Yes indeed, I am hungry.", ok: true,
               why: "Latin has no word for yes: ita v\u0113r\u014D, just so, is how you agree." },
-            { text: "Ita v\u0113r\u014D, \u0113sur\u012Bs.", gloss: "", why: "\u0113sur\u012Bs says he is hungry. Your own hunger is \u0113suri\u014D." },
+            { text: "Ita v\u0113r\u014D, \u0113sur\u012Bs.", gloss: "", why: "\u0113sur\u012Bs says she is hungry. Your own hunger is \u0113suri\u014D." },
             { text: "Minim\u0113, \u0113suri\u014D.", gloss: "", why: "Grammatical, but it says no and then gives a reason to say yes." },
             { text: "Ita v\u0113r\u014D, \u0113sur\u012Bre.", gloss: "", why: "An infinitive where the sentence needs a finite verb." },
           ],
@@ -137,7 +137,7 @@
 
     {
       id: "in-thermis", title: "In therm\u012Bs", english: "At the baths", level: 2,
-      other: "Quīntus",
+      other: "Quīntus", voice: "m2",
       blurb: "Hot or cold, where to leave your clothes, and a warning about thieves \u2014 the daily business of a Roman afternoon.",
       turns: [
         {
@@ -195,17 +195,17 @@
 
     {
       id: "in-foro", title: "In for\u014D", english: "At the market", level: 2,
-      other: "Vēnditor",
-      blurb: "Buying bread. The price of a thing is an ablative, which is the one piece of grammar nobody expects.",
+      other: "Prīma", voice: "f2",
+      blurb: "You are behind the counter. The price of a thing is an ablative, which is the one piece of grammar nobody expects.",
       turns: [
         {
-          say: "Quid emere v\u012Bs?", gloss: "What do you want to buy?",
+          say: "Salv\u0113! Quid v\u0113ndis?", gloss: "Hello! What are you selling?",
           options: [
-            { text: "P\u0101nem et v\u012Bnum emere vol\u014D.", gloss: "I want to buy bread and wine.", ok: true,
-              why: "Both are objects of emere, so both are accusative." },
-            { text: "P\u0101nis et v\u012Bnum emere vol\u014D.", gloss: "", why: "p\u0101nis is nominative. Joined objects must both be accusative." },
-            { text: "P\u0101nem et v\u012Bn\u014D emere vol\u014D.", gloss: "", why: "v\u012Bn\u014D is ablative. It is the second object, so v\u012Bnum." },
-            { text: "P\u0101nem et v\u012Bnum emere v\u012Bs.", gloss: "", why: "v\u012Bs is you want \u2014 that was his question." },
+            { text: "P\u0101nem et v\u012Bnum v\u0113nd\u014D.", gloss: "I sell bread and wine.", ok: true,
+              why: "Both are objects of v\u0113nd\u014D, so both are accusative." },
+            { text: "P\u0101nis et v\u012Bnum v\u0113nd\u014D.", gloss: "", why: "p\u0101nis is nominative. Joined objects must both be accusative." },
+            { text: "P\u0101nem et v\u012Bn\u014D v\u0113nd\u014D.", gloss: "", why: "v\u012Bn\u014D is ablative. It is the second object, so v\u012Bnum." },
+            { text: "P\u0101nem et v\u012Bnum v\u0113ndis.", gloss: "", why: "v\u0113ndis is you sell \u2014 that was her question." },
           ],
         },
         {
@@ -215,7 +215,7 @@
               why: "A definite price goes in the ablative." },
             { text: "Duo ass\u0113s c\u014Dnstat.", gloss: "", why: "The nominative. A price is ablative: du\u014Dbus assibus." },
             { text: "Du\u014Drum assium c\u014Dnstat.", gloss: "", why: "The genitive is for vague worth \u2014 magn\u012B, parv\u012B. A named sum is ablative." },
-            { text: "Du\u014Dbus assibus c\u014Dnst\u0101s.", gloss: "", why: "c\u014Dnst\u0101s would mean you cost two asses." },
+            { text: "Du\u014Dbus assibus c\u014Dnst\u0101s.", gloss: "", why: "c\u014Dnst\u0101s would mean you cost two asses, which is not what she asked." },
           ],
         },
         {
@@ -223,7 +223,7 @@
           options: [
             { text: "V\u012Blius vendere possum.", gloss: "I can sell more cheaply.", ok: true,
               why: "possum governs the infinitive, and what modifies vendere is the adverb v\u012Blius." },
-            { text: "V\u012Blius vendere potes.", gloss: "", why: "potes is you can. The seller speaks for himself: possum." },
+            { text: "V\u012Blius vendere potes.", gloss: "", why: "potes is you can. You are the seller here: possum." },
             { text: "V\u012Blius vend\u014D possum.", gloss: "", why: "Two finite verbs. possum needs the infinitive vendere." },
             { text: "V\u012Blior vendere possum.", gloss: "", why: "v\u012Blior is an adjective, cheaper. Describing how you sell needs the adverb." },
           ],
@@ -245,7 +245,7 @@
               why: "opt\u014D takes an accusative of the thing wished and a dative of the person." },
             { text: "Val\u0113! Bona fort\u016Bna tibi opt\u014D.", gloss: "", why: "The nominative. What you wish for someone is the object: bonam fort\u016Bnam." },
             { text: "Val\u0113! Bonam fort\u016Bnam tibi opt\u0101s.", gloss: "", why: "opt\u0101s is you wish. You are the one wishing: opt\u014D." },
-            { text: "Val\u0113te! Bonam fort\u016Bnam tibi opt\u014D.", gloss: "", why: "val\u0113te is plural, and there is one seller in front of you." },
+            { text: "Val\u0113te! Bonam fort\u016Bnam tibi opt\u014D.", gloss: "", why: "val\u0113te is plural, and there is one customer in front of you." },
           ],
         },
       ],
@@ -253,7 +253,7 @@
 
     {
       id: "apud-medicum", title: "Apud medicum", english: "At the doctor's", level: 3,
-      other: "Medicus",
+      other: "Antōnia", voice: "f3",
       blurb: "Where it hurts, how long for, and a promise about tomorrow you may not believe.",
       turns: [
         {
@@ -271,7 +271,7 @@
           options: [
             { text: "Tr\u0113s di\u0113s aegr\u014Dt\u014D.", gloss: "I have been ill for three days.", ok: true,
               why: "Duration is accusative, and Latin uses the present for something still going on." },
-            { text: "Tr\u0113s di\u0113s aegr\u014Dt\u0101s.", gloss: "", why: "aegr\u014Dt\u0101s is you are ill \u2014 his question, not your answer." },
+            { text: "Tr\u0113s di\u0113s aegr\u014Dt\u0101s.", gloss: "", why: "aegr\u014Dt\u0101s is you are ill \u2014 her question, not your answer." },
             { text: "Tribus di\u0113bus aegr\u014Dt\u014D.", gloss: "", why: "The ablative marks when, not how long. Duration is accusative." },
             { text: "Tr\u0113s di\u0113s aegr\u014Dt\u0101re.", gloss: "", why: "An infinitive with nothing to govern it." },
           ],
@@ -291,9 +291,9 @@
           options: [
             { text: "S\u016Bmam. Gr\u0101ti\u0101s tibi ag\u014D.", gloss: "I shall take it. Thank you.", ok: true,
               why: "A promise to do something takes the future, and the thanks stay in the first person." },
-            { text: "S\u016Bm\u0113s. Gr\u0101ti\u0101s tibi ag\u014D.", gloss: "", why: "s\u016Bm\u0113s is you will take. He has told you to." },
+            { text: "S\u016Bm\u0113s. Gr\u0101ti\u0101s tibi ag\u014D.", gloss: "", why: "s\u016Bm\u0113s is you will take. She has told you to." },
             { text: "S\u016Bmere. Gr\u0101ti\u0101s tibi ag\u014D.", gloss: "", why: "An infinitive cannot be a reply on its own." },
-            { text: "S\u016Bmam. Gr\u0101ti\u0101s tibi agis.", gloss: "", why: "agis is you thank. You are the one thanking him." },
+            { text: "S\u016Bmam. Gr\u0101ti\u0101s tibi agis.", gloss: "", why: "agis is you thank. You are the one thanking her." },
           ],
         },
         {
@@ -311,7 +311,7 @@
 
     {
       id: "iter-faciens", title: "Iter faci\u0113ns", english: "On the journey", level: 3,
-      other: "Viātor",
+      other: "Viātor", voice: "m3",
       blurb: "A stranger on the road to Hypata asks where you are heading, and warns you about the wood.",
       turns: [
         {

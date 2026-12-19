@@ -294,6 +294,42 @@ The Latin shows from the start when no voice is installed that can read it, beca
 otherwise the exercise is impossible rather than hard; where there is a voice, the line is
 hidden until you ask for it, and there is a "listen again without the text" at the end.
 
+### Six voices
+
+Three masculine, three feminine, chosen in the picker under the Listen button; the choice
+sticks across dialogues and reloads. Each dialogue is cast by default — Mārcus, Lūcilla,
+Quīntus, Prīma, Antōnia, Viātor — and choosing a voice overrides all of them.
+
+**There is no Latin text-to-speech voice**, on any platform. Nobody has recorded enough
+spoken Latin to build one. What `js/voices.js` does is pick, from the voices the device
+already has, the ones that do Latin least harm:
+
+| | why |
+| --- | --- |
+| Italian | real doubled consonants, which Latin needs badly (*ille*, *annus*, *mittit*), and the pronunciation Latin has actually been read with for centuries |
+| Spanish | five pure vowels with no reduction, exactly Latin's system, and a trilled r — but no geminates at all |
+| Catalan, Romanian, Portuguese | further off, nearer than English |
+
+A *persona* is a device voice plus a pitch and a pace. Where the device has six suitable
+voices each persona gets its own; where it has one, all six use it and are told apart by
+pitch and speed. The picker names the actual voice behind each one, and the page says this
+plainly rather than implying six recorded actors.
+
+The API exposes no sex for a voice, only a name, so it is read off the name — explicit
+markers first (`female`, `uomo`, `mujer`), then the given names the platforms ship (Alice,
+Luca, Elsa, Diego …). Anything unrecognised is assigned on language alone and pitched.
+
+Casting is a pure function over a list of `{name, lang}`, which is the only way it can be
+tested: a headless browser has no voices and a real one has whatever that machine happens
+to have. `tests/voicetest.js` runs it against the situations people actually have — a Mac
+with Italian and Spanish, a Windows box with one voice, a Linux box with nothing but
+English, and a device with nothing at all.
+
+> The first version assigned persona by persona in one pass, and the three men, who come
+> first, took every voice on the device before any woman was considered. On a machine with
+> one male and one female voice, the women ended up with the man's. It now matches sexes
+> across all six before filling gaps.
+
 `tests/talktest.js` checks the part that cannot be left to chance: exactly one correct
 option per turn (zero makes the turn unanswerable, two makes the feedback a lie), no two
 options reading the same, every option carrying an explanation, and every line's syllable
@@ -402,6 +438,7 @@ One trap worth knowing if you extract further: Perseus marks an editorial footno
 | `node tests/speaktest.js` | the syllable detector, against synthetic audio |
 | `node tests/journeytest.js` | the route's integrity, and every drill item's pronunciation |
 | `node tests/talktest.js` | the dialogues: one answer per turn, reasons present, lines sayable |
+| `node tests/voicetest.js` | casting device voices to the six speakers |
 
 The first three run in CI on every push, so a broken or sloppy passage cannot deploy.
 

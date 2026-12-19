@@ -81,6 +81,68 @@ for (const t of TALKS) {
   });
 }
 
+/* ── casting ──────────────────────────────────────────────────────────────────────── */
+
+/* Every dialogue names a speaker and a voice, the voice exists, and the six are used
+   rather than five of them sitting idle. */
+require("../js/voices.js");
+const V = window.Voices;
+{
+  const used = new Set();
+  for (const t of TALKS) {
+    checks++;
+    if (!t.voice) bad(`${t.id}: no voice cast`);
+    checks++;
+    if (t.voice && !V.PERSONAS.some((p) => p.id === t.voice)) bad(`${t.id}: unknown voice "${t.voice}"`);
+    used.add(t.voice);
+  }
+  eq(used.size, 6, "all six speakers are cast somewhere");
+  const m = TALKS.filter((t) => String(t.voice).startsWith("m")).length;
+  eq(m, 3, "three dialogues have a masculine speaker");
+  eq(TALKS.length - m, 3, "three have a feminine one");
+}
+
+/* A dialogue whose speaker is a woman must not be explained with he, him or his. This is
+   the check that would have caught three dialogues' worth of stale pronouns when the
+   casting changed. */
+for (const t of TALKS) {
+  if (!String(t.voice).startsWith("f")) continue;
+  for (const [i, turn] of t.turns.entries()) {
+    for (const o of turn.options) {
+      checks++;
+      if (/\b(he|him|his)\b/i.test(o.why)) {
+        bad(`${t.id} turn ${i + 1}: "${o.why}" says he/him/his, but ${t.other} is a woman`);
+      }
+    }
+  }
+}
+
+/* The reverse: a male speaker explained with she or her. */
+for (const t of TALKS) {
+  if (!String(t.voice).startsWith("m")) continue;
+  for (const [i, turn] of t.turns.entries()) {
+    for (const o of turn.options) {
+      checks++;
+      if (/\b(she|her)\b/i.test(o.why)) {
+        bad(`${t.id} turn ${i + 1}: "${o.why}" says she/her, but ${t.other} is a man`);
+      }
+    }
+  }
+}
+
+/* A learner addressing the speaker as amīce is addressing a man. The vocative distractor
+   amīcus/amīce only works for a second-declension masculine, so a dialogue that uses it
+   cannot be recast to a woman without the Latin going wrong. */
+for (const t of TALKS) {
+  const addressesMale = t.turns.some((turn) =>
+    turn.options.some((o) => /\bamīc(e|us)\b/.test(o.text)));
+  if (!addressesMale) continue;
+  checks++;
+  if (String(t.voice).startsWith("f")) {
+    bad(`${t.id}: the learner says amīce, so ${t.other} cannot be a woman`);
+  }
+}
+
 /* ── the lines are sayable ─────────────────────────────────────────────────────────── */
 
 /* Every prompt and every option is run through the phonology engine. This does not prove
