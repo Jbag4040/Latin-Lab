@@ -186,6 +186,14 @@ const PINS = {
   "in-cena":       [8, 8, 5, 4, 7],
   "ad-ianuam":     [9, 6, 12, 10, 11],
   "in-templo":     [7, 6, 8, 9, 6],
+  "in-culina":        [11, 9, 8, 11, 7],
+  "apud-argentarium": [15, 9, 11, 8, 8],
+  "in-horto":         [7, 9, 6, 9, 9],
+  "ad-ludos":         [11, 12, 16, 11, 6],
+  "domi":             [10, 7, 8, 8, 8],
+  "in-bibliotheca":   [9, 14, 17, 12, 11],
+  "in-castris":       [10, 10, 10, 9, 11],
+  "apud-agricolam":   [9, 10, 13, 12, 8],
 };
 for (const t of TALKS) {
   const pin = PINS[t.id];

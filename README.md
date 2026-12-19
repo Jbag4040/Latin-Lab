@@ -273,7 +273,7 @@ node tests/journeytest.js
 
 ## Colloquia
 
-`#/talk` is a listening-and-answering module: twelve short dialogues, five turns each. The
+`#/talk` is a listening-and-answering module: twenty short dialogues, five turns each. The
 other speaker says a line, you hear it, and you choose your reply by dragging a card into
 the slot.
 
@@ -300,6 +300,13 @@ that may not be handed back (*In lūdō*), comparatives and superlatives (*Apud 
 indirect questions and their subjunctive (*Ad portum*), wishes with *utinam* (*In cēnā*),
 relative pronouns agreeing in gender and case (*Ad iānuam*), and purpose clauses with *ut*
 and *nē* (*In templō*).
+
+The third eight go after constructions a reader meets but rarely has to produce:
+indirect commands with *ut* and *nē* (*In culīnā*), the impersonal verbs *licet*, *oportet*
+and *taedet* (*Apud argentārium*), the gerund and gerundive (*In hortō*), result clauses
+(*Ad lūdōs*), the locative and the no-preposition rule for towns (*Domī*), indirect
+statement in all three infinitive tenses (*In bibliothēcā*), the ablative absolute
+(*In castrīs*), and the three kinds of conditional (*Apud agricolam*).
 
 ### Six voices
 

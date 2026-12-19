@@ -274,7 +274,7 @@ const PINS = {
     "biblioth\u0113ca": "bi-bli-o-th\u0113-ca|th\u0113",
     "architectus": "ar-chi-tec-tus|tec",
     "amphithe\u0101trum": "am-phi-the-\u0101-trum|\u0101",
-    "c\u014Dnsu\u0113t\u016Bd\u014D": "c\u014Dn-su-\u0113-t\u016B-d\u014D|t\u016B",
+    "c\u014Dnsu\u0113t\u016Bd\u014D": "c\u014Dn-su\u0113-t\u016B-d\u014D|t\u016B",
     "calamit\u0101s": "ca-la-mi-t\u0101s|la",
     "d\u012Bligentia": "d\u012B-li-gen-ti-a|gen",
     "immort\u0101lis": "im-mor-t\u0101-lis|t\u0101",

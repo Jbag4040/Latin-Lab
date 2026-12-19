@@ -152,6 +152,30 @@ for (const w of ["amō", "amāre", "domina", "puella", "cōnsilium", "tenebrae",
   }
 }
 
+
+/* --- consonantal su --- */
+for (const [w, n, div] of [
+  ["persu\u0101d\u0113", 3, "per-su\u0101-d\u0113"],
+  ["su\u0101de\u014D", 3, "su\u0101-de-\u014D"],
+  ["su\u0101vis", 2, "su\u0101-vis"],
+  ["su\u0101vit\u0101s", 3, "su\u0101-vi-t\u0101s"],
+  ["dissu\u0101det", 3, "dis-su\u0101-det"],
+  ["c\u014Dnsu\u0113t\u016Bd\u014D", 4, "c\u014Dn-su\u0113-t\u016B-d\u014D"],
+  ["m\u0101nsu\u0113tus", 3, "m\u0101n-su\u0113-tus"],
+  ["c\u014Dnsu\u0113vit", 3, "c\u014Dn-su\u0113-vit"],
+  /* and the words the rule must not touch */
+  ["suus", 2, "su-us"],
+  ["su\u012B", 2, "su-\u012B"],
+  ["su\u0101", 2, "su-\u0101"],
+  ["su\u014Drum", 3, "su-\u014D-rum"],
+  ["sua", 2, "su-a"],
+  ["su\u014Ds", 2, "su-\u014Ds"],
+]) {
+  const o = Phon.word(w);
+  eq(o.syllables.length, n, `${w} has ${n} syllables`);
+  eq(o.syllables.map((s) => s.text).join("-"), div, `${w} divides ${div}`);
+}
+
 console.log(`${checks} checks`);
 if (fails.length) {
   console.log(`${fails.length} failure(s):`);
@@ -159,3 +183,7 @@ if (fails.length) {
   process.exit(1);
 }
 console.log("All good.");
+
+/* Consonantal u after s. suādeō and its kin take a glide, so the u is no syllable of its
+   own; suus, suī and suā keep theirs as a vowel. Virgil's sua and suōs must stay two
+   syllables or every hexameter that holds them stops scanning. */

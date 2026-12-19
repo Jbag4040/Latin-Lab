@@ -714,6 +714,470 @@
       ],
     },
 
+    {
+      id: "in-culina", title: "In culīnā", english: "In the kitchen", level: 3,
+      other: "Congriō", voice: "m1",
+      blurb: "The cook does not ask, he orders — and an order passed on to somebody else becomes ut with the subjunctive.",
+      turns: [
+        {
+          say: "Imperō tibi ut ignem accendās.", gloss: "I order you to light the fire.",
+          options: [
+            { text: "Ignem accendam ut iubēs.", gloss: "I shall light the fire as you order.", ok: true,
+              why: "Here ut means as, so iubēs is indicative — it is a fact that he orders." },
+            { text: "Ignem accendam ut iubēre.", gloss: "", why: "ut is never followed by an infinitive." },
+            { text: "Ignem accendēs ut iubēs.", gloss: "", why: "accendēs is you will light. He is ordering you." },
+            { text: "Ignī accendam ut iubēs.", gloss: "", why: "The fire is what you light, so it is accusative: ignem." },
+          ],
+        },
+        {
+          say: "Dīc puerō ut aquam ferat.", gloss: "Tell the boy to bring water.",
+          options: [
+            { text: "Dīcam eī ut aquam ferat.", gloss: "I shall tell him to bring water.", ok: true,
+              why: "An order passed on takes ut with the subjunctive, and dīcō names the person told in the dative." },
+            { text: "Dīcam eum ut aquam ferat.", gloss: "", why: "dīcō takes the dative of the person spoken to: eī." },
+            { text: "Dīcam eī ut aquam fert.", gloss: "", why: "The indicative. An indirect command is subjunctive." },
+            { text: "Dīcam eī ut aquam ferre.", gloss: "", why: "An infinitive after ut." },
+          ],
+        },
+        {
+          say: "Rogō tē nē carnem ūrās.", gloss: "I ask you not to burn the meat.",
+          options: [
+            { text: "Cūrābō nē ūram.", gloss: "I shall see that I do not burn it.", ok: true,
+              why: "A negative command passed on takes nē with the subjunctive, in the first person for your own care." },
+            { text: "Cūrābō nē ūrō.", gloss: "", why: "The indicative. nē governs the subjunctive." },
+            { text: "Cūrābō ut nōn ūram.", gloss: "", why: "Latin does not say ut nōn here. The negative of a command is nē." },
+            { text: "Cūrābō nē ūrās.", gloss: "", why: "ūrās is you burn. You are promising about yourself." },
+          ],
+        },
+        {
+          say: "Persuādē coquō ut plūs salis addat.", gloss: "Persuade the cook to add more salt.",
+          options: [
+            { text: "Coquō persuādēbō ut addat.", gloss: "I shall persuade the cook to add some.", ok: true,
+              why: "persuādeō takes the dative of the person persuaded, and the request itself takes ut." },
+            { text: "Coquum persuādēbō ut addat.", gloss: "", why: "The accusative. persuādeō takes the dative: coquō." },
+            { text: "Coquō persuādēbō ut addit.", gloss: "", why: "The indicative where ut needs the subjunctive." },
+            { text: "Coquō persuādēbis ut addat.", gloss: "", why: "persuādēbis is you will persuade. He is sending you." },
+          ],
+        },
+        {
+          say: "Iubeō tē exīre.", gloss: "I order you to leave.",
+          options: [
+            { text: "Exībō, sed prius manūs lavābō.", gloss: "I shall go, but first I shall wash my hands.", ok: true,
+              why: "Note his iubeō: unlike imperō and rogō it takes a plain accusative and infinitive, tē exīre, with no ut at all." },
+            { text: "Exībō, sed prius manibus lavābō.", gloss: "", why: "The ablative. Your hands are what you wash: manūs." },
+            { text: "Exībō, sed prius manūs lavābis.", gloss: "", why: "lavābis is you will wash. They are your hands." },
+            { text: "Exībō, sed prius manūs lavāre.", gloss: "", why: "An infinitive with nothing to depend on." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "apud-argentarium", title: "Apud argentārium", english: "At the banker's", level: 3,
+      other: "Eumolpus", voice: "m2",
+      blurb: "Banking is a matter of what is permitted and what must be done, and Latin says both with verbs that have no subject at all.",
+      turns: [
+        {
+          say: "Licetne tibi pecūniam mūtuam sūmere?", gloss: "Are you allowed to take a loan?",
+          options: [
+            { text: "Licet mihi, sī pater permittit.", gloss: "I am allowed, if my father permits.", ok: true,
+              why: "licet has no personal subject: it stands in the third singular with the person in the dative." },
+            { text: "Liceō mihi, sī pater permittit.", gloss: "", why: "There is no first person of licet. It is impersonal." },
+            { text: "Licet mē, sī pater permittit.", gloss: "", why: "licet takes the dative of the person: mihi." },
+            { text: "Licet mihi, sī pater permittat.", gloss: "", why: "The subjunctive. You are stating a real condition, so the indicative." },
+          ],
+        },
+        {
+          say: "Oportet tē nōmen scrībere.", gloss: "You must write your name.",
+          options: [
+            { text: "Scrībam. Oportet enim mē pārēre.", gloss: "I shall write it. For I must obey.", ok: true,
+              why: "oportet takes the accusative with an infinitive: mē pārēre." },
+            { text: "Scrībam. Oportet enim ego pārēre.", gloss: "", why: "The nominative. After oportet the person is accusative." },
+            { text: "Scrībam. Oportet enim mē pāreō.", gloss: "", why: "A finite verb. oportet governs an infinitive." },
+            { text: "Scrībam. Oportent enim mē pārēre.", gloss: "", why: "There is no plural of oportet. It is impersonal." },
+          ],
+        },
+        {
+          say: "Necesse est tibi testem habēre.", gloss: "You must have a witness.",
+          options: [
+            { text: "Necesse est mihi amīcum quaerere.", gloss: "I must look for a friend.", ok: true,
+              why: "necesse est is fixed, and what is sought is the object of the infinitive: amīcum." },
+            { text: "Necesse sum mihi amīcum quaerere.", gloss: "", why: "necesse est does not change for person. It is impersonal." },
+            { text: "Necesse est mihi amīcus quaerere.", gloss: "", why: "The nominative. The friend is what you seek, so accusative." },
+            { text: "Necesse est mihi amīcum quaerō.", gloss: "", why: "A finite verb where the infinitive is needed." },
+          ],
+        },
+        {
+          say: "Taedetne tē exspectandī?", gloss: "Are you tired of waiting?",
+          options: [
+            { text: "Taedet mē exspectandī.", gloss: "I am tired of waiting.", ok: true,
+              why: "taedet is the odd one: the person is accusative and the thing one is tired of is genitive." },
+            { text: "Taedet mihi exspectandī.", gloss: "", why: "The dative. taedet takes the accusative of the person: mē." },
+            { text: "Taedet mē exspectāre.", gloss: "", why: "An infinitive. What one is tired of goes in the genitive: exspectandī." },
+            { text: "Taedeō exspectandī.", gloss: "", why: "There is no first person of taedet." },
+          ],
+        },
+        {
+          say: "Placetne tibi haec summa?", gloss: "Does this sum suit you?",
+          options: [
+            { text: "Placet. Grātiās tibi agō.", gloss: "It does. Thank you.", ok: true,
+              why: "The sum is the subject of placet, and it is singular." },
+            { text: "Placent. Grātiās tibi agō.", gloss: "", why: "summa is singular, so the verb is placet." },
+            { text: "Placeō. Grātiās tibi agō.", gloss: "", why: "placeō is I please. It is the sum that pleases." },
+            { text: "Placet mē. Grātiās tibi agō.", gloss: "", why: "placet takes the dative of the person pleased." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-horto", title: "In hortō", english: "In the garden", level: 4,
+      other: "Syra", voice: "f1",
+      blurb: "Gardening is all purpose and all means — coming to pick, getting better by being tended — which in Latin is the gerund and the gerundive.",
+      turns: [
+        {
+          say: "Cūr in hortum vēnistī?", gloss: "Why have you come into the garden?",
+          options: [
+            { text: "Vēnī ad rosās carpendās.", gloss: "I came to pick roses.", ok: true,
+              why: "ad with the gerundive gives the purpose, and carpendās agrees with rosās." },
+            { text: "Vēnī ad rosās carpendum.", gloss: "", why: "The gerundive must agree with rosās: carpendās." },
+            { text: "Vēnī ad rosae carpendae.", gloss: "", why: "ad takes the accusative." },
+            { text: "Vēnī ad rosās carpere.", gloss: "", why: "ad is never followed by an infinitive." },
+          ],
+        },
+        {
+          say: "Ars pūtandī difficilis est.", gloss: "The art of pruning is difficult.",
+          options: [
+            { text: "Cupidus sum discendī.", gloss: "I am eager to learn.", ok: true,
+              why: "cupidus takes the genitive, and the gerund supplies it: discendī." },
+            { text: "Cupidus sum discere.", gloss: "", why: "An infinitive. cupidus governs the genitive gerund." },
+            { text: "Cupidus sum discendō.", gloss: "", why: "The dative or ablative. cupidus wants the genitive." },
+            { text: "Cupidus sum discendum.", gloss: "", why: "The accusative, which nothing here governs." },
+          ],
+        },
+        {
+          say: "Aqua ferenda est.", gloss: "The water has to be carried.",
+          options: [
+            { text: "Mihi ferenda est.", gloss: "I have to carry it.", ok: true,
+              why: "A gerundive of obligation names the one who must act in the dative: mihi." },
+            { text: "Mē ferenda est.", gloss: "", why: "The accusative. The person under the obligation is dative." },
+            { text: "Mihi ferendus est.", gloss: "", why: "aqua is feminine, so the gerundive is ferenda." },
+            { text: "Mihi ferendam est.", gloss: "", why: "The accusative. The gerundive agrees with aqua, the subject." },
+          ],
+        },
+        {
+          say: "Hortus colendō melior fit.", gloss: "A garden gets better by being tended.",
+          options: [
+            { text: "Labōrandō omnia vincuntur.", gloss: "By working, all things are conquered.", ok: true,
+              why: "The ablative gerund says by what means, matching her colendō." },
+            { text: "Labōrāre omnia vincuntur.", gloss: "", why: "An infinitive. The means is the ablative gerund: labōrandō." },
+            { text: "Labōrandī omnia vincuntur.", gloss: "", why: "The genitive, which belongs after a noun or adjective, not here." },
+            { text: "Labōrandō omnia vincunt.", gloss: "", why: "omnia is what gets conquered, so the verb must be passive." },
+          ],
+        },
+        {
+          say: "Tempus est domum redeundī.", gloss: "It is time to go home.",
+          options: [
+            { text: "Manendī causā vēnī, nōn abeundī.", gloss: "I came in order to stay, not to go.", ok: true,
+              why: "causā always follows a genitive, and here that genitive is a gerund — twice over." },
+            { text: "Manēre causā vēnī, nōn abeundī.", gloss: "", why: "An infinitive. causā takes the genitive gerund: manendī." },
+            { text: "Manendō causā vēnī, nōn abeundī.", gloss: "", why: "The ablative. causā governs the genitive." },
+            { text: "Manendī causā vēnī, nōn abīre.", gloss: "", why: "Both halves hang on causā, so both are genitive gerunds." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "ad-ludos", title: "Ad lūdōs", english: "At the games", level: 3,
+      other: "Fēlīcula", voice: "f2",
+      blurb: "Everything at the games is so something that something follows — and that is a result clause, in the subjunctive.",
+      turns: [
+        {
+          say: "Tanta est turba ut nihil videam!", gloss: "The crowd is so big that I can see nothing!",
+          options: [
+            { text: "Tantus est clāmor ut nihil audiam.", gloss: "The noise is so great that I can hear nothing.", ok: true,
+              why: "A result clause takes ut with the subjunctive, and tantus agrees with the masculine clāmor." },
+            { text: "Tantus est clāmor ut nihil audiō.", gloss: "", why: "The indicative. A result clause is subjunctive." },
+            { text: "Tanta est clāmor ut nihil audiam.", gloss: "", why: "tanta is feminine. clāmor is a masculine noun." },
+            { text: "Tantus est clāmor ut nihil audiās.", gloss: "", why: "audiās is you hear. You are speaking of yourself." },
+          ],
+        },
+        {
+          say: "Nōnne gladiātōrēs vidēre potes?", gloss: "Surely you can see the gladiators?",
+          options: [
+            { text: "Tam longē sedeō ut eōs vix videam.", gloss: "I am sitting so far off that I can barely see them.", ok: true,
+              why: "tam marks the degree, ut the result, and eōs is the object of videam." },
+            { text: "Tam longē sedeō ut eōs vix videō.", gloss: "", why: "The indicative where the result needs the subjunctive." },
+            { text: "Tam longē sedeō ut eī vix videam.", gloss: "", why: "The nominative. They are what you see, so accusative." },
+            { text: "Tam longē sedeō ut eōs vix vidēre.", gloss: "", why: "An infinitive after ut." },
+          ],
+        },
+        {
+          say: "Hic gladiātor tam fortis est ut nēmō eum vincat.", gloss: "This gladiator is so brave nobody beats him.",
+          options: [
+            { text: "Adeō fortis est ut omnēs timeant.", gloss: "He is so brave that everyone is afraid.", ok: true,
+              why: "adeō marks the degree like tam, and omnēs is plural, so timeant." },
+            { text: "Adeō fortis est ut omnēs timent.", gloss: "", why: "The indicative. ut of result takes the subjunctive." },
+            { text: "Adeō fortis est ut omnēs timeat.", gloss: "", why: "omnēs is plural, so the verb is timeant." },
+            { text: "Adeō fortis est ut omnēs timēre.", gloss: "", why: "An infinitive after ut." },
+          ],
+        },
+        {
+          say: "Tam diū sedēmus ut dēfessa sim!", gloss: "We have sat so long that I am worn out!",
+          options: [
+            { text: "Et ego tam ēsuriō ut abīre velim.", gloss: "And I am so hungry that I want to leave.", ok: true,
+              why: "Another result, so velim, and volō governs the infinitive abīre." },
+            { text: "Et ego tam ēsuriō ut abīre volō.", gloss: "", why: "The indicative. The result clause is subjunctive." },
+            { text: "Et ego tam ēsuriō ut abīre velīs.", gloss: "", why: "velīs is you want. You are hungry, not her." },
+            { text: "Et ego tam ēsuriō ut abeō velim.", gloss: "", why: "velim governs an infinitive: abīre." },
+          ],
+        },
+        {
+          say: "Eāmus igitur.", gloss: "Let us go, then.",
+          options: [
+            { text: "Eāmus, nē tōtum diem perdāmus.", gloss: "Let us go, so as not to waste the whole day.", ok: true,
+              why: "This one is purpose rather than result, so nē and the subjunctive, with diem as the object." },
+            { text: "Eāmus, nē tōtum diem perdimus.", gloss: "", why: "The indicative. nē governs the subjunctive." },
+            { text: "Eāmus, ut tōtum diem nōn perdāmus.", gloss: "", why: "A negative purpose is nē, never ut nōn." },
+            { text: "Eāmus, nē tōtō diē perdāmus.", gloss: "", why: "The ablative. The day is what gets wasted, so accusative." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "domi", title: "Domī", english: "At home", level: 2,
+      other: "Grātia", voice: "f3",
+      blurb: "Towns, home and the countryside keep their own old forms: no preposition, and a case all to themselves for where.",
+      turns: [
+        {
+          say: "Ubi habitās? Rōmae an rūrī?", gloss: "Where do you live? In Rome or in the country?",
+          options: [
+            { text: "Rōmae habitō, sed rūs saepe eō.", gloss: "I live in Rome, but I often go to the country.", ok: true,
+              why: "Rōmae is the locative, for where one is; going to the country is rūs." },
+            { text: "Rōmā habitō, sed rūs saepe eō.", gloss: "", why: "Rōmā means from Rome. Living there is Rōmae." },
+            { text: "Rōmae habitō, sed rūrī saepe eō.", gloss: "", why: "rūrī is in the country. Going there is rūs." },
+            { text: "In Rōmā habitō, sed rūs saepe eō.", gloss: "", why: "Names of towns take no preposition." },
+          ],
+        },
+        {
+          say: "Quandō domum redībis?", gloss: "When will you come home?",
+          options: [
+            { text: "Domum vesperī redībō.", gloss: "I shall come home in the evening.", ok: true,
+              why: "domum is home as a destination, and vesperī is when." },
+            { text: "Domī vesperī redībō.", gloss: "", why: "domī is at home. Going home is domum." },
+            { text: "Ad domum vesperī redībō.", gloss: "", why: "domus takes no preposition in this sense." },
+            { text: "Domum vesperō redībō.", gloss: "", why: "There is no such form. The time is vesperī." },
+          ],
+        },
+        {
+          say: "Herī Capuae fuistī?", gloss: "Were you at Capua yesterday?",
+          options: [
+            { text: "Nōn Capuae; Brundisiī fuī.", gloss: "Not at Capua; I was at Brundisium.", ok: true,
+              why: "Both are locatives: Capuae from a first-declension name, Brundisiī from a second." },
+            { text: "Nōn Capuā; Brundisiī fuī.", gloss: "", why: "Capuā means from Capua. Being there is Capuae." },
+            { text: "Nōn Capuae; Brundisiō fuī.", gloss: "", why: "The locative of Brundisium is Brundisiī." },
+            { text: "Nōn in Capuā; Brundisiī fuī.", gloss: "", why: "No preposition with the name of a town." },
+          ],
+        },
+        {
+          say: "Crās Athēnās nāvigābis?", gloss: "Will you sail to Athens tomorrow?",
+          options: [
+            { text: "Ita, Athēnās nāvigābō.", gloss: "Yes, I shall sail to Athens.", ok: true,
+              why: "A town one is travelling to goes in the plain accusative." },
+            { text: "Ita, Athēnīs nāvigābō.", gloss: "", why: "Athēnīs means at or from Athens. Going there is Athēnās." },
+            { text: "Ita, ad Athēnās nāvigābō.", gloss: "", why: "Names of towns take no preposition." },
+            { text: "Ita, Athēnās nāvigābis.", gloss: "", why: "nāvigābis is you will sail. She asked you." },
+          ],
+        },
+        {
+          say: "Ubi cēnābis hodiē?", gloss: "Where will you dine today?",
+          options: [
+            { text: "Domī cēnābō, ut semper.", gloss: "At home, as always.", ok: true,
+              why: "domī is the locative, for dining where one already is." },
+            { text: "Domum cēnābō, ut semper.", gloss: "", why: "domum is motion towards. Dining happens domī." },
+            { text: "In domō cēnābō, ut semper.", gloss: "", why: "domus keeps its own locative, domī, and needs no preposition." },
+            { text: "Domī cēnābis, ut semper.", gloss: "", why: "cēnābis is you will dine. She is asking about you." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-bibliotheca", title: "In bibliothēcā", english: "At the library", level: 4,
+      other: "Hermēs", voice: "m3",
+      blurb: "Nothing in a library is said outright. It is all reported — and what is reported goes into the accusative with an infinitive, in whichever tense the report needs.",
+      turns: [
+        {
+          say: "Audiō tē librōs amāre.", gloss: "I hear you love books.",
+          options: [
+            { text: "Vērum dīcis: putō librōs optimōs esse.", gloss: "You are right: I think books are the best thing there is.", ok: true,
+              why: "What you think is reported with an accusative subject and an infinitive: librōs ... esse." },
+            { text: "Vērum dīcis: putō librī optimī sunt.", gloss: "", why: "A plain statement. After putō it must become accusative and infinitive." },
+            { text: "Vērum dīcis: putō librōs optimōs sunt.", gloss: "", why: "The subject went accusative but the verb stayed finite. It must be esse." },
+            { text: "Vērum dīcis: putō librī optimōs esse.", gloss: "", why: "The subject of the infinitive is accusative: librōs." },
+          ],
+        },
+        {
+          say: "Scīsne hunc librum ā Cicerōne scrīptum esse?", gloss: "Do you know this book was written by Cicero?",
+          options: [
+            { text: "Sciō eum ā Cicerōne scrīptum esse.", gloss: "I know it was written by Cicero.", ok: true,
+              why: "The perfect passive infinitive, with the participle agreeing with the accusative subject eum." },
+            { text: "Sciō is ā Cicerōne scrīptum esse.", gloss: "", why: "The nominative. The subject of an infinitive is accusative." },
+            { text: "Sciō eum ā Cicerōne scrīptus esse.", gloss: "", why: "The participle agrees with eum, so it is accusative: scrīptum." },
+            { text: "Sciō eum ā Cicerōne scrībere.", gloss: "", why: "The active infinitive makes the book do the writing." },
+          ],
+        },
+        {
+          say: "Crēdisne Cicerōnem optimum ōrātōrem fuisse?", gloss: "Do you believe Cicero was the greatest orator?",
+          options: [
+            { text: "Crēdō eum optimum fuisse.", gloss: "I believe he was.", ok: true,
+              why: "He is long dead, so the report goes in the perfect infinitive: fuisse." },
+            { text: "Crēdō eum optimum esse.", gloss: "", why: "The present infinitive says he is the greatest now." },
+            { text: "Crēdō ille optimum fuisse.", gloss: "", why: "The nominative. An infinitive takes an accusative subject." },
+            { text: "Crēdō eum optimus fuisse.", gloss: "", why: "The complement agrees with eum, so it too is accusative." },
+          ],
+        },
+        {
+          say: "Dīcunt novōs librōs crās ventūrōs esse.", gloss: "They say new books are arriving tomorrow.",
+          options: [
+            { text: "Spērō eōs ventūrōs esse.", gloss: "I hope they will come.", ok: true,
+              why: "A hope about tomorrow needs the future infinitive, agreeing with eōs." },
+            { text: "Spērō eōs venīre.", gloss: "", why: "The present infinitive. A hope about the future takes ventūrōs esse." },
+            { text: "Spērō eōs ventūrī esse.", gloss: "", why: "The participle agrees with eōs, so it is accusative: ventūrōs." },
+            { text: "Spērō eī ventūrōs esse.", gloss: "", why: "The nominative. The subject of the infinitive is accusative." },
+          ],
+        },
+        {
+          say: "Nūntiō bibliothēcam iam claudī.", gloss: "I announce the library is now closing.",
+          options: [
+            { text: "Nesciēbam eam tam mātūrē claudī.", gloss: "I did not know it closed so early.", ok: true,
+              why: "The passive infinitive claudī, because the library is what gets shut." },
+            { text: "Nesciēbam ea tam mātūrē claudī.", gloss: "", why: "The nominative. The subject of the infinitive is accusative." },
+            { text: "Nesciēbam eam tam mātūrē clauditur.", gloss: "", why: "A finite verb. What is reported takes the infinitive." },
+            { text: "Nesciēbam eam tam mātūrē claudere.", gloss: "", why: "The active infinitive makes the library shut something else." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-castris", title: "In castrīs", english: "In camp", level: 4,
+      other: "Gāius", voice: "m3",
+      blurb: "Soldiers date everything by what has already happened: the signal given, the city taken. Two words, both ablative, and the sentence moves on.",
+      turns: [
+        {
+          say: "Signō datō, mīlitēs prōcēdunt.", gloss: "The signal given, the soldiers advance.",
+          options: [
+            { text: "Urbe captā, domum redībimus.", gloss: "Once the city is taken, we shall go home.", ok: true,
+              why: "Both the noun and the participle stand in the ablative, loose from the rest of the sentence." },
+            { text: "Urbs capta, domum redībimus.", gloss: "", why: "The nominative. An ablative absolute puts both words in the ablative." },
+            { text: "Urbem captam, domum redībimus.", gloss: "", why: "The accusative, which belongs to an object, not to this construction." },
+            { text: "Urbe captā, domum redībitis.", gloss: "", why: "redībitis is you will go home. He said we." },
+          ],
+        },
+        {
+          say: "Hostibus victīs, quid faciēmus?", gloss: "Once the enemy are beaten, what shall we do?",
+          options: [
+            { text: "Pāce factā, agrōs colēmus.", gloss: "Peace made, we shall farm.", ok: true,
+              why: "pāx is feminine, so the participle is factā, and both words are ablative." },
+            { text: "Pāx facta, agrōs colēmus.", gloss: "", why: "The nominative. Both words must be ablative." },
+            { text: "Pāce factō, agrōs colēmus.", gloss: "", why: "factō is masculine or neuter. pāx is feminine." },
+            { text: "Pācem factam, agrōs colēmus.", gloss: "", why: "The accusative. This construction takes the ablative." },
+          ],
+        },
+        {
+          say: "Caesare duce, nihil timēmus.", gloss: "With Caesar as our leader, we fear nothing.",
+          options: [
+            { text: "Tē comite, nihil timeō.", gloss: "With you as my companion, I fear nothing.", ok: true,
+              why: "Two nouns and no participle at all — the commonest kind, and both still ablative." },
+            { text: "Tū comes, nihil timeō.", gloss: "", why: "The nominative. Both words go in the ablative." },
+            { text: "Tē comitem, nihil timeō.", gloss: "", why: "comitem is accusative. It must match tē in the ablative." },
+            { text: "Tibi comite, nihil timeō.", gloss: "", why: "The dative. The construction is ablative throughout." },
+          ],
+        },
+        {
+          say: "Mūrīs mūnītīs, tūtī sumus.", gloss: "The walls fortified, we are safe.",
+          options: [
+            { text: "Portīs clausīs, dormīre possumus.", gloss: "The gates shut, we can sleep.", ok: true,
+              why: "Plural this time, but the rule is the same: portīs and clausīs both ablative." },
+            { text: "Portae clausae, dormīre possumus.", gloss: "", why: "The nominative plural. Both words must be ablative." },
+            { text: "Portīs clausae, dormīre possumus.", gloss: "", why: "The participle must be ablative too: clausīs." },
+            { text: "Portās clausās, dormīre possumus.", gloss: "", why: "The accusative. The construction is ablative." },
+          ],
+        },
+        {
+          say: "Sōle oriente, proficīscēmur.", gloss: "At sunrise we shall set out.",
+          options: [
+            { text: "Sōle oriente, tēcum ībō.", gloss: "At sunrise I shall go with you.", ok: true,
+              why: "A present participle this time, for something going on at the same moment — and still ablative." },
+            { text: "Sōl oriēns, tēcum ībō.", gloss: "", why: "The nominative. Both words belong in the ablative." },
+            { text: "Sōle orientem, tēcum ībō.", gloss: "", why: "orientem is accusative. It must match sōle." },
+            { text: "Sōle oriente, tēcum ībis.", gloss: "", why: "ībis is you will go. You are the one setting out with him." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "apud-agricolam", title: "Apud agricolam", english: "At the farm", level: 4,
+      other: "Rūstica", voice: "f3",
+      blurb: "Farming runs on ifs — if it rains, if it should rain, if it had rained — and Latin keeps those three apart by mood and tense.",
+      turns: [
+        {
+          say: "Sī plūit, agrī bene crēscunt.", gloss: "If it rains, the fields grow well.",
+          options: [
+            { text: "Sī plūet, laetī erimus.", gloss: "If it rains, we shall be glad.", ok: true,
+              why: "A plain condition about the future takes the indicative in both halves." },
+            { text: "Sī pluat, laetī erimus.", gloss: "", why: "The subjunctive, which is for what merely might happen, not for a real forecast." },
+            { text: "Sī plūet, laetī sumus.", gloss: "", why: "The present. The gladness comes with the rain, in the future." },
+            { text: "Sī plūet, laetī erītis.", gloss: "", why: "erītis is you will be glad. It is her field too." },
+          ],
+        },
+        {
+          say: "Sī plūerit, trīticum serēmus.", gloss: "If it has rained, we shall sow wheat.",
+          options: [
+            { text: "Et sī nōn plūerit, quid faciēs?", gloss: "And if it has not rained, what will you do?", ok: true,
+              why: "Her condition is a real one, so nōn with the indicative, and you ask about her." },
+            { text: "Et sī nōn pluat, quid faciēs?", gloss: "", why: "The subjunctive. A real possibility takes the indicative." },
+            { text: "Et nisi nōn plūerit, quid faciēs?", gloss: "", why: "nisi already means if not. Adding nōn negates it twice." },
+            { text: "Et sī nōn plūerit, quid faciam?", gloss: "", why: "faciam is what shall I do. You are asking her." },
+          ],
+        },
+        {
+          say: "Sī deus pluviam mittat, grātiās agam.", gloss: "Should a god send rain, I would give thanks.",
+          options: [
+            { text: "Sī ego agricola essem, idem facerem.", gloss: "If I were a farmer, I would do the same.", ok: true,
+              why: "You are not a farmer, so the imperfect subjunctive in both halves: a condition contrary to fact." },
+            { text: "Sī ego agricola sum, idem faciō.", gloss: "", why: "The indicative states it as a fact, which it is not." },
+            { text: "Sī ego agricola essem, idem faciō.", gloss: "", why: "Half subjunctive, half indicative. Both halves must agree." },
+            { text: "Sī ego agricola sim, idem facerem.", gloss: "", why: "The present subjunctive is for what might yet be. This is about what is not." },
+          ],
+        },
+        {
+          say: "Nisi labōrāvissem, nihil habērem.", gloss: "Had I not worked, I would have nothing.",
+          options: [
+            { text: "Sī plūs labōrāvissem, dītior essem.", gloss: "If I had worked harder, I would be richer.", ok: true,
+              why: "The work is past and did not happen, so pluperfect subjunctive; the wealth would be now, so imperfect." },
+            { text: "Sī plūs labōrāvissem, dītior sum.", gloss: "", why: "The indicative. An unreal condition keeps the subjunctive in both halves." },
+            { text: "Sī plūs labōrābam, dītior essem.", gloss: "", why: "The indicative in the if-half, where the unreal needs the pluperfect subjunctive." },
+            { text: "Sī plūs labōrāvissēs, dītior essem.", gloss: "", why: "labōrāvissēs is you had worked. The regret is your own." },
+          ],
+        },
+        {
+          say: "Sī vīs, hīc cēnā nōbīscum.", gloss: "If you like, dine here with us.",
+          options: [
+            { text: "Sī mē vocābis, veniam.", gloss: "If you call me, I shall come.", ok: true,
+              why: "Both halves future and indicative, and vocō takes the accusative: mē." },
+            { text: "Sī mihi vocābis, veniam.", gloss: "", why: "The dative. vocō takes the accusative of the person called." },
+            { text: "Sī mē vocābis, veniō.", gloss: "", why: "The present. The coming follows the calling, in the future." },
+            { text: "Sī mē vocābis, veniēs.", gloss: "", why: "veniēs is you will come. She is doing the inviting." },
+          ],
+        },
+      ],
+    },
+
   ];
 
   global.TALKS = TALKS;

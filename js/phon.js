@@ -51,6 +51,10 @@
      its syllable count pinned by tests/journeytest.js, so an omission fails loudly. */
   const ONE_SOUND = new Set(["heu", "heus", "eheu", "seu", "ceu", "neu", "euge", "hei", "dein", "deinde"]);
   const ONE_SOUND_STEM = ["neut", "eur", "eub", "euph", "eucl", "eud"];
+
+  /* Stems in which the u of su is consonantal. Deliberately short: these are the words the
+     grammars list, and every other su + vowel keeps two syllables. */
+  const CONSONANTAL_SU = ["su\u0101d", "su\u0101v", "su\u0113sc", "su\u0113t", "su\u0113v"];
   function rareIsDiphthong(word) {
     const w = String(word).toLowerCase();
     if (ONE_SOUND.has(w)) return true;
@@ -95,6 +99,16 @@
       if (c2 === "qu") { out.push({ p: "k\u02B7", nucleus: false, src: at(i, 2) }); i += 2; continue; }
       if (c2 === "gu" && isVowelChar(nextChar(2)) && out.length && /^[n\u014B]$/.test(out[out.length - 1].p)) {
         out.push({ p: "\u0261\u02B7", nucleus: false, src: at(i, 2) }); i += 2; continue;
+      }
+
+      /* Consonantal u after s, as in suādeō and suāvis, where the u is a glide and not a
+         syllable of its own: Virgil scans suādent as two syllables, not three. This is the
+         narrow case. suus, suī and suā keep their u as a vowel (su-us, su-ī, su-ā), so the
+         rule is restricted to the handful of stems below, checked at this position so that
+         compounds are caught too: persuādeō, cōnsuētūdō, mānsuētus. */
+      if (c2 === "su" && isVowelChar(nextChar(2)) && CONSONANTAL_SU.some((st) => w.indexOf(st, i) === i)) {
+        out.push({ p: "s\u02B7", nucleus: false, src: at(i, 2) });
+        i += 2; continue;
       }
 
       /* Greek aspirates, and rh which is just r */
