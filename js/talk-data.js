@@ -156,7 +156,7 @@
             { text: "Calida mihi placet.", gloss: "The hot pleases me.", ok: true,
               why: "placet makes the thing liked the subject and the person liking it dative." },
             { text: "Calidam mihi placet.", gloss: "", why: "The accusative. With placet the thing liked is nominative." },
-            { text: "Calida tibi placet.", gloss: "", why: "tibi means it pleases you \u2014 you would be answering for him." },
+            { text: "Calida tibi placet.", gloss: "", why: "tibi means it pleases you. He asked which you prefer, so the dative is mihi." },
             { text: "Calida m\u0113 placet.", gloss: "", why: "placet takes the dative of the person: mihi." },
           ],
         },
@@ -475,7 +475,7 @@
             { text: "Ecce. Melius quam spērāveram.", gloss: "Here. Better than I had hoped.", ok: true,
               why: "melius here describes how it turned out, so it is the adverb, and the hoping came first, so pluperfect." },
             { text: "Ecce. Melior quam spērāveram.", gloss: "", why: "melior is the adjective. Nothing here for it to agree with — you want the adverb melius." },
-            { text: "Ecce. Melius quam spērāverās.", gloss: "", why: "spērāverās is you had hoped. The hope was yours." },
+            { text: "Ecce. Melius quam spērāverās.", gloss: "", why: "spērāverās is you had hoped. He named the price; the hope was yours." },
             { text: "Ecce. Melius quam spērāvisse.", gloss: "", why: "An infinitive where the comparison needs a finite verb." },
           ],
         },
@@ -650,7 +650,7 @@
               why: "Both pronouns are objects — of videō and of timeō — so both are accusative." },
             { text: "Videō is quem timeō.", gloss: "", why: "is is nominative. What you see is the object: eum." },
             { text: "Videō eum quī timeō.", gloss: "", why: "quī is nominative, but the dog is what you fear, not what fears." },
-            { text: "Videō eum quem timēs.", gloss: "", why: "timēs is you fear. You are speaking about yourself." },
+            { text: "Videō eum quem timēs.", gloss: "", why: "timēs is you fear. He warned you about the dog, so the fear is yours." },
           ],
         },
       ],
@@ -784,7 +784,7 @@
               why: "licet has no personal subject: it stands in the third singular with the person in the dative." },
             { text: "Liceō mihi, sī pater permittit.", gloss: "", why: "There is no first person of licet. It is impersonal." },
             { text: "Licet mē, sī pater permittit.", gloss: "", why: "licet takes the dative of the person: mihi." },
-            { text: "Licet mihi, sī pater permittat.", gloss: "", why: "The subjunctive. You are stating a real condition, so the indicative." },
+            { text: "Licet mihi, sī pater permittat.", gloss: "", why: "The subjunctive. He asked about a real arrangement, so the indicative." },
           ],
         },
         {
@@ -842,7 +842,7 @@
               why: "ad with the gerundive gives the purpose, and carpendās agrees with rosās." },
             { text: "Vēnī ad rosās carpendum.", gloss: "", why: "The gerundive must agree with rosās: carpendās." },
             { text: "Vēnī ad rosae carpendae.", gloss: "", why: "ad takes the accusative." },
-            { text: "Vēnī ad rosās carpere.", gloss: "", why: "ad is never followed by an infinitive." },
+            { text: "Vēnī ad rosās carpere.", gloss: "", why: "ad is never followed by an infinitive. She asked your purpose, so ad takes the gerundive." },
           ],
         },
         {
@@ -929,7 +929,7 @@
             { text: "Et ego tam ēsuriō ut abīre velim.", gloss: "And I am so hungry that I want to leave.", ok: true,
               why: "Another result, so velim, and volō governs the infinitive abīre." },
             { text: "Et ego tam ēsuriō ut abīre volō.", gloss: "", why: "The indicative. The result clause is subjunctive." },
-            { text: "Et ego tam ēsuriō ut abīre velīs.", gloss: "", why: "velīs is you want. You are hungry, not her." },
+            { text: "Et ego tam ēsuriō ut abīre velīs.", gloss: "", why: "velīs is you want. She is the one worn out; the hunger is yours." },
             { text: "Et ego tam ēsuriō ut abeō velim.", gloss: "", why: "velim governs an infinitive: abīre." },
           ],
         },
@@ -1026,7 +1026,7 @@
               why: "The perfect passive infinitive, with the participle agreeing with the accusative subject eum." },
             { text: "Sciō is ā Cicerōne scrīptum esse.", gloss: "", why: "The nominative. The subject of an infinitive is accusative." },
             { text: "Sciō eum ā Cicerōne scrīptus esse.", gloss: "", why: "The participle agrees with eum, so it is accusative: scrīptum." },
-            { text: "Sciō eum ā Cicerōne scrībere.", gloss: "", why: "The active infinitive makes the book do the writing." },
+            { text: "Sciō eum ā Cicerōne scrībere.", gloss: "", why: "The active infinitive makes the book do the writing. He asked who wrote it." },
           ],
         },
         {
@@ -1173,6 +1173,586 @@
             { text: "Sī mihi vocābis, veniam.", gloss: "", why: "The dative. vocō takes the accusative of the person called." },
             { text: "Sī mē vocābis, veniō.", gloss: "", why: "The present. The coming follows the calling, in the future." },
             { text: "Sī mē vocābis, veniēs.", gloss: "", why: "veniēs is you will come. She is doing the inviting." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "ad-delectum", title: "Ad dēlēctum", english: "At the levy", level: 3,
+      other: "Rūfīnus", voice: "m1",
+      blurb: "The recruiting officer sizes you up, and Latin describes a man by hanging a noun on him — but never a noun without an adjective.",
+      turns: [
+        {
+          say: "Quālis es mīles?", gloss: "What sort of soldier are you?",
+          options: [
+            { text: "Sum vir magnae virtūtis.", gloss: "I am a man of great courage.", ok: true,
+              why: "A noun of description goes in the genitive and must carry an adjective with it." },
+            { text: "Sum vir virtūtis.", gloss: "", why: "A bare noun will not describe. It needs an adjective: magnae virtūtis." },
+            { text: "Sum vir magnae virtūte.", gloss: "", why: "The adjective must be in the same case as its noun." },
+            { text: "Sum vir magnam virtūtem.", gloss: "", why: "The accusative. Description takes the genitive or the ablative." },
+          ],
+        },
+        {
+          say: "Quot annōs nātus es?", gloss: "How old are you?",
+          options: [
+            { text: "Vīgintī annōs nātus sum.", gloss: "I am twenty years old.", ok: true,
+              why: "Age is counted in the accusative, the same case Latin uses for how long anything lasts." },
+            { text: "Vīgintī annīs nātus sum.", gloss: "", why: "The ablative. With nātus the years go in the accusative." },
+            { text: "Vīgintī annōs nātus es.", gloss: "", why: "es is you are. He asked about you." },
+            { text: "Vīgintī annōs nātus esse.", gloss: "", why: "An infinitive with nothing to depend on." },
+          ],
+        },
+        {
+          say: "Estne tibi corpus firmum?", gloss: "Is your body strong?",
+          options: [
+            { text: "Sum ingentī corpore.", gloss: "I am of huge build.", ok: true,
+              why: "A bodily quality is as happily put in the ablative as in the genitive, adjective and all." },
+            { text: "Sum ingentis corpore.", gloss: "", why: "The adjective must agree: ingentī." },
+            { text: "Sum ingentī corpus.", gloss: "", why: "The nominative, which would make the body the subject." },
+            { text: "Sum ingentī corporis.", gloss: "", why: "One word ablative, the other genitive. They must match." },
+          ],
+        },
+        {
+          say: "Mīlitēs summae virtūtis quaerō.", gloss: "I am looking for soldiers of the highest courage.",
+          options: [
+            { text: "Tālem mē praebēbō.", gloss: "I shall show myself to be such a man.", ok: true,
+              why: "praebeō takes an object, here yourself, and tālem agrees with it in the accusative." },
+            { text: "Tālem ego praebēbō.", gloss: "", why: "The nominative. What you show is yourself: mē." },
+            { text: "Tālis mē praebēbō.", gloss: "", why: "tālem must agree with mē, so accusative." },
+            { text: "Tālem mē praebēbis.", gloss: "", why: "praebēbis is you will show. The promise is yours." },
+          ],
+        },
+        {
+          say: "Accipiō tē. Nunc nōmen dā.", gloss: "I accept you. Now give your name.",
+          options: [
+            { text: "Grātiās. Mīles bonī animī erō.", gloss: "Thank you. I shall be a soldier of good heart.", ok: true,
+              why: "Another genitive of description, with the adjective in the same case as animī." },
+            { text: "Grātiās. Mīles bonō animī erō.", gloss: "", why: "bonō is ablative, animī genitive. They must match." },
+            { text: "Grātiās. Mīles bonī animī eris.", gloss: "", why: "eris is you will be. You are the recruit." },
+            { text: "Grātiās. Mīles bonī animī esse.", gloss: "", why: "An infinitive where a promise needs a finite verb." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "ad-sacramentum", title: "Ad sacrāmentum", english: "Taking the oath", level: 4,
+      other: "Sabīnus", voice: "m2",
+      blurb: "An oath turns on exactly whose commander is meant. suus points back at the subject, eius at somebody else — and getting it wrong changes who you swore to.",
+      turns: [
+        {
+          say: "Mīles imperātōrī suō pāret.", gloss: "A soldier obeys his own commander.",
+          options: [
+            { text: "Ita; quisque ducem suum sequitur.", gloss: "Yes; each man follows his own leader.", ok: true,
+              why: "suum points back to quisque, the subject: his own leader, not another man's." },
+            { text: "Ita; quisque ducem eius sequitur.", gloss: "", why: "eius means somebody else's. Pointing back at the subject is suum." },
+            { text: "Ita; quisque ducem sē sequitur.", gloss: "", why: "sē is a pronoun, not a possessive. The possessive is suus." },
+            { text: "Ita; quisque ducem suum sequuntur.", gloss: "", why: "quisque is singular, so the verb is sequitur." },
+          ],
+        },
+        {
+          say: "Iūrāsne tē imperātōrem nōn dēsertūrum esse?", gloss: "Do you swear not to desert the commander?",
+          options: [
+            { text: "Iūrō mē eum numquam dēsertūrum esse.", gloss: "I swear I shall never desert him.", ok: true,
+              why: "The one swearing is mē, and the commander is a third party, so eum." },
+            { text: "Iūrō sē eum numquam dēsertūrum esse.", gloss: "", why: "sē would point back at the subject of iūrō, which is you: mē." },
+            { text: "Iūrō mē sē numquam dēsertūrum esse.", gloss: "", why: "sē would make the commander desert himself. He is eum." },
+            { text: "Iūrō mē eum numquam dēserere.", gloss: "", why: "An oath about the future takes the future infinitive. He asked you to swear, not to describe." },
+          ],
+        },
+        {
+          say: "Dux cōpiās suās in castra dūcit.", gloss: "The general leads his own troops into camp.",
+          options: [
+            { text: "Et suōs mīlitēs numquam dēserit.", gloss: "And he never deserts his own soldiers.", ok: true,
+              why: "suōs still points back to the general, the subject of the sentence." },
+            { text: "Et eius mīlitēs numquam dēserit.", gloss: "", why: "eius would make them another man's soldiers." },
+            { text: "Et sē mīlitēs numquam dēserit.", gloss: "", why: "sē cannot modify a noun. Use the possessive suōs." },
+            { text: "Et suī mīlitēs numquam dēserit.", gloss: "", why: "The soldiers are the object, so accusative: suōs." },
+          ],
+        },
+        {
+          say: "Mīlitēs dīxērunt sē parātōs esse.", gloss: "The soldiers said they were ready.",
+          options: [
+            { text: "Crēdō eōs parātōs esse.", gloss: "I believe they are ready.", ok: true,
+              why: "In his sentence sē meant the soldiers; in yours the subject is you, so they become eōs." },
+            { text: "Crēdō sē parātōs esse.", gloss: "", why: "Here sē would point back to you, the one believing." },
+            { text: "Crēdō suōs parātōs esse.", gloss: "", why: "suōs is a possessive. The subject of the infinitive is eōs." },
+            { text: "Crēdō eōs parātī esse.", gloss: "", why: "The complement agrees with eōs, so it too is accusative." },
+          ],
+        },
+        {
+          say: "Dux sibi victōriam poscit.", gloss: "The general claims the victory for himself.",
+          options: [
+            { text: "Nōs nōbīs nihil poscimus.", gloss: "We claim nothing for ourselves.", ok: true,
+              why: "The reflexive of we is nōbīs. sibi would point at him." },
+            { text: "Nōs sibi nihil poscimus.", gloss: "", why: "sibi points back to a third person, not to us." },
+            { text: "Nōs nōs nihil poscimus.", gloss: "", why: "The person claimed for goes in the dative: nōbīs." },
+            { text: "Nōs nōbīs nihil poscunt.", gloss: "", why: "poscunt is they claim. The subject is nōs." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-statione", title: "In statiōne", english: "On sentry duty", level: 3,
+      other: "Crispus", voice: "m3",
+      blurb: "A sentry forbids more than he permits. Latin has two ways to forbid — nōlī with an infinitive, or nē with the perfect subjunctive — and neither is the plain nōn.",
+      turns: [
+        {
+          say: "Stā! Nē prōcesserīs!", gloss: "Halt! Do not come forward!",
+          options: [
+            { text: "Nōn prōcēdō; pācem ferō.", gloss: "I am not coming forward; I bring peace.", ok: true,
+              why: "A statement of fact is denied with nōn and the indicative, whatever mood the order was in." },
+            { text: "Nē prōcēdō; pācem ferō.", gloss: "", why: "nē forbids. It does not negate a statement." },
+            { text: "Nōn prōcesserīs; pācem ferō.", gloss: "", why: "That is a prohibition, now aimed back at him." },
+            { text: "Nōn prōcēdere; pācem ferō.", gloss: "", why: "An infinitive with nothing to govern it." },
+          ],
+        },
+        {
+          say: "Dīc signum! Nōlī tacēre!", gloss: "Give the watchword! Do not stay silent!",
+          options: [
+            { text: "Signum tibi statim dīcam.", gloss: "I shall give you the watchword at once.", ok: true,
+              why: "A promise in answer to an order goes in the plain future indicative." },
+            { text: "Signum tibi statim dīcās.", gloss: "", why: "The subjunctive. A promise takes the future indicative." },
+            { text: "Signum tibi statim dīc.", gloss: "", why: "dīc is a command, and he is the one on duty." },
+            { text: "Signum tibi statim dīcere.", gloss: "", why: "An infinitive cannot stand as a promise." },
+          ],
+        },
+        {
+          say: "Cavē nē arma tua cadant!", gloss: "Mind your weapons do not fall!",
+          options: [
+            { text: "Cavēbō nē cadant.", gloss: "I shall take care they do not fall.", ok: true,
+              why: "cavē nē keeps the subjunctive, and arma is plural, so cadant." },
+            { text: "Cavēbō nē cadunt.", gloss: "", why: "The indicative. nē governs the subjunctive." },
+            { text: "Cavēbō ut nōn cadant.", gloss: "", why: "The negative after cavē is nē, never ut nōn." },
+            { text: "Cavēbō nē cadat.", gloss: "", why: "arma is a neuter plural, so the verb is cadant." },
+          ],
+        },
+        {
+          say: "Nē hōc locō dormīverīs!", gloss: "Do not sleep at this post!",
+          options: [
+            { text: "Numquam dormiam in statiōne.", gloss: "I shall never sleep on watch.", ok: true,
+              why: "His perfect subjunctive forbids; your answer is an ordinary promise, so the future." },
+            { text: "Numquam dormīverim in statiōne.", gloss: "", why: "That perfect subjunctive belongs to the prohibition, not to a promise." },
+            { text: "Numquam dormiēs in statiōne.", gloss: "", why: "dormiēs is you will sleep. He is the one warning you." },
+            { text: "Numquam dormīre in statiōne.", gloss: "", why: "An infinitive with nothing to depend on." },
+          ],
+        },
+        {
+          say: "Nōlī mē relinquere ante lūcem.", gloss: "Do not leave me before daylight.",
+          options: [
+            { text: "Tēcum manēbō; nē timuerīs.", gloss: "I shall stay with you; have no fear.", ok: true,
+              why: "A prohibition back to him, built the same way his was: nē with the perfect subjunctive." },
+            { text: "Tēcum manēbō; nē timēs.", gloss: "", why: "The indicative. A prohibition takes nōlī or nē with the subjunctive." },
+            { text: "Tēcum manēbō; nōn timuerīs.", gloss: "", why: "A prohibition is negated with nē, not nōn." },
+            { text: "Tēcum manēbō; nē timēre.", gloss: "", why: "nē is not followed by a bare infinitive. That belongs after nōlī." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "apud-centurionem", title: "Apud centuriōnem", english: "Before the centurion", level: 3,
+      other: "Vārus", voice: "m1",
+      blurb: "The army talks in double datives — a help to us, a guard for the camp, a worry to me — two datives at once, one for the purpose and one for the person.",
+      turns: [
+        {
+          say: "Cūr hūc vēnistī?", gloss: "Why have you come here?",
+          options: [
+            { text: "Auxiliō vōbīs vēnī.", gloss: "I have come to help you.", ok: true,
+              why: "Two datives: auxiliō for what you are there for, vōbīs for whom." },
+            { text: "Auxilium vōbīs vēnī.", gloss: "", why: "The purpose goes in the dative: auxiliō." },
+            { text: "Auxiliō vōs vēnī.", gloss: "", why: "The people helped go in the dative too: vōbīs." },
+            { text: "Auxiliī vōbīs vēnī.", gloss: "", why: "The genitive, which this idiom never uses." },
+          ],
+        },
+        {
+          say: "Eritne haec cohors praesidiō castrīs?", gloss: "Will this cohort be a guard for the camp?",
+          options: [
+            { text: "Erit praesidiō castrīs.", gloss: "It will guard the camp.", ok: true,
+              why: "The same pair again, and cohors is singular, so erit." },
+            { text: "Erit praesidium castrīs.", gloss: "", why: "The nominative. The purpose is praesidiō." },
+            { text: "Erit praesidiō castra.", gloss: "", why: "What is guarded goes in the dative: castrīs." },
+            { text: "Erunt praesidiō castrīs.", gloss: "", why: "cohors is singular, so the verb is erit." },
+          ],
+        },
+        {
+          say: "Hoc mihi cūrae est.", gloss: "This is a worry to me.",
+          options: [
+            { text: "Et mihi cūrae est.", gloss: "It is a worry to me too.", ok: true,
+              why: "cūrae is the dative of purpose and mihi the person, with the thing itself as subject." },
+            { text: "Et mihi cūra est.", gloss: "", why: "The nominative. The idiom wants the dative cūrae." },
+            { text: "Et mē cūrae est.", gloss: "", why: "The person worried goes in the dative: mihi." },
+            { text: "Et mihi cūrae sum.", gloss: "", why: "The subject is the thing, not you, so est." },
+          ],
+        },
+        {
+          say: "Haec rēs magnō ūsuī erit.", gloss: "This will be of great use.",
+          options: [
+            { text: "Magnō ūsuī nōbīs erit.", gloss: "It will be of great use to us.", ok: true,
+              why: "ūsuī is a fourth-declension dative, easy to mistake for an ablative." },
+            { text: "Magnō ūsū nōbīs erit.", gloss: "", why: "ūsū is the ablative. The dative is ūsuī." },
+            { text: "Magnō ūsuī nōs erit.", gloss: "", why: "The people it serves go in the dative: nōbīs." },
+            { text: "Magnō ūsuī nōbīs erunt.", gloss: "", why: "rēs is singular here, so the verb is erit." },
+          ],
+        },
+        {
+          say: "Abī nunc, et estō exemplō cēterīs.", gloss: "Go now, and be an example to the rest.",
+          options: [
+            { text: "Exemplō cēterīs esse cōnābor.", gloss: "I shall try to be an example to the rest.", ok: true,
+              why: "Both datives survive into the infinitive, and cōnor is deponent." },
+            { text: "Exemplum cēterīs esse cōnābor.", gloss: "", why: "The nominative. The purpose is exemplō." },
+            { text: "Exemplō cēterōs esse cōnābor.", gloss: "", why: "The rest go in the dative: cēterīs." },
+            { text: "Exemplō cēterīs esse cōnāberis.", gloss: "", why: "cōnāberis is you will try. He is sending you." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-acie", title: "In aciē", english: "In the battle line", level: 4,
+      other: "Postumus", voice: "m2",
+      blurb: "In the line nobody has time to say who is doing what. Latin drops the subject altogether and leaves the verb passive and neuter: there is fighting, there is an advance.",
+      turns: [
+        {
+          say: "Ācriter pugnātur!", gloss: "There is fierce fighting!",
+          options: [
+            { text: "Ita; ūtrimque fortiter pugnātur.", gloss: "Yes; there is brave fighting on both sides.", ok: true,
+              why: "An impersonal passive: no subject at all, and the verb stays third singular." },
+            { text: "Ita; ūtrimque fortiter pugnantur.", gloss: "", why: "The plural. An impersonal passive has nothing to be plural for." },
+            { text: "Ita; ūtrimque fortiter pugnātor.", gloss: "", why: "There is no such form." },
+            { text: "Ita; ūtrimque fortiter pugnat.", gloss: "", why: "The active needs somebody to do it, and none is named." },
+          ],
+        },
+        {
+          say: "Ventum est ad mūrōs.", gloss: "The walls have been reached.",
+          options: [
+            { text: "Nōndum ad portās ventum est.", gloss: "The gates have not been reached yet.", ok: true,
+              why: "The impersonal perfect takes the neuter participle with est, however many are marching." },
+            { text: "Nōndum ad portās vēnit est.", gloss: "", why: "The participle of veniō is ventum." },
+            { text: "Nōndum ad portās ventī sumus.", gloss: "", why: "That gives it a personal subject, which this construction never has." },
+            { text: "Nōndum ad portās ventum sunt.", gloss: "", why: "It stays singular: est." },
+          ],
+        },
+        {
+          say: "Ītur in hostēs!", gloss: "There is an advance on the enemy!",
+          options: [
+            { text: "Ītur, sed lentē.", gloss: "There is, but slowly.", ok: true,
+              why: "Even eō has an impersonal passive, and lentē is the adverb." },
+            { text: "Euntur, sed lentē.", gloss: "", why: "There is no such form. The impersonal is ītur." },
+            { text: "Eātur, sed lentē.", gloss: "", why: "The subjunctive, where he said it as a plain fact." },
+            { text: "Ītur, sed lentus.", gloss: "", why: "An adjective with nothing to agree with. Use the adverb lentē." },
+          ],
+        },
+        {
+          say: "Hostibus parcendum est.", gloss: "The enemy must be spared.",
+          options: [
+            { text: "Victīs parcendum est.", gloss: "The beaten must be spared.", ok: true,
+              why: "parcō takes the dative, so its gerundive can only be impersonal and neuter." },
+            { text: "Victōs parcendum est.", gloss: "", why: "parcō takes the dative of the person spared: victīs." },
+            { text: "Victīs parcenda est.", gloss: "", why: "Feminine. An impersonal gerundive is neuter: parcendum." },
+            { text: "Victīs parcendī est.", gloss: "", why: "The genitive, which nothing here governs." },
+          ],
+        },
+        {
+          say: "Satis pugnātum est.", gloss: "There has been enough fighting.",
+          options: [
+            { text: "Vērum: nimium pugnātum est.", gloss: "True: there has been too much.", ok: true,
+              why: "Neuter and singular again, with nimium as an adverb of degree." },
+            { text: "Vērum: nimium pugnātus est.", gloss: "", why: "Masculine. The impersonal participle is neuter: pugnātum." },
+            { text: "Vērum: nimium pugnātum sumus.", gloss: "", why: "That supplies a personal subject, which the construction refuses." },
+            { text: "Vērum: nimium pugnāvimus est.", gloss: "", why: "A finite active verb propped up with est." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-canabis", title: "In canabīs", english: "Outside the fort", level: 4,
+      other: "Secundilla", voice: "f1",
+      blurb: "In the settlement by the walls everyone is afraid of something. Latin says what it fears with nē — and, strangely, says what it fears will not happen with ut.",
+      turns: [
+        {
+          say: "Timeō nē marītus meus nōn redeat.", gloss: "I am afraid my husband will not come back.",
+          options: [
+            { text: "Et ego vereor nē vulnerētur.", gloss: "And I am afraid he will be wounded.", ok: true,
+              why: "After a verb of fearing, nē introduces what you are afraid will happen, with the subjunctive." },
+            { text: "Et ego vereor ut vulnerētur.", gloss: "", why: "After fearing, ut means afraid that something will not happen." },
+            { text: "Et ego vereor nē vulnerātur.", gloss: "", why: "The indicative. nē governs the subjunctive." },
+            { text: "Et ego vereor nē vulnerēris.", gloss: "", why: "vulnerēris is you are wounded. She is asking after her husband, not you." },
+          ],
+        },
+        {
+          say: "Vereor ut satis cibī habeāmus.", gloss: "I am afraid we may not have enough food.",
+          options: [
+            { text: "Nōlī timēre: satis habēbimus.", gloss: "Do not be afraid: we shall have enough.", ok: true,
+              why: "nōlī with the infinitive is the gentler prohibition, and we includes her." },
+            { text: "Nōlī timēre: satis habēbitis.", gloss: "", why: "habēbitis leaves you out of the we." },
+            { text: "Nē timēre: satis habēbimus.", gloss: "", why: "nē does not take a bare infinitive. That is nōlī." },
+            { text: "Nōlī timērī: satis habēbimus.", gloss: "", why: "timērī is passive, to be feared. nōlī takes the active infinitive." },
+          ],
+        },
+        {
+          say: "Metuō nē castra capiantur.", gloss: "I fear the camp may be taken.",
+          options: [
+            { text: "Nōn metuō nē capiantur.", gloss: "I do not fear it will be taken.", ok: true,
+              why: "castra is a neuter plural, so the verb is plural even though the camp is one place." },
+            { text: "Nōn metuō nē capiātur.", gloss: "", why: "castra is plural in form, so the verb is capiantur." },
+            { text: "Nōn metuō ut capiantur.", gloss: "", why: "With ut this would say you fear the camp will not be taken." },
+            { text: "Nōn metuō nē capiuntur.", gloss: "", why: "The indicative where nē needs the subjunctive." },
+          ],
+        },
+        {
+          say: "Timēsne nē hiems longa sit?", gloss: "Are you afraid the winter will be long?",
+          options: [
+            { text: "Timeō nē longior sit quam spērāmus.", gloss: "I fear it will be longer than we hope.", ok: true,
+              why: "longior is feminine, agreeing with hiems, and quam carries the comparison." },
+            { text: "Timeō nē longius sit quam spērāmus.", gloss: "", why: "longius is neuter. hiems is a feminine noun." },
+            { text: "Timeō nē longior est quam spērāmus.", gloss: "", why: "The indicative. nē governs the subjunctive." },
+            { text: "Timeō ut longior sit quam spērāmus.", gloss: "", why: "With ut you would be fearing it will not be longer." },
+          ],
+        },
+        {
+          say: "Ōrēmus deōs prō eō.", gloss: "Let us pray to the gods for him.",
+          options: [
+            { text: "Ōrēmus nē quid malī accidat.", gloss: "Let us pray that no harm comes.", ok: true,
+              why: "After nē the indefinite is quid, and the harm itself is partitive genitive: quid malī." },
+            { text: "Ōrēmus nē quis malī accidat.", gloss: "", why: "quis asks about a person. For a thing it is quid." },
+            { text: "Ōrēmus nē quid malī accidit.", gloss: "", why: "The indicative where nē needs the subjunctive." },
+            { text: "Ōrēmus ut quid malī accidat.", gloss: "", why: "With ut you would be praying for the harm." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-valetudinario", title: "In valētūdināriō", english: "In the hospital tent", level: 4,
+      other: "Faustīna", voice: "f2",
+      blurb: "The camp's healer asks when and why, and both come out as cum — which in the past, and in giving a reason, drags the verb into the subjunctive.",
+      turns: [
+        {
+          say: "Cum vulnus accēpissēs, quis tē portāvit?", gloss: "When you took the wound, who carried you?",
+          options: [
+            { text: "Cum cecidissem, commīlitō mē portāvit.", gloss: "When I fell, a fellow soldier carried me.", ok: true,
+              why: "cum telling a story in the past takes the pluperfect subjunctive, as hers did." },
+            { text: "Cum cecidī, commīlitō mē portāvit.", gloss: "", why: "The indicative. Past narrative with cum takes the subjunctive." },
+            { text: "Cum cecidissem, commīlitō mē portāvī.", gloss: "", why: "portāvī is I carried. He carried you." },
+            { text: "Cum cecidisse, commīlitō mē portāvit.", gloss: "", why: "cum is never followed by an infinitive." },
+          ],
+        },
+        {
+          say: "Cum medicīna amāra sit, tamen prōderit.", gloss: "Though the medicine is bitter, it will do good.",
+          options: [
+            { text: "Cum amāra sit, tamen bibam.", gloss: "Bitter though it is, I shall drink it.", ok: true,
+              why: "cum answered by tamen means although, and that cum takes the subjunctive too." },
+            { text: "Cum amāra est, tamen bibam.", gloss: "", why: "The indicative. Concessive cum takes the subjunctive." },
+            { text: "Cum amārum sit, tamen bibam.", gloss: "", why: "medicīna is feminine, so the adjective is amāra." },
+            { text: "Cum amāra sit, tamen bibēs.", gloss: "", why: "bibēs is you will drink. It is your medicine." },
+          ],
+        },
+        {
+          say: "Cum dolor crēscat, nōlī surgere.", gloss: "Since the pain is growing, do not get up.",
+          options: [
+            { text: "Cum dolor minuātur, dormiam.", gloss: "Since the pain is easing, I shall sleep.", ok: true,
+              why: "cum giving a reason also takes the subjunctive, and dolor is the subject of minuātur." },
+            { text: "Cum dolor minuitur, dormiam.", gloss: "", why: "The indicative. Causal cum takes the subjunctive." },
+            { text: "Cum dolōrem minuātur, dormiam.", gloss: "", why: "The accusative. The pain is what eases, so nominative." },
+            { text: "Cum dolor minuātur, dormiēs.", gloss: "", why: "dormiēs is you will sleep. She is the one on duty." },
+          ],
+        },
+        {
+          say: "Cum hoc audīvissem, statim vēnī.", gloss: "When I heard this, I came at once.",
+          options: [
+            { text: "Cum tē vīdissem, melius mihi fuit.", gloss: "When I saw you, I felt better.", ok: true,
+              why: "Pluperfect subjunctive for the earlier act, and melius est is impersonal: it went better for me." },
+            { text: "Cum tē vīderam, melius mihi fuit.", gloss: "", why: "The indicative. Past narrative with cum takes the subjunctive." },
+            { text: "Cum tē vīdissem, melius mihi fuī.", gloss: "", why: "The idiom has no personal subject, so fuit." },
+            { text: "Cum tē vīdissēs, melius mihi fuit.", gloss: "", why: "vīdissēs is you had seen. You saw her." },
+          ],
+        },
+        {
+          say: "Cum convaluerīs, ad signa redībis.", gloss: "When you have recovered, you will go back to the standards.",
+          options: [
+            { text: "Cum valēbō, statim redībō.", gloss: "When I am well, I shall go back at once.", ok: true,
+              why: "cum marking plain future time keeps the indicative. Only the past and the causal sense take the subjunctive." },
+            { text: "Cum valeam, statim redībō.", gloss: "", why: "The subjunctive. Simple future time with cum takes the indicative." },
+            { text: "Cum valēbō, statim redībis.", gloss: "", why: "redībis is you will return. It is your recovery." },
+            { text: "Cum valēbō, statim redīre.", gloss: "", why: "An infinitive with nothing to depend on." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "apud-lixam", title: "Apud lixam", english: "At the camp trader's", level: 3,
+      other: "Marcella", voice: "f3",
+      blurb: "The trader lives by the pay calendar. Roman dates hang off three fixed days a month, they take no preposition, and the counting runs backwards.",
+      turns: [
+        {
+          say: "Quandō stīpendium accipiēs?", gloss: "When will you get your pay?",
+          options: [
+            { text: "Kalendīs Iānuāriīs accipiam.", gloss: "On the Kalends of January.", ok: true,
+              why: "A date answering when goes in the ablative, with no preposition at all." },
+            { text: "Kalendās Iānuāriās accipiam.", gloss: "", why: "The accusative. When something happens is ablative." },
+            { text: "In Kalendīs Iānuāriīs accipiam.", gloss: "", why: "A date takes no preposition in Latin." },
+            { text: "Kalendīs Iānuāriīs accipiēs.", gloss: "", why: "accipiēs is you will get. It is your pay." },
+          ],
+        },
+        {
+          say: "Quot diēs supersunt?", gloss: "How many days are left?",
+          options: [
+            { text: "Trēs diēs supersunt.", gloss: "Three days are left.", ok: true,
+              why: "The number agrees with diēs, and both are plural." },
+            { text: "Trēs diērum supersunt.", gloss: "", why: "The genitive. trēs agrees with diēs directly." },
+            { text: "Trium diēs supersunt.", gloss: "", why: "trium is genitive. The nominative plural is trēs." },
+            { text: "Trēs diēs superest.", gloss: "", why: "Three days are plural, so supersunt." },
+          ],
+        },
+        {
+          say: "Ante diem tertium Īdūs Mārtiās vēnī.", gloss: "I came on the thirteenth of March.",
+          options: [
+            { text: "Ego ante diem quārtum Nōnās vēnī.", gloss: "I came on the fourth day before the Nones.", ok: true,
+              why: "The formula never changes: ante diem, then the ordinal, then the fixed day in the accusative." },
+            { text: "Ego ante diēs quārtum Nōnās vēnī.", gloss: "", why: "The phrase is fixed as ante diem, singular, however many days." },
+            { text: "Ego ante diem quārtum Nōnīs vēnī.", gloss: "", why: "The ablative. Inside this formula the day is accusative." },
+            { text: "Ego ante diem quārtus Nōnās vēnī.", gloss: "", why: "The ordinal agrees with diem, so quārtum." },
+          ],
+        },
+        {
+          say: "Quot mīlia passuum ad urbem sunt?", gloss: "How many miles is it to the city?",
+          options: [
+            { text: "Decem mīlia passuum sunt.", gloss: "It is ten miles.", ok: true,
+              why: "mīlia is a neuter noun and takes a genitive of what it counts: passuum." },
+            { text: "Decem mīlia passūs sunt.", gloss: "", why: "mīlia governs the genitive: passuum." },
+            { text: "Decem mīlle passuum sunt.", gloss: "", why: "mīlle never changes and is only ever one thousand. The plural is mīlia." },
+            { text: "Decem mīlia passuum est.", gloss: "", why: "mīlia is plural, so the verb is sunt." },
+          ],
+        },
+        {
+          say: "Herī Īdibus fuit mercātus.", gloss: "Yesterday, on the Ides, there was a market.",
+          options: [
+            { text: "Crās Nōnīs iterum veniam.", gloss: "Tomorrow, on the Nones, I shall come again.", ok: true,
+              why: "Another bare ablative of time, matching her Īdibus." },
+            { text: "Crās Nōnās iterum veniam.", gloss: "", why: "The accusative. When is the ablative." },
+            { text: "Crās in Nōnīs iterum veniam.", gloss: "", why: "No preposition with a date." },
+            { text: "Crās Nōnīs iterum veniēs.", gloss: "", why: "veniēs is you will come. She keeps the stall." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-praetorio", title: "In praetōriō", english: "At headquarters", level: 4,
+      other: "Lollia", voice: "f1",
+      blurb: "At headquarters people are sent to do things and described by what sort they are. Both put the relative pronoun with a subjunctive after it.",
+      turns: [
+        {
+          say: "Mīsī nūntium quī haec dīceret.", gloss: "I sent a messenger to say this.",
+          options: [
+            { text: "Et ego mittam quī respondeat.", gloss: "And I shall send someone to answer.", ok: true,
+              why: "A relative clause giving the purpose of sending takes the subjunctive." },
+            { text: "Et ego mittam quī respondet.", gloss: "", why: "The indicative would merely describe him, not say why he was sent." },
+            { text: "Et ego mittam quem respondeat.", gloss: "", why: "The messenger does the answering, so quī." },
+            { text: "Et ego mittam quī respondēre.", gloss: "", why: "An infinitive after a relative pronoun." },
+          ],
+        },
+        {
+          say: "Nēmō est quī hoc nesciat.", gloss: "There is nobody who does not know this.",
+          options: [
+            { text: "Sunt tamen quī dubitent.", gloss: "There are some, though, who doubt it.", ok: true,
+              why: "sunt quī describes a sort of person rather than naming one, so the subjunctive." },
+            { text: "Sunt tamen quī dubitant.", gloss: "", why: "The indicative points at particular men. For a sort of man, the subjunctive." },
+            { text: "Sunt tamen quī dubitet.", gloss: "", why: "quī is plural here, so the verb is dubitent." },
+            { text: "Sunt tamen quōs dubitent.", gloss: "", why: "They are the ones doing the doubting, so quī." },
+          ],
+        },
+        {
+          say: "Quis est quem mittam?", gloss: "Who is there for me to send?",
+          options: [
+            { text: "Habeō quem mittās.", gloss: "I have someone for you to send.", ok: true,
+              why: "A man of the sort you could send, so quem with the subjunctive, and she does the sending." },
+            { text: "Habeō quem mittis.", gloss: "", why: "The indicative. Describing what sort takes the subjunctive." },
+            { text: "Habeō quī mittās.", gloss: "", why: "The man is the one sent, so the object: quem." },
+            { text: "Habeō quem mittam.", gloss: "", why: "mittam is I send. She asked whom she could send." },
+          ],
+        },
+        {
+          say: "Dignus est quī praemium accipiat.", gloss: "He deserves to receive a reward.",
+          options: [
+            { text: "Dignī sunt quī laudentur.", gloss: "They deserve to be praised.", ok: true,
+              why: "dignus quī always takes the subjunctive, and here the verb is passive and plural." },
+            { text: "Dignī sunt quī laudantur.", gloss: "", why: "The indicative. dignus quī governs the subjunctive." },
+            { text: "Dignī sunt quī laudētur.", gloss: "", why: "dignī is plural, so the verb is laudentur." },
+            { text: "Dignī sunt quōs laudentur.", gloss: "", why: "With a passive verb they are its subject, so quī." },
+          ],
+        },
+        {
+          say: "Lēgātus quaerit quī epistulam ferat.", gloss: "The legate is looking for someone to carry a letter.",
+          options: [
+            { text: "Mittam servum quī ferat.", gloss: "I shall send a slave to carry it.", ok: true,
+              why: "Purpose again, so the subjunctive, with quī as the subject of ferat." },
+            { text: "Mittam servum quī fert.", gloss: "", why: "The indicative. A relative of purpose takes the subjunctive." },
+            { text: "Mittam servum quem ferat.", gloss: "", why: "The slave is the one carrying, so quī." },
+            { text: "Mittam servum quī ferre.", gloss: "", why: "An infinitive after a relative pronoun." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "ad-fanum", title: "Ad fānum", english: "At the shrine", level: 4,
+      other: "Vēnusta", voice: "f2",
+      blurb: "Vows for a soldier's safe return, and two words found almost nowhere else: quīn after doubting, quōminus after hindering. Both bring the subjunctive.",
+      turns: [
+        {
+          say: "Nōn dubitō quīn marītus tuus redeat.", gloss: "I do not doubt your husband will return.",
+          options: [
+            { text: "Nec ego dubitō quīn redeat.", gloss: "Nor do I doubt he will return.", ok: true,
+              why: "After a negative of doubting Latin uses quīn with the subjunctive, never ut or quod." },
+            { text: "Nec ego dubitō ut redeat.", gloss: "", why: "ut does not follow nōn dubitō. The word is quīn." },
+            { text: "Nec ego dubitō quīn redit.", gloss: "", why: "The indicative. quīn governs the subjunctive." },
+            { text: "Nec ego dubitō quīn redeās.", gloss: "", why: "redeās is you return. She means the husband." },
+          ],
+        },
+        {
+          say: "Quid tē impedit quōminus vōtum solvās?", gloss: "What stops you paying your vow?",
+          options: [
+            { text: "Nihil mē impedit quōminus solvam.", gloss: "Nothing stops me paying it.", ok: true,
+              why: "quōminus after a verb of hindering, with the subjunctive, and impediō takes the accusative." },
+            { text: "Nihil mihi impedit quōminus solvam.", gloss: "", why: "impediō takes the accusative of the person hindered: mē." },
+            { text: "Nihil mē impedit quōminus solvō.", gloss: "", why: "The indicative. quōminus governs the subjunctive." },
+            { text: "Nihil mē impedit quōminus solvās.", gloss: "", why: "solvās is you pay. You are speaking of yourself." },
+          ],
+        },
+        {
+          say: "Nōn est dubium quīn dī nōs audiant.", gloss: "There is no doubt the gods hear us.",
+          options: [
+            { text: "Vērum est: nōn dubium est quīn audiant.", gloss: "True: there is no doubt they hear.", ok: true,
+              why: "nōn dubium est counts as a negative of doubting, so quīn again, and dī is plural." },
+            { text: "Vērum est: nōn dubium est quīn audiat.", gloss: "", why: "dī is plural, so the verb is audiant." },
+            { text: "Vērum est: nōn dubium est quīn audiunt.", gloss: "", why: "The indicative where quīn needs the subjunctive." },
+            { text: "Vērum est: nōn dubium est ut audiant.", gloss: "", why: "ut does not follow a negative of doubt. The word is quīn." },
+          ],
+        },
+        {
+          say: "Numquam recūsāvī quōminus prō eō precārer.", gloss: "I never refused to pray for him.",
+          options: [
+            { text: "Nec ego recūsō quōminus precer.", gloss: "Nor do I refuse to pray.", ok: true,
+              why: "precor is deponent, so its present subjunctive is precer, passive in form and active in sense." },
+            { text: "Nec ego recūsō quōminus precor.", gloss: "", why: "The indicative. quōminus governs the subjunctive." },
+            { text: "Nec ego recūsō quōminus precārī.", gloss: "", why: "An infinitive. The subjunctive of precor is precer." },
+            { text: "Nec ego recūsō quōminus precēris.", gloss: "", why: "precēris is you pray. The vow is yours to make." },
+          ],
+        },
+        {
+          say: "Abī nunc, et spērā.", gloss: "Go now, and hope.",
+          options: [
+            { text: "Nōn dubitō quīn deī nōs iuvātūrī sint.", gloss: "I do not doubt the gods will help us.", ok: true,
+              why: "To put a future inside quīn, Latin uses the future participle with sim: iuvātūrī sint." },
+            { text: "Nōn dubitō quīn deī nōs iuvābunt.", gloss: "", why: "The future indicative. After quīn the mood must be subjunctive." },
+            { text: "Nōn dubitō quīn deī nōs iuvātūrī sunt.", gloss: "", why: "sunt is indicative. The subjunctive is sint." },
+            { text: "Nōn dubitō quīn deōs nōs iuvātūrī sint.", gloss: "", why: "The gods are doing the helping, so nominative: deī." },
           ],
         },
       ],

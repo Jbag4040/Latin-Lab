@@ -273,7 +273,7 @@ node tests/journeytest.js
 
 ## Colloquia
 
-`#/talk` is a listening-and-answering module: twenty short dialogues, five turns each. The
+`#/talk` is a listening-and-answering module: thirty short dialogues, five turns each. The
 other speaker says a line, you hear it, and you choose your reply by dragging a card into
 the slot.
 
@@ -307,6 +307,16 @@ and *taedet* (*Apud argentārium*), the gerund and gerundive (*In hortō*), resu
 (*Ad lūdōs*), the locative and the no-preposition rule for towns (*Domī*), indirect
 statement in all three infinitive tenses (*In bibliothēcā*), the ablative absolute
 (*In castrīs*), and the three kinds of conditional (*Apud agricolam*).
+
+Ten of the thirty are set in and around the army, where Latin keeps some of its most
+characteristic constructions: the genitive and ablative of description at the levy
+(*Ad dēlēctum*), *suus* against *eius* in the oath (*Ad sacrāmentum*), prohibitions with
+*nōlī* and *nē* on sentry duty (*In statiōne*), the double dative before the centurion
+(*Apud centuriōnem*), the impersonal passive in the line (*In aciē*), fearing clauses
+outside the fort (*In canabīs*), *cum* clauses in the hospital tent
+(*In valētūdināriō*), the Roman calendar at the trader's (*Apud līxam*), the subjunctive
+of characteristic at headquarters (*In praetōriō*), and *quīn* and *quōminus* at the
+shrine (*Ad fānum*).
 
 ### Six voices
 

@@ -107,32 +107,44 @@ const V = window.Voices;
   }
 }
 
-/* A dialogue whose speaker is a woman must not be explained with he, him or his. This is
-   the check that would have caught three dialogues' worth of stale pronouns when the
-   casting changed. */
+/* Pronouns for the SPEAKER must match the voice they are cast with.
+
+   The first version of this check flagged any he, him or his in a dialogue with a female
+   speaker. That was the wrong rule: most third-person pronouns in these explanations gloss
+   a verb FORM ("scit is he knows") or point at somebody else in the scene entirely — the
+   fellow soldier who carried you, the messenger who was sent. It produced five false
+   positives and caught nothing. What actually matters is narrower: where an explanation
+   refers to the person you are talking to, it must use their pronoun and not the other.
+   So the check looks only at phrases that can only be about the speaker. */
+const SPEAKER_PHRASE = new RegExp(
+  "\\b(he|she)\\s+(asked|said|told|invited|gave|keeps|means|wants|is sending|is the one|already said|" +
+  "is asking|ordered|gave the order|has|does|offered|sent you|warned|named|set|is sending you|is doing)\\b" +
+  "|\\bit is (his|her)\\b" +
+  "|\\b(his|her) (field|medicine|stall|beard|guest|order|question|homework|letter|turn)\\b", "i");
+
 for (const t of TALKS) {
-  if (!String(t.voice).startsWith("f")) continue;
+  const fem = String(t.voice).startsWith("f");
   for (const [i, turn] of t.turns.entries()) {
     for (const o of turn.options) {
       checks++;
-      if (/\b(he|him|his)\b/i.test(o.why)) {
-        bad(`${t.id} turn ${i + 1}: "${o.why}" says he/him/his, but ${t.other} is a woman`);
+      const m = SPEAKER_PHRASE.exec(o.why || "");
+      if (!m) continue;
+      const usesFem = /\b(she|her)\b/i.test(m[0]);
+      if (fem !== usesFem) {
+        bad(`${t.id} turn ${i + 1}: "${o.why}" refers to ${t.other} as ` +
+            `${usesFem ? "a woman" : "a man"}, but ${t.other} is cast as ` +
+            `${fem ? "a woman" : "a man"}`);
       }
     }
   }
 }
 
-/* The reverse: a male speaker explained with she or her. */
+/* Every dialogue must explain the speaker with a pronoun at least once somewhere, or the
+   check above has nothing to bite on and a miscast would pass unnoticed. */
 for (const t of TALKS) {
-  if (!String(t.voice).startsWith("m")) continue;
-  for (const [i, turn] of t.turns.entries()) {
-    for (const o of turn.options) {
-      checks++;
-      if (/\b(she|her)\b/i.test(o.why)) {
-        bad(`${t.id} turn ${i + 1}: "${o.why}" says she/her, but ${t.other} is a man`);
-      }
-    }
-  }
+  checks++;
+  const any = t.turns.some((turn) => turn.options.some((o) => SPEAKER_PHRASE.test(o.why || "")));
+  if (!any) bad(`${t.id}: no explanation refers to ${t.other} by pronoun, so a miscast would go unseen`);
 }
 
 /* A learner addressing the speaker as amīce is addressing a man. The vocative distractor
@@ -194,6 +206,16 @@ const PINS = {
   "in-bibliotheca":   [9, 14, 17, 12, 11],
   "in-castris":       [10, 10, 10, 9, 11],
   "apud-agricolam":   [9, 10, 13, 12, 8],
+  "ad-delectum":        [5, 6, 8, 10, 9],
+  "ad-sacramentum":     [11, 16, 11, 12, 9],
+  "in-statione":        [6, 8, 9, 8, 11],
+  "apud-centurionem":   [5, 12, 6, 9, 12],
+  "in-acie":            [6, 6, 5, 7, 6],
+  "in-canabis":         [13, 12, 10, 9, 8],
+  "in-valetudinario":   [12, 14, 10, 10, 12],
+  "apud-lixam":         [10, 6, 14, 11, 10],
+  "in-praetorio":       [10, 8, 5, 11, 12],
+  "ad-fanum":           [13, 12, 11, 15, 6],
 };
 for (const t of TALKS) {
   const pin = PINS[t.id];
