@@ -14,3 +14,4 @@ ga-2-p40.2  # Perseus splits calamistrati into "calami strati"; we print the sin
 ga-2-p47.1  # Perseus prints the corrupt "Nee tamen"; we print the standard "Nec tamen"
 ga-2-p70.1  # Perseus prints the corrupt "nee cunctatus"; we print the standard "nec cunctatus"
 ga-3-p1.1  # Perseus prints the corrupt "punieantibus"; we print the standard reading "punicantibus"
+ga-3-p15.2  # Perseus prints the slip "latronse"; we print the standard reading "latrones"
