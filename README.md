@@ -365,6 +365,7 @@ One trap worth knowing if you extract further: Perseus marks an editorial footno
 | `node tools/audit.js` | content report: duplicate Latin, models that don't match their Latin, and specs loose enough — in either direction — to accept unrelated answers |
 | `node tools/verify-latin.py` | checks the Latin against the Perseus corpus (see below) |
 | `node tools/update-index.js` | regenerates the data `<script>` tags in `index.html` |
+| `node tools/book-coverage.js <prefix> <book> [from] [to]` | checks a book's pages reproduce the source chapters with nothing dropped |
 | `node tools/setspec.js` / `rm-passage.js` | rewrite one chunk's spec, or delete whole passages, by id |
 | `node tests/phontest.js` | Latin phonology: phonemes, syllable division, the stress rule |
 | `node tests/speaktest.js` | the syllable detector, against synthetic audio |
@@ -400,6 +401,24 @@ Spec rules:
 - Grammar tags must exist in `js/grammar.js`.
 
 Before committing, run `node tools/lint-specs.js --write` and `node tests/selftest.js`.
+
+### Checking a book is complete
+
+`selftest` proves every page grades correctly and `verify-latin.py` proves each sentence
+exists in Perseus. Neither notices a clause quietly dropped between two paragraphs, which
+is the easiest mistake to make when cutting a chapter into pages and the hardest to catch
+by eye. `tools/book-coverage.js` strips everything but letters and compares a book's whole
+run of Latin against the whole run of the source chapters:
+
+```
+node tests/selftest.js --dump
+python3 tools/extract-apuleius.py 3
+node tools/book-coverage.js ga-3 3 1 5
+```
+
+All three books currently match exactly. The handful of places where we print a standard
+reading against a corrupt Perseus one are listed in `tools/verify-skip.txt` with reasons,
+and applied to the source side of this comparison so it stays a test of coverage.
 
 ## About the texts
 
