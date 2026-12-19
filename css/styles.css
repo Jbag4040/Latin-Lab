@@ -696,3 +696,46 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   .vtable { font-size: 9.5pt; }
   .vtable td, .vtable th { padding: 3px 7px; }
 }
+
+/* ───────── grammar sub-nav, shared by #/verbs and #/nouns ───────── */
+.gtabs { display: inline-flex; gap: 3px; padding: 3px; margin: 0 0 16px;
+  background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.gtab { font: 600 .9rem/1 var(--sans); text-decoration: none; color: var(--ink-2);
+  padding: 9px 15px; border-radius: calc(var(--radius) - 2px); }
+.gtab:hover { color: var(--ink); }
+.gtab[aria-current="page"] { background: var(--paper); color: var(--brand); box-shadow: var(--shadow); }
+
+/* ───────── nouns & adjectives (#/nouns) ───────── */
+.dgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(282px, 1fr)); }
+.dcard, .pcard2, .ucard {
+  padding: 15px 17px; background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.dcard h3, .pcard2 h3, .ucard h3 {
+  margin: 0 0 6px; font: 400 1.18rem/1.25 var(--display); color: var(--head);
+}
+.dgloss { font: italic .82rem/1 var(--sans); color: var(--ink-2); margin-left: 8px; }
+.dmeta { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+.dchip { font: 600 .7rem/1 var(--sans); letter-spacing: .04em; text-transform: uppercase;
+  color: var(--ink-2); background: var(--paper-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 9px; }
+.ntable { margin: 0 0 10px; font-size: .9rem; }
+.ntable th, .ntable td { padding: 4px 9px; }
+.ntable thead th { font-size: .68rem; }
+
+.pgrid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 1000px) { .pgrid { grid-template-columns: 1fr 1fr; } }
+.pcard2 .vtable-wrap { margin-bottom: 10px; }
+.pcard2 .vtable td, .pcard2 .vtable th { padding: 5px 9px; white-space: nowrap; }
+
+/* align-items:start so a short card (Vocative) does not stretch to match a long one
+   (Ablative, which has eight uses). */
+.ugrid { display: grid; gap: 14px; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.uses { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 0; }
+.uses dt { font: 600 .85rem/1.45 var(--sans); color: var(--ink); }
+.uses dd { margin: 0; display: flex; flex-direction: column; }
+.ulat { font: .94rem/1.4 var(--serif); color: var(--ink); }
+.uen { font: italic .84rem/1.4 var(--sans); color: var(--ink-2); }
+
+.subh { margin: 22px 0 8px; font: 400 1.12rem/1.2 var(--display); color: var(--head); }

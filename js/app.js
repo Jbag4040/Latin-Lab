@@ -18,7 +18,7 @@
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
-  const NAV_ICON = { home: "column", library: "temple", books: "book", verbs: "tablet", gallery: "frame", journal: "lamp", about: "owl" };
+  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", gallery: "frame", journal: "lamp", about: "owl" };
   const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /**
    * What one graded unit is called here. Most passages are marked a sentence at
@@ -47,6 +47,7 @@
     about: "virgil",
     gallery: "hoplite",
     verbs: "cicero",
+    nouns: "seneca",
     login: "forum",
   };
   /** Per-tier art, so each path reads as its own room. */
@@ -212,8 +213,10 @@
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
     const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
-    links.push(["verbs", "#/verbs", "Verbs"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
-    const active = routeName === "passage" ? "library" : routeName === "" ? "home" : routeName;
+    links.push(["grammar", "#/verbs", "Grammar"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
+    const active = routeName === "passage" ? "library"
+      : routeName === "verbs" || routeName === "nouns" ? "grammar"
+      : routeName === "" ? "home" : routeName;
     navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null }, ic(NAV_ICON[k] || "column"), h("span", {}, text))));
     const r = E.rankFor(state.xp);
     const pct = r.next ? Math.min(100, Math.round(((state.xp - r.floor) / (r.next.at - r.floor)) * 100)) : 100;
@@ -257,6 +260,7 @@
     else if (r.name === "profile") view = profileView();
     else if (r.name === "about") view = aboutView();
     else if (r.name === "verbs") view = verbsView(r.a);
+    else if (r.name === "nouns") view = nounsView(r.a);
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     if (window.Art) {
@@ -1163,6 +1167,14 @@
   /* ───────── verb cheat sheet (#/verbs) ─────────
      Paradigms and techniques live in js/verbs.js; this only lays them out. The tables are
      generated there from ending sets, and tests/verbtest.js pins them to known forms. */
+  /* The two reference pages share one nav entry, so they carry their own switch. */
+  function grammarTabs(current) {
+    const tabs = [["verbs", "#/verbs", "Verbs"], ["nouns", "#/nouns", "Nouns & adjectives"]];
+    return h("div", { class: "gtabs", role: "group", "aria-label": "Reference" },
+      ...tabs.map(([k, href, label]) =>
+        h("a", { class: "gtab", href, "aria-current": k === current ? "page" : null }, label)));
+  }
+
   function conjTable(rows, caption) {
     const V = window.VERBS;
     return h("div", { class: "vtable-wrap" },
@@ -1216,6 +1228,8 @@
         text: "Every tense of every conjugation, and the tricks that mean you do not have to memorise them all one by one.",
       }),
 
+      grammarTabs("verbs"),
+
       h("nav", { class: "vnav", "aria-label": "On this page" },
         jump("v-tables", "Paradigms"),
         jump("v-nonfinite", "Infinitives & participles"),
@@ -1268,6 +1282,141 @@
         h("div", { class: "hacks" }, ...hackCards)),
 
       iconRail("verbs"));
+  }
+
+  /* ───────── noun & adjective cheat sheet (#/nouns) ───────── */
+  function caseTable(forms, cases, caption) {
+    return h("table", { class: "vtable ntable" },
+      caption ? h("caption", {}, caption) : null,
+      h("thead", {}, h("tr", {},
+        h("th", { scope: "col" }, "Case"),
+        h("th", { scope: "col" }, "Singular"),
+        h("th", { scope: "col" }, "Plural"))),
+      h("tbody", {}, ...cases.map((c, i) =>
+        h("tr", {},
+          h("th", { scope: "row" }, c),
+          h("td", {}, forms[i]),
+          h("td", {}, forms[i + 6])))));
+  }
+
+  function wideTable(head, rows) {
+    return h("div", { class: "vtable-wrap" },
+      h("table", { class: "vtable two" },
+        h("thead", {}, h("tr", {}, ...head.map((x) => h("th", { scope: "col" }, x)))),
+        h("tbody", {}, ...rows.map((r) =>
+          h("tr", {}, h("th", { scope: "row" }, r[0]), ...r.slice(1).map((x) => h("td", {}, x)))))));
+  }
+
+  function nounsView(which) {
+    const N = window.NOUNS;
+    if (!N) return h("div", { class: "wrap" }, h("p", {}, "The declension tables failed to load."));
+
+    const adj = N.ADJ.find((a) => a.key === which) || N.ADJ[0];
+    const sec = (id, title, ...kids) => h("section", { class: "vsec", id }, h("h2", {}, title), ...kids);
+    const jump = (id, text) => h("a", { class: "vjump", href: "#" + id, onclick: (e) => {
+      e.preventDefault();
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } }, text);
+
+    /* declension cards */
+    const declCards = N.NOUNS.map((n) => h("article", { class: "dcard" },
+      h("h3", {}, n.head, h("span", { class: "dgloss" }, n.gloss)),
+      h("p", { class: "dmeta" },
+        h("span", { class: "dchip" }, n.name),
+        h("span", { class: "dchip" }, "gen. " + n.gen),
+        h("span", { class: "dchip" }, n.gender)),
+      caseTable(N.decline(n.stem, n.set, n.nom || null), N.CASES),
+      h("p", { class: "irrnote" }, n.note)));
+
+    /* adjective picker + the six-column table */
+    const picker = h("div", { class: "vpick", role: "group", "aria-label": "Adjective type" },
+      ...N.ADJ.map((a) => h("a", {
+        class: "vpickbtn", href: "#/nouns/" + a.key,
+        "aria-current": a.key === adj.key ? "true" : null,
+      }, h("strong", {}, a.name), h("span", {}, a.head.split(",")[0]))));
+
+    const g = ["m", "f", "n"].map((k) => N.decline(adj[k][0], adj[k][1], adj[k][2] || null));
+    const adjRows = N.CASES.map((c, i) => [c, g[0][i], g[1][i], g[2][i], g[0][i + 6], g[1][i + 6], g[2][i + 6]]);
+
+    /* pronouns */
+    const pronCards = N.PRONOUNS.map((p) => h("article", { class: "pcard2" },
+      h("h3", {}, p.head, h("span", { class: "dgloss" }, p.gloss)),
+      wideTable(["Case"].concat(p.cols), p.rows),
+      h("p", { class: "irrnote" }, p.note)));
+
+    /* what the cases do */
+    const useBlocks = N.USES.map((u) => h("article", { class: "ucard" },
+      h("h3", {}, u.c),
+      h("dl", { class: "uses" }, ...u.uses.flatMap(([name, lat, en]) => [
+        h("dt", {}, name),
+        h("dd", {}, h("span", { class: "ulat" }, lat), h("span", { class: "uen" }, en)),
+      ]))));
+
+    const hackCards = N.HACKS.map((hk) => h("article", { class: "hack", id: "nhack-" + hk.id },
+      h("h3", {}, hk.title),
+      h("p", {}, hk.body),
+      hk.rows ? h("dl", { class: "hackrows" }, ...hk.rows.flatMap(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])) : null,
+      hk.after ? h("p", { class: "hackafter" }, hk.after) : null));
+
+    return h("div", { class: "wrap verbs nouns" },
+      banner(SECTION_ART.nouns, {
+        cls: "tall", overlay: true,
+        eyebrow: "Reference",
+        title: "Nouns, adjectives and the work the cases do",
+        text: "Five declensions, the adjectives that have to agree with them, and the endings that tell you what a word is doing in its sentence.",
+      }),
+
+      grammarTabs("nouns"),
+
+      h("nav", { class: "vnav", "aria-label": "On this page" },
+        jump("n-decl", "Declensions"),
+        jump("n-adj", "Adjectives"),
+        jump("n-comp", "Comparison"),
+        jump("n-pron", "Pronouns"),
+        jump("n-cases", "What the cases do"),
+        jump("n-hacks", "Techniques")),
+
+      sec("n-decl", "The five declensions",
+        h("p", { class: "lede" }, "Learn each noun as the dictionary gives it, nominative and genitive together: the genitive is the form that tells you how the word behaves."),
+        h("div", { class: "dgrid" }, ...declCards)),
+
+      sec("n-adj", "Adjectives",
+        h("p", { class: "lede" }, "An adjective agrees with its noun in case, number and gender — not in declension. A second declension adjective on a third declension noun is perfectly ordinary."),
+        picker,
+        h("p", { class: "ppline" },
+          h("span", { class: "pplabel" }, "Dictionary form"),
+          h("strong", {}, adj.head),
+          h("span", { class: "ppgloss" }, adj.gloss)),
+        wideTable(["Case", "m. sg.", "f. sg.", "n. sg.", "m. pl.", "f. pl.", "n. pl."], adjRows),
+        h("p", { class: "irrnote" }, adj.note)),
+
+      sec("n-comp", "Comparison, and adverbs",
+        h("p", { class: "lede" }, N.COMPARISON.note),
+        wideTable(["Positive", "Comparative", "Superlative", "Meaning"], N.COMPARISON.regular),
+        h("p", { class: "irrnote" }, N.COMPARISON.declension),
+        h("h3", { class: "subh" }, "Spelling changes"),
+        wideTable(["Group", "Superlative", "Example"], N.COMPARISON.spelling),
+        h("h3", { class: "subh" }, "The irregular handful"),
+        wideTable(["Positive", "Comparative", "Superlative", "Meaning"], N.COMPARISON.irregular),
+        h("h3", { class: "subh" }, "Adverbs"),
+        h("p", { class: "lede" }, N.ADVERBS.note),
+        wideTable(["Source", "Ending", "Example"], N.ADVERBS.rows),
+        wideTable(["Positive", "Comparative", "Superlative", "Meaning"], N.ADVERBS.irregular)),
+
+      sec("n-pron", "Pronouns",
+        h("p", { class: "lede" }, "Irregular, short, and everywhere. These repay learning as whole paradigms more than any noun does."),
+        h("div", { class: "pgrid" }, ...pronCards)),
+
+      sec("n-cases", "What the cases do",
+        h("p", { class: "lede" }, "The ending tells you the case; this tells you what the case is for. Most of reading Latin is running down these lists quickly."),
+        h("div", { class: "ugrid" }, ...useBlocks)),
+
+      sec("n-hacks", "Techniques",
+        h("p", { class: "lede" }, "Patterns that cover many forms at once, so you memorise rules instead of tables."),
+        h("div", { class: "hacks" }, ...hackCards)),
+
+      iconRail("nouns"));
   }
 
   function galleryView() {

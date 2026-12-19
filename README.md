@@ -13,6 +13,23 @@ Practice Latin composition against real passages from Caesar, Cicero, Tacitus, L
 - Light and dark mode, works on phones
 - Static site: plain HTML/CSS/JS, no build step, no server, no tracking
 
+## The grammar reference
+
+Two pages under one **Grammar** nav entry, switched by the tabs at the top of each:
+`#/verbs` and `#/nouns`.
+
+`#/nouns` covers all eleven declension models, the five kinds of adjective, comparison and
+adverb formation, the six pronouns worth knowing whole, what each case is actually for with
+a Latin example and a translation, and twelve techniques. `js/nouns.js` holds the ending sets
+and `decline()` assembles them, the same way the verbs page works. The third declension
+nominative singular is unpredictable, so it is always given explicitly; `decline()` also
+propagates an explicit nominative into the vocative, and into the accusative of a neuter,
+which is what one-termination adjectives like ingēns need.
+
+```
+node tests/nountest.js
+```
+
 ## The verb cheat sheet
 
 `#/verbs` is a reference page: full paradigms for all five conjugation models, the non-finite
