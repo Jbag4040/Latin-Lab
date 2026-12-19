@@ -13,6 +13,29 @@ Practice Latin composition against real passages from Caesar, Cicero, Tacitus, L
 - Light and dark mode, works on phones
 - Static site: plain HTML/CSS/JS, no build step, no server, no tracking
 
+## The verb cheat sheet
+
+`#/verbs` is a reference page: full paradigms for all five conjugation models, the non-finite
+forms, the irregular verbs, sequence of tenses, and a set of learning techniques.
+
+The paradigms are **generated**, not typed. `js/verbs.js` holds stems and ending sets, and
+`build()` assembles about five hundred forms from them. Typing them out by hand invites the
+tables to drift out of agreement with each other; generated, a correction to one ending set
+fixes every table at once. Macrons are marked here even though the reading passages are not
+macronised — a chart that cannot tell amābō from amabō is not much use.
+
+Consistency is not correctness, though: one wrong ending set would yield a column of
+consistent nonsense. `tests/verbtest.js` pins every ending set to forms written out by hand,
+and covers the awkward corners (the b-future against the e-future, participle agreement in
+the compound passives, perfect subjunctive against future perfect indicative).
+
+```
+node tests/verbtest.js
+```
+
+The page prints: `@media print` drops the banner, the jump nav and the conjugation picker,
+and keeps cards from breaking across pages.
+
 ## Accounts
 
 Latin Lab sits beside Linux Lab under one origin (`jmayo-dev.com/Latin-Lab/` and

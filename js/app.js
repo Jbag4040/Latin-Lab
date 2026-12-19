@@ -18,7 +18,7 @@
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
-  const NAV_ICON = { home: "column", library: "temple", books: "book", gallery: "frame", journal: "lamp", about: "owl" };
+  const NAV_ICON = { home: "column", library: "temple", books: "book", verbs: "tablet", gallery: "frame", journal: "lamp", about: "owl" };
   const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /**
    * What one graded unit is called here. Most passages are marked a sentence at
@@ -46,6 +46,7 @@
     profile: "augustus",
     about: "virgil",
     gallery: "hoplite",
+    verbs: "cicero",
     login: "forum",
   };
   /** Per-tier art, so each path reads as its own room. */
@@ -211,7 +212,7 @@
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
     const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
-    links.push(["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
+    links.push(["verbs", "#/verbs", "Verbs"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
     const active = routeName === "passage" ? "library" : routeName === "" ? "home" : routeName;
     navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null }, ic(NAV_ICON[k] || "column"), h("span", {}, text))));
     const r = E.rankFor(state.xp);
@@ -255,6 +256,7 @@
     else if (r.name === "journal") view = journalView();
     else if (r.name === "profile") view = profileView();
     else if (r.name === "about") view = aboutView();
+    else if (r.name === "verbs") view = verbsView(r.a);
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     if (window.Art) {
@@ -1158,6 +1160,116 @@
   }
 
   /* ───────── antiquities: the whole art programme, with labels ───────── */
+  /* ───────── verb cheat sheet (#/verbs) ─────────
+     Paradigms and techniques live in js/verbs.js; this only lays them out. The tables are
+     generated there from ending sets, and tests/verbtest.js pins them to known forms. */
+  function conjTable(rows, caption) {
+    const V = window.VERBS;
+    return h("div", { class: "vtable-wrap" },
+      h("table", { class: "vtable" },
+        h("caption", {}, caption),
+        h("thead", {}, h("tr", {},
+          h("th", { scope: "col" }, "Tense"),
+          ...V.PERSON_LABELS.map((p) => h("th", { scope: "col" }, p)))),
+        h("tbody", {}, ...rows.map(([tense, forms]) =>
+          h("tr", {},
+            h("th", { scope: "row" }, tense),
+            ...forms.map((f) => h("td", {}, f)))))));
+  }
+
+  function verbsView(which) {
+    const V = window.VERBS;
+    if (!V) return h("div", { class: "wrap" }, h("p", {}, "The verb tables failed to load."));
+
+    const conj = V.CONJ.find((c) => c.key === which) || V.CONJ[0];
+    const built = V.build(conj);
+
+    const jump = (id, text) => h("a", { class: "vjump", href: "#" + id, onclick: (e) => {
+      e.preventDefault();
+      const el = document.getElementById(id);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); history.replaceState(null, "", "#/verbs" + (which ? "/" + which : "")); }
+    } }, text);
+
+    const sec = (id, title, ...kids) =>
+      h("section", { class: "vsec", id }, h("h2", {}, title), ...kids);
+
+    /* ── techniques ── */
+    const hackCards = V.HACKS.map((hk) => h("article", { class: "hack", id: "hack-" + hk.id },
+      h("h3", {}, hk.title),
+      h("p", {}, hk.body),
+      hk.rows ? h("dl", { class: "hackrows" },
+        ...hk.rows.flatMap(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])) : null,
+      hk.after ? h("p", { class: "hackafter" }, hk.after) : null));
+
+    /* ── conjugation picker ── */
+    const picker = h("div", { class: "vpick", role: "group", "aria-label": "Conjugation" },
+      ...V.CONJ.map((c) => h("a", {
+        class: "vpickbtn", href: "#/verbs/" + c.key,
+        "aria-current": c.key === conj.key ? "true" : null,
+      }, h("strong", {}, c.name), h("span", {}, c.label))));
+
+    return h("div", { class: "wrap verbs" },
+      banner(SECTION_ART.verbs, {
+        cls: "tall", overlay: true,
+        eyebrow: "Reference",
+        title: "Verbs, and how to hold them in your head",
+        text: "Every tense of every conjugation, and the tricks that mean you do not have to memorise them all one by one.",
+      }),
+
+      h("nav", { class: "vnav", "aria-label": "On this page" },
+        jump("v-tables", "Paradigms"),
+        jump("v-nonfinite", "Infinitives & participles"),
+        jump("v-irregular", "Irregular verbs"),
+        jump("v-sequence", "Sequence of tenses"),
+        jump("v-hacks", "Techniques")),
+
+      sec("v-tables", "The paradigms",
+        h("p", { class: "lede" }, "Pick a conjugation. Macrons are marked here because the length of a vowel is often the only thing separating two tenses; the reading passages are unmacronised, as the manuscripts are."),
+        picker,
+        h("p", { class: "ppline" },
+          h("span", { class: "pplabel" }, "Principal parts"),
+          h("strong", {}, conj.pp.join(", ")),
+          h("span", { class: "ppgloss" }, conj.gloss)),
+        conjTable(built.indicative.active, "Indicative active"),
+        conjTable(built.indicative.passive, "Indicative passive"),
+        conjTable(built.subjunctive.active, "Subjunctive active"),
+        conjTable(built.subjunctive.passive, "Subjunctive passive")),
+
+      sec("v-nonfinite", "Infinitives, participles and the rest",
+        h("div", { class: "vtable-wrap" },
+          h("table", { class: "vtable two" },
+            h("thead", {}, h("tr", {},
+              h("th", { scope: "col" }, "Form"), h("th", { scope: "col" }, "Active"), h("th", { scope: "col" }, "Passive"))),
+            h("tbody", {}, ...built.nonFinite.map(([label, a, b]) =>
+              h("tr", {}, h("th", { scope: "row" }, label), h("td", {}, a), h("td", {}, b))))))),
+
+      sec("v-irregular", "The irregular verbs you cannot avoid",
+        h("p", { class: "lede" }, "These carry more text than any regular paradigm. Present indicative given in full; the rest behaves once you have the principal parts."),
+        h("div", { class: "irrgrid" }, ...V.IRREGULAR.map((v) =>
+          h("article", { class: "irr" },
+            h("h3", {}, v.v, h("span", { class: "irrgloss" }, v.gloss)),
+            h("p", { class: "irrpp" }, v.pp),
+            h("ol", { class: "irrforms" }, ...v.pres.map((f, i) =>
+              h("li", {}, h("span", { class: "irrp" }, V.PERSON_LABELS[i]), f))),
+            h("p", { class: "irrnote" }, v.note))))),
+
+      sec("v-sequence", "Sequence of tenses",
+        h("p", { class: "lede" }, V.SEQUENCE.note),
+        h("div", { class: "vtable-wrap" },
+          h("table", { class: "vtable two" },
+            h("thead", {}, h("tr", {},
+              h("th", { scope: "col" }, "Sequence"), h("th", { scope: "col" }, "Main verb"),
+              h("th", { scope: "col" }, "Same time or later"), h("th", { scope: "col" }, "Earlier"))),
+            h("tbody", {}, ...V.SEQUENCE.rows.map((r) =>
+              h("tr", {}, h("th", { scope: "row" }, r[0]), ...r.slice(1).map((x) => h("td", {}, x)))))))),
+
+      sec("v-hacks", "Techniques",
+        h("p", { class: "lede" }, "Ways of getting the system into your head that are quicker than brute force."),
+        h("div", { class: "hacks" }, ...hackCards)),
+
+      iconRail("verbs"));
+  }
+
   function galleryView() {
     const keys = window.Art ? window.Art.keys() : [];
     const grid = h("div", { class: "art-grid" });
