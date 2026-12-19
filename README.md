@@ -273,7 +273,7 @@ node tests/journeytest.js
 
 ## Colloquia
 
-`#/talk` is a listening-and-answering module: six short dialogues, five turns each. The
+`#/talk` is a listening-and-answering module: twelve short dialogues, five turns each. The
 other speaker says a line, you hear it, and you choose your reply by dragging a card into
 the slot.
 
@@ -293,6 +293,13 @@ card was correct teaches nothing.
 The Latin shows from the start when no voice is installed that can read it, because
 otherwise the exercise is impossible rather than hard; where there is a voice, the line is
 hidden until you ask for it, and there is a "listen again without the text" at the end.
+
+The first six are everyday business — the road, the inn, the baths, the market, the
+doctor, the journey — and turn on cases and persons. The second six go further: imperatives
+that may not be handed back (*In lūdō*), comparatives and superlatives (*Apud tōnsōrem*),
+indirect questions and their subjunctive (*Ad portum*), wishes with *utinam* (*In cēnā*),
+relative pronouns agreeing in gender and case (*Ad iānuam*), and purpose clauses with *ut*
+and *nē* (*In templō*).
 
 ### Six voices
 

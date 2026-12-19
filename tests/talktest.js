@@ -98,8 +98,13 @@ const V = window.Voices;
   }
   eq(used.size, 6, "all six speakers are cast somewhere");
   const m = TALKS.filter((t) => String(t.voice).startsWith("m")).length;
-  eq(m, 3, "three dialogues have a masculine speaker");
-  eq(TALKS.length - m, 3, "three have a feminine one");
+  eq(m, TALKS.length - m, "the masculine and feminine speakers are evenly split");
+  /* And each of the six carries its share, rather than one voice doing half the module. */
+  for (const p of V.PERSONAS) {
+    checks++;
+    const n = TALKS.filter((t) => t.voice === p.id).length;
+    if (n > Math.ceil(TALKS.length / 6) + 1) bad(`${p.name} is cast in ${n} dialogues, more than its share`);
+  }
 }
 
 /* A dialogue whose speaker is a woman must not be explained with he, him or his. This is
@@ -134,8 +139,11 @@ for (const t of TALKS) {
    amīcus/amīce only works for a second-declension masculine, so a dialogue that uses it
    cannot be recast to a woman without the Latin going wrong. */
 for (const t of TALKS) {
+  /* A learner who addresses the speaker by a second-declension masculine vocative is
+     addressing a man, and some of those vocatives are the point of a distractor. */
+  const MALE_VOCATIVE = /\b(amīce|amīcus|magister|magistre|domine|dominus|puer)\b/;
   const addressesMale = t.turns.some((turn) =>
-    turn.options.some((o) => /\bamīc(e|us)\b/.test(o.text)));
+    turn.options.some((o) => MALE_VOCATIVE.test(o.text)));
   if (!addressesMale) continue;
   checks++;
   if (String(t.voice).startsWith("f")) {
@@ -172,6 +180,12 @@ const PINS = {
   "in-foro":       [5, 7, 5, 9, 5],
   "apud-medicum":  [5, 6, 4, 7, 7],
   "iter-faciens":  [6, 9, 8, 7, 5],
+  "in-ludo":       [7, 7, 7, 8, 9],
+  "apud-tonsorem": [9, 8, 10, 8, 11],
+  "ad-portum":     [11, 8, 13, 10, 5],
+  "in-cena":       [8, 8, 5, 4, 7],
+  "ad-ianuam":     [9, 6, 12, 10, 11],
+  "in-templo":     [7, 6, 8, 9, 6],
 };
 for (const t of TALKS) {
   const pin = PINS[t.id];

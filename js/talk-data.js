@@ -366,6 +366,354 @@
         },
       ],
     },
+    {
+      id: "in-ludo", title: "In lūdō", english: "At school", level: 2,
+      other: "Orbilius", voice: "m1",
+      blurb: "The schoolmaster gives orders all morning. Every one of them is an imperative, and not one of them may be given back.",
+      turns: [
+        {
+          say: "Salvē! Sedē et tacē.", gloss: "Hello! Sit down and be quiet.",
+          options: [
+            { text: "Sedeō, magister.", gloss: "I am sitting, master.", ok: true,
+              why: "He gave an order; you report that you are obeying it, in the first person." },
+            { text: "Sedē, magister.", gloss: "", why: "sedē is a command. You do not give orders to your schoolmaster." },
+            { text: "Sedēre, magister.", gloss: "", why: "An infinitive cannot answer on its own." },
+            { text: "Sedet, magister.", gloss: "", why: "sedet is he sits. You are the one being told to sit." },
+          ],
+        },
+        {
+          say: "Librum tuum aperī.", gloss: "Open your book.",
+          options: [
+            { text: "Iam apertus est.", gloss: "It is already open.", ok: true,
+              why: "liber is masculine, so the participle is apertus." },
+            { text: "Iam aperta est.", gloss: "", why: "aperta is feminine. liber is a masculine noun." },
+            { text: "Iam apertum est.", gloss: "", why: "apertum is neuter. liber is masculine." },
+            { text: "Iam aperī est.", gloss: "", why: "aperī is an imperative. A command cannot be the complement of est." },
+          ],
+        },
+        {
+          say: "Discipulī, tacēte!", gloss: "Pupils, be quiet!",
+          options: [
+            { text: "Tacēmus, magister.", gloss: "We are quiet, master.", ok: true,
+              why: "tacēte is plural: he is addressing the whole class, so you answer for all of you." },
+            { text: "Taceō, magister.", gloss: "", why: "He said tacēte, to all of you. The answer is plural: tacēmus." },
+            { text: "Tacēte, magister.", gloss: "", why: "Ordering your schoolmaster to be quiet." },
+            { text: "Tacēre, magister.", gloss: "", why: "An infinitive with nothing to govern it." },
+          ],
+        },
+        {
+          say: "Nōlī dormīre in lūdō!", gloss: "Do not sleep in school!",
+          options: [
+            { text: "Nōn dormiō; cōgitō.", gloss: "I am not sleeping; I am thinking.", ok: true,
+              why: "A plain statement is denied with nōn and the indicative." },
+            { text: "Nē dormiō; cōgitō.", gloss: "", why: "nē negates a command or a wish, not a statement of fact. That takes nōn." },
+            { text: "Nōn dormīre; cōgitō.", gloss: "", why: "nōn dormīre is how the prohibition is built after nōlī, not how a statement is made." },
+            { text: "Nōn dormīs; cōgitō.", gloss: "", why: "dormīs is you are sleeping. He already said that." },
+          ],
+        },
+        {
+          say: "Crās recitā tria carmina.", gloss: "Tomorrow recite three poems.",
+          options: [
+            { text: "Recitābō, magister.", gloss: "I shall recite them, master.", ok: true,
+              why: "He said crās, tomorrow, so the promise goes in the future." },
+            { text: "Recitō, magister.", gloss: "", why: "The present. He is talking about tomorrow." },
+            { text: "Recitā, magister.", gloss: "", why: "An imperative: you would be setting him the homework." },
+            { text: "Recitāre, magister.", gloss: "", why: "An infinitive cannot stand as a promise." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "apud-tonsorem", title: "Apud tōnsōrem", english: "At the barber's", level: 3,
+      other: "Faustus", voice: "m2",
+      blurb: "Longer, shorter, better, best. The barber talks in comparatives and expects them back.",
+      turns: [
+        {
+          say: "Quam longī sunt capillī tuī!", gloss: "How long your hair is!",
+          options: [
+            { text: "Longiōrēs sunt quam volō.", gloss: "It is longer than I want.", ok: true,
+              why: "capillī is masculine plural, so the comparative is longiōrēs, and quam carries the comparison." },
+            { text: "Longiōra sunt quam volō.", gloss: "", why: "longiōra is neuter. capillī is masculine." },
+            { text: "Longior est quam volō.", gloss: "", why: "capillī is plural; the verb and the adjective must be too." },
+            { text: "Longissimī sunt quam volō.", gloss: "", why: "A superlative does not take quam like this. Comparison needs the comparative." },
+          ],
+        },
+        {
+          say: "Vīsne eōs breviōrēs?", gloss: "Do you want it shorter?",
+          options: [
+            { text: "Ita; brevissimōs fac.", gloss: "Yes; make it as short as you can.", ok: true,
+              why: "fac is the imperative of faciō, and brevissimōs agrees with eōs, the hair." },
+            { text: "Ita; brevissimē fac.", gloss: "", why: "brevissimē is an adverb. What is being made short is the hair, so the adjective must agree with it." },
+            { text: "Ita; brevissimōs facis.", gloss: "", why: "facis is you are making. A request takes the imperative." },
+            { text: "Ita; brevissimās fac.", gloss: "", why: "brevissimās is feminine. capillī is masculine." },
+          ],
+        },
+        {
+          say: "Hic tōnsor melior est quam ille.", gloss: "This barber is better than that one.",
+          options: [
+            { text: "Cōnsentiō: nēmō melior est.", gloss: "I agree: nobody is better.", ok: true,
+              why: "melior is the masculine comparative, agreeing with nēmō." },
+            { text: "Cōnsentiō: nēmō melius est.", gloss: "", why: "melius is the neuter form, and also the adverb. nēmō is masculine." },
+            { text: "Cōnsentiō: nēmō optimus est quam ille.", gloss: "", why: "A superlative cannot be followed by quam in a comparison." },
+            { text: "Cōnsentiam: nēmō melior est.", gloss: "", why: "The subjunctive, I would agree. You are agreeing outright." },
+          ],
+        },
+        {
+          say: "Barbam quoque tondēre vīs?", gloss: "Do you want the beard cut too?",
+          options: [
+            { text: "Minimē; barba mihi placet.", gloss: "No; I like my beard.", ok: true,
+              why: "With placet the thing liked is the subject, in the nominative, and the person liking it is dative." },
+            { text: "Minimē; barbam mihi placet.", gloss: "", why: "The accusative. With placet the beard is the subject: barba." },
+            { text: "Minimē; barba mē placet.", gloss: "", why: "placet takes the dative of the person: mihi." },
+            { text: "Minimē; barba mihi placent.", gloss: "", why: "barba is singular, so the verb is placet." },
+          ],
+        },
+        {
+          say: "Opus cōnfectum est. Quattuor assēs.", gloss: "The work is done. Four asses.",
+          options: [
+            { text: "Ecce. Melius quam spērāveram.", gloss: "Here. Better than I had hoped.", ok: true,
+              why: "melius here describes how it turned out, so it is the adverb, and the hoping came first, so pluperfect." },
+            { text: "Ecce. Melior quam spērāveram.", gloss: "", why: "melior is the adjective. Nothing here for it to agree with — you want the adverb melius." },
+            { text: "Ecce. Melius quam spērāverās.", gloss: "", why: "spērāverās is you had hoped. The hope was yours." },
+            { text: "Ecce. Melius quam spērāvisse.", gloss: "", why: "An infinitive where the comparison needs a finite verb." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "ad-portum", title: "Ad portum", english: "At the harbour", level: 4,
+      other: "Clōdia", voice: "f1",
+      blurb: "Nobody at a harbour knows anything for certain, so everything is asked indirectly — and an indirect question takes the subjunctive.",
+      turns: [
+        {
+          say: "Rogāsne quandō nāvis adveniat?", gloss: "Are you asking when the ship arrives?",
+          options: [
+            { text: "Ita; scīre volō quandō adveniat.", gloss: "Yes; I want to know when it arrives.", ok: true,
+              why: "A question reported inside another sentence goes into the subjunctive: adveniat." },
+            { text: "Ita; scīre volō quandō advenit.", gloss: "", why: "The indicative. An indirect question always takes the subjunctive." },
+            { text: "Ita; scīre volō quandō adveniet.", gloss: "", why: "Still indicative, future this time. The mood is what matters." },
+            { text: "Ita; scīs volō quandō adveniat.", gloss: "", why: "scīs is finite. volō governs the infinitive scīre." },
+          ],
+        },
+        {
+          say: "Nesciō unde veniat.", gloss: "I do not know where it is coming from.",
+          options: [
+            { text: "Nec ego sciō quō eat.", gloss: "Nor do I know where it is going.", ok: true,
+              why: "Another indirect question, so another subjunctive: eat." },
+            { text: "Nec ego sciō quō it.", gloss: "", why: "it is indicative. Inside sciō the verb must be subjunctive." },
+            { text: "Nec ego scit quō eat.", gloss: "", why: "scit is the third person. You are speaking for yourself, so sciō." },
+            { text: "Nec ego sciō quō īre.", gloss: "", why: "An infinitive cannot head an indirect question." },
+          ],
+        },
+        {
+          say: "Scīsne quot diēs exspectāre dēbeāmus?", gloss: "Do you know how many days we must wait?",
+          options: [
+            { text: "Nesciō quot diēs exspectēmus.", gloss: "I do not know how many days we are waiting.", ok: true,
+              why: "Subjunctive again after nesciō, and the span of days is accusative." },
+            { text: "Nesciō quot diēs exspectāmus.", gloss: "", why: "The indicative. nesciō introduces an indirect question." },
+            { text: "Nesciō quot diērum exspectēmus.", gloss: "", why: "The genitive. How long something lasts is accusative." },
+            { text: "Nescīs quot diēs exspectēmus.", gloss: "", why: "nescīs is you do not know. She asked you." },
+          ],
+        },
+        {
+          say: "Interrogā mē dē tempestāte.", gloss: "Ask me about the weather.",
+          options: [
+            { text: "Dīc mihi utrum tempestās bona sit.", gloss: "Tell me whether the weather is good.", ok: true,
+              why: "utrum opens an indirect question, so sit, and dīc is the imperative she invited." },
+            { text: "Dīc mihi utrum tempestās bona est.", gloss: "", why: "est is indicative. After utrum the verb is subjunctive." },
+            { text: "Dīc mihi utrum tempestātem bona sit.", gloss: "", why: "The accusative. The weather is the subject of sit." },
+            { text: "Dīcis mihi utrum tempestās bona sit.", gloss: "", why: "dīcis is you are telling. She asked to be asked: use the imperative." },
+          ],
+        },
+        {
+          say: "Nāvis crās solvet.", gloss: "The ship sails tomorrow.",
+          options: [
+            { text: "Bene est. Crās igitur redībō.", gloss: "Good. I shall come back tomorrow, then.", ok: true,
+              why: "crās puts the whole thing in the future, so redībō." },
+            { text: "Bene est. Crās igitur redībis.", gloss: "", why: "redībis is you will return. You are the one coming back." },
+            { text: "Bene est. Crās igitur redīre.", gloss: "", why: "An infinitive with nothing to depend on." },
+            { text: "Bene est. Crās igitur reditūrus.", gloss: "", why: "A future participle on its own. It needs sum to make a statement." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-cena", title: "In cēnā", english: "At dinner", level: 2,
+      other: "Iūlia", voice: "f2",
+      blurb: "Reclining, eating, and saying no to a fourth helping. The subjunctive turns up as a wish rather than a rule.",
+      turns: [
+        {
+          say: "Accumbe, hospes. Cēnēmus!", gloss: "Recline, guest. Let us dine!",
+          options: [
+            { text: "Grātiās; accumbō.", gloss: "Thank you; I am reclining.", ok: true,
+              why: "She gave the order; you say you are doing it, in the first person." },
+            { text: "Grātiās; accumbe.", gloss: "", why: "accumbe is a command. She is your host, not your guest." },
+            { text: "Grātiās; accumbit.", gloss: "", why: "accumbit is the third person. You were the one invited, so accumbō." },
+            { text: "Grātiās; accumbere.", gloss: "", why: "An infinitive cannot be the whole answer." },
+          ],
+        },
+        {
+          say: "Vīnumne an aquam bibēs?", gloss: "Will you drink wine or water?",
+          options: [
+            { text: "Vīnum bibam, sī placet.", gloss: "I shall drink wine, if you please.", ok: true,
+              why: "vīnum is neuter and the same in the accusative; bibam answers her future with yours." },
+            { text: "Vīnus bibam, sī placet.", gloss: "", why: "There is no such form. vīnum is a neuter noun." },
+            { text: "Vīnō bibam, sī placet.", gloss: "", why: "The ablative. What you drink is the object: vīnum." },
+            { text: "Vīnum bibēs, sī placet.", gloss: "", why: "bibēs is you will drink. That was her question." },
+          ],
+        },
+        {
+          say: "Gustā hōs piscēs.", gloss: "Taste these fish.",
+          options: [
+            { text: "Optimī sunt!", gloss: "They are excellent!", ok: true,
+              why: "piscis is masculine, so the plural predicate is optimī." },
+            { text: "Optima sunt!", gloss: "", why: "optima is neuter plural. piscēs are masculine." },
+            { text: "Optimī est!", gloss: "", why: "piscēs is plural, so the verb is sunt." },
+            { text: "Optimōs sunt!", gloss: "", why: "After sunt the adjective is nominative, not accusative." },
+          ],
+        },
+        {
+          say: "Plūs carnis vīs?", gloss: "Do you want more meat?",
+          options: [
+            { text: "Satis habeō, grātiās.", gloss: "I have enough, thank you.", ok: true,
+              why: "First person for your own plate, and satis stands as the object of habeō." },
+            { text: "Satis habēs, grātiās.", gloss: "", why: "habēs is you have. She is asking about you." },
+            { text: "Satis habeam, grātiās.", gloss: "", why: "The subjunctive. A plain statement of fact takes the indicative." },
+            { text: "Satis habēre, grātiās.", gloss: "", why: "An infinitive with nothing to govern it." },
+          ],
+        },
+        {
+          say: "Post cēnam cantābimus.", gloss: "After dinner we shall sing.",
+          options: [
+            { text: "Utinam bene canam!", gloss: "May I sing well!", ok: true,
+              why: "utinam introduces a wish, and a wish is always subjunctive." },
+            { text: "Utinam bene canō!", gloss: "", why: "canō is indicative. After utinam the verb must be subjunctive." },
+            { text: "Utinam bene canās!", gloss: "", why: "canās wishes it of her. The worry is about your own singing." },
+            { text: "Utinam bene canere!", gloss: "", why: "An infinitive cannot carry a wish." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "ad-ianuam", title: "Ad iānuam", english: "At the door", level: 4,
+      other: "Dāvus", voice: "m3",
+      blurb: "The doorkeeper wants to know exactly who you are, and every answer hangs on getting the relative pronoun right.",
+      turns: [
+        {
+          say: "Quis es tū quī iānuam pulsās?", gloss: "Who are you, knocking at the door?",
+          options: [
+            { text: "Sum hospes quem dominus exspectat.", gloss: "I am the guest your master is expecting.", ok: true,
+              why: "The guest is the object of exspectat, so the relative is accusative: quem." },
+            { text: "Sum hospes quī dominus exspectat.", gloss: "", why: "quī is nominative, but the guest is what is being expected, not what is expecting." },
+            { text: "Sum hospes quam dominus exspectat.", gloss: "", why: "quam is feminine. The relative takes its gender from hospes." },
+            { text: "Sum hospes quod dominus exspectat.", gloss: "", why: "quod is neuter, and a guest is not a thing." },
+          ],
+        },
+        {
+          say: "Quod nōmen tibi est?", gloss: "What is your name?",
+          options: [
+            { text: "Lūcius mihi nōmen est.", gloss: "My name is Lucius.", ok: true,
+              why: "Latin says the name is to me: nōmen and Lūcius both nominative, the person dative." },
+            { text: "Lūcium mihi nōmen est.", gloss: "", why: "The accusative. The name stands beside nōmen, so it is nominative too." },
+            { text: "Lūcius mē nōmen est.", gloss: "", why: "The person who has the name goes in the dative: mihi." },
+            { text: "Lūcius mihi nōmen sum.", gloss: "", why: "The subject is nōmen, not you, so the verb is est." },
+          ],
+        },
+        {
+          say: "Epistulamne habēs quam dominō dēs?", gloss: "Do you have a letter to give the master?",
+          options: [
+            { text: "Habeō epistulam quam ipse scrīpsit.", gloss: "I have a letter he wrote himself.", ok: true,
+              why: "epistula is feminine and is the object of scrīpsit, so quam." },
+            { text: "Habeō epistulam quem ipse scrīpsit.", gloss: "", why: "quem is masculine. epistula is a feminine noun." },
+            { text: "Habeō epistulam quae ipse scrīpsit.", gloss: "", why: "quae is nominative. The letter is what was written, so accusative." },
+            { text: "Habeō epistulam quam ipse scrīpsī.", gloss: "", why: "scrīpsī is I wrote. ipse points at somebody else." },
+          ],
+        },
+        {
+          say: "Intrā. Dominus in ātriō est.", gloss: "Come in. The master is in the hall.",
+          options: [
+            { text: "Eō ad ātrium in quō sedet.", gloss: "I am going to the hall he is sitting in.", ok: true,
+              why: "ātrium is neuter, and in with the ablative for where somebody is: in quō." },
+            { text: "Eō ad ātrium in quā sedet.", gloss: "", why: "quā is feminine. ātrium is neuter." },
+            { text: "Eō ad ātrium in quod sedet.", gloss: "", why: "in with the accusative means into. He is already sitting there." },
+            { text: "Eō ad ātrium in quō sedēs.", gloss: "", why: "sedēs is you are sitting. The master is the one in the hall." },
+          ],
+        },
+        {
+          say: "Cavē canem quī in angulō iacet.", gloss: "Mind the dog lying in the corner.",
+          options: [
+            { text: "Videō eum quem timeō.", gloss: "I see the one I am afraid of.", ok: true,
+              why: "Both pronouns are objects — of videō and of timeō — so both are accusative." },
+            { text: "Videō is quem timeō.", gloss: "", why: "is is nominative. What you see is the object: eum." },
+            { text: "Videō eum quī timeō.", gloss: "", why: "quī is nominative, but the dog is what you fear, not what fears." },
+            { text: "Videō eum quem timēs.", gloss: "", why: "timēs is you fear. You are speaking about yourself." },
+          ],
+        },
+      ],
+    },
+
+    {
+      id: "in-templo", title: "In templō", english: "At the temple", level: 4,
+      other: "Vibia", voice: "f3",
+      blurb: "The priestess asks why you have come, and everything you answer is a purpose — which in Latin means ut, nē, and the subjunctive.",
+      turns: [
+        {
+          say: "Cūr ad templum vēnistī?", gloss: "Why have you come to the temple?",
+          options: [
+            { text: "Vēnī ut deae supplicārem.", gloss: "I came to pray to the goddess.", ok: true,
+              why: "ut with the subjunctive gives the purpose, and supplicō takes the dative: deae." },
+            { text: "Vēnī ut deae supplicābam.", gloss: "", why: "The indicative. A purpose clause is always subjunctive." },
+            { text: "Vēnī ut deam supplicārem.", gloss: "", why: "supplicō takes the dative of the person prayed to: deae." },
+            { text: "Vēnī ut deae supplicāre.", gloss: "", why: "ut is never followed by an infinitive." },
+          ],
+        },
+        {
+          say: "Quid deae offerēs?", gloss: "What will you offer the goddess?",
+          options: [
+            { text: "Flōrēs afferō ut eī placeam.", gloss: "I am bringing flowers to please her.", ok: true,
+              why: "Another purpose, so ut and the subjunctive, and placeō takes the dative: eī." },
+            { text: "Flōrēs afferō ut eam placeam.", gloss: "", why: "placeō takes the dative, not the accusative." },
+            { text: "Flōrēs afferō ut eī placeō.", gloss: "", why: "The indicative. ut for purpose needs the subjunctive." },
+            { text: "Flōrēs afferō ut eī placēre.", gloss: "", why: "An infinitive after ut." },
+          ],
+        },
+        {
+          say: "Tacē nē deam offendās.", gloss: "Be quiet so as not to offend the goddess.",
+          options: [
+            { text: "Taceō nē eam offendam.", gloss: "I am quiet so as not to offend her.", ok: true,
+              why: "A negative purpose takes nē with the subjunctive, in the first person for your own silence." },
+            { text: "Taceō nē eam offendō.", gloss: "", why: "The indicative. nē governs the subjunctive." },
+            { text: "Taceō ut eam nōn offendam.", gloss: "", why: "Latin does not say ut nōn for a purpose. The negative is nē." },
+            { text: "Taceō nē eam offendās.", gloss: "", why: "offendās is you offend. You are explaining your own silence." },
+          ],
+        },
+        {
+          say: "Precāre ut tibi faveat.", gloss: "Pray that she may favour you.",
+          options: [
+            { text: "Precor ut mihi faveat.", gloss: "I pray that she may favour me.", ok: true,
+              why: "precor is deponent, and faveō takes the dative: mihi." },
+            { text: "Precor ut mē faveat.", gloss: "", why: "faveō takes the dative of the person favoured: mihi." },
+            { text: "Precor ut mihi favet.", gloss: "", why: "The indicative. After ut the verb is subjunctive." },
+            { text: "Precāris ut mihi faveat.", gloss: "", why: "precāris is you pray. She told you to do the praying." },
+          ],
+        },
+        {
+          say: "Nunc abī in pāce.", gloss: "Now go in peace.",
+          options: [
+            { text: "Abeō ut officium cōnficiam.", gloss: "I am going, to finish my duty.", ok: true,
+              why: "One last purpose clause: ut with the subjunctive cōnficiam." },
+            { text: "Abeō ut officium cōnficiō.", gloss: "", why: "The indicative where the purpose needs the subjunctive." },
+            { text: "Abeō ut officium cōnficere.", gloss: "", why: "An infinitive after ut." },
+            { text: "Abīs ut officium cōnficiam.", gloss: "", why: "abīs is you are going. She is sending you away." },
+          ],
+        },
+      ],
+    },
+
   ];
 
   global.TALKS = TALKS;
