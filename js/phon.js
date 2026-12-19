@@ -1,0 +1,231 @@
+/* Classical Latin phonology: spelling → phonemes → syllables → stress.
+ *
+ * All three steps are deterministic. Latin orthography is very nearly phonemic, syllable
+ * division follows fixed rules, and the stress rule has no exceptions at all once you know
+ * vowel length. That is what makes a speaking trainer possible without a Latin speech model:
+ * we can work out exactly what the learner is supposed to say and score the recording against
+ * it, rather than asking a recogniser to guess at a language it was never taught.
+ *
+ * Macrons are therefore load-bearing here, not decoration. Without them the weight of an open
+ * penult is unknown and the stress cannot be placed, which is why the drill set is macronised
+ * and the (unmacronised) reading passages are not yet offered for speaking.
+ *
+ * Values follow the usual reconstruction (Allen, Vox Latina): short vowels laxer than long,
+ * c and g always hard, v as /w/, s always voiceless, aspirates in Greek loans.
+ *
+ * tests/phontest.js pins the output against words whose syllabification and stress are not
+ * in dispute.
+ */
+(function () {
+  "use strict";
+
+  /* ── vowels ──────────────────────────────────────────────────────────────────────── */
+
+  const VOWEL = {
+    a: ["a", 1], "\u0101": ["a\u02D0", 2],
+    e: ["\u025B", 1], "\u0113": ["e\u02D0", 2],
+    i: ["\u026A", 1], "\u012B": ["i\u02D0", 2],
+    o: ["\u0254", 1], "\u014D": ["o\u02D0", 2],
+    u: ["\u028A", 1], "\u016B": ["u\u02D0", 2],
+    y: ["y", 1], "\u0233": ["y\u02D0", 2],
+  };
+
+  /* Diphthongs count as one nucleus and are always heavy. */
+  const DIPH = {
+    ae: "a\u026A\u032F", au: "a\u028A\u032F", oe: "\u0254\u026A\u032F",
+    eu: "\u025B\u028A\u032F", ei: "\u025B\u026A\u032F",
+  };
+
+  /* A diaeresis splits what would otherwise be read as a diphthong: po\u00EBta → po-e-ta. */
+  const SPLIT = { "\u00EB": "e", "\u00EF": "i", "\u00F6": "o", "\u00FC": "u", "\u00E4": "a" };
+
+  const CONS = {
+    b: "b", d: "d", f: "f", g: "\u0261", h: "h", k: "k", l: "l", m: "m",
+    n: "n", p: "p", r: "r", s: "s", t: "t", c: "k", v: "w", w: "w", j: "j",
+  };
+
+  const isVowelChar = (ch) => Object.prototype.hasOwnProperty.call(VOWEL, ch);
+
+  /* ── spelling → phonemes ─────────────────────────────────────────────────────────── */
+
+  /* Each phone carries what the syllabifier needs: its symbol, whether it is a nucleus,
+     its weight contribution, and the letters it came from (for highlighting in the UI). */
+  function phones(word) {
+    const w = word.toLowerCase();
+    const orig = String(word);          /* so the UI can show Rōma, not rōma */
+    const at = (k, n) => orig.slice(k, k + n);
+    const out = [];
+    let i = 0;
+
+    const prevIsVowel = () => out.length && out[out.length - 1].nucleus;
+    const nextChar = (k) => w[i + k] || "";
+
+    while (i < w.length) {
+      const c = w[i], c2 = w.slice(i, i + 2), c3 = w.slice(i, i + 3);
+
+      /* diaeresis: force a separate vowel */
+      if (SPLIT[c]) {
+        const base = SPLIT[c];
+        out.push({ p: VOWEL[base][0], nucleus: true, len: VOWEL[base][1], src: at(i, 1) });
+        i += 1; continue;
+      }
+
+      /* qu and the gu of sanguis are single labiovelar consonants */
+      if (c2 === "qu") { out.push({ p: "k\u02B7", nucleus: false, src: at(i, 2) }); i += 2; continue; }
+      if (c2 === "gu" && isVowelChar(nextChar(2)) && out.length && /^[n\u014B]$/.test(out[out.length - 1].p)) {
+        out.push({ p: "\u0261\u02B7", nucleus: false, src: at(i, 2) }); i += 2; continue;
+      }
+
+      /* Greek aspirates, and rh which is just r */
+      if (c2 === "ch") { out.push({ p: "k\u02B0", nucleus: false, src: at(i, 2) }); i += 2; continue; }
+      if (c2 === "ph") { out.push({ p: "p\u02B0", nucleus: false, src: at(i, 2) }); i += 2; continue; }
+      if (c2 === "th") { out.push({ p: "t\u02B0", nucleus: false, src: at(i, 2) }); i += 2; continue; }
+      if (c2 === "rh") { out.push({ p: "r", nucleus: false, src: at(i, 2) }); i += 2; continue; }
+
+      /* diphthongs, but only where a third vowel does not pull them apart */
+      if (DIPH[c2] && !(c3 === "aeu")) {
+        out.push({ p: DIPH[c2], nucleus: true, len: 2, src: at(i, 2) });
+        i += 2; continue;
+      }
+
+      /* x and z are clusters */
+      if (c === "x") {
+        out.push({ p: "k", nucleus: false, src: at(i, 1), half: true });
+        out.push({ p: "s", nucleus: false, src: "", half: true });
+        i += 1; continue;
+      }
+      if (c === "z") { out.push({ p: "dz", nucleus: false, src: at(i, 1) }); i += 1; continue; }
+
+      /* consonantal i: initial before a vowel, or between vowels */
+      if (c === "i" && isVowelChar(nextChar(1)) && (out.length === 0 || prevIsVowel())) {
+        out.push({ p: "j", nucleus: false, src: at(i, 1) }); i += 1; continue;
+      }
+
+      if (isVowelChar(c)) {
+        out.push({ p: VOWEL[c][0], nucleus: true, len: VOWEL[c][1], src: at(i, 1) });
+        i += 1; continue;
+      }
+
+      if (CONS[c]) {
+        let p = CONS[c];
+        /* n assimilates before a velar; b devoices before s and t */
+        if (c === "n" && /^[ckgq]/.test(nextChar(1))) p = "\u014B";
+        if (c === "g" && nextChar(1) === "n") p = "\u014B";
+        if (c === "b" && /^[st]/.test(nextChar(1))) p = "p";
+        out.push({ p, nucleus: false, src: at(i, 1) });
+        i += 1; continue;
+      }
+
+      i += 1;   /* anything else (punctuation inside a token) is dropped */
+    }
+    return out;
+  }
+
+  /* ── syllabification ─────────────────────────────────────────────────────────────── */
+
+  const STOP = ["p", "b", "t", "d", "k", "\u0261", "k\u02B7", "p\u02B0", "t\u02B0", "k\u02B0", "f"];
+  const LIQUID = ["l", "r"];
+
+  /* Stop + liquid belongs to the following syllable, which is why it is t\u00E9nebrae and not
+     ten\u00E9brae: the cluster moves on and leaves the penult open and light. */
+  const mutaCumLiquida = (a, b) => STOP.indexOf(a) !== -1 && LIQUID.indexOf(b) !== -1;
+
+  function syllabify(ps) {
+    const nuclei = [];
+    ps.forEach((p, k) => { if (p.nucleus) nuclei.push(k); });
+    if (!nuclei.length) return [];
+
+    const syls = [];
+    for (let n = 0; n < nuclei.length; n++) {
+      const here = nuclei[n];
+      const next = nuclei[n + 1];
+
+      const start = n === 0 ? 0 : syls[n - 1].end;
+      let end;
+      if (next === undefined) {
+        end = ps.length;                       /* last syllable takes everything left */
+      } else {
+        const between = next - here - 1;       /* consonants between this nucleus and the next */
+        if (between <= 1) {
+          end = here + 1;                      /* none, or one that goes forward */
+        } else if (between === 2 && mutaCumLiquida(ps[here + 1].p, ps[here + 2].p)) {
+          end = here + 1;                      /* the whole cluster goes forward */
+        } else {
+          end = next - 1;                      /* all but the last consonant stay here */
+          if (between > 2 && mutaCumLiquida(ps[next - 2].p, ps[next - 1].p)) end = next - 2;
+        }
+      }
+      syls.push({ start, end, nucleusAt: here });
+    }
+
+    return syls.map((s) => {
+      const parts = ps.slice(s.start, s.end);
+      const nuc = ps[s.nucleusAt];
+      const codaLen = s.end - s.nucleusAt - 1;
+      return {
+        phones: parts,
+        ipa: parts.map((p) => p.p).join(""),
+        text: parts.map((p) => p.src).join(""),
+        long: nuc.len === 2,
+        closed: codaLen > 0,
+        heavy: nuc.len === 2 || codaLen > 0,
+        end: s.end,
+      };
+    });
+  }
+
+  /* ── stress ──────────────────────────────────────────────────────────────────────── */
+
+  /* One syllable: it. Two: the first. Three or more: the penult if heavy, else the
+     antepenult. There are no exceptions once vowel length is known. */
+  function stressOf(syls) {
+    const n = syls.length;
+    if (n <= 1) return 0;
+    if (n === 2) return 0;
+    return syls[n - 2].heavy ? n - 2 : n - 3;
+  }
+
+  /* ── public ──────────────────────────────────────────────────────────────────────── */
+
+  function word(w) {
+    const ps = phones(w);
+    const syls = syllabify(ps);
+    const stress = stressOf(syls);
+    syls.forEach((s, k) => { s.stressed = k === stress; });
+    return {
+      text: w,
+      syllables: syls,
+      stress,
+      ipa: syls.map((s, k) => (k === stress && syls.length > 1 ? "\u02C8" : "") + s.ipa).join("."),
+      phones: ps.map((p) => p.p),
+    };
+  }
+
+  /* Splits on whitespace, keeps trailing punctuation out of the analysis. */
+  function sentence(text) {
+    return String(text).split(/\s+/).filter(Boolean).map((tok) => {
+      const bare = tok.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "");
+      const a = word(bare || tok);
+      a.raw = tok;
+      return a;
+    });
+  }
+
+  /* Every phone in the sentence, in order — the target for forced alignment. */
+  function phoneSeq(text) {
+    return sentence(text).flatMap((w) => w.phones);
+  }
+
+  /* Expected syllable count and the stressed positions, which is what the on-device
+     rhythm check compares the recording against. */
+  function rhythm(text) {
+    const ws = sentence(text);
+    const syls = [];
+    ws.forEach((w) => w.syllables.forEach((s, k) => {
+      syls.push({ text: s.text, heavy: s.heavy, long: s.long, stressed: k === w.stress && w.syllables.length > 1 });
+    }));
+    return { count: syls.length, syllables: syls };
+  }
+
+  window.Phon = { word, sentence, phoneSeq, rhythm, phones, syllabify, stressOf, VOWEL, DIPH };
+})();

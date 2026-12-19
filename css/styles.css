@@ -9,6 +9,9 @@
   --line-2: #ebe5d6;
   --brand: #6f2b1b;
   --head: #3a2a21;
+  /* --head doubles as a dark background (the header bar, banner backdrops), so it is
+     darkened in the dark scheme. Heading TEXT needs its own colour, or it goes invisible. */
+  --headtext: #3a2a21;
   --brand-2: #8d3824;
   --gold: #8f7227;
   --good: #2f6b3f;
@@ -36,6 +39,7 @@
     --line-2: #352b20;
     --brand: #c4573c;
     --head: #1f1811;
+  --headtext: #f0e5cb;
     --brand-2: #8d3824;
     --gold: #c49a46;
     --good: #8fd09e;
@@ -611,7 +615,7 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .verbs .vjump:hover { color: var(--brand); background: var(--paper-2); border-color: var(--line); }
 .verbs .vsec { margin: 0 0 40px; scroll-margin-top: 62px; }
 .verbs .vsec > h2 {
-  font: 400 1.5rem/1.2 var(--display); letter-spacing: .02em; color: var(--head);
+  font: 400 1.5rem/1.2 var(--display); letter-spacing: .02em; color: var(--headtext);
   margin: 0 0 6px; padding-bottom: 8px; border-bottom: 2px solid var(--gold);
 }
 .verbs .lede { color: var(--ink-2); margin: 0 0 16px; max-width: 70ch; }
@@ -649,7 +653,7 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   font: 600 .74rem/1 var(--sans); letter-spacing: .05em; text-transform: uppercase;
   color: var(--ink-2); border-bottom: 1px solid var(--line); white-space: nowrap;
 }
-.vtable tbody th { font: 600 .84rem/1.4 var(--sans); color: var(--head); white-space: nowrap; }
+.vtable tbody th { font: 600 .84rem/1.4 var(--sans); color: var(--headtext); white-space: nowrap; }
 .vtable tbody tr:hover { background: var(--paper-2); }
 .vtable td { white-space: nowrap; }
 .vtable.two td { white-space: normal; }
@@ -658,7 +662,7 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .irrgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); }
 .irr { padding: 15px 17px; background: var(--paper); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow); }
-.irr h3 { margin: 0 0 3px; font: 400 1.22rem/1.2 var(--display); color: var(--head); }
+.irr h3 { margin: 0 0 3px; font: 400 1.22rem/1.2 var(--display); color: var(--headtext); }
 .irrgloss { font: italic .82rem/1 var(--sans); color: var(--ink-2); margin-left: 8px; }
 .irrpp { margin: 0 0 10px; font: .88rem/1.5 var(--serif); color: var(--ink-2); }
 /* Column flow, so the singulars read down the left and the plurals down the right,
@@ -674,7 +678,7 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .hacks { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
 .hack { padding: 17px 19px; background: var(--paper); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow); }
-.hack h3 { margin: 0 0 7px; font: 400 1.22rem/1.25 var(--display); color: var(--head); }
+.hack h3 { margin: 0 0 7px; font: 400 1.22rem/1.25 var(--display); color: var(--headtext); }
 .hack p { margin: 0 0 11px; color: var(--ink-2); font-size: .94rem; }
 .hackrows { display: grid; grid-template-columns: auto 1fr; gap: 5px 14px; margin: 0; }
 .hackrows dt { font: 600 .9rem/1.5 var(--serif); color: var(--ink); }
@@ -700,8 +704,11 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 /* ───────── grammar sub-nav, shared by #/verbs and #/nouns ───────── */
 .gtabs { display: inline-flex; gap: 3px; padding: 3px; margin: 0 0 16px;
   background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); }
+/* Used as both a link (the grammar tabs) and a button (the speaking drills), so the
+   browser's own button background, border and font are cleared rather than assumed away. */
 .gtab { font: 600 .9rem/1 var(--sans); text-decoration: none; color: var(--ink-2);
-  padding: 9px 15px; border-radius: calc(var(--radius) - 2px); }
+  padding: 9px 15px; border-radius: calc(var(--radius) - 2px);
+  background: none; border: 0; cursor: pointer; appearance: none; }
 .gtab:hover { color: var(--ink); }
 .gtab[aria-current="page"] { background: var(--paper); color: var(--brand); box-shadow: var(--shadow); }
 
@@ -712,7 +719,7 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   border-radius: var(--radius); box-shadow: var(--shadow);
 }
 .dcard h3, .pcard2 h3, .ucard h3 {
-  margin: 0 0 6px; font: 400 1.18rem/1.25 var(--display); color: var(--head);
+  margin: 0 0 6px; font: 400 1.18rem/1.25 var(--display); color: var(--headtext);
 }
 .dgloss { font: italic .82rem/1 var(--sans); color: var(--ink-2); margin-left: 8px; }
 .dmeta { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
@@ -738,4 +745,178 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .ulat { font: .94rem/1.4 var(--serif); color: var(--ink); }
 .uen { font: italic .84rem/1.4 var(--sans); color: var(--ink-2); }
 
-.subh { margin: 22px 0 8px; font: 400 1.12rem/1.2 var(--display); color: var(--head); }
+.subh { margin: 22px 0 8px; font: 400 1.12rem/1.2 var(--display); color: var(--headtext); }
+
+/* ───────── speaking trainer (#/speak) ───────── */
+
+.speak .spk-lede { margin: 0 0 14px; }
+
+.spk-items {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 0 0 20px;
+}
+.spk-chip {
+  font: inherit; font-family: var(--serif);
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 13px; cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.spk-chip:hover { border-color: var(--gold); }
+.spk-chip.on {
+  background: var(--brand); border-color: var(--brand);
+  color: #fdfaf3; font-weight: 600;
+}
+
+.spk-stage {
+  background: var(--paper);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 24px; margin: 0 0 22px;
+}
+
+.spk-target { text-align: center; }
+.spk-latin {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 5vw, 2.6rem);
+  line-height: 1.3; color: var(--headtext);
+  margin: 0 0 6px; letter-spacing: .01em;
+}
+.spk-word { white-space: nowrap; }
+.spk-syl { position: relative; }
+/* The stressed syllable is marked under the text rather than by colour alone, so it reads
+   the same to anyone who cannot distinguish the two. */
+.spk-syl.on {
+  color: var(--brand); font-weight: 700;
+  border-bottom: 3px solid var(--gold);
+  padding-bottom: 1px;
+}
+.spk-gap { display: inline-block; width: .4em; }
+
+.spk-gloss { margin: 2px 0 8px; font-style: italic; color: var(--headtext); opacity: .82; }
+.spk-ipa {
+  margin: 0 0 8px; font-family: var(--sans); font-size: .9rem;
+  color: var(--ink); opacity: .6; letter-spacing: .02em;
+}
+.spk-note {
+  margin: 10px auto 0; max-width: 46ch; text-align: left;
+  font-size: .92rem; color: var(--ink); opacity: .85;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.spk-note svg { flex: none; margin-top: 3px; opacity: .6; }
+.spk-pair { margin: 8px 0 0; font-size: .9rem; opacity: .8; }
+.spk-count { margin: 12px 0 0; font-size: .86rem; opacity: .6; font-family: var(--sans); }
+
+.spk-controls {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  justify-content: center; margin: 22px 0 0;
+}
+.spk-rec.live {
+  background: var(--bad); border-color: var(--bad);
+  animation: spk-pulse 1.4s ease-in-out infinite;
+}
+@keyframes spk-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(165, 42, 34, .45); }
+  50%      { box-shadow: 0 0 0 9px rgba(165, 42, 34, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .spk-rec.live { animation: none; } }
+
+.spk-report { margin: 24px 0 0; border-top: 1px solid var(--line); padding-top: 20px; }
+.spk-report h3 { margin: 0 0 12px; font-family: var(--display); color: var(--headtext); }
+
+.spk-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.spk-lines li {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 9px 12px; border-radius: var(--radius);
+  font-size: .95rem; line-height: 1.5;
+}
+.spk-lines svg { flex: none; margin-top: 3px; }
+.spk-lines li.ok   { background: var(--good-bg); color: var(--good); }
+.spk-lines li.bad  { background: var(--bad-bg);  color: var(--bad); }
+.spk-lines li.info { background: var(--bg); color: var(--ink); opacity: .85; }
+.spk-lines strong { font-family: var(--serif); }
+
+.spk-err {
+  display: flex; gap: 9px; align-items: flex-start;
+  color: var(--bad); margin: 0; font-size: .95rem;
+}
+.spk-err svg { flex: none; margin-top: 3px; }
+
+.spk-chart { margin: 18px 0 0; }
+.spk-svg {
+  display: block; width: 100%; height: 90px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.spk-fill { fill: var(--gold); opacity: .17; }
+.spk-line { fill: none; stroke: var(--brand); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.spk-peak { stroke: var(--ink); stroke-width: 1; opacity: .3; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.spk-peak.loud { stroke: var(--gold); stroke-width: 2.5; opacity: .95; stroke-dasharray: none; }
+.spk-chart figcaption {
+  margin: 6px 0 0; font-size: .82rem; font-family: var(--sans);
+  opacity: .6; text-align: center;
+}
+
+.spk-phones { margin: 20px 0 0; border-top: 1px dashed var(--line); padding-top: 16px; }
+.spk-phones h4 { margin: 0 0 4px; font-family: var(--display); color: var(--headtext); font-size: 1rem; }
+.spk-phonelede { margin: 0 0 11px; font-size: .85rem; opacity: .65; }
+.spk-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.spk-ph {
+  font-family: var(--sans); font-size: .95rem;
+  padding: 3px 9px; border-radius: 4px; border: 1px solid transparent;
+}
+.spk-ph.ok  { background: var(--good-bg); color: var(--good); }
+.spk-ph.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); font-weight: 600; }
+.spk-fix { margin: 11px 0 0; font-size: .88rem; opacity: .85; }
+.spk-fix code { font-size: .95em; background: var(--bg); padding: 1px 5px; border-radius: 3px; }
+
+.spk-how {
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 0 16px; margin: 0 0 22px;
+}
+.spk-how summary {
+  cursor: pointer; padding: 13px 0; font-weight: 600;
+  font-family: var(--sans); font-size: .92rem; color: var(--headtext);
+}
+.spk-how p { margin: 0 0 12px; font-size: .92rem; line-height: 1.65; opacity: .88; }
+.spk-how[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+
+.spk-ai { padding: 20px 22px; }
+.spk-ai h3 {
+  display: flex; gap: 9px; align-items: center;
+  margin: 0 0 10px; font-family: var(--display); color: var(--headtext); font-size: 1.1rem;
+}
+.spk-ai p { margin: 0 0 12px; font-size: .93rem; line-height: 1.6; }
+.spk-facts { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 7px; }
+.spk-facts li {
+  display: flex; gap: 9px; align-items: flex-start;
+  font-size: .9rem; line-height: 1.5; opacity: .88;
+}
+.spk-facts svg { flex: none; margin-top: 3px; opacity: .65; }
+.spk-bar {
+  height: 8px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 999px; overflow: hidden; margin: 0 0 6px;
+}
+.spk-bar i {
+  display: block; height: 100%; background: var(--brand);
+  transition: width .3s ease;
+}
+.spk-pct { margin: 0; font-size: .82rem; font-family: var(--sans); opacity: .6; }
+.spk-ai {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.spk-rec { min-width: 11rem; }
+.spk-controls .btn { display: inline-flex; align-items: center; gap: 8px; }
+.spk-controls .btn svg { width: 1em; height: 1em; }
+
+/* With five drill tabs the row no longer fits a phone, so it scrolls rather than
+   squeezing each label onto three lines. */
+@media (max-width: 640px) {
+  .gtabs {
+    display: flex; max-width: 100%;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .gtabs::-webkit-scrollbar { display: none; }
+  .gtab { white-space: nowrap; flex: none; }
+}

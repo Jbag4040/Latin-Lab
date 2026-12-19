@@ -24,6 +24,10 @@ jobs:
         with:
           node-version: 20
       - run: node tests/selftest.js
+      - run: node tests/verbtest.js
+      - run: node tests/nountest.js
+      - run: node tests/phontest.js
+      - run: node tests/speaktest.js
       - run: node tools/lint-specs.js
       - run: node tools/audit.js
 

@@ -1,0 +1,119 @@
+/* Checks the Latin phonology engine against words whose division and stress are not in dispute.
+ *
+ * The speaking trainer scores a recording against what js/phon.js says the learner should have
+ * said, so an error here is not cosmetic: it would mark a correct pronunciation wrong. Every
+ * rule gets pinned — the stress rule in all three of its branches, muta cum liquida (which is
+ * the difference between ténebrae and tenébrae), the digraphs, and the consonantal i.
+ *
+ *   node tests/phontest.js
+ */
+"use strict";
+
+global.window = global;
+require("../js/phon.js");
+const P = window.Phon;
+
+let checks = 0;
+const fails = [];
+const eq = (got, want, what) => {
+  checks++;
+  if (got !== want) fails.push(`${what}\n      got:  ${got}\n      want: ${want}`);
+};
+
+const syls = (w) => P.word(w).syllables.map((s) => s.text).join("-");
+const stressed = (w) => { const a = P.word(w); return a.syllables[a.stress].text; };
+
+/* ── syllable division ─────────────────────────────────────────────────────────────── */
+
+eq(syls("amō"), "a-mō", "amō divides");
+eq(syls("amāre"), "a-mā-re", "amāre divides");
+eq(syls("domina"), "do-mi-na", "domina divides");
+eq(syls("puella"), "pu-el-la", "puella divides: geminate splits");
+eq(syls("magister"), "ma-gis-ter", "magister divides: cluster splits");
+eq(syls("honestus"), "ho-nes-tus", "honestus divides");
+eq(syls("cōnsilium"), "cōn-si-li-um", "cōnsilium divides");
+eq(syls("audiō"), "au-di-ō", "audiō divides: diphthong is one nucleus");
+eq(syls("rēx"), "rēx", "rēx is one syllable");
+eq(syls("aqua"), "a-qua", "aqua divides: qu is one consonant");
+eq(syls("Rōma"), "Rō-ma", "Rōma divides");
+
+/* Muta cum liquida sends the whole cluster forward, leaving the penult light. */
+eq(syls("tenebrae"), "te-ne-brae", "tenebrae: stop+liquid goes forward");
+eq(syls("patrem"), "pa-trem", "patrem: stop+liquid goes forward");
+eq(syls("castra"), "cas-tra", "castra: only the last cluster moves");
+
+/* ── stress, all three branches ────────────────────────────────────────────────────── */
+
+eq(stressed("amō"), "a", "two syllables: stress the first");
+eq(stressed("Rōma"), "Rō", "two syllables: stress the first");
+eq(stressed("amāre"), "mā", "penult heavy by long vowel");
+eq(stressed("amīcus"), "mī", "penult heavy by long vowel");
+eq(stressed("honestus"), "nes", "penult heavy by closed syllable");
+eq(stressed("magister"), "gis", "penult heavy by closed syllable");
+eq(stressed("puella"), "el", "penult heavy by geminate");
+eq(stressed("domina"), "do", "penult light: stress the antepenult");
+eq(stressed("agricola"), "gri", "penult light: stress the antepenult");
+eq(stressed("audiō"), "au", "penult light: stress the antepenult");
+eq(stressed("tenebrae"), "te", "muta cum liquida leaves the penult light");
+eq(stressed("cōnsilium"), "si", "penult light: stress the antepenult");
+eq(stressed("rēx"), "rēx", "one syllable is stressed");
+
+/* ── phonemes ──────────────────────────────────────────────────────────────────────── */
+
+const ipa = (w) => P.word(w).ipa;
+
+eq(ipa("amō"), "ˈa.moː", "amō in IPA");
+eq(ipa("Caesar"), "ˈkaɪ̯.sar", "Caesar: hard c, ae diphthong, voiceless s");
+eq(ipa("vīta"), "ˈwiː.ta", "vīta: v as /w/");
+eq(ipa("cīvis"), "ˈkiː.wɪs", "cīvis: hard c and v as /w/");
+eq(ipa("rēx"), "reːks", "rēx: x as /ks/");
+eq(ipa("aqua"), "ˈa.kʷa", "aqua: qu as a labiovelar");
+eq(ipa("philosophia").slice(0, 3), "pʰɪ", "ph as an aspirate");
+eq(P.word("iam").phones.join(""), "jam", "initial i before a vowel is /j/");
+eq(P.word("maior").phones.join(""), "majɔr", "intervocalic i is /j/");
+eq(P.word("magnus").phones.join(""), "maŋnʊs", "gn as /ŋn/");
+eq(P.word("sanguis").phones.join(""), "saŋɡʷɪs", "ngu as a labiovelar");
+eq(P.word("urbs").phones.join(""), "ʊrps", "b devoices before s");
+eq(P.word("poëta").syllables.length, 3, "diaeresis splits what would be a diphthong");
+
+/* Short and long vowels are different phones, which is the whole point of the macrons. */
+eq(P.word("malus").phones[1], "a", "short a");
+eq(P.word("mālus").phones[1], "aː", "long a");
+eq(P.word("liber").phones[1], "ɪ", "short i");
+eq(P.word("līber").phones[1], "iː", "long i");
+
+/* ── sentence level ────────────────────────────────────────────────────────────────── */
+
+const r = P.rhythm("arma virumque canō");
+eq(r.count, 7, "arma virumque canō has seven syllables");
+eq(r.syllables.map((s) => s.text).join("-"), "ar-ma-vi-rum-que-ca-nō", "…divided");
+eq(r.syllables.filter((s) => s.stressed).map((s) => s.text).join(" "), "ar rum ca",
+   "…stressed on ar, rum, canō's antepenult");
+
+eq(P.sentence("ecce puella").length, 2, "sentence splits into words");
+eq(P.sentence("Salvē, amīce!")[0].text, "Salvē", "trailing punctuation is stripped");
+eq(P.phoneSeq("ecce").join(""), "ɛkkɛ", "geminate is two phones");
+
+/* ── shape ─────────────────────────────────────────────────────────────────────────── */
+
+for (const w of ["amō", "amāre", "domina", "puella", "cōnsilium", "tenebrae", "rēx", "aqua"]) {
+  const a = P.word(w);
+  checks++;
+  if (!a.syllables.length) fails.push(`${w}: no syllables`);
+  checks++;
+  if (a.stress < 0 || a.stress >= a.syllables.length) fails.push(`${w}: stress out of range`);
+  checks++;
+  if (a.syllables.filter((s) => s.stressed).length !== 1) fails.push(`${w}: not exactly one stressed syllable`);
+  checks++;
+  if (a.syllables.map((s) => s.text).join("") !== w) {
+    fails.push(`${w}: syllables do not reassemble (${a.syllables.map((s) => s.text).join("")})`);
+  }
+}
+
+console.log(`${checks} checks`);
+if (fails.length) {
+  console.log(`${fails.length} failure(s):`);
+  for (const f of fails) console.log("  FAIL: " + f);
+  process.exit(1);
+}
+console.log("All good.");

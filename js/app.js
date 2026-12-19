@@ -18,7 +18,7 @@
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
-  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", gallery: "frame", journal: "lamp", about: "owl" };
+  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", gallery: "frame", journal: "lamp", about: "owl" };
   const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /**
    * What one graded unit is called here. Most passages are marked a sentence at
@@ -48,6 +48,7 @@
     gallery: "hoplite",
     verbs: "cicero",
     nouns: "seneca",
+    speak: "priam",
     login: "forum",
   };
   /** Per-tier art, so each path reads as its own room. */
@@ -213,7 +214,7 @@
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
     const links = [["home", "#/", "Paths"], ["library", "#/library", "Library"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
-    links.push(["grammar", "#/verbs", "Grammar"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
+    links.push(["grammar", "#/verbs", "Grammar"], ["speak", "#/speak", "Speaking"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
     const active = routeName === "passage" ? "library"
       : routeName === "verbs" || routeName === "nouns" ? "grammar"
       : routeName === "" ? "home" : routeName;
@@ -261,6 +262,7 @@
     else if (r.name === "about") view = aboutView();
     else if (r.name === "verbs") view = verbsView(r.a);
     else if (r.name === "nouns") view = nounsView(r.a);
+    else if (r.name === "speak") view = speakView();
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     if (window.Art) {
@@ -1149,6 +1151,9 @@
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
       h("h2", {}, "Books"),
       h("p", {}, "The paths are excerpts: a famous sentence, a short passage, chosen for what it teaches. A book is the opposite — one work taken in order, page by page, including the parts nobody quotes. Pages behave like any other passage, but they run in sequence and keep their own progress, and finishing one offers you the next."),
+      h("h2", {}, "Speaking"),
+      h("p", {}, "The Speaking section asks for the microphone so it can hear you say a line. The expected pronunciation is worked out from the spelling — Latin is regular enough that the sounds, the syllable breaks and the stress all follow from the letters and the macrons — and your recording is measured for how many syllables it had and which one you leaned on."),
+      h("p", {}, "The recording is analysed in this browser and then discarded. It is never uploaded, never saved, and no score from it is stored. The optional sound-by-sound check downloads a speech model once and runs it here too; the audio still goes nowhere."),
       h("h2", {}, "The four paths"),
       h("ul", {}, E.TIERS.map((t) => h("li", {}, h("b", {}, t.name + ". "), t.blurb))),
       h("h2", {}, "Ranks"),
@@ -1417,6 +1422,20 @@
         h("div", { class: "hacks" }, ...hackCards)),
 
       iconRail("nouns"));
+  }
+
+  /**
+   * The speaking trainer lives in js/speak-view.js, which needs a microphone and an optional
+   * model download and so keeps its own state between redraws. It is handed the same helpers
+   * the other views use, so the page matches the rest of the lab.
+   */
+  function speakView() {
+    if (!window.SpeakView) {
+      return h("div", { class: "wrap" },
+        banner(SECTION_ART.speak, { cls: "tall", overlay: true, eyebrow: "Practice", title: "Speaking Latin aloud" }),
+        h("p", { class: "lede" }, "The speaking trainer failed to load."));
+    }
+    return window.SpeakView(h, { ic, banner, medallion, iconRail, art: SECTION_ART.speak, toast });
   }
 
   function galleryView() {

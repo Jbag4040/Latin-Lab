@@ -53,6 +53,54 @@ node tests/verbtest.js
 The page prints: `@media print` drops the banner, the jump nav and the conjugation picker,
 and keeps cards from breaking across pages.
 
+## Speaking practice
+
+`#/speak` records you saying a line and tells you whether you said it right. There is no
+speech recogniser for Latin, so nothing here asks one to exist. Instead the lab works out
+what the line *should* sound like and measures the recording against that.
+
+`js/phon.js` turns Classical spelling into phonemes, divides the word into syllables and
+places the stress. Latin is regular enough that all three follow from the letters: the
+digraphs and the consonantal i, the muta cum liquida rule that keeps *ténebrae* off its
+penult, and the heavy/light test that decides between penult and antepenult. It needs
+macrons, which is why this section drills a curated phrase set rather than the reading
+passages — those are unmacronised Perseus text, and without vowel length the stress cannot
+be computed at all.
+
+`js/speak.js` has two scoring layers.
+
+**Rhythm and stress** is the default and needs no network. A short-term RMS envelope turns
+the recording into loudness over time; syllable nuclei appear as peaks, so they can be
+counted, and the loudest one is taken as the stressed syllable. That catches the two
+mistakes that matter most — the wrong number of syllables, and the stress in the wrong
+place — and the page draws the envelope so a disputed count can be checked by eye.
+
+Stress is graded on single words only. In a phrase each word carries its own stress and
+which one a speaker leans on hardest is emphasis, not error; grading the loudest syllable
+of a whole phrase would fail correct readings, so it isn't done.
+
+**Sound by sound** is opt-in. `onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX` runs in the
+browser through transformers.js and emits eSpeak IPA phones. It was never trained on Latin
+and does not need to be: the lab supplies the expected phones from the spelling, so the job
+is alignment against a known target rather than open recognition. About 320 MB on first
+use, then cached; free, no key, no server. Length and stress marks are stripped before
+comparison, because quantity is layer one's business.
+
+Nothing is uploaded and nothing is kept. The audio is decoded, measured and dropped.
+
+```
+node tests/phontest.js     # syllabification and stress, against words not in dispute
+node tests/speaktest.js    # the nucleus detector, against synthetic speech-shaped audio
+```
+
+`speaktest.js` builds signals whose syllable count is known by construction — voiced bursts
+separated by quieter gaps — so the detector can be checked without a microphone. It covers
+held long vowels (one nucleus, not two), quiet unstressed syllables (still counted), and
+silence (no syllables at all, rather than one imaginary one).
+
+The model layer cannot be exercised offline and is written to fail soft: if the download or
+the pipeline fails, the page says so and the rhythm checks carry on working.
+
 ## Accounts
 
 Latin Lab sits beside Linux Lab under one origin (`jmayo-dev.com/Latin-Lab/` and
@@ -104,6 +152,7 @@ Treat it as a strict study partner, not an examiner.
 - `js/app.js`, `css/styles.css`, `index.html` — the app
 - `js/data/*.js` — the passages. After adding a file run `node tools/update-index.js`, which rewrites the script tags in `index.html`.
 - `js/data/book-*.js` — books (see below)
+- `js/phon.js`, `js/speak.js`, `js/speak-data.js`, `js/speak-view.js` — the speaking trainer (see above)
 
 ## Icons and photographs
 
@@ -146,6 +195,8 @@ One trap worth knowing if you extract further: Perseus marks an editorial footno
 | `node tools/verify-latin.py` | checks the Latin against the Perseus corpus (see below) |
 | `node tools/update-index.js` | regenerates the data `<script>` tags in `index.html` |
 | `node tools/setspec.js` / `rm-passage.js` | rewrite one chunk's spec, or delete whole passages, by id |
+| `node tests/phontest.js` | Latin phonology: phonemes, syllable division, the stress rule |
+| `node tests/speaktest.js` | the syllable detector, against synthetic audio |
 
 The first three run in CI on every push, so a broken or sloppy passage cannot deploy.
 
