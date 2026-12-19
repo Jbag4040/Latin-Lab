@@ -15,3 +15,6 @@ ga-2-p47.1  # Perseus prints the corrupt "Nee tamen"; we print the standard "Nec
 ga-2-p70.1  # Perseus prints the corrupt "nee cunctatus"; we print the standard "nec cunctatus"
 ga-3-p1.1  # Perseus prints the corrupt "punieantibus"; we print the standard reading "punicantibus"
 ga-3-p15.2  # Perseus prints the slip "latronse"; we print the standard reading "latrones"
+ga-3-p27.1  # Perseus prints "neci unquam"; the standard reading is "nec unquam"
+ga-3-p27.2  # Perseus carries a stray letter a after "obtulit"; the standard text runs straight on
+ga-3-p28.1  # Perseus carries a stray letter a after "refero"; the standard text runs straight on

@@ -551,5 +551,259 @@
         ]),
       ]),
 
+
+    /* ───────────────────────── chapter 11 ───────────────────────── */
+
+    P("ga-3-p26", 4, "The Magistrates Call", "Apuleius", "Metamorphoses 3.11", "c. AD 170", "f",
+      "The officials who prosecuted him an hour ago arrive at Milo's house in their robes of office to smooth it over. They begin, as such men do, by flattering his family.",
+      [
+        S("Look, at once the magistrates themselves too, having entered our house with their insignia, are eager to soothe me with such admonitions as these: We are not ignorant either of your rank or indeed of the lineage of your people, lord Lucius;", [
+          ["Ecce illico etiam ipsi magistratus", "look|see|behold|and now|there & at once|immediately|straightaway|instantly & too|also|even & themselves|in person & magistrate*|official*|officer*", "nom"],
+          ["cum suis insignibus domum nostram ingressi", "with & their & insignia|badges of office|robes of office|marks of office|regalia & house|home & our & enter*|com* in|went in|arriv*", "dep"],
+          ["talibus me monitis delenire gestiunt:", "such|these & me & admonition*|advice|counsel*|reminder* & sooth*|mollif*|win over|calm*|charm*|placat* & eager|keen|long*|anxious|want*", "pres"],
+          ["Neque tuae dignitatis vel etiam prosapiae tuorum ignari sumus,", "not|neither|nor & your & rank|standing|dignity|position|worth & or|either & indeed|even & lineage|descent|ancestry|stock|family & your people|your own|your family|your folk & ignorant|unaware|in the dark|unacquainted & we are|are we", "pres"],
+          ["Luci domine;", "lucius & lord|master|sir", "voc"],
+        ]),
+        S("for the renown of your famous family embraces the whole province. And you did not endure that thing at which you groan so violently for the sake of insult: therefore send away all the present sadness from your breast, and drive off the anguish of your mind,", [
+          ["nam et provinciam totam", "for & both|and|indeed & province & whole|entire|all", "acc"],
+          ["inclitae vestrae familiae nobilitas complectitur.", "famous|renowned|celebrated|illustrious|well-known & your & family|household|house & renown|nobility|distinction|fame|good name & embrac*|encompass*|cover*|tak* in|extend*|reach*", "pres"],
+          ["Ac ne istud quod vehementer ingemescis", "and & not & that|this & which & violent*|bitter*|deeply|so much|heavily & groan*|lament*|moan*|sigh*|complain*", "rel"],
+          ["contumeliae causa perpessus es:", "insult|affront|humiliation|contempt|outrage & for|by way of|out of & endur*|suffer*|undergone|went through|put up with", "dep"],
+          ["omnem itaque de tuo pectore praesentem tristitudinem mitte,", "all|every & therefore|so|accordingly|then & your & breast|heart|chest & present & sadness|gloom|sorrow|melancholy|dejection & send away|let go|dismiss*|put away|banish*|be rid", "imp"],
+          ["et angorem animi depelle,", "and & anguish|distress|torment|anxiety|pang & mind|heart|spirit|soul & drive off|driv* away|banish*|push* away|expel*|shak* off", "imp"],
+        ]),
+      ]),
+
+    P("ga-3-p27", 4, "The God of Laughter", "Apuleius", "Metamorphoses 3.11", "c. AD 170", "f",
+      "The explanation at last. Hypata keeps an annual festival to the god Laughter, and this year Lucius was the festival. They tell him so as though it were an honour, which, by their lights, it is.",
+      [
+        S("for that game, which we solemnly celebrate publicly for the most welcome god Laughter through the yearly turns of the year, always flourishes with the newness of its invention: that god will accompany his own author everywhere, favourable and loving, and will never allow you to grieve from the heart, but will gladden your brow continually with serene charm.", [
+          ["nam lusus iste quem publice gratissimo deo Risui", "for & game|sport|jest|play|joke & that & which & public*|openly & most welcome|most pleasing|most agreeable|best-loved|dearest & god & laughter|laugh", "rel"],
+          ["per annua reverticula sollemniter celebramus,", "yearly|annual & turn*|return*|comings round|cycle*|revolution* & solemn*|with due ceremony|formal*|ritual* & celebrat*|keep*|observ*|hold*|mark*", "pres"],
+          ["semper commenti novitate florescit:", "always & invention|contrivance|device|conceit|idea & newness|novelty|freshness|something new & flourish*|thriv*|bloom*|com* into flower|blossom*", "pres"],
+          ["iste deus et auctorem suum propitius ubique comitabitur amanter", "that & god & both|and & author|maker|originator|begetter|founder & his own & favourable|gracious|kindly|well-disposed|propitious & everywhere|wherever he goes|in all places & accompan*|attend*|go with|follow*|keep company & loving*|affectionate*|fondly|with love", "dep"],
+          ["nec unquam patietur ut ex animo doleas,", "nor|never & never|ever & allow*|suffer*|permit*|let & heart|soul & griev*|be sorry|sorrow|feel pain|hurt", "pur", "Perseus prints \u2018neci unquam\u2019; the standard text has nec unquam"],
+          ["sed frontem tuam serena venustate laetabit assidue.", "but & brow|forehead|face & your & serene|calm|clear|untroubled|tranquil & charm|grace|beauty|loveliness|attractiveness & gladden*|cheer*|brighten*|mak* glad|delight* & continual*|constant*|always|unceasing*|without a break", "fut"],
+        ]),
+        S("But the whole state has offered you outstanding honours in return for that favour: for it has both enrolled you as patron and decreed that your likeness should stand in bronze.", [
+          ["At tibi civitas omnis pro ista gratia", "but & you & state|city|community|town|citizen body & whole|entire|all & for|on account of|because of & that & favour|service|kindness|grace|good turn", "prep"],
+          ["honores egregios obtulit:", "honour* & outstanding|distinguished|exceptional|signal|remarkable & offer*|held out|bestow*|conferr*|presented|tender*", "pf", "Perseus prints a stray letter here; the standard text runs straight on"],
+          ["nam et patronum scripsit", "for & both|and & patron|protector & enroll*|writ*|wrote|register*|put* down|nam*|recorded", "pf"],
+          ["et ut in aere stet imago tua decrevit.", "and & that & bronze|brass|metal & stand & likeness|image|statue|portrait|figure & your & decree*|resolv*|vot*|rul*|determin*|order*", "pf"],
+        ]),
+      ]),
+
+    P("ga-3-p28", 4, "Keep Your Statues", "Apuleius", "Metamorphoses 3.11–12", "c. AD 170", "f",
+      "His reply is the only graceful thing anybody does in the whole episode, and it costs him nothing: he thanks them for the honour and tells them to give the statue to somebody who deserves it.",
+      [
+        S("To these words I return the turn of speech: To you indeed, I say, most splendid and unique state of Thessaly, I remember an equal gratitude for honours such as these. But I advise you to keep statues and likenesses for men worthier and greater than I.", [
+          ["Ad haec dicta sermonis vicem refero:", "to|at & these & words|things said|remarks|speech & speech|talk|conversation & turn|exchange|part|share|response & return|giv* back|mak*|render*|offer*|repl*", "pres", "Perseus prints a stray letter here; the standard text runs straight on"],
+          ["Tibi quidem inquam", "you & indeed|for my part|certainly|at any rate & I say|said I|I remark*|say I", "dat"],
+          ["Splendidissima et unica Thessaliae civitas,", "splendid|brightest|most glorious|finest & and & unique|one and only|unmatched|without equal|incomparable & thessaly & state|city|community|town", "voc"],
+          ["honorum talium parem gratiam memini.", "honour* & such|like these|this sort & equal|matching|answering|as great|corresponding & gratitude|thanks|thankfulness|gratefulness & remember|am mindful|bear in mind|hold in mind|keep in mind", "pf"],
+          ["Verum statuas et imagines dignioribus meique maioribus reservare suadeo.", "but|however|yet & statue* & and & likeness*|image*|portrait*|busts & worthier|more deserving|better|more worthy & and & me|than I & greater|bigger|more important|more eminent & keep|reserv*|sav*|set aside|hold back & advis*|urg*|recommend*|counsel*|suggest*", "pres"],
+        ]),
+        S("Having spoken in this modest way and beaming for a little while with a cheerful face, and making myself over as more joyful than I could, I courteously address the magistrates as they go away.", [
+          ["Sic pudenter allocutus", "so|thus|this & modest*|shyly|becoming*|decent* & spok*|address*|said|speaking", "dep"],
+          ["et paulisper hilaro vultu renidens,", "and & for a little while|for a moment|briefly|a short time & cheerful|bright|merry|glad|smiling & face|expression|look|countenance & beam*|smil*|shin*|glow*|light* up", "pres.p"],
+          ["quantumque poteram laetiorem me refingens,", "and & as & could|was able & more joyful|happier|more cheerful|gladder|brighter & me|myself & mak*|remak*|refashion*|recast*|reshap*|put* on", "pres.p"],
+          ["comiter abeuntes magistratus appello.", "courteous*|politely|affably|kindly|civilly & go*|leav*|departing|on their way out & magistrate*|official*|officer* & address*|spok* to|greet*|tak* leave|call* after|said goodbye", "pres"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 12 ───────────────────────── */
+
+    P("ga-3-p29", 4, "A Summons He Dreads", "Apuleius", "Metamorphoses 3.12", "c. AD 170", "f",
+      "Byrrhena's dinner invitation arrives, and Lucius, who cannot face another room full of people who watched him this morning, produces an excuse.",
+      [
+        S("And look, a certain servant running in says: Your kinswoman Byrrhena asks you and reminds you of the dinner party, to which you had pledged yourself earlier, now drawing near.", [
+          ["Et ecce quidam intro currens famulus", "and & look|see|behold|here|there & a certain|some|one & in|inside|indoors & run*|hurry*|rush*|com*|dashing & servant|slave|attendant", "nom"],
+          ["Rogat te ait", "ask*|request*|invit*|beg*|summon* & you & say*|said", "pres"],
+          ["Tua parens Byrrhaena", "your & kinswoman|kinsman|relative|mother|parent & byrrhena", "nom"],
+          ["et convivii, cui te sero desponderas,", "and & dinner|banquet|feast|party & which & you|yourself & earlier|before|some time ago|long since & pledg*|promis*|engag*|bound|committ*", "plpf"],
+          ["iam appropinquantis admonet.", "now|already & approach*|coming|at hand|near & remind*|warn*|put* in mind|call* to mind|mention*", "pres"],
+        ]),
+        S("At this, fearing and shuddering from afar even at her very house, I said: How I should wish, kinswoman, to give obedience to your orders, if it were permitted to do that in good faith: for my host Milo, swearing by the most present divinity of today, brought it about that I should be pledged to his dinner today, and he neither goes away himself nor allows me to depart. Therefore let us put off the banquet bond.", [
+          ["Ad haec ego formidans et procul perhorrescens etiam ipsam domum eius,", "at|to & this|these & I & fear*|dread*|afraid|in terror|alarm* & and & from afar|at a distance|from a long way off & shudder*|shiver*|trembl*|quak*|recoil* & even & very & house|home & her", "pres.p"],
+          ["Quam vellem inquam Parens,", "how & wish|would like|should like|should love & I said|I say|said I|I remark* & kinswoman|kinsman|relative|mother|parent", "opt"],
+          ["iussis tuis obsequium commodare,", "order*|command*|bidding|instruction* & your & obedience|compliance|deference|dutifulness & giv*|offer*|lend*|afford*|render*|suppl*", "inf"],
+          ["si per fidem liceret id facere:", "if & honour|honesty|faith|conscience & permitt*|allow*|possible|lawful|open to me & that|it & do", "cond"],
+          ["hospes enim meus Milo", "host & for & my & milo", "nom"],
+          ["per hodierni diei praesentissimum numen adiurans", "today*|this day & most present|very present|ever-present|close at hand|immediate & divinity|godhead|power|deity|god & swear*|swore|by oath|adjur*|calling to witness", "pres.p"],
+          ["effecit, ut eius hodiernae cenae pignerarer,", "brought it about|arrang*|contriv*|made sure|secur*|manag* & that & his & today*|this day & dinner|supper|meal & pledg*|bound|committ*|mortgag*|engag*", "pur"],
+          ["nec ipse discedit nec me digredi patitur.", "nor|neither & himself & go* away|leav*|depart*|withdraw*|budg* & nor & me & depart*|go off|leav*|get away|slip away & allow*|suffer*|permit*|let", "pres"],
+          ["prohinc epulare vadimonium differamus.", "therefore|accordingly|so|hence & banquet|feast|dinner|eating & bond|bail|recognizance|engagement|appointment & put off|postpon*|defer*|delay*|adjourn*", "opt"],
+        ]),
+      ]),
+
+    P("ga-3-p30", 4, "He Cannot Remember the Baths", "Apuleius", "Metamorphoses 3.12", "c. AD 170", "f",
+      "Milo takes him to the baths before he can finish the sentence. The paragraph ends with the best description of shame in the novel: he cannot remember washing, drying, or coming home.",
+      [
+        S("While I was still saying these things, Milo, with a hand firmly laid on me and the bath things ordered to follow, leads me out to the nearest bath house: but I, avoiding the eyes of everyone and shunning the laughter of those I met, which I had made myself, was walking at his side, hidden.", [
+          ["Haec adhuc me loquente", "these things|this|these words & still|yet|even now & me & say*|speak*|talk*|utter*", "abs"],
+          ["manu firmiter iniecta", "hand & firm*|fast|tight*|strong*|hard & laid|lay*|put|plac*|thrown|set", "abs"],
+          ["Milo iussis balnearibus assequi", "milo & order*|bidden|command*|told|directed & bath things|bathing things|bath gear|bath kit|towels & follow*|com* after|attend*|catch up|accompan*", "abs"],
+          ["producit ad lavacrum proximum:", "lead*|took|bring*|brought|march*|conduct* & bath*|washing place & nearest|closest|next|neighbouring", "pres"],
+          ["at ego vitans oculos omnium", "but & I & avoid*|shun*|keeping clear|dodg*|evad* & eye* & everyone|all|everybody", "pres.p"],
+          ["et quem ipse fabricaveram risum obviorum declinans", "and & which & myself & made|manufactur*|contriv*|fabricat*|built|got up & laugh* & those I met|passers-by|people in the way|those who met me|oncomers & shun*|turn* aside|avoid*|duck*|veer* away", "pres.p"],
+          ["lateri eius adambulabam obtectus,", "side & his & walk*|kept alongside|went along & hidden|cover*|conceal*|shelter*|screen*", "impf"],
+        ]),
+        S("nor do I remember, for blushing, who washed, who dried, who came back home again; so, marked out by the eyes, the nods and finally the hands of everyone, I was stupefied, not master of my mind.", [
+          ["nec qui laverim, qui terserim, qui domum rursum reverterim", "nor|and not & who & wash*|bath* & dried|wip*|towell*|rubb* & house|home & again|back|once more|a second time & cam* back|return*|went back|got back", "iq"],
+          ["prae rubore memini,", "for|because of|out of|from & blushing|shame|redness|the blush|embarrassment & remember|recall|have any memory", "pf"],
+          ["sic omnium oculis nutibus ac denique manibus denotatus", "so|thus|in this way & everyone|all|everybody & eye* & nod*|gesture*|signs|beckoning* & and & finally|at last|even|in the end & hand* & mark* out|point* out|singl* out|branded|indicated|notic*", "pf.p"],
+          ["impos animi stupebam.", "not master|out of control|not in possession|powerless|unable to control & mind|wits|senses|reason & stupefi*|dazed|stunn*|numb|in a stupor|benumb*", "impf"],
+        ]),
+      ]),
+
+
+    /* ───────────────────────── chapter 13 ───────────────────────── */
+
+    P("ga-3-p31", 4, "A Headache and an Early Bed", "Apuleius", "Metamorphoses 3.13", "c. AD 170", "f",
+      "He eats what he can of Milo's thin supper, pleads a headache, and goes to lie down and go over the day. Then Photis comes in, and she is nothing like herself.",
+      [
+        S("Having hastily got through Milo's poor little dinner, and having pleaded a sharp pain of the head, which the unremittingness of my tears had brought on me, I withdraw to bed, leave being readily granted, and, flung down on my little couch, I was sadly recalling each thing that had happened,", [
+          ["Raptim denique paupertina Milonis cenula perfunctus,", "hastily|quickly|hurried*|in haste|at speed & poor|meagre|miserable|scanty|beggarly & milo & dinner|supper|meal & got through|finish*|done with|discharg*|made my way through", "dep"],
+          ["causatusque capitis acrem dolorem,", "and & plead*|alleg*|giv* as a reason|made the excuse|claim*|pretend* & head & sharp|keen|severe|fierce|acute & pain|ache", "dep"],
+          ["quem mihi lacrimarum assiduitas incusserat,", "which & me & tear* & unremittingness|constancy|ceaselessness|persistence|continual flow & brought on|inflict*|struck|driven|caus*|dealt", "plpf"],
+          ["concedo cubitum venia facile tributa,", "withdraw*|retir*|go off|tak* myself & bed|lie down|rest & leave|permission|indulgence|excuse & readil*|easily|without difficulty|freely|at once & grant*|giv*|allow*|accord*|bestow*", "sup"],
+          ["et abiectus in lectulo meo", "and & flung|thrown|cast|slump*|sprawl*|laid & couch|bed|pallet & my", "pf.p"],
+          ["quae gesta fuerant singula maestus recordabar,", "what|which & happen*|done|taken place|occurr*|gone on & one by one|each|every detail|singly & sad*|sorrowful*|mournful*|gloom*|dejected & recall*|go* over|remember*|turn* over|went over", "impf"],
+        ]),
+        S("until at last my Photis, her mistress' going to bed having been seen to, arrives far unlike herself: for she was not asserting a cheerful face nor a saucy way of talking, but a frowning brow with rising wrinkles.", [
+          ["quoad tandem Fotis mea,", "until|till & at last|finally|at length|in the end & photis|fotis & my", "nom"],
+          ["dominae suae cubitu procurato,", "mistress|lady & her & bedtime|retiring|bed & seen to|attend*|tak* care|manag*|look* after|settl*", "abs"],
+          ["sui longe dissimilis advenit:", "herself & far|a long way|utterly|very|quite & unlike|different|not like|dissimilar & arriv*|cam*|turn* up|appear*|got there", "pf"],
+          ["non enim laeta facie nec sermone dicaculo,", "not & for & cheerful|glad|happy|merry|bright & face|expression|look|countenance & nor|and not & way of talking|talk|speech|conversation|chatter & saucy|pert|witty|cheeky|bantering|sharp-tongued", "abl.q"],
+          ["sed vultuosam frontem rugis insurgentibus asseverabat.", "but & frowning|grimacing|sullen|set|screwed-up & brow|forehead|face & wrinkle*|line*|furrow*|creas* & rising|coming up|gathering|standing up|forming & assert*|show*|maintain*|wore|present*|put* on", "impf"],
+        ]),
+      ]),
+
+    P("ga-3-p32", 4, "Take the Strap", "Apuleius", "Metamorphoses 3.13", "c. AD 170", "f",
+      "She produces a leather strap from her dress and asks him to beat her with it. The confession is total, and it is also, as the next chapter shows, not quite the whole truth.",
+      [
+        S("Then at last, speech having been brought out hesitantly and timidly, she says: I myself confess of my own accord, I was the cause of this trouble to you, and with the word she brings out a certain strap from her dress, and holding it out to me, Take it, she says, I beg you, and take vengeance on a treacherous woman, or rather take any greater punishment you like.", [
+          ["Cunctanter ac timide denique sermone prolato,", "hesitant*|with hesitation|haltingly|falteringly|slowly & and & timid*|shyly|nervously|fearful*|in fear & then|at last|finally|in the end & speech|words|talk & brought out|utter*|produc*|got out|deliver*", "abs"],
+          ["Ego inquit Ipsa confiteor ultro,", "I & she says|says she|she said & myself & confess*|admit*|own*|acknowledg*|avow* & of my own accord|unprompted|freely|without being asked|voluntar*", "pres"],
+          ["ego tibi huius molestiae fui,", "I & you & this & trouble|annoyance|vexation|bother|distress & was|have been|am the one", "pf"],
+          ["et cum dicto lorum quempiam sinu suo depromit", "and & with|at & word|saying|that & strap|thong|lash|leather & a certain|some|one & dress|bosom|breast|gown & her & bring*|produc*|draw*|drew|took|fetch*", "pres"],
+          ["mihique porrigens,", "and & me & hold*|offer*|reach*|handing|extend*|pass*", "pres.p"],
+          ["Cape, inquit Oro te,", "take|tak* it & she says|says she|she said & beg|implor*|entreat*|pray|ask & you", "imp"],
+          ["et de perfida muliere vindictam,", "and & treacherous|faithless|perfidious|false|disloyal & woman & vengeance|revenge|retribution|punishment", "acc"],
+          ["immo vero licet maius quodvis supplicium sume.", "nay|indeed|rather & you like|you may|it is allowed|feel free|you are welcome & greater|bigger|heavier|worse|more severe & any|whatever|whichever & punishment|penalty|torment|retribution & take|exact|inflict|impose", "imp"],
+        ]),
+        S("But do not think, I beg, that I contrived that anguish for you of my own will: the gods do better for me than that you should suffer even the tiniest scruple on my account, and if anything adverse looks towards your head, let it all at once be paid for with my blood. But what I was ordered to do for the sake of another matter has fallen, by some bad luck of mine, into harm for you.", [
+          ["Nec tamen me putes, oro,", "nor|not & but|however|yet|all the same & I|me & think|suppos*|believ*|imagin*|reckon* & beg|implor*|entreat*|pray|ask", "opt"],
+          ["sponte angorem istum tibi concinnasse:", "of my own will|willing*|deliberate*|on purpose|freely & anguish|distress|torment|anxiety|trouble & that & you & contriv*|concoct*|put together|devis*|cook* up|got up", "inf"],
+          ["di mihi melius,", "god* & me & better|forbid|be kinder", "nom"],
+          ["quam ut mei causa vel tantillum scrupulum patiare,", "than & that & me|my & on account of|for the sake of|because of|through & even|or & tiniest|smallest|least|slightest & scruple|misgiving|pang|unease|pebble in the shoe & suffer*|endur*|undergo|put up with|bear", "pur"],
+          ["ac si quid adversi tuum caput respicit,", "and & if & anything|any & adverse|harmful|bad|hostile|ill & your & head & look* towards|regard*|concern*|threaten*|has to do with|turn* to", "cond"],
+          ["id omne protinus meo luatur sanguine.", "it|that & all|the whole of & at once|straightaway|immediately|forthwith|without delay & my & paid for|atoned|expiat*|wash* out|wip* out|mad* good & blood", "opt"],
+          ["Sed quod alterius rei causa facere iussa sum,", "but & what|which & another|a different|some other & matter|thing|business|affair|purpose & on account of|for & do & order*|bidden|told|command*|instruct*", "pf"],
+          ["mala quadam mea sorte in tuam recidit iniuriam.", "bad|ill|evil|wretched|unlucky & some|a & my & luck|lot|fortune|chance|fate & your & fall*|fell|turn*|com* back|recoil*|rebound* & harm|injury|wrong|hurt|damage", "pf"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 14 ───────────────────────── */
+
+    P("ga-3-p33", 4, "The Strap Will Perish First", "Apuleius", "Metamorphoses 3.14", "c. AD 170", "f",
+      "Lucius refuses the strap in the most ornate way available to him. The real motive is in the first clause: his curiosity, which is the engine of the entire novel and will shortly turn him into a donkey.",
+      [
+        S("Then I, reminded of my familiar curiosity and eager for the hidden cause of the deed to be laid bare, take it up: That strap, most worthless and most insolent of all, which you have appointed for the flogging of yourself, will be cut up and torn apart by me and will perish itself before it touches your downy, milky skin.", [
+          ["Tunc ego familiaris curiositatis admonitus", "then|at that & I & familiar|habitual|accustomed|my own|well-known & curiosity|inquisitiveness|nosiness & remind*|put in mind|prompt*|warn*|recall*", "pf.p"],
+          ["factique causam delitescentem nudari gestiens suscipio:", "and & deed|act|business|thing done|matter & cause|reason|ground|explanation & hidden|lurking|concealed|lying hid|skulking & laid bare|uncover*|strip*|expos*|bared|reveal* & eager|keen|long*|itch*|anxious & take|took|begin|repl*|answer*", "pres"],
+          ["Omnium quidem nequissimus audacissimusque lorus iste,", "all & indeed|certainly|truly|of all & most worthless|vilest|most good-for-nothing|most wicked|basest & and & most insolent|boldest|most impudent|most presumptuous|cheekiest & strap|thong|lash|leather & that", "nom"],
+          ["quem tibi verberandae destinasti,", "which & you|yourself & flogging|beating|whipping|thrashing|lashing & appoint*|destin*|intend*|set aside|mark* out|meant", "gdv"],
+          ["prius a me concisus atque laceratus interibit ipse", "before|first|sooner & me & cut up|chopp*|slic*|cut to pieces|shredded & and & torn|ripp*|mangl*|shredded|rent & perish*|die|be destroyed|com* to an end|be done for & itself", "fut"],
+          ["quam tuam plumeam lacteamque contingat cutem.", "than|before & your & downy|feathery|soft & and & milky|milk-white|white as milk|creamy & touch*|reach*|com* into contact|lay a finger & skin|flesh", "pur"],
+        ]),
+        S("But tell me faithfully, what deed of yours the perversity of fate followed up and turned to my destruction. For I swear by your head, dearest to me, that I can believe absolutely nobody, not even you yourself asserting it, that you contrived anything for my ruin: moreover, uncertain or even unfavourable chances cannot condemn harmless intentions to blame.", [
+          ["Sed mihi cum fide memora,", "but & me & faithful*|faith|honesty|truth|truthfully & tell|relat*|recount*|say|giv* an account", "imp"],
+          ["quod tuum factum fati scaevitas consecuta", "what & your & deed|act|doing|action|thing & fate|destiny & perversity|awkwardness|crookedness|ill-will|contrariness & follow*|came after|dogg*|pursu*|attend*", "iq"],
+          ["in meum convertit exitium.", "my & turn*|convert*|chang*|divert*|twist* & destruction|ruin|undoing|downfall|doom", "pf"],
+          ["Adiuro enim tuum mihi carissimum caput,", "swear|adjur*|call to witness|take oath & for & your & me & dearest|most dear|most precious|most beloved & head", "pres"],
+          ["nulli me prorsus ac ne tibi quidem ipsi asseveranti posse credere;", "nobody|no one|none & me|I & absolutely|utterly|at all|simply|downright & and & not even|nor & you & yourself & assert*|insist*|maintain*|declar*|say* so & can|be able & believ*|credit|trust|tak* the word", "inf"],
+          ["quod tu quicquam in meam cogitaveris perniciem:", "that & you & anything|any thing & my & plann*|intend*|contriv*|thought|devis*|had in mind & ruin|destruction|undoing|harm|downfall", "iq"],
+          ["porro meditatus innoxios", "moreover|further|besides|what is more & intention*|plan*|purpos*|design*|thought* & harmless|innocent|blameless|guiltless|doing no harm", "acc"],
+          ["casus incertus vel etiam adversus culpae non potest addicere.", "chance*|accident*|event*|outcome*|happening* & uncertain|doubtful|unpredictable|chancy & or & even & unfavourable|adverse|unlucky|bad|hostile & blame|fault|guilt|reproach & not & can|is able & condemn*|assign*|adjudg*|mak* over|consign*", "pres"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 15 ───────────────────────── */
+
+    P("ga-3-p34", 4, "Her Eyes", "Apuleius", "Metamorphoses 3.14\u201315", "c. AD 170", "f",
+      "The end of chapter 14 is one sentence of pure physical attention, and it is the hinge of the book: he stops asking what happened and starts wanting to know what Pamphile can do.",
+      [
+        S("With that end of speech I was thirstily drinking in the eyes of my Photis, wet and trembling and languid with downward-leaning desire and now at this moment half closed, with pressing and sipping kisses.", [
+          ["Cum isto fine sermonis", "with|at & that & end|close|conclusion|finish & speech|speaking|talk|words|conversation", "abl.t"],
+          ["oculos Fotidis meae udos ac tremulos", "eye* & photis|fotis & my & wet|moist|damp|brimming|swimming & and & trembling|quivering|shaking|tremulous|fluttering", "acc"],
+          ["et prona libidine marcidos", "and & downward|leaning|prone|forward|sinking & desire|lust|passion|longing|appetite & languid|drooping|heavy|faint|swooning|melting", "acc"],
+          ["iam iamque semiadopertulos", "now|at this moment|already & and now|and at this moment|moment by moment|at any moment & half clos*|half shut|half-open|nearly closed|drooping shut", "acc"],
+          ["adnixis et sorbillantibus saviis", "pressing|leaning|striving|pressed close|straining & and & sipping|sucking|drinking in|taking little sips|savouring & kiss*", "abl.i"],
+          ["sitienter hauriebam.", "thirsti*|eager*|greedi*|with thirst|avidly & drain*|draw*|swallow*|drink*|took in", "impf"],
+        ]),
+        S("Restored in this way by gladness, she says: Allow me, I beg, first to shut the doors of the bedroom carefully, lest I commit a great outrage by the profane wantonness of a word slipping out;", [
+          ["Sic illa laetitia recreata", "so|thus|in this way|like this & she|that woman & gladness|joy|delight|happiness|cheer & restor*|reviv*|brought round|refresh*|recover*", "pf.p"],
+          ["Patere inquit Oro,", "allow|let|permit|suffer & she says|says she|she said & beg|implor*|entreat*|pray|ask", "imp"],
+          ["prius fores cubiculi diligenter occludam,", "first|before|beforehand & door*|gate* & bedroom|chamber|room|bedchamber & careful*|diligent*|thoroughly|properly|well & shut|clos*|bolt*|lock*|fasten*", "opt"],
+          ["ne sermonis elapsi profana petulantia committam grande flagitium;", "lest|so that not|in case|for fear & word|speech|talk|remark & slipping out|escap*|let slip|getting out|fallen & profane|unholy|irreverent|sacrilegious|impious & wantonness|recklessness|impudence|rashness|forwardness & commit*|be guilty|do|perpetrat*|bring about & great|grave|enormous|serious|huge & outrage|crime|scandal|offence|wickedness", "fear"],
+        ]),
+      ]),
+
+    P("ga-3-p35", 4, "Bolts and the Hook", "Apuleius", "Metamorphoses 3.15", "c. AD 170", "f",
+      "She shuts the door properly, comes back with both arms round his neck, and drops her voice. Everything about the staging says that what she is about to say is dangerous to know.",
+      [
+        S("And with the word, the bolts having been thrown and the hook firmly set in, having turned back to me in this way and twined about my neck with both hands, she speaks in a thin and very small voice.", [
+          ["et cum dicto pessulis iniectis", "and & with|at & word|saying|that & bolt*|bar* & thrown|shot|driven|put|set|slid", "abs"],
+          ["et uncino firmiter immisso,", "and & hook|catch|latch & firm*|fast|tight*|securely|hard & set in|put in|driven in|let in|dropped in|slotted", "abs"],
+          ["sic ad me reversa", "so|thus|in this way|like this & me & turn* back|return*|com* back|went back|turning", "pf.p"],
+          ["colloque meo manibus ambabus implexa", "and & neck & my & hand* & both & twin*|wound|wrapp*|entwin*|clasp*|lock*", "pf.p"],
+          ["voce tenui et admodum diminuta,", "speak*|voice & thin|small|faint|slight|slender & and & very|exceedingly|quite|altogether & small|diminish*|lowered|reduc*|tiny", "abl.m"],
+        ]),
+        S("I am terrified, she says, and solidly afraid to uncover the hidden things of this house and to reveal the secret mysteries of my mistress:", [
+          ["Paveo inquit et formido solide", "terrifi*|afraid|I quake|I am in terror|I dread & she says|says she|she said & and & afraid|fear|dread|frightened & solid*|thoroughly|through and through|downright|utterly", "pres"],
+          ["domus huius operta detegere", "house|household & this & hidden things|secrets|concealed things|covered things|what is hidden & uncover*|lay bare|reveal*|disclos*|strip*", "inf"],
+          ["et arcana dominae meae revelare secreta:", "and & secret|hidden|mysterious|private & mistress|lady & my & reveal*|unveil*|disclos*|uncover*|lay open & mysteries|secrets|confidences|hidden matters", "inf"],
+        ]),
+      ]),
+
+    P("ga-3-p36", 4, "An Initiate Can Keep a Secret", "Apuleius", "Metamorphoses 3.15", "c. AD 170", "f",
+      "Her reason for trusting him is that he has been initiated into several mysteries and so knows how to hold his tongue. The reader of the eleventh book will remember this sentence.",
+      [
+        S("but I presume better of you and of your learning, who, besides the noble dignity of your birth, besides your lofty talent, having been initiated into several rites, assuredly know the holy good faith of silence.", [
+          ["sed melius de te doctrinaque tua praesumo,", "but & better & you & and & learning|education|training|scholarship|culture & your & presum*|assum*|expect*|tak* it|think beforehand|count on", "pres"],
+          ["qui praeter generosam natalium dignitatem,", "who & besides|apart from|over and above|in addition to & noble|high-born|generous|distinguished & birth|lineage|descent|parentage & dignity|worth|standing|rank|distinction", "prep"],
+          ["praeter sublime ingenium,", "besides|apart from|over and above|in addition to & lofty|high|exalted|elevated|soaring & talent|mind|genius|wit|intellect|nature", "prep"],
+          ["sacris pluribus initiatus", "rite*|mysteries|holy things|sacraments & several|many|more than one|a number of|various & initiat*|admitted|brought in|made a member", "pf.p"],
+          ["profecto nosti sanctam silentii fidem.", "assured*|certain*|surely|no doubt|without question & know|are acquainted with|understand & holy|sacred|inviolable|hallowed|solemn & silence|keeping silent|saying nothing & faith|fidelity|obligation|trust|bond", "pf"],
+        ]),
+        S("Therefore whatever I entrust to the inner chambers of this devout breast of yours, keep these things always shut within the enclosure, I beg, and repay the simplicity of my telling with the tenacity of your silence.", [
+          ["Quaecumque itaque commisero", "whatever|whatsoever|anything & therefore|so|accordingly|then & entrust*|committ*|confid*|giv* over|put|hand over", "futpf"],
+          ["huius religiosi pectoris tui penetralibus,", "this & devout|scrupulous|conscientious|religious|reverent & breast|heart|chest & your & inner chamber*|innermost part*|recesses|sanctuary|depths", "dat"],
+          ["semper haec intra consaeptum clausa custodias oro,", "always & these|them & within|inside & enclosure|fence|pale|precinct|barrier & shut|clos*|lock*|penn*|fasten* & keep|guard*|watch over|hold|preserv* & beg|implor*|entreat*|pray|ask", "opt"],
+          ["et simplicitatem relationis meae tenacitate taciturnitatis tuae remunerare.", "and & simplicity|openness|frankness|plainness|candour & telling|account|report|relation|story & my & tenacity|firmness|tightness|holding fast|steadfastness & silence|taciturnity|keeping quiet|saying nothing & your & repay|reward|requit*|pay back|recompens*", "imp"],
+        ]),
+      ]),
+
+    P("ga-3-p37", 4, "What Her Mistress Can Do", "Apuleius", "Metamorphoses 3.15", "c. AD 170", "f",
+      "The sentence that sets the rest of the novel going. Four short clauses, each naming something that obeys Pamphile, and then the detail that decides Lucius' fate: she works hardest when she has taken a liking to a good-looking young man.",
+      [
+        S("For love, by which I am held to you, compels me, who alone of mortals know them, to disclose them; now you shall know the whole state of our house, now you shall know the marvellous secrets of my mistress, to which the dead are obedient, the stars are disturbed, the divine powers are compelled, the elements are enslaved.", [
+          ["Nam me, quae sola mortalium novi,", "for & me & who & alone|only & mortals|men|human beings|living souls & know|am acquainted with|have knowledge of", "pf"],
+          ["amor is, quo tibi teneor, indicare compellit;", "love & which|that & you & held|bound|kept|tied|fastened & disclos*|reveal*|tell|betray*|giv* away|mak* known & compel*|forc*|driv*|oblig*|constrain*", "pres"],
+          ["iam scies omnem domus nostrae statum,", "now & know & all|the whole & house|household|home & our & state|condition|standing|situation|how things stand", "fut"],
+          ["iam scies herae meae miranda secreta,", "now & know & mistress|lady & my & marvellous|wonderful|astonishing|amazing|extraordinary & secret*|mysteries|hidden things|confidences", "fut"],
+          ["quibus obaudiunt manes,", "which|whom & obedient|obey*|hearken*|listen*|answer*|at the command & dead|shades|ghosts|departed", "pres"],
+          ["turbantur sidera,", "disturb*|troubl*|thrown into confusion|unsettl*|shaken & star*|constellation*|heavenly bodies", "pres"],
+          ["coguntur numina,", "compel*|forc*|constrain*|driven|brought under & divine power*|deities|god*|divinities|powers", "pres"],
+          ["serviunt elementa.", "enslav*|serv*|are slaves|obey* & element*|forces of nature", "pres"],
+        ]),
+        S("Nor is the violence of this art of hers ever exerted more than when she has looked with pleasure at some young man of pretty shape, which indeed is accustomed to happen to her frequently.", [
+          ["Nec unquam magis artis huius violentia nititur,", "nor|never & ever & more|greater|harder & art|craft|skill & this|her|of hers & violence|force|power|strength|compulsion & exert*|striv*|press*|strain*|appli*|bring* to bear", "pres"],
+          ["quam cum scitulae formulae iuvenem quempiam libenter aspexit,", "than & when & pretty|neat|charming|elegant|handsome & shape|form|figure|looks|appearance & young man|youth|lad & some|a certain|any & with pleasure|glad*|willing*|eager*|happily & look*|caught sight|set eyes|eyed|glanc*", "pf"],
+          ["quod quidem ei solet crebriter evenire.", "which & indeed|certainly|in fact|as it happens & her & accustom*|is apt|tends|is in the habit|usual* & frequent*|often|repeated*|time and again|regular* & happen*|occur*|com* about|befall*|turn* out", "pres"],
+        ]),
+      ]),
+
   ]);
 })();

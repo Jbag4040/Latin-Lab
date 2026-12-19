@@ -48,6 +48,9 @@ const FIXES = [
   ["nee cunctatus", "nec cunctatus"],               /* ga-2-p70.1 */
   ["punieantibus", "punicantibus"],                 /* ga-3-p1.1 */
   ["latronse", "latrones"],                        /* ga-3-p15.2 */
+  ["neci unquam", "nec unquam"],                    /* ga-3-p27.1 */
+  ["obtulit a nam", "obtulit nam"],                 /* ga-3-p27.2 */
+  ["refero a Tibi", "refero Tibi"],                 /* ga-3-p28.1 */
 ];
 
 const dump = JSON.parse(fs.readFileSync(dumpPath, "utf8"));
