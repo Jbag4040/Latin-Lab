@@ -1122,5 +1122,242 @@
       ],
       "The man of iron, sharper-sighted than Argus, is asleep inside one page of taking the job."),
 
+    P("ga-2-p54", 4, "The Cock Crows", "Apuleius", "Metamorphoses 2.26", "c. AD 170", "f",
+      "Thelyphron wakes at dawn, checks the body in a panic, and finds every feature where the inventory said it should be.",
+      [
+        S("The singing of the crested cohort was just then shouting down the truce of night; at last, woken and terrified with too much fear, I run to the corpse, and with the lamp brought near and his face uncovered I was searching each thing, all of which agreed.", [
+          ["Commodum noctis inducias cantus perstrepebat cristatae cohortis;", "just|at that moment|right then|exactly & night & truce|armistice|respite|holiday|interval & singing|song|crowing|cry & shout* down|drown*|ring* out|blar*|clamour*|clamor*|was loud & crested|crest wearing|comb* & cohort|troop|company|regiment|band", "impf", "the crested cohort is the farmyard cocks; Apuleius gives them a military formation"],
+          ["tandem expergitus et nimio pavore perterritus", "at last|finally|at length & wok*|awake*|rous*|aroused & and & too much|excessive|great|sheer|overmuch & fear|terror|dread|panic|alarm & terrifi*|frighten*|scared|panic stricken|thoroughly alarmed", "pp"],
+          ["cadaver accurro et admoto lumine revelataque eius facie", "corpse|body|the dead man & run|ran|hurri*|rush*|hasten*|dash* & and & brought near|mov* up|held close|applied|put near & lamp|light & uncover*|reveal*|drawn back|laid bare|expos*|unveil* & and & his & face", "abs"],
+          ["rimabar singula, quae cuncta convenerant:", "search*|examin*|went over|scrutinis*|scrutiniz*|pri*|inspect*|check* & each|one by one|every detail|item by item & which|that & all|every one|the whole & agree*|tallied|matched|was in order|checked out|correspond*", "plpf"],
+        ]),
+        S("See, the poor wretched wife, weeping, bursts in anxiously with yesterday’s witnesses, and at once throwing herself on the body and kissing it much and long, she goes over everything by the judgement of the lamp.", [
+          ["ecce uxor misella flens cum hesternis testibus introrumpit anxia,", "see|look|behold|lo & wife & poor|wretched|unhappy|miserable & weep*|crying|in tears|sobbing & yesterday|of the day before|the previous day & witness* & burst* in|rush* in|break* in|com* bursting|forc* her way & anxious*|worri*|uneasi*|in distress|full of anxiety", "pres"],
+          ["et statim corpori superruens multumque ac diu deosculata", "and & at once|immediately|straight away|instantly|on the spot & body|corpse & throw* herself|fall*|rush* upon|flinging herself|cast* herself|hurl* herself & much|a great deal|many times|over and over & and & long|at length|for ages & kiss*", "pa"],
+          ["sub arbitrio luminis recognoscit omnia.", "by|under|in|before & judgement|judgment|verdict|scrutiny|test|witness & lamp|light & go* over|examin*|review*|inspect*|check*|identif*|recognis*|recogniz* & everything|all|every bit", "pres"],
+        ]),
+      ],
+      "The wife repeats the inventory from chapter 24, feature by feature, and the face passes. Nothing is wrong with the body, which is exactly the point."),
+
+    P("ga-2-p55", 4, "A Thousand Sesterces, and a Boast", "Apuleius", "Metamorphoses 2.26", "c. AD 170", "f",
+      "He is paid, thanked, counted among the household — and then he opens his mouth.",
+      [
+        S("And turning she looks for Philodespotus her steward: she orders him to give the good guard his reward without delay, and, when it had been handed over at once: ‘We give you the greatest thanks, young man,’ she says, ‘and by Hercules, for that diligent service we shall count you from now on among our other servants.’", [
+          ["Et conversa Philodespotum requirit actorem:", "and & turn*|facing about & philodespotum|philodespotus & look* for|seek*|ask* for|call* for|want*|search* & steward|agent|manager|bailiff|overseer", "pres"],
+          ["ei praecipit, bono custodi redderet sine mora praemium,", "him & order*|bid*|direct*|instruct*|tell*|command* & good & guard*|watch*|keeper* & giv*|hand*|pay*|deliver*|render*|let .* have & without & delay & reward|prize|payment|fee|pay", "pur"],
+          ["et oblato statim Summas inquit Tibi, iuvenis, gratias agimus", "and & handed over|offer*|brought|produc*|paid|presented & at once|immediately|straight away|instantly|on the spot & greatest|highest|warmest|utmost|the fullest & say*|said|cri*|tell*|told & you & young man|youth|lad|young fellow & thanks|gratitude & giv*|render*|offer*|owe*|express*", "pres"],
+          ["et Hercule ob sedulum istud ministerium inter ceteros familiares dehinc numerabimus.", "and & hercules|heaven & for|on account of|because of & diligent|careful|attentive|painstaking|conscientious|faithful & that|this|the & service|duty|attendance|work|ministry & among|amongst|with & other|the rest of|remaining & servant*|household*|retainer*|domestics & from now on|henceforth|hereafter|in future|after this & count*|number*|reckon*|includ*|list*", "fut"],
+        ]),
+        S("At this I, spread out into joy at the unhoped for gain and at the gleaming gold pieces, which I kept fanning again and again in my hand, astonished: ‘No, my lady,’ I say, ‘think of me as one of your servants, and as often as you want our help, command it confidently.’", [
+          ["Ad haec ego insperato lucro diffusus in gaudium", "this|these words|that & I & unhoped for|unexpected|unlooked for|sudden|windfall & gain|profit|money|takings|windfall & spread out|expand*|melt*|dissolv*|op* out|br*ad*|overflow* & joy|delight|gladness|happiness", "pp"],
+          ["et in aureos refulgentes, quos identidem manu mea ventilabam attonitus,", "and & aurei|gold & gleam*|shin*|flash*|glitter*|glow*|bright & which|that & again and again|repeatedly|over and over|time and again|continually & hand & my & fann*|wav*|shak*|waft*|turn* over|toss* & astonish*|stunn*|dazed|thunderstruck|amaz*|struck", "impf"],
+          ["Immo inquam Domina, de famulis tuis unum putato,", "no|rather|nay|indeed & say|said|cry|cried|tell*|told & lady|mistress|madam & servant*|slave*|household* & your & one & think*|count*|reckon*|consider*|regard*|tak*", "imp", "putato is a future imperative — the formal register, which is part of what makes the boast so misjudged"],
+          ["et quotiens operam nostram desiderabis, fidenter impera.", "and & as often as|whenever|however often|each time & help|service|work|effort|assistance|labour|labor & our & want*|need*|desir*|miss*|call for|requir* & confident*|boldly|without hesitation|freely|readily & command*|order*|bid*|giv* the word|ask*", "imp"],
+        ]),
+      ],
+      "He is paid, praised and offered a place in the household, and cannot leave it there. The sentence he adds is the one that costs him."),
+
+    P("ga-2-p56", 4, "Thrown Out of the House", "Apuleius", "Metamorphoses 2.26–27", "c. AD 170", "f",
+      "Offering to watch more corpses for the family turns out to be a curse. They beat him into the street.",
+      [
+        S("Hardly had I spoken when at once all the servants, cursing me as an abomination, set on me with weapons of every kind snatched up: one to strike my jaws with his fists, another to drive his elbows into my shoulders, this one to dig at my sides with hostile palms, to trample with heels, to tear out my hair, to rip my clothes.", [
+          ["Vix effatum me statim familiares omnes nefarium exsecrati", "hardly|scarcely|barely|no sooner|only just & spok*|said|utter*|got the words out & me & at once|immediately|straight away|instantly|on the spot & servant*|household*|retainer*|domestics & all & abomination|accursed|wicked|unspeakable|a monster & curs*|execrat*|damn*|reviling", "dep"],
+          ["raptis cuiusquemodi telis insequuntur:", "snatch*|seiz*|caught up|grabb*|taken up & every kind|all kinds|of every sort|whatever|any sort & weapon*|missile*|arms|implements & set on|attack*|pursu*|com* after|fall* on|go* for|chas*", "dep"],
+          ["pugnis ille malas offendere, scapulas alius cubitis impingere,", "fist* & one|he & jaw*|cheek*|face & strik*|hit*|batter*|pound*|punch*|smash* & shoulder*|back & another & elbow* & driv*|ram*|thrust*|dig*|jam*|plant*", "inf", "a run of historic infinitives: the blows arrive faster than finite verbs would allow"],
+          ["palmis infestis hic latera suffodere, calcibus insultare, capillos distrahere, vestem discindere.", "palm*|hand* & hostile|savage|aggressive|vicious|threatening & this one|this man|a third|here one & side*|ribs|flank* & dig*|jab*|stab*|gouge*|prod*|punch* & heel*|feet|boot* & trampl*|kick*|stamp*|jump*|leap* & hair|locks & tear*|pull*|drag*|rip*|wrench* & clothes|garment*|dress|clothing|tunic & rip*|tear*|rend*|slash*|cut*|shred*", "inf"],
+        ]),
+        S("So, mangled and torn apart in the manner of the proud youth of Adonis or of the Muses’ bard of Pimplea, I am driven out of the house. And while in the next street I gather my spirits again and too late remember my unlucky and unforeseeing speech, and rightly agree that I had been worthy of even more beatings than that,", [
+          ["Sic in modum superbi iuvenis Adonei vel musae vatis Pimpleidos", "so|thus|in this way & manner|fashion|likeness|way|style & proud|haughty|handsome|disdainful|lordly & youth|young man|lad & adonis|adonei & or & muse* & bard|poet|seer|singer & pimplea|pimpleian", "acc", "Adonis was torn by the boar, Orpheus by the women of Thrace; Pimplea was a spring sacred to the Muses"],
+          ["laceratus atque discerptus domo proturbor.", "mangl*|torn|lacerat*|ripp*|mauled|shredded & and & torn apart|rent|pulled to pieces|dismember*|ripp* apart|scatter* & house|home|the building & driv* out|thrust* out|push* out|bundl* out|chas* out|expell*", "pres.p"],
+          ["Ac dum in proxima platea refovens animum", "and & while|as & next|nearest|neighbouring|neighboring|the following & street|square|thoroughfare & gather*|reviv*|warm*|recover*|restor*|nurs*|pull* together & spirit*|mind|heart|courage|wits", "pa"],
+          ["infausti atque improvidi sermonis mei sero reminiscor,", "unlucky|ill omened|ill starred|unfortunate|disastrous & and & unforeseeing|improvident|rash|short sighted|thoughtless|heedless & speech|words|remark|talk|utterance & my & late|belated*|after the event & remember*|recall*|call* to mind|think* back|bethink*", "dep"],
+          ["dignumque me pluribus etiam verberibus fuisse merito consentio,", "and & deserv*|worthy|fit & me|I|myself & more|further & even|still|indeed & beating*|blow*|lashes|thrashing*|stripes & be|been|was & rightly|deservedly|with good reason|justly|fairly & agree*|admit*|concede*|acknowledg*|grant*", "pres"],
+        ]),
+      ],
+      "He has offered, in effect, to come back whenever anyone else in the family dies. The household hears it as a curse and treats it as one."),
+
+    P("ga-2-p57", 4, "The Old Man in Black", "Apuleius", "Metamorphoses 2.27", "c. AD 170", "f",
+      "The funeral procession comes through the forum, and an old man stops it with an accusation.",
+      [
+        S("see, the dead man, now wept over for the last time and called by name, had come out, and by ancestral rite, as one of the leading men, was being led in the procession of a public funeral through the forum.", [
+          ["ecce iam ultimum defletus atque conclamatus processerat mortuus,", "see|look|behold|lo & now|already & last time|finally|at the end & wept over|mourn*|lamented|bewail*|wept for & and & call*|proclaim*|cried over|hailed & com* out|had come|went out|emerg*|set out|advanc*|proceed* & dead man|corpse|the dead|the body", "plpf", "conclamatio: the dead were called by name three times before the body was carried out"],
+          ["rituque patrio, utpote unus de optimatibus,", "and & rite|custom|usage|ritual|ceremony & ancestral|of his fathers|traditional|ancient|native & as|since|seeing that|being & one & leading men|the best|nobles|aristocracy|the first men|notables", "abl"],
+          ["pompa funeris publici ductabatur per forum.", "procession|pomp|train|parade|cortege & funeral|burial|obsequies & public|state & led|conduct*|carri*|escort*|tak*|brought & forum|market place|marketplace|square", "impf.p"],
+        ]),
+        S("A certain man in black runs up, mournful, in tears, tearing at his noble white hair, an old man, and seizing the bier with both hands, with a voice strained indeed but checked by constant sobs: ‘By your honour, citizens,’ he says, ‘by the public sense of duty, stand by a murdered fellow citizen, and punish severely the last outrage in that wicked and criminal woman.", [
+          ["Occurrit atratus quidam maestus in lacrimis genialem canitiem revellens, senex,", "run* up|com* up|hurri* up|meet*|rush* forward|present* himself & in black|black robed|in mourning & a certain|some|one & mournful|sad|sorrowful|grieving|dejected & tear*|pluck*|pull*|rend*|wrench* & noble|fine|venerable|handsome|of his years & white hair|grey hair|gray hair|hoary locks & old man|elder|aged man", "pres"],
+          ["et manibus ambabus invadens torum,", "and & hand* & both & seiz*|grasp*|grabb*|laying hold|clutch*|taking hold & bier|couch|litter|the bed", "pa"],
+          ["voce contenta quidem sed assiduis singultibus impedita,", "voice & strain*|tense|intense|forced|raised|loud & indeed|it is true|certainly|to be sure & but & constant|continual|ceaseless|incessant|unremitting & sob*|gasp*|catching of the breath|hiccup* & check*|hinder*|hamper*|broken|impeded|obstruct*", "abl"],
+          ["Per fidem vestram inquit Quirites, per pietatem publicam", "by & honour|honor|faith|loyalty|trust & your & say*|said|cri*|tell*|told & citizens|quirites|romans|countrymen & by & sense of duty|piety|dutifulness|loyalty|devotion & public|common|civic|of the state", "acc"],
+          ["perempto civi subsistite,", "murder*|slain|killed|destroy*|done away|cut off & citizen|countryman & stand by|help|support|com* to the aid|defend*|succour|succor", "imp"],
+          ["et extremum facinus in nefariam scelestamque istam feminam severiter vindicate.", "and & last|final|utmost|extreme|this latest & outrage|crime|deed|act|wickedness & wicked|abominable|unspeakable|impious|monstrous & and & criminal|villainous|accursed|guilty|wicked & that|this|the & woman & severe*|harshly|sternly|rigorously|with severity & punish*|avenge*|exact* vengeance|tak* vengeance|visit*", "imp"],
+        ]),
+      ],
+      "The accuser is the dead man’s uncle, and he stops a state funeral in the middle of the forum to make the charge."),
+
+    P("ga-2-p58", 4, "Let the Gods Decide", "Apuleius", "Metamorphoses 2.27–28", "c. AD 170", "f",
+      "The crowd turns on the widow, who swears by every god that she is innocent. The old man proposes a test.",
+      [
+        S("For she, and no one else, destroyed by poison the wretched young man, my sister’s son, to please her lover and for the plunder of his inheritance.’ So that old man kept rattling out his lamentable complaints to each man in turn. The crowd meanwhile grew savage, and was driven by the likelihood of the thing to believe the charge: they shout for fire, they look for stones, they urge little boys to the woman’s destruction.", [
+          ["Haec enim, nec ullus alius, miserum adulescentem, sororis meae filium,", "she|this woman|her & for|since & not|nor|no & no other|anyone else|one else|another|any & wretched|poor|unhappy|miserable|sad & young man|youth|lad|young fellow & sister & my & son", "nom"],
+          ["in adulteri gratiam et ob praedam hereditariam extinxit veneno.", "to please|for the sake of|to gratify|for the favour of|for the favor of|in the interest of & lover|adulterer|the other man & and & for|on account of|because of & plunder|booty|spoil|prize|loot & inheritance|hereditary|the estate & destroy*|kill*|put* out|extinguish*|did away|murder* & poison", "pf"],
+          ["Sic ille senior lamentabiles questus singulis instrepebat.", "so|thus|in this way & that|the & old man|elder|aged man|senior & lamentable|piteous|mournful|wretched|doleful & complaint*|lament*|protest*|outcries|grievances & one after another|each|every man|person after person|one by one & rattl*|din*|shout*|clamour*|clamor*|rang out|pour*", "impf"],
+          ["Saevire vulgus interdum et facti verisimilitudine ad criminis credulitatem impelli:", "grew savage|rag*|turn* savage|becom* fierce|storm*|was furious & crowd|mob|people|public & meanwhile|from time to time|now and then|at times & and & deed|thing|act|fact|business & likelihood|plausibility|the look of it|probability|appearance of truth & charge|accusation|crime|allegation & belie*|credulity|accepting|conviction & driv*|push*|urg*|impell*|forc*|carri*", "inf"],
+          ["conclamant ignem, requirunt saxa, parvulos ad exitium mulieris hortantur.", "shout*|cry*|call*|clamour*|clamor*|yell* & fire & look* for|seek*|hunt*|search*|demand*|call* for & stone* & little boys|small children|urchins|youngsters|the children & destruction|death|ruin|doing away|killing|undoing & woman & urg*|encourag*|egg*|incit*|spur*|exhort*", "pres"],
+        ]),
+        S("Against this she, with rehearsed weeping, and swearing by all the divine powers as solemnly as she could, kept denying so great a crime. And so that old man: ‘Let us put the judgement of the truth in divine providence. Zatchlas the Egyptian is here, a prophet of the first rank, who long since agreed with me, for a great fee, to bring back a spirit from the underworld for a little while and to animate that body from beyond the frontier of death.’", [
+          ["Emeditatis ad haec illa fletibus,", "rehears*|practis*|practic*|studied|prepared|got up & this|these things|that & she & weeping|tears|sobs|crying|lamentation", "abs"],
+          ["quamque sanctissime poterat adiurans cuncta numina, tantum scelus abnuebat.", "as|how & solemn*|sacred*|devoutly|earnest*|holy|bindingly & could|was able|in her power & swear*|adjur*|calling to witness|invoking|taking oath & all|every & divine power*|deit*|god*|divinit*|powers & so great|such & crime|wickedness|guilt|deed|offence|offense & deny|denying|denied|denies|disown*|refus*|shak* her head|disclaim*|repudiat*", "impf"],
+          ["Ergo igitur senex ille: Veritatis arbitrium in divinam providentiam reponamus.", "so|therefore|accordingly|then & old man|elder|aged man & that|the & truth & judgement|judgment|decision|verdict|arbitration|settling & divine|the gods & providence|foresight|care|will & put|plac*|lay*|leav*|set*|entrust*", "opt"],
+          ["Zatchlas adest Aegyptius, propheta primarius,", "zatchlas & is here|is present|has come|stands here|is at hand & egyptian & prophet|seer|priest & first rank|chief|foremost|leading|of the first order|principal", "pres"],
+          ["qui mecum iamdudum grandi praemio pepigit", "who|that & me & long since|long ago|some time since|already|this long while & great|large|handsome|big|substantial & fee|reward|payment|price|sum & agree*|bargain*|contract*|settl*|covenant*", "pf"],
+          ["reducere paulisper ab inferis spiritum corpusque istud postliminio mortis animare ;", "bring back|lead back|recall*|fetch back|restor* & a little while|for a little|briefly|for a short time & underworld|the dead|those below|the shades|hell & spirit|soul|breath|ghost & body & and & that|this|the & beyond the frontier|from beyond|return from|across the threshold|the far side & death & animat*|giv* life|quicken*|bring to life|put life", "inf", "postliminium was the legal right of return for a citizen taken prisoner abroad; Apuleius applies it to death"],
+        ]),
+      ],
+      "A trial by resurrection, paid for in advance. The uncle has come to the funeral with the prophet already hired."),
+
+    P("ga-2-p59", 4, "Zatchlas the Egyptian", "Apuleius", "Metamorphoses 2.28", "c. AD 170", "f",
+      "The prophet is produced: linen, palm sandals, a shaved head. The old man kisses his hands and begs.",
+      [
+        S("And with that he brings forward into the middle a certain young man wrapped in linen garments, his feet shod in palm sandals, and his head shaved right down to the skin. Having kissed his hands a long while, and touching his very knees:", [
+          ["et cum dicto iuvenem quempiam linteis amiculis iniectum", "and & with that|as he spoke|saying this|with the word|at that & young man|youth|lad|young fellow & a certain|some|one & linen & garment*|cloak*|wrap*|robe*|mantle* & wrapp*|cloth*|cover*|clad|thrown over|drap*", "pp"],
+          ["pedesque palmeis baxeis inductum", "and & foot|feet & palm & sandal*|slipper*|shoe* & shod|put on|wearing|clad|fitted|drawn on", "pp"],
+          ["et adusque deraso capite producit in medium.", "and & right down|all the way|completely|entirely|clean & shav*|shorn|scrap*|razed & head & bring* forward|lead* out|produc*|brought|present* & middle|the midst|the centre|the center|everyone’s view", "pres"],
+          ["Huius diu manus deosculatus, et ipsa genua contingens,", "his|this man & long|at length & hand* & kiss* & and & very & knee* & touch*|clasp*|taking hold|grasp*|laying hold", "pa", "clasping the knees is the formal posture of a suppliant"],
+        ]),
+        S("‘Have pity,’ he says, ‘priest, have pity, by the stars of heaven, by the powers below, by the elements of nature, by the silences of night, and by the Coptic sanctuaries, and by the risings of the Nile, and the secrets of Memphis, and the rattles of Pharos,", [
+          ["Miserere ait Sacerdos, miserere,", "pity|hav* mercy|be merciful & say*|said|cri*|tell*|told & priest|holy man|sacerdos", "imp"],
+          ["per caelestia sidera, per inferna numina,", "by & heaven*|celestial|the sky & star* & by & below|of the underworld|infernal|nether & power*|deit*|god*|divinit*", "acc"],
+          ["per naturalia elementa, per nocturna silentia,", "by & nature|natural & element* & by & night|nocturnal & silence*|stillness*|quiet", "acc"],
+          ["et adyta Coptica, et per incrementa Nilotica,", "and & sanctuar*|shrine*|holy places|adyta & coptic|of coptos|egyptian & and & by & rising*|flood*|swelling*|increase*|growth* & nile|nilotic", "acc"],
+          ["et arcana Memphitica, et sistra Phariaca,", "and & secret*|mysteries|hidden rites|arcana & memphis|memphitic & and & rattle*|sistra|sistrum* & pharos|pharian|egyptian", "acc", "the sistrum is the rattle of Isis, whose worship closes the whole novel"],
+        ]),
+      ],
+      "Nine invocations in one breath, all Egyptian. Apuleius was from North Africa and an initiate of Isis, and the religion he gives the prophet is the one he took seriously."),
+
+    P("ga-2-p60", 4, "A Brief Loan of the Sun", "Apuleius", "Metamorphoses 2.28", "c. AD 170", "f",
+      "The request is modest and exact: not life, but enough of it to name a murderer. Then the prophet goes to work.",
+      [
+        S("‘give a brief loan of the sun and pour a little light into eyes closed for ever. We do not fight against it, nor do we deny the earth what is its own, but we beg a scant space of life for the comfort of revenge.’", [
+          ["da brevem solis usuram", "giv*|grant*|allow*|lend* & brief|short|a little|momentary & sun & loan|use|usufruct|enjoyment|borrowing|interest", "imp"],
+          ["et in aeternum conditis oculis modicam lucem infunde.", "and & for ever|eternally|everlastingly|for eternity|for all time & clos*|shut|buried|laid away|seal* & eye* & little|small|modest|slight & light & pour*|infus*|shed*|let* in|instil*", "imp"],
+          ["Non obnitimur, nec terrae rem suam denegamus,", "not|no & fight against|resist*|struggl*|oppos*|strive against|push back & nor|not|neither & earth|the ground|the soil & its own|her own|its due|her property & deny|denying|denied|denies|refus*|withhold*|begrudg*|grudg*", "pres"],
+          ["sed ad ultionis solacium exiguum vitae spatium deprecamur.", "but & revenge|vengeance|retribution|requital & comfort|consolation|solace|relief & scrap|a little|scant|small|brief|meagre|meager & life & span|space|stretch|interval|time|while & beg*|pray*|entreat*|ask*|plead*|implor*", "dep"],
+        ]),
+        S("The prophet, won over in this way, puts a little herb on the mouth of the body and another on its breast. Then, turning to the east, silently praying to the risings of the august sun, by the look of so venerable a scene he raised the attention of those present, vying with one another, to so great a marvel.", [
+          ["Propheta sic propitiatus herbulam quampiam ob os corporis et aliam pectori eius imponit.", "prophet|seer|priest & so|thus|in this way|like this & won over|appeas*|propitiat*|mollifi*|satisfi*|placat* & herb|sprig|a plant & a certain|some|one & mouth|face & body|corpse & and & another|a second & breast|chest & its|his & put*|plac*|laid|set*|lay*", "pres"],
+          ["Tunc orientem obversus incrementa solis augusti tacitus imprecatus", "then|next|at that|thereupon & east|the rising sun|the sunrise & turn*|facing & rising*|increase*|growth*|waxing|flood* & sun & august|majestic|venerable|revered|holy & silent*|without a word|in silence|quietly|to himself & pray*|invok*|calling upon|entreat*", "dep"],
+          ["venerabilis scaenae facie studia praesentium ad miraculum tantum certatim arrexit.", "venerable|solemn|awe inspiring|reverend|impressive & scene|spectacle|performance|stage|display & look|appearance|sight|face|aspect & attention|eagerness|interest|enthusiasm|zeal & those present|the bystanders|the onlookers|the people there & marvel|miracle|wonder|prodigy & so great|such & vying|in rivalry|eagerly|one against another|competing & rais*|arous*|excit*|stirr*|strung up|alert*", "pf"],
+        ]),
+      ],
+      "Two herbs and a prayer facing east: the whole apparatus. Everything else the prophet does is theatre, which Apuleius names as such — scaena."),
+
+    P("ga-2-p61", 4, "The Corpse Sits Up", "Apuleius", "Metamorphoses 2.29", "c. AD 170", "f",
+      "Thelyphron climbs on a stone for a better view, and watches the body start to breathe.",
+      [
+        S("I throw myself into the crowd as one of them, and standing on a rather high stone just behind the very bier I was taking in everything with curious eyes: now the chest rises with a swelling, now a healthy vein beats, now the body is filled with breath;", [
+          ["Immitto me turbae socium", "throw*|fling*|put*|push*|plung*|insert* & me|myself & crowd|throng|mob|press|people & companion|one of them|a sharer|a member|partner", "pres"],
+          ["et pone ipsum lectulum editiorem quendam lapidem insistens", "and & behind|at the back of & very|itself & bier|couch|litter|bed & rather high|higher|raised|somewhat high|taller & a certain|some|one & stone|block|rock & stand*|stood|perch*|mount*|planting myself", "pa"],
+          ["cuncta curiosis oculis arbitrabar:", "everything|all|the whole|every bit & curious|inquisitive|prying|eager|keen & eye* & tak* in|observ*|watch*|judg*|survey*|witness*|note*", "impf", "curiosis again — the word Apuleius keeps hanging on Lucius, right up to the moment it ruins him"],
+          ["iam tumore pectus extolli, iam salubris vena pulsari, iam spiritu corpus impleri;", "now|at this point|already & swelling|a swell|rising|heaving|distension & chest|breast & ris*|lift*|heav*|rais*|swell* & now & healthy|sound|living|wholesome|strong & vein|pulse & beat*|puls*|throb*|stirr*|is struck & now & breath|spirit|air|life & body & fill*|replenish*|infus*", "inf"],
+        ]),
+        S("and the corpse rises and the young man speaks out: ‘Why, I beg, do you recall me to the duties of a momentary life, when I am already swimming in the Stygian marshes after the cups of Lethe? Leave off now, I pray, leave off, and let me go to my own rest.’", [
+          ["et assurgit cadaver et profatur adolescens:", "and & ris*|rose|sit* up|stand* up|lift* itself|gets up & corpse|body|the dead man & and & speak*|spok*|declar*|utter*|say*|said & young man|youth|lad", "pres"],
+          ["Quid, oro, me post Lethaea pocula iam Stygiis paludibus innatantem ad momentariae vitae reducitis officia?", "why|for what|what for & beg|pray|please & me & after & lethe|lethean & cup*|draught*|drink* & already|now & stygian|styx & marsh*|swamp*|pool*|waters|fen* & swim*|floating|drifting & momentary|fleeting|a moment’s|brief|short lived & life & bring back|call back|recall*|lead* back|drag* back & dut*|office*|business|service*|tasks", "pres"],
+          ["Desine iam, precor, desine, ac me in meam quietem permitte.", "leav* off|stop|ceas*|hav* done|giv* over|desist & now|at once|I say & pray|beg|please|entreat & and & me & my & rest|quiet|peace|repose & let|allow*|permit*|releas*|send*|giv* over", "imp"],
+        ]),
+      ],
+      "The dead man’s first words are a complaint about being disturbed. He has already drunk from Lethe and would rather not remember anything."),
+
+    P("ga-2-p62", 4, "Poisoned by My Bride", "Apuleius", "Metamorphoses 2.29", "c. AD 170", "f",
+      "The prophet threatens him into speaking, and the accusation comes from the bier.",
+      [
+        S("This voice was heard from the body; but the prophet, somewhat more stirred: ‘Why do you not report each thing to the people,’ he says, ‘and light up the secrets of your death? Or do you not think that by my spells the Furies can be called up, that your weary limbs can be racked?’", [
+          ["Haec audita vox de corpore;", "this|these words|the words & heard|came|sounded & voice & body|corpse", "pp"],
+          ["sed aliquanto propheta commotior Quin refers ait Populo singula,", "but & somewhat|rather|a good deal|a little & prophet|seer|priest & more stirred|more moved|more roused|more agitated|rather angrier & why do you not|why not|will you not|come & report*|tell*|relat*|giv* back|recount*|declar* & say*|said|cri*|tell*|told & people|crowd|public|the assembly & each thing|every detail|one by one|the particulars|item by item", "pres"],
+          ["tuaeque mortis illuminas arcana?", "and & your & death & light* up|illuminat*|bring to light|shed light|reveal*|mak* clear & secret*|mysteries|hidden things|arcana", "pres"],
+          ["An non putas devotionibus meis posse Diras invocari, posse tibi membra lassa torqueri?", "or & not & think*|suppos*|believ*|imagin*|reckon* & spell*|curse*|incantation*|devotions|imprecations & my & can|be able|it is possible|may & furies|the dirae|avenging spirits & call* up|invok*|summon*|be called|rais* & can|be able|it is possible|may & you|your & limb*|members & weary|tired|exhausted|slack|feeble & rack*|tortur*|twist*|wrench*|be tormented", "ind"],
+        ]),
+        S("He takes it up from the bier and with a deep groan so addresses the people: ‘Destroyed by the evil arts of my new bride, and made over to a poisoned cup, I handed my bed, still warm, to an adulterer.’ Then the excellent wife seizes the boldness of the moment and, resisting her husband as he accuses her, argues back with a sacrilegious mind.", [
+          ["Suscipit ille de lectulo et imo cum gemitu populum sic adorat:", "tak* up|take*|took|pick* up|respond*|answer*|resum* & he|the other|that one & bier|couch|litter|bed & and & deep|deepest|from the depths|low & groan|moan|sigh & people|crowd|public|the assembly & so|thus|in this way|with these words & address*|appeal*|entreat*|beseech*|speak*|implor*", "pres"],
+          ["Malis novae nuptae peremptus artibus et addictus noxio poculo", "evil|wicked|bad|black|vile & new|newly wed|young & bride|wife & destroy*|kill*|murder*|done away|cut off|slain & art*|craft*|practices|devices|wiles & and & made over|consign*|condemn*|handed over|given up|delivered & poison*|noxious|deadly|harmful|baleful & cup|draught|drink|potion", "pp"],
+          ["torum tepentem adultero mancipavi.", "bed|couch & warm|lukewarm|unchilled & adulterer|lover|the other man & hand* over|mad* over|surrender*|yield*|gav* up|assign*", "pf"],
+          ["Tunc uxor egregia capit praesentem audaciam", "then|at that|thereupon & wife & excellent|outstanding|fine|remarkable|admirable & seiz*|tak*|took|summon*|find*|pick* up & present|of the moment|ready|immediate|instant & boldness|daring|audacity|effrontery|nerve", "pres"],
+          ["et mente sacrilega coarguenti marito resistens altercat.", "and & mind|spirit|heart|intent & sacrilegious|impious|blasphemous|godless|profane & accus*|charg*|convict*|denounc*|proving guilty & husband & resist*|standing up to|withstand*|oppos*|fight* back & argu*|wrangl*|dispute*|quarrel*|bandi* words|contradict*", "pres"],
+        ]),
+      ],
+      "The novel’s one piece of courtroom evidence is a corpse, threatened into testifying by a man who has been paid to raise it. Nobody in the crowd finds this odd."),
+
+    P("ga-2-p63", 4, "The Crowd Divides", "Apuleius", "Metamorphoses 2.29–30", "c. AD 170", "f",
+      "Half the town wants her buried alive with the body; the other half will not take a corpse’s word for it. The dead man offers proof.",
+      [
+        S("The people boil, pulling different ways: these say the worst of women should be buried alive at once with her husband’s body, others that no trust should be put in the lie of a corpse.", [
+          ["Populus aestuat diversa tendentes:", "people|crowd|mob|public|the assembly & boil*|seeth*|surg*|is in a ferment|rag*|heav* & different ways|opposite ways|apart|in different directions|this way and that & pull*|tending|striving|straining|inclining|press*", "pres"],
+          ["hi pessimam feminam viventem statim cum corpore mariti sepeliendam,", "these|some|this side & worst|most wicked|vilest|most evil & wom* & living|alive & at once|immediately|straight away|then and there & body|corpse & husband & buri*|put in the ground|interr*|entomb*", "gdv"],
+          ["alii mendacio cadaveris fidem non habendam.", "others|the rest|the other side & lie|falsehood|lying|untruth & corpse|the dead man|a dead body & trust|credit|belief|faith|credence & not|no & giv*|put*|plac*|be had|accord*", "gdv"],
+        ]),
+        S("But the young man’s speech which followed settled this hesitation; for groaning again more deeply: ‘I will give,’ he says, ‘I will give you proofs of unspotted truth; I will point out, perfectly clearly, something which absolutely no one else can have known.’", [
+          ["Sed hanc cunctationem sequens adulescentis sermo distinxit;", "but & this & hesitation|delay|wavering|indecision|doubt & following|which followed|next|that came after & young man|youth|lad & speech|words|talk|utterance|statement & settl*|decid*|resolv*|cut short|brought to an end|determin*", "pf"],
+          ["nam rursus altius ingemescens Dabo, inquit Dabo vobis intemeratae veritatis documenta;", "for|since & again|once more|anew|a second time & more deeply|deeper|louder|more heavily & groan*|moan*|sighing & giv* & say*|said|cri*|tell*|told & you & unspotted|unstained|undefiled|pure|untainted|unblemished & truth & proof*|evidence*|demonstration*|tokens|documents", "fut"],
+          ["perlucide quod prorsus alius nemo cognoverit indicabo.", "perfectly clearly|quite clearly|plainly|transparently|with perfect clarity & which|something|a thing|what & absolutely|downright|utterly|simply|positively & other|else & no one|nobody|not a soul & know*|learn*|found out|discover* & point* out|indicat*|reveal*|show*|disclos*|mak* known", "fut"],
+        ]),
+      ],
+      "He promises something nobody else could know, which is how an oracle proves itself. What he produces is better than an oracle: an eyewitness who slept through it."),
+
+    P("ga-2-p64", 4, "The Witches Called My Name", "Apuleius", "Metamorphoses 2.30", "c. AD 170", "f",
+      "Pointing at Thelyphron, the dead man explains what actually happened in that room.",
+      [
+        S("Then, pointing me out with his finger: ‘For when this most watchful guard of my body was keeping unbroken vigil over me, the chanting old women, hovering over my remains and for that reason changing their shape again and again in vain, when they had not been able to cheat his careful diligence,", [
+          ["Tunc, digito me demonstrans:", "then|at that|thereupon & finger & me & point*|indicat*|showing|singling out|identif*", "pa"],
+          ["Nam cum corporis mei custos hic sagacissimus exertam mihi teneret vigiliam,", "for|since & body & my & guard*|watch*|keeper* & this|here & most watchful|keenest|sharpest|most alert|shrewdest|most vigilant & unbroken|strict|wide awake|unremitting|vigilant|close & me & keep*|hold*|maintain*|kept & vigil|watch|guard|wakefulness", "cum"],
+          ["cantatrices anus exuviis meis imminentes atque ob id reformatae frustra saepius,", "chanting|singing|enchantress*|witch*|sorceress* & crone*|hag*|old wom* & remains|spoils|leavings|cast off body|my body & my & hover*|threaten*|looming|hanging over|bent on|press* & and & for that reason|on that account|therefore|to that end|because of it & chang*|transform*|reshap*|alter*|taking new shapes|refashion* & in vain|to no purpose|fruitlessly|without success & again and again|often|repeatedly|many times|more than once", "pa"],
+          ["cum industriam sedulam eius fallere nequivissent,", "when|since|after & diligence|industry|effort|watchfulness|care & careful|painstaking|assiduous|attentive|unremitting & his & cheat*|deceiv*|elud*|escap*|slip past|get past|trick* & able|could|manag*|succeed*", "cum"],
+        ]),
+        S("at last, with a mist of sleep thrown over him and him buried in a deep quiet by it, they did not stop calling me by name until, as my sluggish joints and cold limbs were struggling with slow efforts toward obedience to the magic art.", [
+          ["postremum, iniecta somni nebula eoque in profundam quietem sepulto,", "at last|finally|in the end|last of all|lastly & thrown over|cast|laid|spread|put|flung & sleep|slumber & mist|cloud|fog|haze|vapour|vapor & him|by it|thereby & deep|profound|heavy|bottomless & quiet|rest|sleep|slumber|repose & buri*|sunk|plung*|drown*|steep*|immers*", "abs"],
+          ["me nomine ciere non prius desierunt,", "me & name & call*|summon*|rous*|stirr*|cri*|invok* & not & sooner|before|until|first & stop*|ceas*|leav* off|giv* over|desist*|hav* done", "pf"],
+          ["quam dum hebetes artus et membra frigida pigris conatibus ad artis magicae nituntur obsequia.", "than|until & while|as|when & sluggish|dull|numb|heavy|torpid|blunted & joint*|limb*|frame & and & limb*|members|parts & cold|chill|icy|lifeless & slow|sluggish|reluctant|lazy|torpid|laboured|labored & effort*|attempt*|struggl*|exertion*|strivings & art & magic* & striv*|struggl*|strain*|labour*|labor*|exert*|push* & obedience|compliance|service|submission|the bidding", "dep"],
+        ]),
+      ],
+      "The witches could not get past the watchman, so they put him to sleep and called the corpse instead. Which is where the names come in."),
+
+    P("ga-2-p65", 4, "Wax Ears", "Apuleius", "Metamorphoses 2.30", "c. AD 170", "f",
+      "The two men share a name. The sleeping one answered to it.",
+      [
+        S("This man, alive indeed but then dead with sleep, since he is called by the same word as I am, got up at his own name without knowing it, and walking of his own accord in the manner of a lifeless shade, although the doors of the room had been carefully shut, through some hole, his nose cut off first and then his ears, he bore the butchery in my place:", [
+          ["Hic utpote vivus quidem sed tum sopore mortuus,", "this man|he|this one & as|since|seeing that|being & alive|living & indeed|it is true|certainly|to be sure & but & then|at the time|at that moment & sleep|slumber & dead", "nom"],
+          ["quod eodem mecum vocabulo nuncupatur", "since|because|in that|as & same & me|as I am|as mine & word|name|term|appellation & call*|nam*|known|styl*|addressed", "pres.p", "Thelyphron and the dead man share a name; the whole plot turns on it"],
+          ["ad suum nomen ignarus exsurgit", "his & name & without knowing it|unaware|unknowing|in ignorance|not knowing & got up|ris*|rose|stood up|start* up|gets up", "pres"],
+          ["et in exanimis umbrae modum ultroneus gradiens,", "and & lifeless|dead|breathless|unbreathing & shade|ghost|shadow|spirit|phantom & manner|fashion|likeness|way|style & of his own accord|unprompted|unbidden|voluntarily|of himself|freely & walk*|pacing|step*|mov*|going|striding", "pa"],
+          ["quamquam foribus cubiculi diligenter occlusis,", "although|though & door* & room|bedroom|chamber & careful*|diligent*|thoroughly|close*|securely & shut|clos*|barr*|fasten*|bolt*|lock*", "abs"],
+          ["per quoddam foramen prosectis naso prius ac mox auribus vicariam pro me lanienam sustentavit:", "some|a & hole|opening|aperture|chink|gap & cut off|cut away|slic*|sever*|carv*|lopp* & nose & first & and & then|next|soon|presently|afterwards & ear* & in my place|substitute|vicarious|instead of me|as a proxy & me|my & butchery|mutilation|carving|slaughter|a cutting up|the knife & bore|endur*|suffer*|sustain*|underwent|took|put up with", "pf"],
+        ]),
+        S("and so that the rest of the deception should fit, they apply to him wax shaped exactly in the manner of the cut-off ears, and provide one like his own nose. And now the poor man stands here, having got a reward not for his diligence, but for his mutilation.’", [
+          ["utque fallaciae reliqua convenissent", "and & that & deception|trick|fraud|deceit|the cheat & rest|remainder|the other parts|what was left|everything else & fit|agree*|match*|tally|hang together|be consistent", "pur"],
+          ["ceram in modum prosectarum formatam aurium ei applicant examussim", "wax & manner|fashion|likeness|shape|form & cut off|cut away|sever*|slic*|lopp* & shap*|mould*|mold*|form*|model*|work* & ear* & him & appl*|put*|fix*|fasten*|attach*|stick* & exactly|precisely|to a nicety|with perfect accuracy|to the line|perfectly", "pres"],
+          ["nasoque ipsius similem comparant.", "and & nose & his|the man’s & like|similar|a match|resembling|the likeness & provid*|mak*|suppl*|procur*|prepar*|fit*", "pres"],
+          ["Et nunc assistit miser hic praemium non industriae, sed debilitationis consecutus.", "and & now & stand*|is here|is present & poor man|wretch*|poor fellow|unhappy|the poor creature & this|here & reward|prize|pay|payment|fee & not & diligence|industry|effort|hard work|care & but & mutilation|maiming|disablement|crippling|being maimed|his injury & got|obtain*|gain*|won|receiv*|earn*|com* by", "dep"],
+        ]),
+      ],
+      "The inventory passed because the face was patched with wax. The witches took nothing from the corpse at all."),
+
+    P("ga-2-p66", 4, "He Touches His Nose", "Apuleius", "Metamorphoses 2.30", "c. AD 170", "f",
+      "The end of the tale, and the reason the man in the corner has been the dinner party’s joke all evening.",
+      [
+        S("Terrified at these words, I set about testing my luck: putting out my hand I take hold of my nose — it comes away; I feel over my ears — they fall off. And while I am being marked out by the pointed fingers and twisted nods of the bystanders, while the laughter bubbles up, I escape between the feet of those standing round, running with cold sweat.", [
+          ["His dictis perterritus tentare fortunam aggredior:", "these|this & word*|said|speech & terrifi*|frighten*|scared|panic stricken|thoroughly alarmed & test*|try*|mak* trial|prov* & luck|fortune|chance & set about|begin*|undertak*|proceed*|attempt*|go about", "dep"],
+          ["iniecta manu nasum prehendo, sequitur;", "laying|throwing|reaching|putting & hand & nose & tak* hold|grasp*|seiz*|catch*|grabb*|lay* hold & com* away|follow*|comes off|comes with it|gives way", "pres"],
+          ["aures pertracto, deruunt.", "ear* & feel* over|handl*|touch*|finger*|explor*|pass my hand & fall* off|com* away|drop*|tumbl*|com* off", "pres"],
+          ["Ac dum directis digitis et detortis nutibus praesentium denotor,", "and & while|as & pointed|straight|outstretched|levelled|leveled|aimed & finger* & and & twisted|turned aside|askew|sideways|wry & nod*|gesture*|signs|motion* & bystander*|those present|the onlookers|the people there & mark* out|point* out|singl* out|is noted|brand*|indicat*", "pres.p"],
+          ["dum risus ebullit, inter pedes circumstantium frigido sudore defluens evado.", "while|as & laugh*|mirth & bubbl*|burst*|boil*|br*ak* out|wells up|erupt* & among|between|amid & foot|feet & those standing round|bystander*|the crowd around|onlooker* & cold & sweat & running|streaming|pouring|dripping|flowing|drenched & escap*|get* away|slip* out|got out|com* away", "pres"],
+        ]),
+        S("Nor afterwards, crippled and ridiculous as this, could I show myself at my father’s house, but with my hair pulled down on this side and that over my ears I hid the wounds, and the disgrace of my nose I have decently covered with this little linen patch, stuck on tight.", [
+          ["Nec postea debilis ac sic ridiculus Lari me patrio reddere potui", "not|nor|no & afterwards|after that|later|since then|thereafter & crippled|maimed|disabled|mutilated|broken & and & so|like this|as this|in this state & ridiculous|laughable|absurd|a figure of fun|comic & household god|home|hearth|house|lar & me|myself & father|ancestral|of my family & giv* back|return*|restor*|bring back|tak* back|show* & could|was able|had the heart|managed", "pf"],
+          ["sed capillis hinc inde laterum deiectis aurium vulnera celavi,", "but & hair|lock*|tresses & this side and that|here and there|on either side|from side to side & side* & pull* down|let down|drawn down|comb* down|hanging down|cast down & ear* & wound*|injuries|scars|damage & hid*|conceal*|cover*|screen*|kept out of sight", "pf"],
+          ["nasi vero dedecus linteolo isto pressim agglutinato decenter obtexi.", "nose & indeed|and|but|as for & disgrace|shame|dishonour|dishonor|the blot|indignity & little linen|linen patch|small cloth|little cloth|linen scrap & that|this & tight*|press*|firm*|close*|hard & stuck on|glued|fasten*|cement*|fixed|attach* & decent*|respectabl*|becoming*|neatly|presentably|properly & cover*|conceal*|hid*|veil*|screen*|overlaid", "pf"],
+        ]),
+      ],
+      "The linen patch has been on his face all through the dinner, which is why the table laughed when Byrrhena asked for the story. Thelyphron’s tale ends; Lucius has one chapter of the Festival of Laughter left before the same joke is played on him."),
+
   ]);
 })();
