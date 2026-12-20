@@ -805,5 +805,270 @@
         ]),
       ]),
 
+
+    /* ───────────────────────── chapter 16 ───────────────────────── */
+
+    P("ga-3-p38", 4, "A Boeotian Youth", "Apuleius", "Metamorphoses 3.16", "c. AD 170", "f",
+      "Photis names the cause of everything. Pamphile wants a young man from Boeotia, and the threat she was overheard making against the sun is the measure of how badly.",
+      [
+        S("Now too she is desperately in love with a certain Boeotian young man, exceedingly handsome, and ardently exercises all the hands of her art, all her engines:", [
+          ["Nunc etiam adolescentem quendam Boeotium", "now & too|also|even|moreover & youth|lad|young & a certain|some|one & boeotian|from boeotia", "acc"],
+          ["summe decorum", "exceeding*|supremely|utterly|extremely|in the highest degree & handsome|beautiful|comely|good-looking|fine", "acc"],
+          ["efflictim deperit", "desperate*|madly|to distraction|hopelessly|violently & lov*|pining|dying for|smitten", "pres"],
+          ["totasque artis manus, machinas omnes ardenter exercet:", "and & all & art|craft|skill & hand*|resources|devices|means & engine*|machine*|contrivance*|apparatus & every|all & ardent*|eager*|hotly|passionate*|with fervour & exercis*|exert*|work*|ply*|bring* to bear", "pres"],
+        ]),
+        S("I heard this evening, with these ears of mine, I say, I heard that, because the sun had not rushed down from the sky more quickly and yielded earlier to night for the exercising of the enticements of magic, she threatened the sun itself with cloudy darkness and perpetual shadows.", [
+          ["audivi vesperi, meis his, inquam, auribus audivi,", "heard & evening|tonight & my|mine & these & I say|said I|I tell you & ear*", "pf"],
+          ["quod non celerius sol caelo ruisset", "because|that & not & more quickly|sooner|faster|more swiftly & sun & sky|heaven* & rush*|plung*|hurri*|fallen|dash* down|hurl* itself", "plpf"],
+          ["noctique ad exercendas inlecebras magiae maturius cessisset,", "and & night & exercising|practising|plying|working|carrying on & enticement*|allurement*|charm*|lure*|seduction* & magic|sorcery & earlier|sooner|more promptly|in good time & yield*|giv* way|retir*|made way|surrender*", "plpf"],
+          ["ipsi soli nubilam caliginem et perpetuas tenebras comminantem.", "very|itself & sun & cloudy|clouded|overcast|misty|murky & darkness|gloom|fog|murk|blackness & and & perpetual|unending|everlasting|never-ending|endless & shadow*|darkness|night|blackness & threaten*|menac*|held over|promis*", "pres.p"],
+        ]),
+      ]),
+
+    P("ga-3-p39", 4, "Hair from the Barber's Floor", "Apuleius", "Metamorphoses 3.16", "c. AD 170", "f",
+      "The errand that set the whole disaster going. Pamphile sees the youth at the barber's, and sends Photis to steal the cuttings off the floor.",
+      [
+        S("She happened to catch sight of this young man yesterday, as she herself was returning from the baths, sitting in a barber's shop, and she secretly ordered me to carry off his hairs, which, already cut off by the slaughter of the knives, were lying on the ground:", [
+          ["Hunc iuvenem, cum e balneis rediret ipsa,", "this & young man|youth|lad & as|when|while & bath* & return*|coming back|on her way back|cam* back|going home & herself", "cum"],
+          ["tonstrinae residentem hesterna die forte conspexit,", "barber* & sitting|seated & yesterday|the day before|the previous day & happen*|by chance|as it chanced & catch sight|caught sight|spott*|saw|notic*|set eyes", "pf"],
+          ["ac me capillos eius,", "and & me & hair* & his", "acc"],
+          ["qui iam caede cultrorum desecti humi iacebant,", "which & already|now|by then & slaughter|butchery|killing|carnage|work & knive*|knif*|blade*|razor*|shears & cut off|clipped|shorn|sever*|snipp* & ground|floor|earth & lying|lay", "impf"],
+          ["clanculo praecepit auferre:", "secret*|quietly|stealthily|on the sly|unnoticed & order*|bade|told|command*|instruct*|direct* & carr* off|tak* away|mak* off with|bring away|steal", "pf"],
+        ]),
+        S("the barber found me gathering them up diligently and by stealth, and, because we are in any case publicly very infamous for that maleficent discipline, he rebukes me harshly, having seized me: Is it you, you worthless creature, who do not stop stealing the locks of choice young men one after another? Unless you finally give up this crime, I shall steadily throw you before the magistrates.", [
+          ["quos me sedulo furtimque colligentem tonsor invenit,", "which|them & me & diligent*|careful*|busily|assiduous*|painstaking* & and & stealth*|furtive*|secret*|slyly & gather*|pick* up|collect*|scoop* up|taking up & barber & found|caught|discover*|came upon", "pf"],
+          ["et quod alioquin publicitus maleficae disciplinae perinfames sumus,", "and & because|since|as & in any case|anyway|otherwise|besides|for that matter & public*|openly|notoriously|everywhere & maleficent|evil-doing|witch*|harmful|of sorcery & discipline|art|craft|practice|profession & very infamous|notorious|ill-famed|of bad repute|disreputable & we are|are we", "pres"],
+          ["arreptam inclementer increpat:", "seiz*|grabb*|caught|laid hold|snatch* & harsh*|roughly|without mercy|sharply|unkindly & rebuk*|scold*|upbraid*|berat*|shout* at|chid*", "pres"],
+          ["Tune, ultima, non cessas subinde lectorum iuvenum capillamenta surripere?", "you & worthless|lowest|vilest|most abject|good-for-nothing & not & stop|cease|leav* off|giv* over|let up & one after another|repeated*|again and again|continual*|from time to time & choice|select|picked|fine|handsome & young men|youths|lads & lock*|hair*|tresses|wigs & steal*|snatch*|filch*|pilfer*|mak* off with", "pres"],
+          ["Quod scelus nisi tandem desines,", "which|this & crime|wickedness|offence|villainy|business & unless|if not & finally|at last|at length|once and for all & giv* up|stop|leav* off|cease|abandon*|desist", "fut"],
+          ["magistratibus te constanter obiciam.", "magistrate*|official*|authorities & you & steadil*|firmly|without fail|resolute*|for certain & throw|bring|hand over|put|set|lay", "fut"],
+        ]),
+      ]),
+
+    P("ga-3-p40", 4, "He Searched Her Dress", "Apuleius", "Metamorphoses 3.16", "c. AD 170", "f",
+      "He takes the hair back out of her bosom, and she faces going home empty-handed to a mistress who beats her for less. The last clause is the reason she did not simply run away.",
+      [
+        S("And following up the word with the deed, with his hand put in he searched and angrily snatched away the hairs, now hidden, from the middle of my breasts:", [
+          ["Et verbum facto secutus", "and & word & deed|act|action|doing & follow*|back*|made good|suiting", "dep"],
+          ["immissa manu scrutatus", "put in|thrust in|sent in|plung*|reach* in & hand & search*|rummag*|felt about|hunt*|rak* about", "dep"],
+          ["e mediis papillis meis", "middle|midst|between & breast*|bosom|nipple*|chest & my", "prep"],
+          ["iam capillos absconditos iratus abripuit:", "now|by then|already & hair* & hidden|conceal*|tuck* away|stowed|secreted & angr*|in anger|furious*|in a rage|cross & snatch* away|tore|wrench*|carri* off|dragg* out|pull* out", "pf"],
+        ]),
+        S("Gravely affected by this action and reckoning with myself the character of my mistress, because she is accustomed to be stirred up quite sharply by a rebuff of this sort and to flog me most savagely, I was already holding to a plan of flight, but I threw that away at once out of regard for you.", [
+          ["quo gesto graviter affecta", "which|this & action|deed|gesture|doing|business & gravely|seriously|deeply|heavily|badly & affect*|troubl*|shaken|distress*|struck", "abs"],
+          ["mecumque reputans dominae meae mores,", "and & with myself|within myself|to myself|over in my mind & reckon*|turn* over|consider*|weigh*|thinking & mistress|lady & my & character|ways|temper|disposition|habits", "pres.p"],
+          ["quod huiusmodi repulsa satis acriter commoveri", "because|since|that & of this sort|such|this kind of|like this & rebuff|refusal|setback|failure|rejection & quite|rather|fairly|pretty|sufficiently & sharp*|keen*|fierce*|bitter*|violent* & stirr* up|mov*|rous*|provok*|work* up|upset*", "inf"],
+          ["meque verberare saevissime consuevit,", "and & me & flog*|beat*|whip*|thrash*|lash* & most savage*|most cruel*|most ferocious*|brutal*|unmerciful* & accustom*|is in the habit|is apt|us* to|is wont", "pf"],
+          ["iam de fuga consilium tenebam,", "already|now|by then & flight|running away|escape|getting away & plan|design|intention|thought|resolve & hold*|entertain*|had|kept", "impf"],
+          ["sed istud quidem tui contemplatione abieci statim.", "but & that & you & regard|consideration|thought|sight|contemplation & throw*|threw|cast*|put aside|gav* up|abandon* & at once|immediately|straightaway|instantly|there and then", "pf"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 17 ───────────────────────── */
+
+    P("ga-3-p41", 4, "Goat Hair Instead", "Apuleius", "Metamorphoses 3.17", "c. AD 170", "f",
+      "The substitution. Blonde goat hair off a wineskin-maker's floor, close enough in colour to the Boeotian's, handed over with the truth concealed. Everything that follows comes out of this one small fraud.",
+      [
+        S("But as I was going away from there sad, I catch sight of a certain man clipping goatskin bottles with little shears;", [
+          ["Verum cum tristis inde discederem,", "but|however & as|when|while & sad|downcast|gloomy|wretched|miserable & from there|thence|away|from the place & go* away|leav*|depart*|withdraw*|com* away", "cum"],
+          ["conspicio quendam forficulis attondentem caprinos utres;", "catch sight|see|spot*|notic*|observ*|caught sight & a certain|some|one & scissors|clippers|shears & clipp*|shear*|trimm*|cutting|shaving & goat* & bottle*|skin*|wineskin*|bag*", "pres"],
+        ]),
+        S("and when I saw them properly tied up and inflated and already hanging, so that I should not return altogether with empty hands, I carry off a good number of their hairs lying on the ground, blonde and by this very fact closely like those of that Boeotian young man, and I hand them over to my mistress, the truth having been concealed.", [
+          ["quos cum probe constrictos inflatosque et iam pendentes cernerem,", "which|them & when|as|since & proper*|well|thoroughly|firmly|soundly & tied up|bound|fasten*|trussed|tight & inflat*|blown up|puffed|distend*|full of air & and & already|now & hanging|hung|suspend*|dangling & saw|see|notic*|perceiv*|observ*", "cum", "Perseus prints \u2018cernerent\u2019; the sense needs the first person cernerem"],
+          ["ne prorsus vacuis manibus redirem,", "so that|lest|in case & not & altogether|entirely|completely|utterly|quite & empty & hand* & return*|go back|com* back|went back|get back", "pur"],
+          ["capillos eorum humi iacentes,", "hair* & their & ground|floor|earth & lying|lay|scatter*", "acc"],
+          ["flavos ac per hoc illi Boeotio iuveni consimiles,", "blonde|fair|yellow|golden|flaxen & and & by this|for that reason|on this account|thereby|hence & that & boeotian & young man|youth|lad & closely like|very like|just like|similar|a close match", "acc"],
+          ["plusculos aufero", "a good number|quite a few|a fair quantity|rather a lot|a good many & carr* off|tak*|gather*|mak* off with|pick* up", "pres"],
+          ["eosque dominae meae dissimulata veritate trado.", "and & them & mistress|lady & my & conceal*|hidden|disguis*|dissembl*|kept back|said nothing & truth & hand*|giv*|deliver*|pass*|turn* over", "pres"],
+        ]),
+      ]),
+
+    P("ga-3-p42", 4, "Up to the Roof", "Apuleius", "Metamorphoses 3.17", "c. AD 170", "f",
+      "Pamphile goes up to a shingled loft, open on every side to the winds and to every quarter of the sky. The detail matters: the work needs the open air and the directions.",
+      [
+        S("So at the beginning of night, before you took yourself off from dinner, my Pamphile, already out of her mind, climbed the shingled roof,", [
+          ["Sic noctis initio,", "so|thus & night & beginning|start|first part|outset|nightfall", "abl.t"],
+          ["priusquam cena te reciperes,", "before & dinner|supper|the meal & you|yourself & tak* yourself off|withdr*|retir*|took yourself|went off|betook", "cum"],
+          ["Pamphile mea iam vecors animi", "pamphile & my & already|by then|now & out of her mind|frantic|crazed|mad|senseless|beside herself & mind|heart|wits|spirit", "nom"],
+          ["tectam scandulare conscendit,", "roof|loft|covering & shingled|of shingles|boarded & climb*|went up|mount*|ascend*|got up", "pf"],
+        ]),
+        S("which, bared on the far side of the house by an opening through which the wind blows and passable to all views, eastern and the rest, being especially suited to these arts of hers, she keeps in secret,", [
+          ["quod altrinsecus aedium patore perflabili nudatum", "which & far side|other side|the opposite side|beyond & house|building|dwelling & opening|gap|exposure|open space|aperture & wind*|airy|breezy & bared|strip*|expos*|laid open|uncover*", "pf.p"],
+          ["ad omnes, orientales ceterosque, aspectus pervium,", "all & eastern|east & rest|others|remaining & view*|quarter*|aspect*|prospect*|direction* & passable|open|accessible|giving a way through|affording passage", "acc"],
+          ["maxime his artibus suis commodatum", "especial*|most|above all|particular*|chiefly & these & art* & her|of hers & suited|fitted|convenient|adapted|serviceable|handy", "pf.p"],
+          ["secreto colit,", "secret*|privately|apart|on the quiet & keep*|frequent*|tend*|haunt*|cultivat*|resort* to", "pres"],
+        ]),
+      ]),
+
+    P("ga-3-p43", 4, "The Deadly Workshop", "Apuleius", "Metamorphoses 3.17", "c. AD 170", "f",
+      "The inventory of the workshop. Apuleius gives it as a list and lets the reader do the work, and it ends with a skull wrenched from the teeth of wild animals.",
+      [
+        S("and first she equips the deadly workshop with the usual apparatus, every kind of spice, and unreadably lettered thin plates and the enduring losses of unlucky birds, with a very great many limbs of lamented and even buried corpses set out:", [
+          ["priusque apparatu solito instruit feralem officinam,", "and & first|beforehand|before & apparatus|equipment|furnishings|gear|outfit & usual|customary|accustomed|habitual & equip*|fit* out|furnish*|set* up|stock* & deadly|funereal|deathly|grim|of death & workshop|laboratory|shop|workroom", "pres"],
+          ["omne genus aromatis,", "every|all & kind|sort|type|manner|variety & spice*|aromatic*|perfume*|sweet-smelling things", "acc"],
+          ["et ignorabiliter laminis litteratis", "and & unreadabl*|unintelligibl*|in unknown characters|illegibl*|incomprehensibl* & thin plate*|sheet*|strips|foil*|tablets & letter*|inscrib*|written|engrav*", "abl"],
+          ["et infelicium avium durantibus damnis,", "and & unlucky|ill-omened|unfortunate|of ill omen|ill-fated & bird* & enduring|lasting|surviving|persisting|that last & loss*|remains|wreckage|damage|ruin*", "abl"],
+          ["defletorum sepultorum etiam cadaverum", "lamented|wept over|mourned|bewailed|wept for & buried|interred|entombed|laid to rest & even|also & corpse*|bodies|dead", "gen"],
+          ["expositis multis admodum membris:", "set out|laid out|display*|spread out|put out & many|numerous|a lot & very|exceedingly|quite|altogether & limb*|member*|parts|pieces", "abs"],
+        ]),
+        S("here noses and fingers, there the fleshy nails of hanged men, elsewhere the preserved gore of slaughtered men and a mutilated skull wrenched from the teeth of wild animals.", [
+          ["hic nares et digiti,", "here & nose*|nostril* & and & finger*|digit*", "nom"],
+          ["illic carnosi clavi pendentium,", "there & fleshy|of flesh|meaty & nail*|spike*|pegs & hanged|hanging|gibbeted", "nom"],
+          ["alibi trucidatorum servatus cruor", "elsewhere|in another place|somewhere else & slaughter*|butcher*|massacred|murder*|cut down & preserv*|kept|saved|stored|retained & gore|blood", "nom"],
+          ["et extorta dentibus ferarum trunca calvaria.", "and & wrench*|torn|twist*|wrest*|dragg*|forc* & teeth & wild animal*|beast* & mutilat*|maimed|lopped|broken|hacked & skull|cranium|head", "nom"],
+        ]),
+      ]),
+
+
+    /* ───────────────────────── chapter 18 ───────────────────────── */
+
+    P("ga-3-p44", 4, "Spring Water, Cow's Milk, Mountain Honey", "Apuleius", "Metamorphoses 3.18", "c. AD 170", "f",
+      "The rite itself, in two movements: the libations, and then the hair tied into knots and given to the live coals.",
+      [
+        S("Then, the breathing entrails having been sung over, she makes offering with various liquid, now with spring dew, now with cow's milk, now with mountain honey; she pours a libation of mead too.", [
+          ["Tunc, decantatis spirantibus fibris,", "then|next & sung over|chant*|enchant*|charm*|incant*|spoken over & breathing|living|quivering|palpitating & entrails|innards|fibres|organs|flesh", "abs"],
+          ["litat vario latice,", "offer*|sacrific*|propitiat*|pour*|makes libation & various|different|varied|several kinds of|assorted & liquid|fluid|water|juice|liquor", "pres"],
+          ["nunc rore fontano,", "now & dew|moisture|water & spring|fountain|well", "abl"],
+          ["nunc lacte vaccino,", "now & milk & cow*", "abl"],
+          ["nunc melle montano,", "now & honey & mountain|hill", "abl"],
+          ["libat et mulsa.", "pour*|offer*|libat*|sprinkl*|taste* & too|also|as well|and & mead|honey-wine|honeyed wine", "pres"],
+        ]),
+        S("So those hairs, put together into mutual knots and tied, she gives with many perfumes to the living coals to be burnt.", [
+          ["Sic illos capillos", "so|thus|in this way|like this & those & hair*", "acc"],
+          ["in mutuos nexus obditos atque nodatos", "mutual|one another|each other|interlocking|reciprocal & knot*|tie*|coil*|twist*|binding* & put together|set|plac*|join*|laid|fitt* & and & tied|knott*|bound|fasten*|made into knots", "pf.p"],
+          ["cum multis odoribus", "with & many|numerous|a quantity of & perfume*|scent*|fragrance*|odour*|aromatic*", "prep"],
+          ["dat vivis carbonibus adolendos", "giv*|hand*|commit*|put*|deliver* & living|live|burning|glowing|hot & coal*|embers|charcoal & burn*|consum*", "gdv"],
+        ]),
+      ]),
+
+    P("ga-3-p45", 4, "They Get a Human Breath", "Apuleius", "Metamorphoses 3.18", "c. AD 170", "f",
+      "The sentence that explains the whole trial. The bodies whose hair was smoking borrow a human breath, and come to the door wanting to be let in.",
+      [
+        S("then at once, by the unconquerable power of the magic discipline and the blind violence of the compelled divine powers, those bodies, whose hissing hairs were smoking, borrow a human breath,", [
+          ["tunc protinus inexpugnabili magicae disciplinae potestate", "then|next & at once|immediately|straightaway|forthwith|without delay & unconquerable|irresistible|invincible|not to be withstood|impregnable & magic*|sorcer* & discipline|art|craft|science|practice & power|force|might|authority|potency", "abl.i"],
+          ["et caeca numinum coactorum violentia", "and & blind & divine power*|deities|divinities|god*|powers & compel*|forc*|constrain*|driven|coerc* & violence|force|compulsion|fury|strength", "abl.i"],
+          ["illa corpora, quorum fumabant stridentes capilli,", "those & bodies & whose & smok*|steam*|reeking & hissing|crackl*|sizzling|whistling|squeaking & hair*", "impf", "Perseus prints \u2018ilia corpora\u2019; the standard text has illa corpora"],
+          ["spiritum mutuantur humanum", "breath|spirit|life & borrow*|tak* on|receiv*|get|acquir*|com* by & human", "dep"],
+        ]),
+        S("and they feel and they hear and they walk, and they come where the smell of their own spoils was leading, and in place of that Boeotian youth they leap at the doors, eager for entry;", [
+          ["et sentiunt et audiunt et ambulant,", "and & feel|perceiv*|sense|hav* feeling & hear & walk|go about|mov*|are walking", "pres"],
+          ["et qua nidor suarum ducebat exuviarum veniunt", "and & where|by the way|along which|in the direction & smell|reek|smoke|stench|scent & their & lead*|guid*|drawing|took them & spoils|cast-offs|sloughs|remains|leavings & com*|arriv*|mak* their way", "pres"],
+          ["et pro illo iuvene Boeotio aditum gestientes fores insiliunt;", "and & in place of|instead of|for & that & young man|youth|lad & boeotian & entry|entrance|admittance|a way in|access & eager|keen|long*|itch*|desir* & door* & leap*|spr*|rush*|hurl* themselves|fling* themselves", "pres"],
+        ]),
+      ]),
+
+    P("ga-3-p46", 4, "Not a Murderer but a Skin-Killer", "Apuleius", "Metamorphoses 3.18", "c. AD 170", "f",
+      "Photis finishes with the comparison he deserves. Ajax slaughtered live cattle thinking they were men; Lucius did far better, and killed three bags of air.",
+      [
+        S("when look, soaked with drink and deceived by the darkness of the unforeseeing night, boldly armed with your point drawn in the manner of a mad Ajax, not, like him, hostile to living flocks so that he tore apart whole herds, but far more bravely, you who killed three inflated goatskin bottles,", [
+          ["cum ecce crapula madens", "when & look|see|behold|there & drink|drunkenness|wine|carousing|the night's drinking & soak*|drench*|dripping|reeling|sodden|swimming", "pres.p"],
+          ["et improvidae noctis deceptus caligine,", "and & unforeseeing|improvident|heedless|unwary|incautious & night & deceiv*|tricked|fooled|misled|taken in & darkness|gloom|murk|blackness|fog", "pf.p"],
+          ["audacter mucrone destricto in insani modum Aiacis armatus,", "bold*|daring*|rashly|courageous* & point|sword|blade & drawn|unsheath*|bared|out & mad|crazed|insane|raving|out of his mind & manner|fashion|way|style|like & ajax & arm*|equipp*|weapon in hand", "pf.p"],
+          ["non ut ille vivis pecoribus infestus", "not & like|as & him|he|that man & living|live|alive & flock*|cattle|beasts|sheep|herds & hostile|dangerous|set against|bent on destroying|an enemy", "nom"],
+          ["tota laniavit armenta,", "whole|entire|all & tore|mangl*|ripp*|butcher*|rent & herd*|cattle|droves", "pf"],
+          ["sed longe fortius,", "but & far|much|a long way & more bravely|more valiantly|braver|more courageously|more gallantly", "cmp"],
+          ["qui tres inflatos caprinos utres exanimasti", "who & three & inflat*|blown up|puffed|distend*|full of air & goat* & bottle*|skin*|wineskin*|bag* & kill*|slew|slain|did to death|destroy*|deprived of life", "pf"],
+        ]),
+        S("so that I might embrace you, your enemies laid low without a stain of blood, now not a murderer but a skin-killer.", [
+          ["ut ego te prostratis hostibus sine macula sanguinis", "that & I & you & laid low|overthrown|struck down|flatten*|stretch* out & enem*|foe* & without & stain|spot|blot|mark|smear & blood", "pur"],
+          ["non homicidam nunc sed utricidam amplecterer.", "not & murderer|killer|homicide|manslayer & now & but & skin-killer|bottle-killer|skin-slayer|wineskin-killer|slayer of skins & embrac*|hold*|clasp*|hug*|tak* in my arms", "pur"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 19 ───────────────────────── */
+
+    P("ga-3-p47", 4, "Three Bodies of Geryon", "Apuleius", "Metamorphoses 3.19", "c. AD 170", "f",
+      "He takes the joke and runs with it. Three wineskins, so three for Geryon's three bodies or Cerberus's three heads, and his first glory counted against the twelve labours.",
+      [
+        S("And so Photis with her charming speech, while I in turn, having jested, said: Therefore now I myself too can count that first glory of valour of mine against the example of the twelvefold labour of Hercules,", [
+          ["Et sic lepido sermone Fotis,", "and & so|thus|in this way & charming|witty|delightful|pretty|graceful|neat & speech|talk|words|way of talking|account & photis|fotis", "abl.m"],
+          ["at invicem cavillatus ego", "while|but|and & in turn|for my part|in return|by way of reply & jest*|jok*|banter*|quipp*|mock* & I", "dep"],
+          ["Igitur iam et ipse possum inquam", "therefore|so & now & too|also|even & myself & can|am able & said|say I|I say", "pres"],
+          ["Mihi primam istam virtutis adoream", "mine|me|my & first & that & valour|courage|bravery|manliness|prowess & glory|honour|praise|distinction|renown", "acc"],
+          ["ad exemplum duodeni laboris Herculei numerare,", "against|by|after|on the model of|compared with & example|pattern|model|standard|precedent & twelvefold|twelve & labour|task|toil|work & hercules|herculean & count|reckon|number|tally|put down", "inf"],
+        ]),
+        S("matching the same number of bottles destroyed either against the three-formed body of Geryon or against the threefold shape of Cerberus.", [
+          ["vel trigemino corpori Geryonis", "either|or & three-formed|triple|threefold|three-bodied|triplicate & body & geryon", "dat"],
+          ["vel triplici formae Cerberi,", "or & threefold|triple|three-headed|triplicate & shape|form|figure|appearance & cerberus", "dat"],
+          ["totidem peremptos utres coaequando.", "the same number|as many|an equal number & destroy*|kill*|slain|done to death|finish* & bottle*|skin*|wineskin*|bag* & match*|equat*|set alongside|mak* equal|balanc*|compar*", "ger"],
+        ]),
+      ]),
+
+    P("ga-3-p48", 4, "Show Me", "Apuleius", "Metamorphoses 3.19", "c. AD 170", "f",
+      "The request on which the rest of the novel turns. He will forgive her everything if she lets him watch Pamphile work — and the word he uses of himself is the one Apuleius has been preparing since the first page: cupitor, a man who wants to know.",
+      [
+        S("But so that I may willingly remit from the heart every fault of yours, by which you entangled me in such great anguishes, grant what I demand with the highest prayers, and show me your mistress when she contrives something of this divine discipline, when she calls upon the gods, certainly when she is transformed, so that I may see:", [
+          ["Sed ut ex animo tibi volens omne delictum,", "but & that & heart & you|yours|your & willing*|glad*|of my own accord|readily & every|all & fault|offence|wrong|transgression|misdeed", "pur"],
+          ["quo me tantis angoribus implicasti, remittam,", "which & me & so great|such|so many & anguish*|torment*|distress*|agonies|pangs & entangl*|involv*|enmesh*|wrapp*|caught up & remit*|forgiv*|let go|pardon*|giv* up", "pur"],
+          ["praesta quod summis votis expostulo", "grant|giv*|afford*|provid*|suppl* & what|that which & highest|greatest|utmost|most earnest|deepest & prayer*|vow*|wish*|entreaties & demand*|ask*|requir*|claim*|press* for", "imp"],
+          ["et dominam tuam, cum aliquid huius divinae disciplinae molitur, ostende,", "and & mistress|lady & your & when & something|anything|some of & this & divine & discipline|art|craft|science & contriv*|work*|set* about|undertak*|plot* & show|let me see|display*|reveal*|point out", "imp"],
+          ["cum deos invocat,", "when & god* & call* upon|invok*|summon*|appeal* to|pray* to", "pres"],
+          ["certe cum reformatur, ut videam:", "certain*|at any rate|at least|above all|assuredly & when & transform*|chang*|reshap*|remad*|turns herself & that & see|look|behold", "pur"],
+        ]),
+        S("for I am an exceedingly ardent desirer of magic to be known face to face, although you yourself too do not seem to me raw in these matters or without experience of them.", [
+          ["sum namque coram magiae noscendae ardentissimus cupitor,", "am & for|since|indeed & face to face|in person|before my eyes|at first hand|with my own eyes & magic|sorcery & known|learn*|understood|getting to know|acquainted & most ardent|exceedingly ardent|burning|passionate|most eager & desirer|craver|one who longs|wanter|seeker", "gdv"],
+          ["quamquam mihi nec ipsa tu videare rerum rudis vel expers.", "although|though & me & nor|not & yourself & you & seem|appear*|look & matter*|things & raw|unskilled|inexperienced|ignorant|a novice & or & without experience|lacking|unacquainted|innocent|devoid", "iq"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 20 ───────────────────────── */
+
+    P("ga-3-p49", 4, "Enslaved and Willing", "Apuleius", "Metamorphoses 3.19", "c. AD 170", "f",
+      "He ends his request by admitting what has happened to him. A man who always despised respectable women is now, by his own account, a chattel — and he no longer wants to go home.",
+      [
+        S("I know that and plainly feel it, since, always otherwise a despiser of matronly embraces, thus by these flashing eyes of yours and reddening little cheeks and shining hair and parted kisses and fragrant breasts you hold me bound over and made a chattel in a slavish manner, and willing:", [
+          ["Scio istud et plane sentio,", "know & that|this|it & and & plain*|clear*|frankly|openly|fully & feel|perceiv*|am aware|sense|recognis*", "pres"],
+          ["cum semper alioquin spretorem matronalium amplexuum,", "since|as|seeing that & always & otherwise|in other respects|for the rest|normally|usually & despiser|scorner|one who despises|one who scorns|contemner & matronly|of married women|respectable|of matrons|wifely & embrace*|arms|caresses", "acc"],
+          ["sic tuis istis micantibus oculis", "thus|so|in this way|like this & yours|your & these & flashing|sparkling|glittering|gleaming|darting & eye*", "abl.i"],
+          ["et rubentibus bucculis", "and & reddening|blushing|red|glowing|flushed & cheek*", "abl.i"],
+          ["et renidentibus crinibus", "and & shining|gleaming|glossy|bright|glistening & hair|tresses|locks", "abl.i"],
+          ["et hiantibus osculis", "and & parted|open|gaping|apart & kiss*|lips|mouth", "abl.i"],
+          ["et fragrantibus papillis", "and & fragrant|scented|perfumed|sweet & breast*|bosom|nipple*", "abl.i"],
+          ["in servilem modum addictum atque mancipatum teneas volentem:", "slavish|servile|of a slave|like a slave & manner|way|fashion|style & bound over|assign*|made over|adjudg*|consign* & and & made a chattel|enslav*|mad* property|sold|handed over & hold*|keep*|hav*|possess*|grip* & willing|willingly|glad", "iq"],
+        ]),
+        S("now at last I neither look for my household god nor make ready for the journey home, and I set nothing before this night.", [
+          ["iam denique nec Larem requiro", "now & at last|finally|in short|indeed & neither|nor|not & household god|lar|hearth|home|household gods & look for|seek|miss|ask after|want", "pres"],
+          ["nec domuitionem paro", "nor & journey home|going home|homecoming|return home|way home & mak* ready|prepar*|plan*|get ready|arrang*", "pres"],
+          ["et nocte ista nihil antepono.", "and & night & this & nothing & set|prefer*|put|rank*|plac* & before", "pres"],
+        ]),
+      ]),
+
+    P("ga-3-p50", 4, "She Will Risk It", "Apuleius", "Metamorphoses 3.20", "c. AD 170", "f",
+      "She agrees, and puts the danger plainly: Pamphile does this work alone, and Photis will be the one at risk. Her one condition is the one she began with.",
+      [
+        S("How I should wish, she replied, to grant you, Lucius, what you desire; but on account of her envious ways she is accustomed to carry out secret things of this kind always hidden away in solitude and bereft of the presence of everyone.", [
+          ["Quam vellem respondit illa,", "how & wish|would like|should love|should like & replied|answer*|said|respond* & she|that woman", "opt"],
+          ["Praestare tibi, Luci, quod cupis,", "grant|giv*|afford*|provid*|suppl* & you & lucius & what|that which & desire|want|long for|wish for|crave", "inf"],
+          ["sed propter invidos mores", "but & on account of|because of|owing to|thanks to & envious|jealous|grudging|spiteful|unfriendly & ways|character|habits|temper|disposition", "prep"],
+          ["in solitudinem semper abstrusa", "solitude|loneliness|a lonely place|isolation|seclusion & always & hidden away|conceal*|shut away|withdraw*|buried|tucked away", "pf.p"],
+          ["et omnium praesentia viduata", "and & everyone|all|everybody & presence|company|being there|attendance & bereft|depriv*|widow*|stripp*|empt*", "pf.p"],
+          ["solet huiusmodi secreta perficere.", "accustom*|is in the habit|is wont|us* to|is apt & of this kind|such|this sort of|like this & secret*|mysteries|hidden things & carr* out|perform*|accomplish*|complet*|bring* off", "pres"],
+        ]),
+        S("But I shall set your request before my own danger, and I shall carry it out diligently, the right opportunities having been watched for; only, as I said at the outset, grant good faith and silence to so great a matter.", [
+          ["Sed tuum postulatum praeponam periculo meo", "but & your & request|demand|petition|asking|wish & set|put|prefer*|rank*|plac* & before & danger|risk|peril|hazard & my", "fut"],
+          ["idque observatis opportunis temporibus sedulo perficiam,", "and & it|that & watch*|look* out for|waiting for|observ*|pick* & right|suitable|favourable|fitting|convenient & time*|occasion*|moment*|opportunit* & diligent*|careful*|painstaking*|assiduous*|faithful* & carr*|perform*|accomplish*|complet*|bring* off", "fut"],
+          ["modo, ut initio praefata sum,", "only|just|provided that & as & outset|beginning|the first|the start & said|premis*|stated|forewarn*", "dep"],
+          ["rei tantae fidem silentiumque tribue.", "matter|thing|business|affair & so great|such|so grave & faith|honour|trust|fidelity & and & silence|keeping quiet|saying nothing & grant|giv*|accord*|bestow*|afford*", "imp"],
+        ]),
+      ]),
+
+    P("ga-3-p51", 4, "Till Broad Day", "Apuleius", "Metamorphoses 3.20", "c. AD 170", "f",
+      "The chapter closes the way several of them do, and the last clause is the one that matters structurally: they sleep late, which is why Lucius is still in the house when Pamphile goes up to the roof.",
+      [
+        S("As we were chattering in this way, mutual desire rouses both our spirits and our limbs at the same time: with all our little cloaks thrown off and at last at length uncovered and stripped, we revel in Venus,", [
+          ["Sic nobis garrientibus", "so|thus|in this way|like this & us|we & chatter*|talk*|prattl*|gossip*|babbl*", "abs"],
+          ["libido mutua et animos simul et membra suscitat:", "desire|lust|passion|appetite|longing & mutual|shared|on both sides|reciprocal & both|and & spirit*|mind*|heart* & at the same time|together|alike|at once & and & limb*|bodies|members & rous*|stir*|wak*|excit*|arous*", "pres"],
+          ["omnibus abiectis amiculis", "all|every & thrown off|cast off|flung aside|discard*|shed & cloak*|wrap*|mantle*|garment*", "abs"],
+          ["ac tandem denique intecti atque nudati", "and & at last|finally|in the end & at length|at last|finally|in short & uncover*|unclothed|bare|without covering|undressed & and & strip*|nak*|bared|undressed|laid bare", "pf.p"],
+          ["bacchamur in Venerem,", "revel*|run riot|go wild|rave|celebrate like bacchants & venus|love|desire", "dep"],
+        ]),
+        S("when indeed Photis, out of her own generosity, offered me, already tired, a boyish little bonus, and now sleep, poured into our eyes languid with wakefulness, held us even into broad day.", [
+          ["cum quidem mihi iam fatigato de propria liberalitate Fotis", "when & indeed|at any rate|certainly & me & already|by now|by then & tired|weary|worn out|exhausted|spent & own|personal & generosity|liberality|bounty|open-handedness|kindness & photis|fotis", "cum"],
+          ["puerile obtulit corollarium,", "boyish|boy-like|of a boy & offer*|held out|present*|gav*|bestow* & extra|gratuity|bonus|something over|tip", "pf"],
+          ["iamque luminibus nostris vigilia marcidis infusus sopor", "and & now|already & eye* & our & wakefulness|watching|staying awake|sleeplessness|vigil & languid|drooping|heavy|faint|weary & pour*|shed|suffus*|flowing & sleep|slumber|drowsiness", "nom"],
+          ["etiam in altum diem nos attinuit.", "even & broad|high|late|full & day & us & held|kept|detain*|retain*", "pf"],
+        ]),
+      ]),
+
   ]);
 })();

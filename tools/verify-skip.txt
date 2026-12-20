@@ -18,3 +18,5 @@ ga-3-p15.2  # Perseus prints the slip "latronse"; we print the standard reading 
 ga-3-p27.1  # Perseus prints "neci unquam"; the standard reading is "nec unquam"
 ga-3-p27.2  # Perseus carries a stray letter a after "obtulit"; the standard text runs straight on
 ga-3-p28.1  # Perseus carries a stray letter a after "refero"; the standard text runs straight on
+ga-3-p41.2  # Perseus prints "cernerent"; the sense needs the first person "cernerem"
+ga-3-p45.1  # Perseus prints "ilia corpora"; the standard reading is "illa corpora"
