@@ -53,6 +53,8 @@ const FIXES = [
   ["refero a Tibi", "refero Tibi"],                 /* ga-3-p28.1 */
   ["cernerent", "cernerem"],                        /* ga-3-p41.2 */
   ["ilia corpora", "illa corpora"],                 /* ga-3-p45.1 */
+  ["neci istud", "nec istud"],                       /* ga-3-p60.2 */
+  ["mei considera", "mei considero"],                /* ga-3-p64.1 */
 ];
 
 const dump = JSON.parse(fs.readFileSync(dumpPath, "utf8"));

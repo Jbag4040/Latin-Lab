@@ -1070,5 +1070,275 @@
         ]),
       ]),
 
+
+    /* ───────────────────────── chapter 21 ───────────────────────── */
+
+    P("ga-3-p52", 4, "She Will Feather Herself", "Apuleius", "Metamorphoses 3.21", "c. AD 170", "f",
+      "Photis comes running with the news Lucius has been waiting for. Apuleius coins a verb for it: Pamphile is going to feather herself.",
+      [
+        S("A few nights having been spent voluptuously in this fashion, on a certain day Photis, excited and quite agitated, runs up to me and reveals about her mistress that, because even then she was advancing nothing in her own love affair by the other arts,", [
+          ["Ad hunc modum transactis voluptarie paucis noctibus,", "this|such & fashion|manner|way|style & spent|pass*|got through|gone by|complet* & voluptuous*|pleasurabl*|in pleasure|delightful*|wantonly & few|some & night*", "abs"],
+          ["quadam die percita Fotis ac satis trepida", "a certain|some|one & day & excit*|stirr*|rous*|agitated|worked up & photis|fotis & and & quite|rather|fairly|pretty|sufficiently & agitated|flustered|alarmed|in a flutter|anxious", "nom"],
+          ["me accurrit indicatque dominam suam,", "me & run*|ran|hurri*|rush* & and & reveal*|disclos*|tell*|inform*|report*|mak* known & mistress|lady & her", "pres"],
+          ["quod nihil etiam tunc in suos amores ceteris artibus promoveret", "because|that & nothing & even|also & then|at that time & her & loves|love|courtship|suit & other|remaining|rest of the & art*|craft*|device*|skill* & advanc*|mak* progress|was getting on|achiev*|push* forward", "iq"],
+        ]),
+        S("on the next night she would feather herself into a bird and so fly down to the object of her desire; therefore I should prepare myself carefully for a watching-place of so great a thing.", [
+          ["nocte proxima in avem sese plumaturam", "night & next|following|coming & bird & herself & feather*|fledg*", "inf"],
+          ["atque ad suum cupitum sic devolaturam;", "and & her & object of her desire|desired one|the man she wants|her beloved|what she desires & so|thus|in this way|like this & fly*|flutter down|swoop*|wing* her way", "inf"],
+          ["proin memet ad rei tantae speculam caute praepararem.", "therefore|so|accordingly|hence & myself & matter|thing|business|affair & so great|such|so grave & watching-place|watch|lookout|vantage point|observation & careful*|cautious*|warily|with care|guardedly & prepar*|mak* ready|get ready|put myself in readiness", "iq"],
+        ]),
+      ]),
+
+    P("ga-3-p53", 4, "A Crack in the Door", "Apuleius", "Metamorphoses 3.21", "c. AD 170", "f",
+      "She takes him up at the first watch, on a hushed and soundless footstep, and tells him to judge for himself through a crack in the doors. Everything after this he sees and does not understand.",
+      [
+        S("And now about the first watch of the night she herself leads me to that upper bedroom with a hushed and soundless footstep, and through a certain crack of the doors she tells me to observe what was done in this way.", [
+          ["Iamque circa primam noctis vigiliam", "and & now & about|around|near & first & night & watch|vigil", "acc.t"],
+          ["ad illud superius cubiculum suspenso et insono vestigio", "that & upper|upstairs|higher|above & bedroom|chamber|room|bedchamber & hushed|held in|suspended|checked|stealthy & and & soundless|noiseless|silent|without a sound|quiet & footstep|step|tread|foot", "abl.m"],
+          ["me perducit ipsa,", "me & lead*|took|bring*|brought|conduct*|guid* & herself", "pres"],
+          ["perque rimam ostiorum quampiam", "and & crack|chink|slit|gap|crevice & door* & a certain|some|one", "prep"],
+          ["iubet arbitrari quae sic gesta sunt.", "tell*|order*|bid*|command*|direct* & observ*|judg*|witness*|watch*|see for myself & what|which & so|thus|in this way|like this & don*|happen*|took place|perform*|carried out", "pf"],
+        ]),
+        S("Now first Pamphile undresses herself of all her garments and, a certain little chest having been opened, she brings out from it a good many small boxes, and the lid of one of these having been removed and ointment having been poured out from the same place and rubbed in for a long time with her little palms, she smears herself all over from the bottoms of her nails right up to the tops of her hairs,", [
+          ["Iam primum omnibus laciniis se devestit Pamphile", "now & first & all|every & garment*|wrap*|cloth* & herself & undress*|strip*|took off|divest*|disrob* & pamphile", "pres"],
+          ["et arcula quadam reclusa", "and & chest|casket|box|coffer & a certain|some|one & open*|unlock*|unfasten*|undone", "abs"],
+          ["pyxides plusculas inde depromit,", "box*|jar*|pot*|canister* & a good many|quite a few|several|rather a lot|a number of & from it|from there|thence|out of it & bring*|brought|took|produc*|draw*", "pres"],
+          ["de quis unius operculo remoto", "one & lid|cover|top|cap & remov*|lift*|put aside|off", "abs"],
+          ["atque indidem egesta unguedine", "and & from the same|from it|out of it|thence & pour*|taken out|scoop*|brought out|drawn & ointment|salve|unguent|grease|oil", "abs"],
+          ["diuque palmulis suis affricta", "and & long|at length & palm*|hand* & her & rubb*|work* in|chaf*|smear*", "abs"],
+          ["ab imis unguibus sese totam adusque summos capillos perlinit,", "bottom*|lowest|base|tips & nail* & herself & all over|whole|entire*|completely & up to|as far as|all the way to & top*|highest|crown & hair* & smear*|anoint*|coat*|daub*|cover*", "pres"],
+        ]),
+      ]),
+
+    P("ga-3-p54", 4, "Pamphile Becomes an Owl", "Apuleius", "Metamorphoses 3.21", "c. AD 170", "f",
+      "Six clauses, each naming one part of the change, and then the shortest sentence in the chapter: fit bubo Pamphile. Apuleius spends four words on the thing the whole book has been heading for.",
+      [
+        S("and having talked much in secret with the lamp she shakes her limbs with a trembling jolt: and as these gently undulate, soft little feathers shoot out, strong little wings grow, her nose is hardened and curved, her nails are forced into hooks. Pamphile becomes an owl.", [
+          ["multumque cum lucerna secreto collocuta", "and & much|a great deal|at length|a long time & lamp|light & secret*|privately|quietly|apart & talk*|spok*|conferr*|convers*|held speech", "dep"],
+          ["membra tremulo succussu quatit:", "limb*|body|members & trembling|quivering|shivering|shaking|tremulous & jolt|shake|shudder|jerk|toss & shak*|shook|toss*|jolt*|jerk*", "pres"],
+          ["quis leniter fluctuantibus", "these|which|them|they & gentl*|lightly|softly|smoothly|slowly & undulat*|wav*|rippl*|heav*|billow*", "abs"],
+          ["promicant molles plumulae", "shoot out|spring*|sprout*|dart out|push out|com* out & soft & feather*|down|plumage", "pres"],
+          ["crescunt et fortes pinnulae,", "grow* & and & strong & wing*|pinion*|quills", "pres"],
+          ["duratur nasus incurvus", "harden*|stiffen*|set*|grow* hard & nose|beak|snout & curv*|bent|crooked|hooked|bowed", "pres"],
+          ["coguntur ungues adunci,", "forc*|driven|compell*|press*|brought together & nail*|claw*|talon* & hook*|crooked|bent|curved|barbed", "pres"],
+          ["fit bubo Pamphile.", "becom*|is made|turns into|is turned into & owl & pamphile", "pres"],
+        ]),
+        S("A plaintive screech having thus been given out, now, trying herself out, she rebounds little by little from the ground, soon, lifted on high, she flies out of doors with all her wings.", [
+          ["Sic edito stridore querulo,", "so|thus|in this way|like this & giv* out|utter*|let out|rais*|produc*|emitt* & screech|shriek|cry|squeal|harsh note & plaintive|querulous|complaining|mournful|wailing", "abs"],
+          ["iam sui periclitabunda paulatim terra resultat,", "now & herself & try*|testing|making trial|proving|putting to the test & little by little|gradual*|by degrees|bit by bit|slowly & ground|earth & rebound*|spring*|bounc*|leap* up|rise*", "pres"],
+          ["mox in altum sublimata forinsecus totis alis evolat.", "soon|presently|shortly|then & aloft|upward*|into the air|high & lift*|rais*|borne up|carried aloft|elevat* & outside|out|abroad|away & all & wing* & fl*|wing*|soar*|wheel*|went out", "pres"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 22 ───────────────────────── */
+
+    P("ga-3-p55", 4, "Awake and Dreaming", "Apuleius", "Metamorphoses 3.22", "c. AD 170", "f",
+      "The contrast he draws between them is exact and ominous: she changed shape willingly, by her own art; he, under no spell at all, was changed by nothing but the sight of it.",
+      [
+        S("And she indeed is transformed willingly by her own magic arts, but I, enchanted by no song, fixed fast only by the stupor of the deed present before me, seemed to be anything else rather than Lucius; so driven out of my mind, thunderstruck into madness, I was dreaming while awake;", [
+          ["Et illa quidem magicis suis artibus volens reformatur,", "and & she & indeed|certainly|for her part|at any rate & magic*|sorcer* & her & art* & willing*|of her own will|deliberate*|by choice|gladly & transform*|chang*|reshap*|remad*|turns herself", "pres"],
+          ["at ego, nullo decantatus carmine,", "but & I & no & enchant*|charm*|bewitch*|sung over|put under a spell & song|spell|charm|incantation|chant", "pf.p"],
+          ["praesentia tantum facti stupore defixus", "present|before me|at hand|immediate|in front of me & only|alone|merely|just & deed|act|thing|business|happening & stupor|astonishment|daze|amazement|numbness & fix*|rooted|transfix*|nail*|held fast", "pf.p"],
+          ["quidvis aliud magis videbar esse quam Lucius,", "anything|whatever|any thing & else|other & more|rather & seem*|appear*|look* & be & than & lucius", "impf"],
+          ["sic exterminatus animi,", "so|thus|in this way|like this & driven out|banish*|put out|flung out|beside myself & mind|wits|senses|reason|heart", "pf.p"],
+          ["attonitus in amentiam vigilans somniabar;", "thunderstruck|stunn*|dazed|astound*|struck & madness|insanity|senselessness|frenzy|distraction & awake|waking & dream*", "impf"],
+        ]),
+        S("indeed, my little pupils having been rubbed for so long, I was asking to know whether I was awake.", [
+          ["defrictis adeo diu pupulis", "rubb*|chaf*|scrubb*|wip*|work* & so|to such an extent|very|that & long|at length & pupil*|eye*", "abs"],
+          ["an vigilarem scire quaerebam.", "whether|if & awake|waking & know|find out|learn|make sure & ask*|seek*|try*|want*", "impf"],
+        ]),
+      ]),
+
+    P("ga-3-p56", 4, "Give Me Some of the Same", "Apuleius", "Metamorphoses 3.22", "c. AD 170", "f",
+      "He comes to himself, takes her hand, holds it to his eyes, and asks. The request is wrapped in every endearment he can reach for — my little honey, your chattel — and what it amounts to is: give me the jar.",
+      [
+        S("Then at last, having returned to a sense of things present, her hand having been seized and brought to my eyes, I say: Allow me, I beg you, while the occasion dictates, to enjoy a great and singular fruit of your affection,", [
+          ["Tandem denique reversus ad sensum praesentium,", "then|at last|finally|in the end & at last|finally|at length|in short & return*|com* back|got back|recover*|restor* & sense|feeling|awareness|understanding|grasp & present|what was before me|immediate", "pf.p"],
+          ["arrepta manu Fotidis", "seiz*|grabb*|caught|snatch*|taken & hand & her|photis|fotis", "abs"],
+          ["et admota meis luminibus,", "and & brought|mov*|held|put|rais*|appli* & my & eye*|lights", "abs"],
+          ["Patere, oro te, inquam", "allow|let|permit|suffer & beg|implor*|entreat*|pray|ask & you & I say|said I|say I|I said", "imp"],
+          ["Dum dictat occasio,", "while|as long as|so long as & dictat*|allow*|offer*|bids|prompt*|gives the word & occasion|opportunity|moment|chance|the time", "pres"],
+          ["magno et singulari me affectionis tuae fructu perfrui", "great & and & singular|unique|exceptional|extraordinary|special & me & affection|love|fondness|feeling|regard & your & fruit|enjoyment|reward|profit|benefit & enjoy|hav* the full enjoyment|tak* pleasure|delight|revel", "inf"],
+        ]),
+        S("and share out to us a little ointment from the same place, by these breasts of yours, my little honey, and so pledge your chattel to yourself for ever by an unrepayable kindness, and now bring it about that I stand by you, your Venus, as a winged Cupid.", [
+          ["et impertire nobis unctulum indidem,", "and & share|shar* out|impart*|giv*|bestow*|deal out & us & ointment|salve|a little unguent|a dab of grease|a drop of oil & from the same|from it|out of it|thence", "imp"],
+          ["per istas tuas papillas, mea mellitula,", "by & these & your|yours & breast*|bosom|nipple* & my & honey|sweetheart|little honeycomb", "voc"],
+          ["tuumque mancipium irremunerabili beneficio sic tibi perpetuo pignera,", "and & your & chattel|slave|property|bondman|possession & unrepayable|beyond repayment|that can never be repaid|past requiting|unrecompensable & kindness|favour|service|benefit|good turn & so|thus|in this way|like this & you|yourself & for ever|perpetual*|always|everlasting*|permanent* & pledg*|bind*|mortgag*|mak* over|secur*", "imp"],
+          ["ac iam perfice ut meae Veneri Cupido pinnatus assistam tibi.", "and & now & bring it about|mak* it so|see to it|arrang*|contriv* & that & my & venus & cupid & winged|feather*|with wings & stand|attend*|wait*|be at hand & you|at your side", "pur"],
+        ]),
+      ]),
+
+    P("ga-3-p57", 4, "You Are Playing the Fox", "Apuleius", "Metamorphoses 3.22", "c. AD 170", "f",
+      "Her refusal is the best speech she gets. He wants wings; she points out that a man with wings is a man she will never find again, and that she can barely keep hold of him without them.",
+      [
+        S("Do you say so? she says. You play the fox, lover, and compel me of my own accord to strike an adze against my own legs?", [
+          ["Ain? inquit", "do you say so|do you mean it|really|is that so|you don't say & she says|says she|she said", "quest"],
+          ["Vulpinaris amasio,", "play* the fox|foxing|are foxy|act* the fox|are being sly & lover|sweetheart|my love|darling|paramour", "pres"],
+          ["meque sponte asceam cruribus meis illidere compellis?", "and & me & of my own accord|willing*|voluntar*|freely|myself & adze|axe|hatchet|mattock|tool & leg* & my & strik*|dash*|smash*|bring down|knock & compel*|forc*|driv*|mak*|oblig*", "pres"],
+        ]),
+        S("Unarmed as you are, I scarcely keep you safe from the Thessalian she-wolves; where shall I seek him once he is made a winged thing, when shall I see him?", [
+          ["Sic inermem vix a lupulis conservo Thessalis;", "so|thus|as it is|as you are & unarm*|defenceless|without weapons|weaponless|with no defence & scarce*|hardly|barely|only just|with difficulty & wol* & keep*|preserv*|protect*|guard*|sav* & thessalian|of thessaly", "pres"],
+          ["hunc alitem factum ubi quaeram,", "this|him & winged creature|bird|winged thing|fowl & made|becom*|turn*|once he is|transform* & where & look for|seek|search|hunt|find", "iq"],
+          ["videbo quando?", "see|set eyes on|catch sight of|lay eyes on & when|at what time|how soon", "quest"],
+        ]),
+      ]),
+
+
+    /* ───────────────────────── chapter 23 ───────────────────────── */
+
+    P("ga-3-p58", 4, "Not One Other Woman", "Apuleius", "Metamorphoses 3.23", "c. AD 170", "f",
+      "His answer to her fear. Even as Jupiter's own eagle he would come back to his little nest, and he swears it by the knot of her hair.",
+      [
+        S("But may the heaven-dwellers drive that crime away from me, I say, that I, although passable through the whole sky by the lofty flights of the eagle itself and the sure messenger or glad armour-bearer of highest Jupiter, should nevertheless not fly down again and again to my little nest after that dignity of wings!", [
+          ["At mihi scelus istud depellant caelites, inquam", "but & me & crime|wickedness|sin|offence|guilt & that & driv*|push*|banish*|ward*|keep* & heaven-dweller*|the heavens|heavenly ones|gods above|dwellers in heaven & I say|said I|say I|I said", "opt"],
+          ["Ut ego quamvis ipsius aquilae sublimis volatibus", "that & I & although|though|however much|granted & itself|its own|the eagle's own & eagle & lofty|high|soaring|exalted & flight*|wing*|soaring*", "abl.i"],
+          ["toto caelo pervius", "whole|entire|all & sky|heaven* & passable|able to pass|with a way through|free to range|at liberty", "nom"],
+          ["et supremi Iovis certus nuntius vel laetus armiger,", "and & highest|supreme|most high|greatest & jupiter|jove & sure|trusty|certain|reliable|faithful & messenger|herald|courier & or & glad|happy|joyful|cheerful|proud & armour-bearer|squire|weapon-carrier|bearer of arms|shield-bearer", "nom"],
+          ["tamen non ad meum nidulum post illam pinnarum dignitatem subinde devolem!", "nevertheless|yet|still|all the same|for all that & not & my & nest & after & that & wing*|feather*|pinion* & dignity|honour|distinction|rank|glory & again and again|repeated*|from time to time|every so often|continual* & fl*|swoop*|wing*|com* down", "pur"],
+        ]),
+        S("I swear by that sweet little knot of your hair, with which you have bound my spirit, that I prefer no other woman to my Photis.", [
+          ["Adiuro per dulcem istum capilli tui nodulum,", "swear|adjur*|tak* oath|call to witness & by & sweet & that & hair & your & knot|coil|twist|braid", "pres"],
+          ["quo meum vinxisti spiritum,", "which & my & bound|tied|fetter*|chain*|fasten* & spirit|soul|breath|heart|life", "pf"],
+          ["me nullam aliam meae Fotidi malle.", "me|I & no & other|another & my & photis|fotis & prefer|lik* better|would rather hav*|rank* higher|set above", "inf"],
+        ]),
+      ]),
+
+    P("ga-3-p59", 4, "An Owl for a Lover", "Apuleius", "Metamorphoses 3.23", "c. AD 170", "f",
+      "Then the practical objections, and they are very good ones. No house will have him; and nailed-up owls are a thing he has seen on doors.",
+      [
+        S("Then this too occurs to my thoughts, that once I have put on such a bird, having been anointed, all houses must avoid me far off: for what a handsome and how merry a lover the matrons will enjoy in an owl!", [
+          ["Tunc etiam istud meis cogitationibus occurrit,", "then|next|at that & too|also|as well & this & my & thought*|mind|reflections|musings & occur*|com*|strike*|present* itself|crosses", "pres"],
+          ["cum semel avem talem perunctus induero,", "once|when|as soon as & once|a single time & bird & such|of that kind|like that|that sort of & anoint*|smear*|greas*|rubb*|oil* & put on|don*|clothe*|assum*|tak* on", "futpf"],
+          ["domus omnes procul me vitare debere:", "house*|home* & all|every & far off|at a distance|from afar|well away & me & avoid*|shun*|keep clear|steer clear|hav* nothing to do & must|ought|hav* to|be bound|need", "inf"],
+          ["quam pulchro enim quamque festivo matronae perfruentur amatore bubone!", "what|how & handsome|beautiful|fine|good-looking|comely & for|indeed & how|what & merry|jolly|festive|gay|delightful & matron*|married women|respectable women|ladies|wives & enjoy|hav* the enjoyment|tak* pleasure|delight|revel & lover|sweetheart|paramour|admirer & owl", "fut"],
+        ]),
+        S("What of the fact that we see those birds of the night, when they have got inside somebody's household, anxiously caught and nailed to the doors, so that, because they threaten the family with destruction by their ill-omened flights, they may pay for it with their own torments?", [
+          ["Quid, quod istas nocturnas aves,", "what & that|the fact & those & night|nocturnal & bird*|fowl*", "quest"],
+          ["cum penetraverint Larem quempiam,", "when|once|after & got inside|penetrat*|enter*|mad* their way in|broke into & household|home|house|hearth & somebody*|some|a certain|anyone*", "cum"],
+          ["sollicite prehensas foribus videmus affigi", "anxious*|carefully|eagerly|with concern|nervously & caught|seiz*|taken|grabb*|captur* & door* & see|observ*|behold|watch & nail*|fasten*|fix*|pinn*|attach*", "inf"],
+          ["ut, quod infaustis volatibus familiae minantur exitium,", "that & because|since|in that & ill-omened|unlucky|ill-starred|inauspicious|of ill omen & flight*|flying|wing* & famil*|household|house & threaten*|menac*|portend*|bode|promis* & destruction|ruin|death|doom|downfall", "pur"],
+          ["suis luant cruciatibus?", "their & pay|atone|expiat*|mak* amends & torment*|torture*|suffering*|agonies|pains", "pur"],
+        ]),
+      ]),
+
+    P("ga-3-p60", 4, "Dill and Bay Leaves", "Apuleius", "Metamorphoses 3.23", "c. AD 170", "f",
+      "The question he almost forgot to ask, and the answer that will matter more than anything else in the novel: how to change back. A little dill, some bay leaves, spring dew. He does not write it down.",
+      [
+        S("But, what I almost passed over asking, by what word or deed shall I come back again to my own Lucius, those little wings having been put off? Be of good cheer as far as concerns care for this matter, she says. For my mistress has shown me each of the things which can reshape such figures back again into the faces of men:", [
+          ["Sed, quod sciscitari paene praeterivi,", "but & what|which & ask*|inquir*|question*|find out|enquir* & almost|nearly|all but & pass* over|omitt*|left out|skipp*|went past", "pf"],
+          ["quo dicto factove rursum exutis pinnulis illis ad meum redibo Lucium?", "what|which & word|saying|spoken|utterance & deed|done|act|action & again|back|once more|anew & put off|strip*|shed|cast off|taken off & wing*|pinion*|feather* & those & my & com* back|return*|get back|go back|be restor* & lucius", "quest"],
+          ["Bono animo es quod ad huius rei curam pertinet ait", "good & cheer|heart|spirit|courage|mind & be|you are & as far as|so far as|as regards & this & matter|thing|business|affair & care|concern|anxiety|attention|worry & concern*|pertain*|relat*|belong*|has to do & she says|says she|she said", "imp", "Perseus carries stray quotation marks in this line"],
+          ["Nam mihi domina singula monstravit,", "for & me & mistress|lady & each|every one|one by one|all the details & show*|point* out|demonstrat*|reveal*|taught", "pf"],
+          ["quae possunt rursus in facies hominum tales figuras reformare:", "which & can|are able & again|back|once more|anew & face*|features|shape*|appearance* & men|human beings|people & such & figure*|shapes|forms|bodies & reshap*|transform*|chang*|restor*|turn back", "rel"],
+        ]),
+        S("and do not think that deed was done out of any goodwill, but so that I might be able to help her with a healing remedy when she returned. See, finally, with what small and how trifling little herbs so great a thing is managed: a moderate amount of dill with bay leaves put into spring dew is given as a bath and a drink.", [
+          ["nec istud factum putes ulla benivolentia,", "nor|not & that & deed|act|thing|action & think|suppos*|believ*|imagin*|reckon* & any & goodwill|kindness|benevolence|good feeling|kindliness", "opt", "Perseus prints \u2018neci istud\u2019; the standard text has nec istud"],
+          ["sed ut ei redeunti medela salubri possem subsistere.", "but & that & her & return*|coming back|when she came back & remedy|cure|healing|medicine|treatment & healing|health-giving|wholesome|salutary|restorative & be able|could|might & help|assist*|support*|stand by|com* to her aid", "pur"],
+          ["Specta denique quam parvis quamque futilibus tanta res procuretur herbulis:", "see|look|observ*|consider*|note & finally|indeed|in short|after all|just & what|how & small|little|tiny|slight & how|what & trifling|worthless|paltry|insignificant|of no account & so great|such|so grave & thing|matter|business|affair & manag*|procur*|brought about|accomplish*|effect* & herb*|plant*|greens", "iq"],
+          ["anethi modicum cum lauri foliis immissum rore fontano datur lavacrum et poculum.", "dill|anise & moderate amount|a little|a modest quantity|some|a small measure & with & bay|laurel & leaf*|leaves & put into|dropp*|plung*|immers*|added & dew|moisture|water & spring|fountain|well & giv*|administer*|offer*|serv* & bath|washing|wash & and & drink|draught|cup|potion", "pres"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 24 ───────────────────────── */
+
+    P("ga-3-p61", 4, "He Kisses the Box", "Apuleius", "Metamorphoses 3.24", "c. AD 170", "f",
+      "She fetches the jar, and he embraces and kisses it and prays over it before he opens it. The reader already knows what Photis is too flustered to check.",
+      [
+        S("Asserting these things again and again, she creeps into the bedroom with the greatest agitation and brings out the small box from the chest;", [
+          ["Haec identidem asseverans", "this|these & again and again|repeated*|over and over|time and again|continual* & assert*|declar*|maintain*|insist*|affirm*", "pres.p"],
+          ["summa cum trepidatione irrepit cubiculum", "greatest|utmost|extreme|the height of|highest & agitation|trepidation|alarm|flutter|nervousness & creep*|crept|steal*|slipp*|sneak* & bedroom|chamber|room|bedchamber", "pres"],
+          ["et pyxidem depromit arcula;", "and & box|jar|pot|canister & bring*|brought|took|produc*|draw* & chest|casket|coffer|box", "pres"],
+        ]),
+        S("and I, having first embraced and kissed it all over, and having prayed that it might favour me with prosperous flights, all my garments having been thrown off in haste, I plunged my hands in greedily and, a good deal of ointment having been drawn out, rubbed over the limbs of my body.", [
+          ["quam ego amplexus ac deosculatus prius,", "which|it & I & embrac*|clasp*|hugg*|held|took in my arms & and & kiss* & first|beforehand|before", "dep"],
+          ["utque mihi prosperis faveret volatibus deprecatus,", "and & that & me & prosperous|favourable|lucky|successful|happy & favour*|be kind|smil*|bless*|look kindly & flight*|flying|wing* & pray*|entreat*|implor*|beseech*|begg*", "dep"],
+          ["abiectis propere laciniis totis,", "thrown off|cast off|flung aside|discard*|shed & haste|hastily|quickly|hurried*|in a hurry & garment*|wrap*|cloth* & all|entire*", "abs"],
+          ["avide manus immersi", "greedi*|eager*|avid*|hungri*|with greed & hand* & plung*|dipp*|thrust*|immers*|sank", "pf"],
+          ["et haurito plusculo uncto", "and & drawn|taken|scoop*|drained|dipp* out & a good deal|quite a lot|a fair amount|rather a lot|a good quantity & ointment|unguent|salve|grease|oil", "abs"],
+          ["corporis mei membra perfricui.", "body & my & limb*|members|parts & rubb*|chaf*|smear*|work*", "pf"],
+        ]),
+      ]),
+
+    P("ga-3-p62", 4, "Bristles Instead of Feathers", "Apuleius", "Metamorphoses 3.24", "c. AD 170", "f",
+      "He balances his arms for the first downbeat. Every clause after that is one part of the wrong animal arriving: hairs thickening into bristles, skin into hide, fingers forced into single hooves, and a large tail.",
+      [
+        S("And now, with my arms balanced in alternating efforts, I was longing to turn into a bird like hers:", [
+          ["Iamque alternis conatibus libratis brachiis", "and & now & alternating|alternate|by turns|one then the other & effort*|attempt*|strain*|exertion*|tries & balanc*|pois*|swung|weigh*|held level & arm*", "abs"],
+          ["in avem similem gestiebam:", "bird & like|similar|the same|such as hers & long*|eager*|yearn*|itch*", "impf"],
+        ]),
+        S("no little feathers at all, nor little wings anywhere, but plainly my hairs thicken into bristles, and my tender skin hardens into hide, and at the ends of my palms, their number lost, all my fingers are forced into single hooves, and from the end of my spine a large tail comes forth:", [
+          ["nec ullae plumulae nec usquam pinnulae,", "no|not & any|at all & feather*|down|plumage & nor|and no & anywhere|any & wing*|pinion*|quill*", "nom"],
+          ["sed plane pili mei crassantur in saetas,", "but & plain*|clear*|simply|downright|frankly & hair* & my & thicken*|grow* thick|coarsen*|stiffen*|get thicker & bristle*|coarse hairs", "pres"],
+          ["sed, cutis tenella duratur in corium", "but|and & skin & tender|soft|delicate|fine|thin & harden*|toughen*|stiffen*|turn* hard & hide|leather|tough skin|thick skin", "pres"],
+          ["et in extimis palmulis perdito numero", "and & end*|outermost|tips|extremities & palm*|hand* & lost|gone|done away|destroy*|forfeit* & number|count|reckoning|tally", "abs"],
+          ["toti digiti coguntur in singulas ungulas", "all|every & finger*|digit* & forc*|driven|compell*|press*|brought together & single|one|individual|each & hoof*|hooves|nails|claws", "pres"],
+          ["et de spinae meae termino grandis cauda procedit:", "and & spine|backbone|back & my & end|extremity|tip|termination|base & large|great|big|long|huge & tail & com* forth|proceed*|grow*|emerg*|spr*", "pres"],
+        ]),
+      ]),
+
+    P("ga-3-p63", 4, "The Only Consolation", "Apuleius", "Metamorphoses 3.24", "c. AD 170", "f",
+      "The face, the mouth, the nostrils, the lips, the ears. Then the single clause in which Apuleius undercuts the whole horror with a joke, and which is the reason the book was notorious for seventeen centuries.",
+      [
+        S("now a huge face and a long mouth and gaping nostrils and pendulous lips, and so too my ears bristle up with immoderate increases;", [
+          ["iam facies enormis et os prolixum", "now & face|features|countenance & huge|enormous|monstrous|vast|outsize & and & mouth|muzzle|jaws & long|lengthen*|extended|drawn out|stretch*", "nom"],
+          ["et nares hiantes et labiae pendulae,", "and & nostril*|nose & gaping|wide|open|flaring|yawning & and & lip* & pendulous|hanging|drooping|dangling|loose", "nom"],
+          ["sic et aures immodicis horripilant auctibus;", "so|thus|in this way|likewise & too|also|as well & ear* & immoderate|excessive|unmeasured|outrageous|extravagant & bristl*|stand* up|grow* shaggy|rough*|get hairy & increase*|growth*|additions|enlargement*", "pres"],
+        ]),
+        S("and I see no consolation at all for my wretched reformation except that, though I was now unable to hold Photis, my nature was growing.", [
+          ["nec ullum miserae reformationis video solacium", "nor|no & any|at all & wretched|miserable|pitiable|sorry|unhappy & reformation|transformation|reshaping|change|remaking & see|find|perceiv* & consolation|comfort|solace|relief|compensation", "pres"],
+          ["nisi quod mihi iam nequeunti tenere Fotidem", "except|but|save & that & me|I & now|already & unable|not able|could not|incapable|powerless & hold|embrac*|keep|grasp & photis|fotis", "pres.p"],
+          ["natura crescebat.", "nature|natural endowment|anatomy & grow*|increas*|enlarg*|swell*", "impf"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 25 ───────────────────────── */
+
+    P("ga-3-p64", 4, "Not a Bird but an Ass", "Apuleius", "Metamorphoses 3.25", "c. AD 170", "f",
+      "He looks himself over and reaches the sentence the whole novel is named for.",
+      [
+        S("And while in helplessness of safety I consider everything belonging to my body, I see myself not a bird but an ass,", [
+          ["Ac dum salutis inopia cuncta corporis mei considero,", "and & while|as & safety|rescue|salvation|remedy|help & helplessness|lack|want|destitution|absence & everything|all|every part & body & my & consider*|examin*|survey*|look over|tak* stock", "pres", "Perseus prints \u2018considera\u2019; the sense needs the first person considero"],
+          ["non avem me sed asinum video,", "not & bird & me|myself & but & ass|donkey|mule & see|find|perceiv*|behold", "pres"],
+        ]),
+        S("and, complaining about Photis' deed but now deprived of human gesture and of voice at the same time, doing the only thing I could, with my lowest lip cast down, yet looking at her sideways with moist eyes, I was silently remonstrating with her.", [
+          ["querens de facto Fotidis,", "complain*|grumbl*|protest*|lament*|objecting & deed|act|doing|action|what she had done & photis|fotis", "pres.p"],
+          ["sed iam humano gestu simul et voce privatus,", "but & now|already & human & gesture|movement|bearing|action|expression & at the same time|alike|both|at once|together & and & voice|speech|utterance & depriv*|robb*|stripp*|bereft|lacking", "pf.p"],
+          ["quod solum poteram,", "thing|which|what & only|alone|sole & could|was able", "impf"],
+          ["postrema deiecta labia", "lowest|bottom|hindmost|last|under & cast down|droop*|let fall|hanging|dropp* & lip*", "abs"],
+          ["humidis tamen oculis obliquum respiciens ad illam", "moist|wet|damp|brimming|swimming & yet|nevertheless|still|all the same & eye* & sideways|askance|sidelong|obliquely|out of the corner & look*|glanc*|turning my eyes|gazing|regarding & her", "pres.p"],
+          ["tacitus expostulabam.", "silent*|quiet*|without a word|mutely|wordlessly & remonstrat*|protest*|complain*|expostulat*|reproach*", "impf"],
+        ]),
+      ]),
+
+    P("ga-3-p65", 4, "I Am Killed", "Apuleius", "Metamorphoses 3.25", "c. AD 170", "f",
+      "She sees what she has done and strikes her own face. Her explanation is two nouns and a resemblance: she was flustered, she was in a hurry, and the jars looked alike.",
+      [
+        S("As soon as she first looked at me like that, she struck her own face with hostile hands, and cried out: I am killed, wretched woman:", [
+          ["Quae ubi primum me talem aspexit,", "who|she & as soon as|the moment|once|when & first & me & like that|such|in that state|that way|so & look*|saw|set eyes|caught sight|gaz*", "pf"],
+          ["percussit faciem suam manibus infestis,", "struck|beat|smote|hit|dash* & face & her & hand* & hostile|savage|violent|angry|fierce", "pf"],
+          ["et Occisa sum misera clamavit:", "and & kill*|slain|done for|undone|destroy* & am & wretched|miserable|poor|unhappy|unlucky & cri*|shout*|exclaim*|call*|scream*", "pf"],
+        ]),
+        S("my agitation and my haste at once deceived me, and the likeness of the boxes misled me.", [
+          ["Me trepidatio simul et festinatio fefellit", "me & agitation|trepidation|alarm|flurry|nervousness & at the same time|at once|alike|both|together & and & haste|hurry|hastiness|speed|rush & deceiv*|tricked|fooled|misled|betray*", "pf"],
+          ["et pyxidum similitudo decepit.", "and & box*|jar*|pot*|canister* & likeness|similarity|resemblance|sameness|being alike & misl*|deceiv*|tricked|fooled|taken in", "pf"],
+        ]),
+      ]),
+
+    P("ga-3-p66", 4, "Roses in the Morning", "Apuleius", "Metamorphoses 3.25", "c. AD 170", "f",
+      "The cure, and the hinge of the novel: roses, only bitten off \u2014 but there are none in the house tonight, and the remedy will be hurried at first light. There will be bandits before first light.",
+      [
+        S("But it is well, because an easier remedy for this reformation is at hand; for by roses only, bitten off, you will come out of the ass and at once you will return by right of homecoming into my Lucius.", [
+          ["Sed bene, quod facilior reformationis huius medela suppeditat;", "but & well|a good thing|fortunate|lucky & because|that & easier|more easily|simpler|readier & reformation|transformation|change|reshaping|remaking & this & remedy|cure|healing|medicine|treatment & at hand|is available|is to be had|offer*|suppl*", "pres"],
+          ["nam rosis tantum demorsitatis", "for & rose* & only|alone|merely|just|nothing but & bitten|chew*|nibbl*|gnaw*", "abs"],
+          ["exibis asinum", "com* out|go out|get out|leav*|emerg* & ass|donkey|mule", "fut"],
+          ["statimque in meum Lucium postliminio redibis.", "and & at once|immediately|straightaway|instantly|forthwith & my & lucius & right of return|homecoming|return from exile|restoration & return*|com* back|be restor*|go back|get back", "fut"],
+        ]),
+        S("And would that I had got ready some garlands for us in the evening as usual, so that you should not suffer such a delay even of a single night: but at the first dawning the remedy will be hurried for you.", [
+          ["Atque utinam vesperi de more nobis parassem corollas aliquas,", "and & would that|if only|I wish|may it be|O that & evening|last night & as usual|according to custom|as is our way|in the usual way|by habit & us & got ready|prepar*|mad*|put together|arrang* & garland*|wreath*|chaplet*|little crowns & some|a few|any", "opt"],
+          ["ne moram talem patereris vel noctis unius:", "that & not & delay|waiting|hold-up|postponement|pause & such|of that kind|like that|this sort of & suffer*|endur*|undergo|put up with|bear & even|or|at any rate & night & one|a single", "fear"],
+          ["sed primo diluculo remedium festinabitur tibi.", "but & first & dawn*|daybreak|first light|break of day|early light & remedy|cure|medicine|treatment|help & hurri*|hasten*|rush*|brought quickly & you", "fut"],
+        ]),
+      ]),
+
   ]);
 })();
