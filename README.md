@@ -2,8 +2,11 @@
 
 Practice Latin composition against real passages from Caesar, Cicero, Tacitus, Livy, Sallust, Pliny, Suetonius, Virgil, Ovid, Horace, Catullus, Lucretius, Juvenal and others. **You are given the English and you write the Latin**, and the lab marks it **chunk by chunk** against what the author actually wrote: which words are missing, which are the right word in the wrong form, and why.
 
-- **199 passages, 274 sentences** in the four difficulty paths: Beginner (22), Intermediate (32), Advanced (43), Expert (102 — about half)
-- **Books**: a whole work read in order, page by page. Apuleius' *Golden Ass* Book 1 is the first, 6 pages and 23 sentences covering chapters 1–2.
+- **199 practice passages** in the four difficulty paths: Beginner (22), Intermediate (32), Advanced (43), Expert (102 — about half)
+- **Books**: a whole work read in order, page by page. Apuleius' *Golden Ass* is complete through Book 3 — **206 pages, 412 paragraphs, 77,220 letters of Latin**, every one matched against Perseus.
+- **Colloquia**: 50 listening-and-answering dialogues in five sections, 250 turns, six selectable voices
+- **Speaking journey**: 24 cities in 6 legs, 480 pronunciation drills scored from spelling
+- **Vīa Rōmāna**: the whole lab ordered into a 12-stage course with its own rewards
 - **Local profiles**: pick a name, optionally set a passcode, and XP, streak and mistake journal are kept per profile in that browser. Export and import as JSON. This is a convenience, not security.
 - **Both directions.** English → Latin is the default; a toggle above the answer box switches to Latin → English for reading practice. Progress and XP are tracked separately for each, because composing a sentence is not the same achievement as reading it.
 - Tap any chunk for a hint (costs XP; more at higher tiers)
@@ -12,6 +15,119 @@ Practice Latin composition against real passages from Caesar, Cicero, Tacitus, L
 - XP, ranks (Tiro → Imperator) and a daily streak
 - Light and dark mode, works on phones
 - Static site: plain HTML/CSS/JS, no build step, no server, no tracking
+
+## Audit
+
+Run on 19 December 2026 against the whole program. Everything below is a measured figure,
+not an estimate; reproduce it with the commands in each row.
+
+### Content
+
+| | |
+|---|---|
+| Practice passages | 199 — Beginner 22, Intermediate 32, Advanced 43, Expert 102 |
+| Book pages | 206 across three books |
+| Sentences (composing units) | 686 |
+| Graded chunks | 3,744 |
+| Conversations | 50 in 5 sections — 250 turns, 1,000 reply cards |
+| Speaking drills | 480 items across 24 cities in 6 legs |
+| Plan stages | 12 in 4 regions |
+| Device voices | 6 personas |
+| Routes | 14 |
+
+### Text fidelity
+
+The whole of *The Golden Ass* in the lab is machine-compared to Perseus, letter by letter,
+with punctuation and case stripped. Every book matches exactly.
+
+| | Pages | Paragraphs | Letters | `tools/book-coverage.js` |
+|---|---|---|---|---|
+| Book 1 | 58 | 116 | 23,352 | exact match |
+| Book 2 | 70 | 140 | 28,653 | exact match |
+| Book 3 | 78 | 156 | 25,215 | exact match |
+| **Total** | **206** | **412** | **77,220** | |
+
+`tools/verify-latin.py` checks every sentence in the lab, books and practice passages
+alike: **644 verified, 0 not found, 42 skipped.** The 42 are listed with a reason in
+`tools/verify-skip.txt` — 25 are texts outside the Perseus corpus (Vulgate, Augustine,
+Boethius, Descartes, Newton) checked by hand, and **17 are places where Perseus prints a
+corruption or an editorial variant and the lab prints the standard reading**: 2 in Book 1,
+6 in Book 2, 9 in Book 3. Each is named in the skip list and in the coverage tool's
+`FIXES` table, so the divergence is deliberate and auditable rather than silent.
+
+### Tests
+
+Nine suites, **15,676 assertions**, all green, all nine run in CI before Pages will
+deploy. A failing suite skips the deploy rather than shipping a broken site.
+
+| Suite | Checks | Covers |
+|---|---|---|
+| `selftest` | 2,761 | every model answer grades 100%, spec/tag validity, duplicate detection |
+| `talktest` | 9,687 | Colloquia: one correct option per turn, syllable pins, speaker pronouns, section table |
+| `journeytest` | 1,753 | speaking journey: syllable and stress pins for all 480 drills, metre of the verse cities |
+| `plantest` | 655 | every plan requirement exists and is finishable; the gate opens at all twelve steps |
+| `verbtest` | 294 | conjugation tables and the techniques on the verb sheet |
+| `phontest` | 171 | spelling → IPA → syllables → stress, including the glide rules |
+| `nountest` | 167 | declension tables and the noun/adjective sheet |
+| `voicetest` | 126 | voice assignment across whatever voices a device reports |
+| `speaktest` | 62 | envelope, syllable-nucleus detection, rhythm scoring |
+
+Three further gates run outside the suites:
+
+- `tools/lint-specs.js` — **0 of 3,647 specs carry a redundant alternative.** Dead
+  alternatives are not harmless: they make a spec look stricter than it is.
+- `tools/audit.js` — content-quality warnings, below.
+- A headless contrast sweep over every route in both themes — **0 low-contrast pairs,
+  no page errors.**
+
+### Known content warnings
+
+`tools/audit.js` reports **56 warnings across 686 sentences (8.2%)**. These are
+suggestions, not failures; none blocks CI. 51 of the 56 are in the older hand-written
+practice passages and 5 in the book pages.
+
+| Kind | Count | What it means |
+|---|---|---|
+| `TINY` | 16 | a graded chunk is a single short word, so it is nearly free |
+| `LOOSE` | 15 | a spec is broad enough to accept a good fraction of other passages' answers |
+| `SOUP` | 13 | a bag of common words would score ~50% on the sentence |
+| `BLOAT` | 7 | a group has ~20 alternatives, which is hard to read and probably too generous |
+| `LOOSE-LA` | 3 | a Latin chunk is short enough to be satisfied by many other passages |
+| `LONG-MODEL` | 1 | the English is long relative to the Latin shown |
+| `DUP-OPEN` | 1 | two passages open with the same words |
+
+### Known limitations
+
+These are design limits or unfinished work, stated rather than hidden.
+
+- **The learner's own Latin assumes a man.** Six correct answers across five dialogues
+  (`apud-medicum`, `ad-ianuam`, `ad-delectum`, `sub-fenestra`, `de-rumoribus`) use a
+  masculine form for *you*. Some of it is unavoidable — a legionary recruit at a levy is
+  necessarily male — but most of it is not, and offering feminine agreement is the one
+  outstanding change to Colloquia.
+- **No Latin speech recogniser or Latin voice exists.** Pronunciation is scored against
+  the pronunciation derived from spelling, and the six voices are the device's own
+  Italian and Spanish voices at different pitches. The page says so rather than implying
+  six recorded actors.
+- **The sound-by-sound model cannot be exercised here.** `huggingface.co` is blocked from
+  the build sandbox, so only the failure path has been tested against the real block.
+- **Progress is per-browser.** Profiles live in `localStorage`. The shared account syncs
+  sign-in with Linux Lab, but the Worker's `progress` table is Linux-Lab-shaped, so Latin
+  progress does not follow you to another device.
+- **Everything loads eagerly** — 45 scripts, 622 KB of JavaScript gzipped, 18 of those
+  files being passage data. Fine on a desktop, heavier than it needs to be on a phone.
+  Splitting the book data out behind the route that needs it is the obvious next
+  improvement.
+- **This audit found three stale claims in this README** — a duplicate empty `## Colloquia`
+  heading, a passage count 232 short, and a Perseus figure quoting 297 sentences when
+  there are 686. All three are fixed above. The lesson is that prose does not have a test
+  suite; treat any number here as true only as of the date at the top of this section.
+
+### Not debt
+
+A grep for `TODO`, `FIXME`, `XXX` and `HACK` returns 10 hits. All ten are the word
+`HACKS`, the name of the learning-techniques feature on the two cheat sheets. There are no
+abandoned markers in the source.
 
 ## The grammar reference
 
@@ -270,8 +386,6 @@ rather than award a false pass.
 ```
 node tests/journeytest.js
 ```
-
-## Colloquia
 
 ## Via Rōmāna — the plan
 
@@ -564,6 +678,6 @@ and applied to the source side of this comparison so it stays a test of coverage
 
 ## About the texts
 
-The Latin was checked against the Perseus Digital Library with `tools/verify-latin.py`, which needs a local copy of the corpus symlinked at `tools/.corpus`. 272 of the 297 sentences match Perseus exactly. The rest are listed with a reason in `tools/verify-skip.txt`: passages whose ids begin `nc-` (Vulgate, Augustine, Boethius, Descartes, Newton) are not in that corpus and were checked by hand, as were a handful of places where Perseus prints an editorial variant. Proofread against a standard edition before relying on any of it. Spelling follows the usual classroom convention (`u`/`v`, `i`/`j` normalized).
+The Latin was checked against the Perseus Digital Library with `tools/verify-latin.py`, which needs a local copy of the corpus symlinked at `tools/.corpus`. **644 of the 686 sentences match Perseus exactly; 0 were not found.** The rest are listed with a reason in `tools/verify-skip.txt`: passages whose ids begin `nc-` (Vulgate, Augustine, Boethius, Descartes, Newton) are not in that corpus and were checked by hand, as were a handful of places where Perseus prints an editorial variant. Proofread against a standard edition before relying on any of it. Spelling follows the usual classroom convention (`u`/`v`, `i`/`j` normalized).
 
 English explanations, hints and model translations are original to this project. MIT license for code and original content.
