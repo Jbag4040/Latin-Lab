@@ -1340,5 +1340,230 @@
         ]),
       ]),
 
+
+    /* ───────────────────────── chapter 26 ───────────────────────── */
+
+    P("ga-3-p67", 4, "A Human Sense", "Apuleius", "Metamorphoses 3.26", "c. AD 170", "f",
+      "The clause the rest of the novel depends on: he is a complete ass, and he keeps a human mind inside it. Then he considers kicking Photis to death, and talks himself out of it for the one reason that counts.",
+      [
+        S("So she was grieving, but I, although a finished ass and a beast of burden in place of Lucius, nevertheless retained a human sense.", [
+          ["Sic illa maerebat,", "so|thus|in this way|like this & she|that woman & griev*|mourn*|lament*|sorrow*", "impf"],
+          ["ego vero quamquam perfectus asinus", "I & but|however|indeed|for my part & although|though|granted & finish*|complet*|perfect*|thorough*|fully made & ass|donkey|mule", "nom"],
+          ["et pro Lucio iumentum", "and & in place of|instead of|for & lucius & beast|animal", "nom"],
+          ["sensum tamen retinebam humanum.", "sense|mind|awareness|understanding|feeling & nevertheless|yet|still|all the same|for all that & retain*|kept|held on to|preserv*|still had & human", "impf"],
+        ]),
+        S("At length then I deliberated long and much with myself whether I ought to kill that most worthless and most criminal woman by striking her with thick heels and going at her with my teeth: but a better judgement called me back from the rash undertaking, lest, Photis having been punished with death, I should again put out my own saving help.", [
+          ["Diu denique ac multum mecum ipse deliberavi", "long|at length & at length|then|finally|in the end & and & much|a great deal|greatly|hard & with myself|within myself|to myself|over in my mind & myself & deliberat*|weigh*|consider*|debat*|turn* over", "pf"],
+          ["an nequissimam facinerosissimamque feminam illam", "whether|if & most worthless|vilest|most good-for-nothing|basest|most wicked & and & most criminal|most villainous|most wicked|foulest|most abandoned & woman & that", "iq"],
+          ["spissis calcibus feriens et mordicus appetens", "thick|heavy|solid|dense|close-packed & heel*|hoof*|hooves & strik*|kick*|hitting|beating|lashing & and & teeth|biting|bite & go* at|attack*|mak* for|set* upon|snapping", "pres.p"],
+          ["necare deberem:", "kill|slay|destroy|do to death|put to death & ought|should|must|was bound|had a duty", "iq"],
+          ["sed ab incepto temerario melior me sententia revocavit,", "but & undertaking|attempt|enterprise|design|start & rash|reckless|hasty|foolhardy|ill-considered & better & me & judgement|thought|opinion|counsel|resolve & call*|brought|drew|held|summon* back", "pf"],
+          ["ne morte multata Fotide", "lest|so that not|in case|for fear & death & punish*|penaliz*|mulct*|visit*|condemn* & photis|fotis", "fear"],
+          ["salutares mihi suppetias rursus extinguerem.", "saving|of safety|health-giving|that could save me & me|my & help|aid|assistance|relief|succour & again|once more|a second time|afresh & put out|extinguish*|quench*|destroy*|snuff* out", "fear"],
+        ]),
+      ]),
+
+    P("ga-3-p68", 4, "Down to the Stable", "Apuleius", "Metamorphoses 3.26", "c. AD 170", "f",
+      "He swallows the insult of the hour and goes down to the stable, expecting hospitality from his own horse. His reasoning is set out at length, which makes what happens next funnier.",
+      [
+        S("And so, with my head cast down and shaking, and the temporary insult having been grumbled away, serving my own hardest misfortune, I withdraw to the stable to that most excellent horse, my carrier, where I also found another ass stabled, belonging to Milo, once my host;", [
+          ["Deiecto itaque et quassanti capite", "cast down|hanging|drooping|lowered|bowed & therefore|accordingly|so & and & shak*|wagging|tossing|nodding|quivering & head", "abs"],
+          ["ac demussata temporali contumelia", "and & grumbl*|mutter*|swallow*|chew*|put up with & temporary|of the moment|passing|for the time|momentary & insult|affront|humiliation|indignity|outrage", "abs"],
+          ["durissimo casui meo serviens", "hardest|harshest|cruellest|severest|most bitter & misfortune|lot|fate|fall|plight & my & serv*|submitting|bow*|yield*|giving way", "pres.p"],
+          ["ad equum illum vectorem meum probissimum in stabulum concedo,", "that & horse & carrier|bearer|mount|conveyance|who carried me & my & most excellent|worthiest|most upright|best|most honest & stable & withdraw*|retir*|went|tak* myself|mak* my way", "pres"],
+          ["ubi alium etiam Milonis quondam hospitis mei asinum stabulantem inveni;", "where & another|a second|other & also|too|as well & milo & once|formerly|at one time|previous*|erstwhile & host & my & ass|donkey|mule & stabl*|standing|quarter*|in the stall & found|discover*|cam* upon", "pf"],
+        ]),
+        S("and I was supposing that, if any silent and natural bond existed among dumb animals, that horse of mine, drawn on by some recognition and pity, would offer me hospitality and the lodgings of a guest:", [
+          ["atque ego rebar,", "and & I & suppos*|think*|reckon*|imagin*", "impf"],
+          ["si quod inesset mutis animalibus tacitum ac naturale sacramentum,", "if & any & exist*|were|was|there is|be present & dumb|speechless|mute|without speech & animal*|beast*|creature* & silent|unspoken|tacit|wordless|secret & and & natural & bond|oath|sacred tie|compact|sworn obligation", "cond"],
+          ["agnitione ac miseratione quadam inductum", "recognition|acknowledgement|being recognised|knowing me & and & pity|compassion|mercy|commiseration|sympathy & some|a certain|a kind of|a sort of & drawn on|led|induc*|mov*|prompt*", "pf.p"],
+          ["equum illum meum hospitium ac loca lautia mihi praebiturum:", "horse & that & mine|my & hospitality|a welcome|shelter|entertainment & and & lodging*|quarters|accommodation|place*|rooms & guest|hospitable|entertainment & me & offer*|provid*|afford*|suppl*|hold out", "inf"],
+        ]),
+      ]),
+
+    P("ga-3-p69", 4, "They Put Their Heads Together", "Apuleius", "Metamorphoses 3.26", "c. AD 170", "f",
+      "The horse and the ass confer and reach an understanding, and it is about the feed. He is driven away from the very barley he put in the manger with his own hands the night before.",
+      [
+        S("But, O Jupiter of hospitality and secret divinities of Good Faith! That splendid carrier of mine and the ass put their heads together and at once agree on my destruction and, fearing of course for their own rations, they can scarcely bear to see me coming near the manger;", [
+          ["sed pro Iupiter hospitalis et Fidei secreta numina!", "but & o|alas|for shame|by & jupiter|jove & hospitality|hospitable|guest-protecting & and & faith|honour|trust|fidelity & secret|hidden|unseen|mysterious & divinit*|power*|deities|god*", "voc"],
+          ["Praeclarus ille vector meus cum asino capita conferunt", "splendid|excellent|famous|noble|distinguished & that & carrier|bearer|mount|conveyance|who carried me & mine|my & and|with & ass|donkey|mule & head* & put|confer*|lay|bring*|compar*", "pres"],
+          ["in meamque perniciem illico consentiunt", "and & my & destruction|ruin|undoing|harm|downfall & at once|immediately|straightaway|instantly|there and then & agree*|consent*|concur*|mak* common cause|com* to an understanding", "pres"],
+          ["et, verentes scilicet cibariis suis,", "and & fear*|afraid|anxious|in dread|apprehensive & of course|no doubt|evidently|obviously|clearly & ration*|feed|fodder|provisions|food & their", "pres.p"],
+          ["vix me praesepio videre proximantem;", "scarce*|hardly|barely|only just & me & manger|stall|crib|feeding trough & see|watch*|look* on & com* near|approach*|drawing near|getting close|nearing", "inf"],
+        ]),
+        S("with their ears laid back, already raging, they chase me with hostile heels, and I am driven as far off as possible from the barley which I had set out in the evening with my own hands for that most grateful servant.", [
+          ["deiectis auribus iam furentes", "laid back|cast down|lower*|flatten*|drop* & ear* & already|now & rag*|furious|in a fury|wild|frenzied", "pres.p"],
+          ["infestis calcibus insequuntur,", "hostile|savage|dangerous|aggressive|vicious & heel*|hoof*|hooves & chas*|pursu*|follow*|com* after|set* upon", "dep"],
+          ["et abigor quam procul ab hordeo", "and & driven|chas*|forc*|put & as|most & far|away|a distance & barley|corn|grain", "pres"],
+          ["quod apposueram vesperi meis manibus illi gratissimo famulo.", "which & set out|put|plac*|laid|serv* & evening|last night & my & hand* & that & most grateful|most thankful|most obliging|so grateful|very grateful & servant|slave|attendant|retainer", "plpf"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 27 ───────────────────────── */
+
+    P("ga-3-p70", 4, "The Goddess of Horses", "Apuleius", "Metamorphoses 3.27", "c. AD 170", "f",
+      "Exiled to a corner of the stable and planning revenge for tomorrow, he looks up at the central pillar and sees a shrine of Epona, the goddess of horses, with fresh roses on it.",
+      [
+        S("Affected in this way and banished into solitude, I had withdrawn to a corner of the stable, and while I think to myself about the insolence of my colleagues and, going to be Lucius again on the next day by the help of the roses, plan vengeance on the treacherous horse,", [
+          ["Sic affectus atque in solitudinem relegatus", "so|thus|in this way|like this & affect*|treat*|handl*|dealt with|used & and & solitude|isolation|a lonely place|seclusion|being alone & banish*|exil*|relegat*|sent off|consign*", "pf.p"],
+          ["angulo stabuli concesseram,", "corner|nook|angle & stable & withdraw*|retir*|had gone|tak* myself|betaken", "plpf"],
+          ["dumque de insolentia collegarum meorum mecum cogito", "and & while|as & insolence|rudeness|arrogance|outrageousness|bad manners & colleague*|fellow*|companion*|mates|associates & my & with myself|to myself|within myself|over in my mind & think*|ponder*|reflect*|turn* over|brood*", "pres"],
+          ["atque in alterum diem auxilio rosario Lucius denuo futurus", "and & next|second|following|other & day & help|aid|assistance|remedy|means & rose*|rosy & lucius & again|anew|once more|a second time|afresh & due to become|would be|to be", "fut.p"],
+          ["equi perfidi vindictam meditor,", "horse & treacherous|faithless|perfidious|disloyal|false & vengeance|revenge|retribution|payback|punishment & plan*|meditat*|contemplat*|turn* over|devis*", "dep"],
+        ]),
+        S("I look round at the middle pillar, which was holding up the beams of the stable, and almost in its very midriff, sitting in a little shrine, a statue of the goddess Epona, which had been carefully adorned with rose garlands, fresh ones indeed.", [
+          ["respicio pilae mediae, quae stabuli trabes sustinebat,", "look round|look back|turn my eyes|glanc*|notic* & pillar|post|column|pier & middle|central|midmost & which & stable & beam*|rafter*|timber* & hold* up|support*|bear*|carri*|upholding", "impf"],
+          ["in ipso fere meditullio", "very|its own|itself & almost|nearly|just about|roughly & midriff|middle|centre|heart", "prep"],
+          ["Eponae deae simulacrum residens aediculae,", "epona & goddess & statue|image|likeness|figure|effigy & sitting|seated|set|resting|placed & shrine|niche|small chapel|aedicule", "pres.p"],
+          ["quod accurate corollis roseis equidem recentibus fuerat ornatum.", "which & careful*|precise*|neat*|with care|accurately & garland*|wreath*|chaplet*|little crowns & rose*|rosy & indeed|certainly|at any rate|for my part & fresh|new|recent|newly picked|just gathered & adorn*|decorat*|dress*|trimm*|garland*", "plpf"],
+        ]),
+      ]),
+
+    P("ga-3-p71", 4, "He Stretches for the Garlands", "Apuleius", "Metamorphoses 3.27", "c. AD 170", "f",
+      "The nearest he comes to rescue in the whole book. He puts his forefeet against the pillar, stretches his neck, pushes out his lips, and reaches.",
+      [
+        S("At length, the saving protection having been recognised, prone with hope, as far as I could strive with my forefeet extended, I rise up strongly and, with my neck stretched out and my lips thrust out too far, with the greatest effort I could I was reaching for the garlands.", [
+          ["Denique agnito salutari praesidio,", "at length|finally|then|in the end|at last & recognis*|acknowledg*|identifi*|seen|known & saving|of safety|that could save me|health-giving & protection|defence|safeguard|help|guard", "abs"],
+          ["pronus spei,", "prone|leaning|bent|inclin*|eager & hope|expectation", "nom"],
+          ["quantum extensis prioribus pedibus anniti poteram,", "as far as|as much as|all & extend*|stretch*|put out|reach*|spread & forefeet|forefoot|fore feet|front feet & striv*|press*|lean*|push*|strain* & could|was able", "impf"],
+          ["insurgo valide", "ris*|rose|rear*|stand* up|get* up & strong*|mightily|powerful*|with force|hard", "pres"],
+          ["et cervice prolixa nimiumque porrectis labiis,", "and & neck & stretch*|extend*|long|reach*|strain* & and & too far|excessive*|too much|overmuch|unduly & thrust*|push*|stuck out|protrud*|stretch* & lip*", "abs"],
+          ["quanto maxime nisu poteram corollas appetebam.", "greatest|utmost|most|hardest|biggest & effort|exertion|straining|striving|push & could|was able & garland*|wreath*|chaplet*|little crowns & reach*|mak* for|go* for|snatch* at", "impf"],
+        ]),
+        S("And me trying this, with the worst luck of course, my little slave, to whom the care of the horse had always been entrusted, suddenly catching sight, rises up indignant and says: How long at last shall we put up with that gelding, a danger a little while ago to the rations of the beasts of burden, and now even to the images of the gods?", [
+          ["Quod me pessima scilicet sorte conantem", "which|this & me & worst|most wretched|unluckiest|most unfortunate & of course|no doubt|evidently|obviously|clearly & luck|fortune|lot|chance|fate & try*|attempt*|striv*|endeavour*", "pres.p"],
+          ["servulus meus, cui semper equi cura mandata fuerat,", "slave|servant|stable boy|lad & my & whom & always & horse & care|charge|keeping|looking after|attention & entrust*|committ*|assign*|given|put in his hands", "plpf"],
+          ["repente conspiciens, indignatus exsurgit,", "sudden*|all at once|abruptly|in an instant|unexpected* & catching|catch sight|caught sight|see*|spott*|notic* & indignant|outrag*|angry|incens*|in indignation & ris*|rose|jump* up|spr* up|got up", "pres"],
+          ["et Quousque tandem inquit,", "and & how long|how far|how much longer & at last|finally|in the end|pray & says|said", "quest"],
+          ["Cantherium patiemur istum", "gelding|nag|cart-horse|old horse|beast & put up with|endur*|suffer*|bear|tolerat* & that", "fut"],
+          ["paulo ante cibariis iumentorum,", "a little while ago|just now|a moment ago|shortly before|lately & ration*|feed|fodder|provisions|food & beast*|animal*", "dat"],
+          ["nunc etiam simulacris deorum infestum?", "now & even|also|as well & image*|statue*|likeness*|figure* & god* & danger*|hostile|a menace|threatening|set against", "acc"],
+        ]),
+      ]),
+
+    P("ga-3-p72", 4, "The Leafiest Cudgel", "Apuleius", "Metamorphoses 3.27", "c. AD 170", "f",
+      "The beating stops only because the house is broken into. The last clause of the chapter is the first the reader hears of the bandits, and it arrives as a rescue.",
+      [
+        S("Why, I shall now make that sacrilegious creature weak and lame, and at once, looking for some weapon, he blindly blunders on a bundle of wood that had been put down,", [
+          ["Quin iam ego istum sacrilegum debilem claudumque reddam,", "why|indeed|nay|in fact|what is more & now & I & that & sacrilegious|temple-robbing|impious|profane|blasphemous & weak|feeble|crippl*|disabl*|maim* & and & lame|limping|halting & mak*|render*|turn*|leav*|reduc*", "fut"],
+          ["et statim telum aliquod quaeritans", "and & at once|immediately|straightaway|instantly|forthwith & weapon|missile|arm|stick|instrument & some|any|a & look* for|hunt*|search*|seek*|casting about", "pres.p"],
+          ["temere fascem lignorum positum offendit,", "blind*|at random|heedless*|by chance|carelessly & bundle|faggot|sheaf|pile|bunch & wood|timber|logs|sticks & put down|laid|set|plac*|lying & blunder*|stumbl*|com* upon|hit upon|found", "pres"],
+        ]),
+        S("and having rummaged out a leafy cudgel, bigger than all of them, he did not stop beating wretched me before he fled in terror, the doors having been struck with a violent noise and a great clatter, and the bandits having been cried out over the neighbourhood with an alarmed rumour too.", [
+          ["rimatusque frondosum fustem cunctis vastiorem", "and & rummag*|rak*|hunt*|search*|dug out & leaf*|covered in leaves|with leaves on & cudgel|club|stick|staff|bludgeon & all|the whole lot & bigger|larger|more enormous|hugest|more massive", "dep"],
+          ["non prius miserum me tundere desiit,", "not & before|until|sooner & wretched|poor|miserable|unhappy|pitiable & me & beat*|batter*|pound*|thrash*|hammer* & stop*|ceas*|leav* off|giv* over|let up", "pf"],
+          ["quam sonitu vehementi et largo strepitu percussis ianuis,", "than|before|until & noise|sound|crash|din|report & violent|great|loud|tremendous|forceful & and & great|abundant|copious|generous|plentiful & clatter|racket|uproar|crash|clamour & struck|beat*|hammer*|batter*|pound* & door*|gate*", "abs"],
+          ["trepido etiam rumore viciniae conclamatis latronibus", "alarm*|agitated|panicky|fearful|frightened & too|also|even|as well & rumour|report|cry|noise|talk & neighbourhood|neighbours|the locality|the district|nearby houses & cri* out|shout*|rais* the cry|call* out|proclaim* & bandit*|robber*|brigand*|thieves", "abs"],
+          ["profugit territus.", "fled|ran away|mad* off|escap*|bolted & terrifi*|in terror|frightened|scared|panic-stricken", "pf"],
+        ]),
+      ]),
+
+
+    /* ───────────────────────── chapter 28 ───────────────────────── */
+
+    P("ga-3-p73", 4, "The Doors Go In", "Apuleius", "Metamorphoses 3.28", "c. AD 170", "f",
+      "The bandits arrive, and Apuleius films it: a ring of armed men round every room, running figures blocking the help, swords and torches lighting the night like a rising sun.",
+      [
+        S("Without delay, when, the house having been thrown open by force, a mass of bandits invades everything, and an armed company surrounds the single rooms of the house, and a hostile running-about blocks the helps flying together from this side and that:", [
+          ["Nec mora,", "without delay|no delay|at once|immediately", "nom"],
+          ["cum vi patefactis aedibus globus latronum invadit omnia,", "when|as & force & forc*|open* & house|building|dwelling & mass|band|troop|crowd|pack & bandit*|robber*|brigand*|thieves & invad*|rush*|burst*|overrun*|fall* upon & everything|all|the whole place", "pres"],
+          ["et singula domus membra cingit armata factio,", "and & single|individual|each|every|one by one & house & room*|part*|member*|quarters|chambers & surround*|ring*|encircl*|girdl*|hemm* in & arm*|weapon* & company|band|faction|gang|party", "pres"],
+          ["et auxiliis hinc inde convolantibus obsistit discursus hostilis:", "and & help*|aid|reinforcement*|rescuers|assistance & this side and that|here and there|from all sides|from every direction|hither and thither & fl*|rush*|hurry*|com* together|converging & block*|withstand*|bar*|oppos*|stand* in the way & running-about|running to and fro|dashing about|rushing|charging & hostile|enemy|unfriendly", "pres"],
+        ]),
+        S("all, equipped with swords and torches, light up the night; fire and sword-point flash in the manner of a rising sun.", [
+          ["cuncti gladiis et facibus instructi noctem illuminant;", "all|every one|the whole lot|everyone & sword* & and & torch*|brand*|firebrand* & equipp*|fitt* out|arm*|furnish*|provid* & night & light* up|illuminat*|brighten*|lit|mak* bright", "pres"],
+          ["coruscat in modum ortivi solis ignis et mucro.", "flash*|glitter*|gleam*|glint*|sparkl* & manner|fashion|way|style|like & rising|coming up & sun & fire & and & sword|point|blade|steel", "pres"],
+        ]),
+      ]),
+
+    P("ga-3-p74", 4, "The Strongroom", "Apuleius", "Metamorphoses 3.28", "c. AD 170", "f",
+      "They go at Milo's strongroom with axes and carry out everything, and then run into the one problem a successful robbery has: more loot than men to carry it.",
+      [
+        S("Then, having attacked with strong axes, they split open a certain storehouse, closed off and bolted with quite strong bars, which, set in the middle of the house, had been crammed with Milo's treasures,", [
+          ["Tunc horreum quoddam satis validis claustris obsaeptum obseratumque,", "then|next & storehouse|granary|store|strongroom|barn & a certain|some|one & quite|fairly|rather|pretty|sufficiently & strong & bar*|bolt*|fastening*|locks & closed off|shut in|barricad*|fenc*|block* & and & bolt*|barr*|lock*|fasten*|secur*", "pf.p"],
+          ["quod mediis aedibus constitutum gazis Milonis fuerat refertum,", "which & middle|midst|centre & house|building|dwelling & set|plac*|stand*|situat*|establish* & treasure*|riches|wealth|hoard* & milo & cramm*|stuff*|fill*|pack*|load*", "plpf"],
+          ["securibus validis aggressi diffindunt,", "ax*|hatchet* & strong & attack*|set upon|assail*|went at|tackl* & split*|cleav*|break* open|burst*|chopp* open", "pres"],
+        ]),
+        S("and with it thrown open on all sides they carry off all the wealth and, the bundles hastily tied up, divide them one by one. But the measure of the load exceeds the number of carriers:", [
+          ["quo passim recluso totas opes vehunt", "which|it & on all sides|everywhere|in all directions|wide & open*|unlock*|unbarr* & all|the whole & wealth|riches|resources|goods|treasure & carr*|haul*|cart*|bear*|convey*", "abs"],
+          ["raptimque constrictis sarcinis singuli partiuntur.", "and & hastil*|quickly|hurried*|in haste|at speed & tied up|bound|fasten*|trussed|strapp* & bundle*|pack*|load*|baggage|burden* & one by one|individual*|each|singly|man by man & divid*|shar*|distribut*|parcel*|apportion*", "dep"],
+          ["Sed gestaminum modus numerum gerulorum excedit:", "but & what is to be carried|things to be carried|load*|burden*|baggage & measure|amount|quantity|extent|size & number & carrier*|bearer*|porters|men to carry & exceed*|outstrip*|goes beyond|surpass*|is greater", "pres"],
+        ]),
+      ]),
+
+    P("ga-3-p75", 4, "Loaded and Driven Out", "Apuleius", "Metamorphoses 3.28", "c. AD 170", "f",
+      "Brought to a standstill by too much wealth, they load the two asses and the horse and drive them into the hills. The last clause of the chapter is the plainest in the book.",
+      [
+        S("then, brought by too great wealth to the extreme last straits, they bring us, two asses and my horse, out of the stable and load us with the heaviest bundles they can, and with the house now empty they drive us out, threatening with cudgels,", [
+          ["tunc opulentiae nimiae nimio ad extremas incitas deducti,", "then|next & wealth|riches|opulence|abundance|plenty & too great|excessive|overmuch|too much|immoderate & extreme|last|utmost|final|furthest & last straits|a standstill|the end of their resources|a dead end|their wits end & brought|reduc*|led|driven|got", "pf.p"],
+          ["nos duos asinos et equum meum productos e stabulo", "us & two & ass*|donkey*|mule* & and & horse & my & bring*|brought|led|produc*|fetch*|driven & stable", "pf.p"],
+          ["quantum potest gravioribus sarcinis onerant", "can|possible & heaviest|heavier|more weighty|most burdensome|heavily & bundle*|pack*|load*|baggage|burden* & load*|pil*|burden*|heap*|weigh* down", "pres"],
+          ["et domo iam vacua minantes baculis exigunt,", "and & house|home & now|already & empty|emptied|bare|stripp*|cleared & threaten*|menac*|brandish*|with threats & cudgel*|stick*|staves|club* & driv*|drove|forc*|turn* out|mak* us go", "pres"],
+        ]),
+        S("and, one of their companions having been left behind to keep watch, who should report about the investigation of the crime, they lead us hurried through the trackless places of the mountains, beating us repeatedly. And now, by the weight of such great things and the summit of a steep mountain and a long enough journey, I was differing in nothing from a dead man.", [
+          ["unoque de sociis ad speculandum,", "and & one & companion*|comrade*|fellow*|associates|band & spy*|watch*|look out|scouting", "gdv"],
+          ["qui de facinoris inquisitione nuntiaret, relicto,", "who & crime|outrage|deed|wickedness & investigation|inquiry|search|hunt|enquiry & report*|bring word|inform*|tell*|send news & left|remain*|stay*|posted", "abs"],
+          ["nos crebra tundentes per avia montium ducunt concitos.", "us & repeated*|again and again|frequent*|constant*|over and over & beat*|batter*|pound*|thrash*|hammer* & trackless|pathless|wild|roadless|untravelled & mountain*|hill* & lead*|took|driv*|march*|bring* & hurri*|driven on|at speed|urged on|chivvi*", "pres"],
+          ["Iamque rerum tantarum pondere", "and & now|already & thing*|goods|stuff|load|burdens & so great|such|so heavy & weight", "abl.c"],
+          ["et montis ardui vertice et prolixo satis itinere", "and & mountain & steep|high|sheer|towering|precipitous & summit|top|peak|height|crest & and & long|lengthy|extended|protracted & enough|quite|fairly|rather|sufficiently & journey|march|road|way|trek", "abl.c"],
+          ["nihil a mortuo differebam.", "nothing & dead man|the dead|a corpse|one dead & differ*|distinguish*|was unlike", "impf"],
+        ]),
+      ]),
+
+    /* ───────────────────────── chapter 29 ───────────────────────── */
+
+    P("ga-3-p76", 4, "Appeal to Caesar", "Apuleius", "Metamorphoses 3.29", "c. AD 170", "f",
+      "He remembers that a Roman citizen can appeal to Caesar, and decides to try it in the market place.",
+      [
+        S("But it occurred to me, late indeed, yet in earnest, to run for civil help and to free myself from so many hardships by interposing the venerable name of the emperor:", [
+          ["Sed mihi sero quidem, serio tamen subvenit", "but & me & late & indeed|certainly|it is true|at any rate & serious*|earnest* & yet|nevertheless|still|all the same|however & occur*|cam*|struck*|present* itself|crosses", "pf"],
+          ["ad auxilium civile decurrere", "civil|civic|citizen*|public & help|aid|recourse|assistance|protection & run*|hav* recourse|resort*|turn*|fl*", "inf"],
+          ["et interposito venerabili principis nomine", "and & interpos*|invok*|putting forward|bringing in|citing & venerable|revered|august|awe-inspiring|holy & emperor|prince|the princeps|sovereign|ruler & name", "abs"],
+          ["tot aerumnis me liberare:", "so many & hardship*|troubles|miseries|afflictions|distresses & me|myself & free|deliver*|releas*|rid|rescu*", "inf"],
+        ]),
+        S("when at length, now in the clearest light, we were passing a certain village, crowded and busy with a market, among those very throngs I tried to invoke the august name of Caesar in the native speech of the Greeks,", [
+          ["cum denique iam luce clarissima vicum quempiam frequentem et nundinis celebrem praeteriremus,", "when & at length|finally|then|in the end|at last & now|already & light|daylight|day & clearest|brightest|full|broad|clear & village|town|hamlet|settlement & a certain|some|one & crowded|thronged|populous|full|busy & and & market|fair & busy|thronged|frequented|crowded|famous & pass*|going by|mov* past|travelling past", "cum"],
+          ["inter ipsas turbelas,", "among|amid|in the middle of & very|the actual & throng*|crowd*|press|bustle|hubbub", "prep"],
+          ["Graecorum genuino sermone nomen augustum Caesaris invocare temptavi,", "greek* & native|genuine|own|proper|natural & speech|tongue|language|words & name & august|imperial|majestic|revered|exalted & caesar & invok*|call* upon|appeal* to|summon*|pray* to & tri*|attempt*|endeavour*|sought", "pf"],
+        ]),
+      ]),
+
+    P("ga-3-p77", 4, "A Hide Not Fit for a Sieve", "Apuleius", "Metamorphoses 3.29", "c. AD 170", "f",
+      "He gets no further than the vowel, and is beaten for it. Then Jupiter, who has done nothing for him all book, finally does something: a garden with roses in it.",
+      [
+        S("and I cried out only an O, eloquent indeed and strong, but I could not utter the remaining name of Caesar: the bandits, scorning my discordant shout, beating my wretched hide on this side and that, leave it not fit even for sieves.", [
+          ["et O quidem tantum disertum ac validum clamitavi,", "and & o & indeed|certainly|at any rate|it is true & only|just|merely|alone|no more than & eloquent|well-spoken|articulate|clear|distinct & and & strong|loud|powerful|vigorous|forceful & cri* out|shout*|bellow*|call* out|yell*", "pf"],
+          ["reliquum autem Caesaris nomen enuntiare non potui:", "remaining|rest of the|remainder|other & but|however|yet|though & caesar & name & utter*|pronounc*|speak*|get out|say & not & could|was able", "pf"],
+          ["aspernati latrones clamorem absonum meum,", "scorn*|disdain*|despis*|reject*|spurn* & bandit*|robber*|brigand*|thieves & shout|cry|yell|outcry|clamour & discordant|out of tune|unmusical|harsh|jarring & my", "dep"],
+          ["caedentes hinc inde miserum corium", "beat*|batter*|thrash*|flog*|lash* & this side and that|here and there|on all sides|from every side|hither and thither & wretched|poor|miserable|unhappy|sorry & hide|skin|leather|pelt", "pres.p"],
+          ["nec cribris iam idoneum relinquunt.", "not|nor & sieve*|strainer*|riddle* & even|now|any longer|any more & fit|suitable|good enough|serviceable|use & leav*|left", "pres"],
+        ]),
+        S("But at last that Jupiter granted me an unhoped-for safety: for when we were passing many little country houses and large cottages, I caught sight of a certain little garden, pleasant enough, in which, besides the other agreeable little herbs, virgin roses were blooming with the morning dew.", [
+          ["Sed tandem mihi inopinatam salutem Iupiter ille tribuit:", "but & at last|finally|at length|in the end & me & unhoped-for|unexpected|unlooked-for|surprising|sudden & safety|deliverance|salvation|rescue|escape & jupiter|jove & that & grant*|gav*|bestow*|afford*|allott*", "pf"],
+          ["nam cum multas villulas et casas amplas praeteriremus,", "for & when|as|while & many & small villa*|farmhouse*|cottage*|country house* & and & cottage*|hut*|shack*|dwelling* & large|big|spacious|roomy|ample & pass*|going by|mov* past|travelling past", "cum"],
+          ["hortulum quendam prospexi satis amoenum,", "garden|plot & a certain|some|one & caught sight|saw|spott*|notic*|look* out at & quite|fairly|rather|pretty|enough & pleasant|lovely|charming|delightful|agreeable", "pf"],
+          ["in quo praeter ceteras gratas herbulas", "which & besides|apart from|in addition to|as well as|beyond & other|remaining|rest of the & agreeable|pleasing|welcome|delightful|charming & herb*|plant*|greens", "prep"],
+          ["rosae virgines matutino rore florebant.", "rose* & virgin|maiden|untouched|fresh|unopened & morning|early & dew|moisture|wet & bloom*|flower*|blossom*", "impf"],
+        ]),
+      ]),
+
+    P("ga-3-p78", 4, "He Does Not Eat the Roses", "Apuleius", "Metamorphoses 3.29", "c. AD 170", "f",
+      "The last page of Book Three. The cure is within reach of his lips and he works out, correctly, that taking it would get him killed as a sorcerer. So he abstains, and eats hay — and the remaining eight books of the novel follow from that decision.",
+      [
+        S("Gaping at these and eager and glad with the hope of safety, I went up closer, and while I am now reaching for them with surging lips, a far more wholesome plan comes over me, lest, if the ass having been put off I should come forth again into Lucius, I should meet plain destruction among the hands of the bandits, either by the suspicion of the magic art or by the accusation of the evidence to come.", [
+          ["His inhians et spe salutis alacer ac laetus propius accessi,", "these & gap*|agape|open-mouthed|straining & and & hope & safety|deliverance|salvation|rescue|escape & eager|keen|lively|brisk|excited & and & glad|happy|joyful|cheerful|delighted & closer|nearer|close|near & went up|approach*|cam* up|drew near|got", "pf"],
+          ["dumque iam labiis undantibus affecto,", "and & while|as & now|already & lip* & surging|waving|rippling|billowing|quivering & reach*|striv*|aiming|going for|making", "pres"],
+          ["consilium me subit longe salubrius,", "plan|thought|counsel|idea|consideration & me & com* over|occur*|steal*|cam* upon|enter* & far|much|a long way & more wholesome|healthier|safer|more salutary|sounder", "pres"],
+          ["ne si rursum asino remoto prodirem in Lucium,", "lest|so that not|in case|for fear & if & again|once more|anew|back & ass|donkey|mule & put off|remov*|got rid|taken away|laid aside & com* forth|go forth|emerg*|step out|appear* & lucius", "fear"],
+          ["evidens exitium inter manus latronum offenderem", "plain|evident|obvious|clear|manifest & destruction|death|ruin|doom|end & among|amid|in the middle of|between & hand* & bandit*|robber*|brigand*|thieves & meet|run into|encounter*|com* upon|stumbl* on", "fear"],
+          ["vel artis magicae suspectione vel indicii futuri criminatione.", "either & art|craft|skill & magic*|sorcer* & suspicion|being suspected|mistrust & or & evidence|information|disclosure|testimony & to come|future|that would follow|coming & accusation|charge|incrimination|indictment|denunciation", "abl.c"],
+        ]),
+        S("Then therefore I abstained from the roses, and of necessity indeed, and, bearing my present misfortune, I was gnawing hay in the face of an ass.", [
+          ["Tunc igitur a rosis, et quidem necessario, temperavi,", "then|at that & therefore|so|accordingly & rose* & and & indeed|certainly|at any rate|it is true & necessar*|of necessity|perforce|unavoidabl* & abstain*|refrain*|held back|kept away|forb*", "pf"],
+          ["et casum praesentem tolerans", "and & misfortune|lot|fate|plight|fall & present & bear*|endur*|putting up with|tolerat*|support*", "pres.p"],
+          ["in asini faciem faena rodebam.", "ass|donkey|mule & face|shape|guise|form|appearance & hay|fodder & gnaw*|chew*|nibbl*|munch*", "impf"],
+        ]),
+      ]),
+
   ]);
 })();
