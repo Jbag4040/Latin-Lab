@@ -1368,3 +1368,10 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   .pl-city-head h1 { font-size: 1.35rem; }
   .pl-task { flex-wrap: wrap; }
 }
+
+/* Admin mode: the one pill that is a warning rather than a statistic. */
+.pill.admin {
+  background: var(--brand); color: var(--paper); border-color: var(--brand);
+  font-weight: 600; cursor: pointer; appearance: none;
+}
+.pill.admin:hover, .pill.admin:focus { filter: brightness(1.1); }

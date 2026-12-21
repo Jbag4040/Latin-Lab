@@ -545,6 +545,23 @@ Progress stays in this browser either way. The Worker's `progress` table is Linu
 so there is nowhere to sync a Latin tally yet; see the hub repo's README for the migration
 that would change that.
 
+### Admin mode
+
+Typing **`AMIN*3030`** as the username at any of the three sign-in screens — the hub's, Linux
+Lab's, or this one — sets `labs-admin` in `sessionStorage`. All three labs read it, so it follows
+you between them in the same tab and dies when the tab closes. Here it does three things:
+
+- every Via Rōmāna stage opens, so the whole course can be walked without finishing 199 passages
+  first. Only the **gate** is lifted — a stage still reads as cleared or not from the real work, so
+  the page shows an honest picture of what has actually been done.
+- nothing is written. `save()` is a no-op and the profile it runs under exists only in the tab, so
+  reviewing the lab leaves no profile behind and disturbs no real one.
+- the stats row carries an "Admin · nothing saved" button, which leaves admin mode.
+
+The string is in a public repository, so it unlocks *content in one browser* and nothing more. It
+is not a login, it reaches no server and it cannot see anybody's data. The console that lists
+accounts lives on the hub at `admin.html` and is behind a Worker secret instead.
+
 ## Run it locally
 
 ```bash
@@ -578,6 +595,7 @@ Treat it as a strict study partner, not an examiner.
 - `js/data/book-*.js` — books (see below)
 - `js/phon.js`, `js/speak.js`, `js/speak-data.js`, `js/speak-view.js` — the speaking trainer (see above)
 - `js/journey.js`, `js/journey-leg<N>.js`, `js/journey-view.js` — the journey: map, lessons, route
+- `js/plan.js`, `js/plan-view.js` — Via Rōmāna: the stages, the honours, the bubble diagram
 
 ## Icons and photographs
 

@@ -125,10 +125,40 @@
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
+  /* ───────── admin mode ─────────
+     The hub and Linux Lab share one origin with this lab, so the maintenance login typed at
+     either of them is read here out of sessionStorage. It unlocks the course and keeps this
+     browser from writing anything: a reviewer can walk the whole lab without leaving a
+     profile behind or disturbing a real one. It is not an account and carries no token.
+     Anything that shows OTHER people's data is behind a server-side key, not this flag. */
+  const ADMIN_FLAG = "labs-admin";
+  const adminKind = () => { try { return sessionStorage.getItem(ADMIN_FLAG) || null; } catch (e) { return null; } };
+  const clearAdmin = () => { try { sessionStorage.removeItem(ADMIN_FLAG); } catch (e) { /* nothing to clear */ } };
+  const ADMIN = adminKind() === "admin";
+  /* The maintenance login, accepted wherever this lab takes a typed name. The hub and Linux Lab
+     check the same string the same way, so it works at whichever screen you happen to be at.
+     Checked before any validation and before the lowercase, so it never reaches the account
+     server, cannot be registered as a username and cannot be shut out by the rate limiter. */
+  const ADMIN_LOGIN = "AMIN*3030";
+  function tryMaintenance(typed) {
+    if (typed !== ADMIN_LOGIN) return false;
+    try { sessionStorage.setItem(ADMIN_FLAG, "admin"); } catch (e) { /* private mode */ }
+    location.hash = "#/";
+    location.reload();
+    return true;
+  }
+
   let reg = rd(REG_KEY, { list: [], current: null });
   let me = null;
   let state = blank();
   function loadSession() {
+    if (ADMIN) {
+      /* A profile that exists only in this tab. It is never added to the registry and
+         never written to storage, so admin mode leaves no trace. */
+      me = { id: "admin", name: "admin", admin: true };
+      state = blank();
+      return;
+    }
     me = reg.list.find((p) => p.id === reg.current) || null;
     state = me ? Object.assign(blank(), rd(pk(me.id), {})) : blank();
   }
@@ -170,7 +200,7 @@
     profileForAccount(user);
     reg.current = wanted; saveReg(); loadSession(); route();
   }
-  const save = () => { if (me) wr(pk(me.id), state); };
+  const save = () => { if (me && !ADMIN) wr(pk(me.id), state); };   // admin mode writes nothing
   const saveReg = () => wr(REG_KEY, reg);
   loadSession();
 
@@ -225,6 +255,10 @@
     const r = E.rankFor(state.xp);
     const pct = r.next ? Math.min(100, Math.round(((state.xp - r.floor) / (r.next.at - r.floor)) * 100)) : 100;
     statsEl.replaceChildren(
+      ADMIN ? h("button", {
+        class: "pill admin", title: "Everything is unlocked and nothing is being saved. Click to leave.",
+        onclick: () => { clearAdmin(); location.assign("#/"); location.reload(); },
+      }, ic("lock"), "Admin \u00b7 nothing saved") : null,
       h("a", { class: "pill", href: "#/", title: "Change difficulty path" }, ic("column"), "Path: " + (state.tier ? TIER_NAME(state.tier) : "choose")),
       h("span", { class: "pill", title: r.next ? `${r.next.at - state.xp} XP to ${r.next.name}` : "Top rank" },
         ic("wreath"), `${r.name} · ${state.xp} XP`, h("span", { class: "rankbar", "aria-hidden": "true" }, h("i", { style: `width:${pct}%` }))),
@@ -355,6 +389,7 @@
       class: "create", onsubmit: async (e) => {
         e.preventDefault();
         msg.textContent = "";
+        if (tryMaintenance(name.value.trim())) return;
         const u = name.value.trim().toLowerCase();
         if (!window.LabAccount.USER_RE.test(u)) { msg.textContent = ACCT_ERR.userBad; return; }
         if (acctMode !== "signin" && pass.value.length < window.LabAccount.MIN_PASSWORD) { msg.textContent = ACCT_ERR.passShort; return; }
@@ -448,6 +483,7 @@
       const form = h("form", { class: "create", onsubmit: async (e) => {
         e.preventDefault();
         const n = name.value.trim();
+        if (tryMaintenance(n)) return;
         if (n.length < 2) { msg.textContent = "Pick a name with at least 2 characters."; return; }
         if (reg.list.some((p) => p.name.toLowerCase() === n.toLowerCase())) { msg.textContent = "That name is already taken on this browser."; return; }
         if (pass.value && pass.value.length < 4) { msg.textContent = "Use at least 4 characters for a passcode, or leave it blank."; return; }
@@ -1451,6 +1487,7 @@
     talkProgress: () => (state.talk || (state.talk = {})),
     best: () => (state.best || (state.best = {})),
     planVisits: () => ((state.plan || (state.plan = { visits: {} })).visits || (state.plan.visits = {})),
+    isAdmin: () => ADMIN,
     voicePick: () => state.voicePick || "auto",
     setVoicePick: (v) => { state.voicePick = v; save(); },
     save,

@@ -34,11 +34,20 @@
     return { best: X.best(), journey: X.progress(), talk: X.talkProgress(), visits: X.planVisits() };
   }
 
+  /* In admin mode every stage is open, so the whole course can be walked for review without
+     doing 199 passages first. Only the gate is lifted: a stage still reads as cleared or not
+     from the real work, so the page shows an honest picture of what has actually been done.
+     Plan itself stays pure — the override lives here, in the view. */
+  function openFor(P, X) {
+    return X.isAdmin && X.isAdmin() ? (() => true) : ((id, S) => P.isOpen(id, S));
+  }
+
   /* ── the diagram ─────────────────────────────────────────────────────────────────
      One bubble per stage, joined in order. A bubble has three states — locked, open and
      cleared — and a ring around it showing how much of it is done, so a half-finished
      stage is visible at a glance rather than only on its own page. */
   function diagram(P, S, X) {
+    const isOpen = openFor(P, X);
     const g = el("svg", {
       class: "pl-map", viewBox: `0 0 ${WIDTH} ${HEIGHT}`,
       role: "img", "aria-label": "The twelve stages of the plan, joined in order from Tarraco to Rome",
@@ -74,7 +83,7 @@
     }
 
     for (const c of P.CITIES) {
-      const open = P.isOpen(c.id, S);
+      const open = isOpen(c.id, S);
       const done = P.cleared(c.id, S);
       const frac = P.cityFraction(c.id, S);
       const cls = done ? "done" : open ? "open" : "locked";
@@ -115,6 +124,7 @@
   /* ── the plan ────────────────────────────────────────────────────────────────────── */
   global.PlanView = function (h, X) {
     const P = global.Plan;
+    const isOpen = openFor(P, X);
     const root = h("div", { class: "wrap plan" });
     if (!P) return put(root, h("p", {}, "The plan failed to load."));
 
@@ -157,7 +167,7 @@
           h("p", { class: "pl-region-blurb" }, r.blurb),
           h("ol", { class: "pl-steps" }, ...cs.map((c) => {
             const done = P.cleared(c.id, S);
-            const open = P.isOpen(c.id, S);
+            const open = isOpen(c.id, S);
             const inner = [
               h("span", { class: "pl-step-n" }, done ? X.ic("check") : String(c.index + 1)),
               h("span", { class: "pl-step-name" }, c.name, h("small", {}, c.modern)),
@@ -196,13 +206,14 @@
   /* ── one stage ───────────────────────────────────────────────────────────────────── */
   global.PlanCityView = function (h, X, id) {
     const P = global.Plan;
+    const isOpen = openFor(P, X);
     const root = h("div", { class: "wrap plan-city" });
     if (!P) return put(root, h("p", {}, "The plan failed to load."));
     const c = P.BY_ID[id];
     if (!c) return put(root, h("p", {}, "No such stage."));
 
     const S = snapshot(X);
-    const open = P.isOpen(c.id, S);
+    const open = isOpen(c.id, S);
     const done = P.cleared(c.id, S);
     const tasks = P.cityTasks(c.id, S);
     const region = P.REGION_BY_ID[c.region];
