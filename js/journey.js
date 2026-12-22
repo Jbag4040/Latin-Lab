@@ -74,13 +74,30 @@
   const CITIES = [];
   const BY_ID = new Map();
 
-  /* Called by each leg file. Order of registration is order along the road. */
+  /* Called by each leg file. Order of registration is order along the road.
+
+     The leg files are no longer in the eager load — they are 22 KB gzipped of drill content
+     that only the speaking trainer needs — so js/data/content-index.js registers a stub for
+     every city first, in road order, and the real one replaces it in place when its leg
+     arrives. Replacing rather than appending is what keeps `order` meaning the same thing
+     before and after, which `reached()` walks and the map draws along. */
   function city(spec) {
     const c = Object.assign({ items: [], waypoints: [] }, spec);
     c.at = project(c.lon, c.lat);
-    c.order = CITIES.length;
-    CITIES.push(c);
+    const at = CITIES.findIndex((x) => x.id === c.id);
+    if (at >= 0) { c.order = at; CITIES[at] = c; }
+    else { c.order = CITIES.length; CITIES.push(c); }
     BY_ID.set(c.id, c);
+    return c;
+  }
+
+  /* A city with no lesson in it yet: enough for the plan to ask whether it has been cleared,
+     which needs only how many items it holds, and for the road to know how long it is. The
+     coordinates are the real ones — they are in the manifest, being four numbers — so the map
+     draws correctly even if a leg never loads. */
+  function stub(spec) {
+    const c = city({ id: spec.id, leg: spec.leg, name: spec.name, lon: spec.lon, lat: spec.lat,
+      items: new Array(spec.items || 0).fill(null), stub: true });
     return c;
   }
 
@@ -129,7 +146,7 @@
 
   global.LJ = {
     project, px, py, WIDTH, HEIGHT, land, REGIONS,
-    LEGS, CITIES, BY_ID, WAYPOINTS, city,
+    LEGS, CITIES, BY_ID, WAYPOINTS, city, stub,
     isOpen, cleared, needed, reached, PASS,
     legOf: (c) => LEGS.find((l) => l.id === c.leg),
     citiesOfLeg: (legId) => CITIES.filter((c) => c.leg === legId),

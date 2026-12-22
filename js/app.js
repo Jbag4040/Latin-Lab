@@ -140,6 +140,51 @@
     }
   }
 
+  /* One script, fetched once. A file that will not load must not wedge a route in a spinner
+     for ever, so a failure resolves false and the waiting view says so. */
+  const fetchScript = (src) => new Promise((done) => {
+    const el = document.createElement("script");
+    el.src = src;
+    el.onload = () => done(true);
+    el.onerror = () => done(false);
+    document.head.append(el);
+  });
+
+  /* ───────── the other deferred bundles ─────────
+     Colloquia and the speaking journey are the same problem as the books: 80 KB gzipped
+     between them, wanted on one route each. js/data/content-index.js carries the countable
+     half so Via Rōmāna can still measure its conversation and journey tasks, and the content
+     itself arrives here. */
+  const BUNDLES = {
+    talk: ["js/talk-data.js"],
+    journey: ["js/journey-map.js", "js/journey-leg1.js", "js/journey-leg2.js",
+      "js/journey-leg3.js", "js/journey-leg4.js", "js/journey-leg5.js", "js/journey-leg6.js"],
+  };
+  const bundleLoaded = new Set();
+  const bundleJobs = new Map();
+
+  /** True once a bundle's real content is in memory rather than its stubs. */
+  const haveBundle = (name) => bundleLoaded.has(name)
+    || (name === "talk" && (window.TALKS || []).some((t) => !t.stub))
+    || (name === "journey" && (window.LJ ? window.LJ.CITIES.some((c) => !c.stub) : false));
+
+  function ensureBundle(name) {
+    if (haveBundle(name)) return Promise.resolve(true);
+    if (bundleJobs.has(name)) return bundleJobs.get(name);
+    /* In file order: the legs register through LJ.city() and must arrive after each other to
+       keep the road in sequence, so these are fetched one at a time rather than in parallel. */
+    const job = (BUNDLES[name] || []).reduce(
+      (chain, src) => chain.then((ok) => (ok ? fetchScript(src) : false)),
+      Promise.resolve(true),
+    ).then((ok) => {
+      bundleJobs.delete(name);
+      if (ok) bundleLoaded.add(name);
+      return ok;
+    });
+    bundleJobs.set(name, job);
+    return job;
+  }
+
   /** A page the data for which has not arrived: just enough of one to score it. */
   const stubPage = (bookId, pid, n, page) => ({
     id: pid, book: bookId, page, stub: true,
@@ -184,15 +229,6 @@
     if (loadingBooks.has(id)) return loadingBooks.get(id);
     const meta = BOOK_INDEX.find((b) => b.id === id);
     if (!meta || !meta.src) return Promise.resolve(false);
-    const fetchScript = (src) => new Promise((done) => {
-      const el = document.createElement("script");
-      el.src = src;
-      el.onload = () => done(true);
-      /* A file that will not load must not wedge the route in a spinner for ever: the view
-         below says so and offers the shelf. */
-      el.onerror = () => done(false);
-      document.head.append(el);
-    });
     const job = fetchScript(meta.src).then((ok) => {
       if (ok) reindex();
       loadingBooks.delete(id);
@@ -462,7 +498,9 @@
     else if (r.name === "about") view = aboutView();
     else if (r.name === "verbs") view = verbsView(r.a);
     else if (r.name === "nouns") view = nounsView(r.a);
+    else if (r.name === "speak" && !haveBundle("journey")) view = awaitBundle("journey", "The speaking journey");
     else if (r.name === "speak") view = speakView(r.a);
+    else if (r.name === "talk" && !haveBundle("talk")) view = awaitBundle("talk", "Colloquia");
     else if (r.name === "talk") view = talkView(r.a);
     else if (r.name === "plan") view = planView(r.a);
     else if (r.name === "review") view = reviewView(r.b === undefined ? r.a : r.b);
@@ -1855,6 +1893,27 @@
         h("div", { class: "btns" },
           h("button", { class: "btn", type: "button", onclick: () => route() }, "Try again"),
           h("a", { class: "btn ghost", href: "#/books" }, "Back to the shelf")));
+    });
+    return root;
+  }
+
+  /* Shown while Colloquia or the speaking journey is in flight. Same shape as awaitBook: on
+     a fast connection it is never seen. */
+  function awaitBundle(name, title) {
+    const root = h("div", { class: "wrap loading-book" });
+    root.append(
+      h("p", { class: "eyebrow" }, "Loading"),
+      h("h1", {}, title),
+      h("p", { class: "lede" }, "Fetching the lessons\u2026"));
+    ensureBundle(name).then((ok) => {
+      if (ok) { route(); return; }
+      root.replaceChildren(
+        h("p", { class: "eyebrow" }, "Not loaded"),
+        h("h1", {}, title),
+        h("p", { class: "lede" }, "That could not be fetched. Check your connection and try again."),
+        h("div", { class: "btns" },
+          h("button", { class: "btn", type: "button", onclick: () => route() }, "Try again"),
+          h("a", { class: "btn ghost", href: "#/" }, "Back to the paths")));
     });
     return root;
   }
