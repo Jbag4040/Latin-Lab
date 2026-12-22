@@ -36,6 +36,8 @@ jobs:
       - run: node tests/readtest.js
       - run: node tests/booksindextest.js
       - run: node tests/synctest.js
+      - run: node tests/contentindextest.js
+      - run: node tools/build-content-index.js --check
       - run: node tools/build-books-index.js --check
       - run: node tools/lint-specs.js
       - run: node tools/audit.js
