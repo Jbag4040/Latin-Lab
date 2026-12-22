@@ -1375,3 +1375,27 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   font-weight: 600; cursor: pointer; appearance: none;
 }
 .pill.admin:hover, .pill.admin:focus { filter: brightness(1.1); }
+
+/* ── The review ladder ──────────────────────────────────────────────────────────── */
+/* The count beside Review in the header. Work you owe should be legible at a glance
+   from any page, which is the only reason the queue gets a place in the nav at all. */
+.navbadge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 1.35em; padding: 0 .35em; margin-left: .45em;
+  border-radius: 999px; background: var(--brand); color: var(--paper);
+  font-size: .72rem; font-weight: 700; line-height: 1.6;
+}
+
+.revstats { display: flex; gap: 10px; flex-wrap: wrap; margin: 4px 0 14px; }
+.revstat {
+  flex: 1 1 7rem; padding: 10px 14px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--paper-2);
+}
+.revstat b { display: block; font-size: 1.5rem; line-height: 1.1; }
+.revstat span { font-size: .85rem; color: var(--ink-2); }
+.revstat.hot { border-color: var(--brand); }
+.revstat.hot b { color: var(--brand); }
+
+/* Which unit of the passage a review sentence came from, shown in place of the step
+   numbers: in review you are given one sentence, not a passage to walk through. */
+.steps-note { margin: 10px 0 0; font-size: .85rem; color: var(--ink-2); }

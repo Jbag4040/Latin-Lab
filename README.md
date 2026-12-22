@@ -11,7 +11,7 @@ Practice Latin composition against real passages from Caesar, Cicero, Tacitus, L
 - **Both directions.** English → Latin is the default; a toggle above the answer box switches to Latin → English for reading practice. Progress and XP are tracked separately for each, because composing a sentence is not the same achievement as reading it.
 - Tap any chunk for a hint (costs XP; more at higher tiers)
 - Every mistake is explained; correct chunks carry a grammar note too
-- **Mistake Journal** tracks accuracy by skill and lists chunks to review
+- **Mistake Journal and review queue** — accuracy by skill, and every missed chunk put on a spaced-repetition ladder that brings it back tomorrow, then at widening gaps
 - XP, ranks (Tiro → Imperator) and a daily streak
 - Light and dark mode, works on phones
 - Static site: plain HTML/CSS/JS, no build step, no server, no tracking
@@ -57,7 +57,7 @@ corruption or an editorial variant and the lab prints the standard reading**: 2 
 
 ### Tests
 
-Nine suites, **15,676 assertions**, all green, all nine run in CI before Pages will
+Ten suites, **15,757 assertions**, all green, all ten run in CI before Pages will
 deploy. A failing suite skips the deploy rather than shipping a broken site.
 
 | Suite | Checks | Covers |
@@ -70,6 +70,7 @@ deploy. A failing suite skips the deploy rather than shipping a broken site.
 | `phontest` | 171 | spelling → IPA → syllables → stress, including the glide rules |
 | `nountest` | 167 | declension tables and the noun/adjective sheet |
 | `voicetest` | 126 | voice assignment across whatever voices a device reports |
+| `reviewtest` | 81 | the review ladder, the same-sitting guard, queue order, migration |
 | `speaktest` | 62 | envelope, syllable-nucleus detection, rhythm scoring |
 
 Three further gates run outside the suites:
@@ -387,6 +388,66 @@ rather than award a false pass.
 node tests/journeytest.js
 ```
 
+## Review — the spaced-repetition ladder
+
+The lab always recorded mistakes. Every graded chunk you miss lands in `state.weak` under
+`<sentence id>:<chunk index>`, and the journal listed the open ones. What it never did was
+bring them back: a chunk was marked `resolved` the first time you got it right, which in
+practice was thirty seconds later on the retry with the answer still on the screen behind
+you. Getting something right while it is still in short-term memory proves nothing about
+next week, so the flag was recording the wrong event, and the list was a pile you had to
+remember to visit.
+
+`js/review.js` replaces that flag with a schedule.
+
+| Clean recalls in a row | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| Days until it comes back | now | 1 | 3 | 7 | 16 | 35 | settled |
+
+A miss drops a chunk to the bottom of the ladder, not one rung: somebody who has recalled
+a chunk five times and then blanks does not know it, and dropping them one rung would keep
+claiming they almost do. Six clean recalls, the last more than a month after the one
+before, is as much as this lab can honestly claim to know, so past that a chunk stops
+being scheduled and keeps its history.
+
+Three decisions worth stating, because each could have gone the other way.
+
+**A fixed ladder, not SM-2.** The well-known algorithms tune an ease factor per item from
+a four- or five-point self-grade — again / hard / good / easy. There is no such grade
+here: a chunk either matched its spec or it did not, and that is one bit. An ease factor
+derived from one bit is a number with a decimal point and no information in it.
+
+**The unit is the chunk; the queue is the sentence.** Mistakes are recorded per chunk,
+which is the right grain for knowing what you are weak at, but you cannot practise half a
+sentence — the grader marks a whole answer. So a sentence is due when any of its chunks
+is, and answering it settles several at once. That is why a review run moves more than it
+looks like it does.
+
+**Answering again in the same sitting does not count.** A pass within ten minutes of the
+last attempt clears the lapse and takes the chunk out of today's queue, but does not
+advance the ladder: the point of the schedule is the gap, and there has not been one.
+Without this the whole thing collapses back into the old flag, since the retry immediately
+after a miss would graduate the chunk. `tests/reviewtest.js` pins it, including the case
+of twenty passes inside one sitting leaving a chunk exactly where it started.
+
+An override — "my answer is right, the grader is wrong" — counts as a recall on the same
+terms, same-sitting rule included, so a sentence cannot be graduated by overriding it four
+times running.
+
+Records written before this existed carry a bare `resolved` flag and are migrated on load.
+A resolved chunk is treated as settled rather than dragged back: the person was told it
+was done, and resurrecting a few hundred of them on the strength of a change they did not
+ask for would be a nasty thing to open the app to. An unresolved one becomes due now,
+which is where it already was. Migration runs on every load and is a no-op after the
+first.
+
+`#/review` walks the due sentences one at a time, reusing the same `sentencePanel` as the
+library so there is one grading path rather than two. The queue is snapshotted when the
+run starts and held in memory, never saved: recomputing it between sentences would
+reshuffle the list under you, because answering the first sentence settles its chunks and
+shrinks the queue. The count beside **Review** in the header is the whole point of giving
+it a place in the nav — a queue you have to remember to visit is a queue you do not visit.
+
 ## Via Rōmāna — the plan
 
 `#/plan` is the course: everything in the lab except the books, put in the order it is
@@ -596,6 +657,7 @@ Treat it as a strict study partner, not an examiner.
 - `js/phon.js`, `js/speak.js`, `js/speak-data.js`, `js/speak-view.js` — the speaking trainer (see above)
 - `js/journey.js`, `js/journey-leg<N>.js`, `js/journey-view.js` — the journey: map, lessons, route
 - `js/plan.js`, `js/plan-view.js` — Via Rōmāna: the stages, the honours, the bubble diagram
+- `js/review.js` — the spaced-repetition ladder behind the review queue (see above)
 
 ## Icons and photographs
 

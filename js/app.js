@@ -18,7 +18,7 @@
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
-  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", talk: "quill", gallery: "frame", journal: "lamp", about: "owl", plan: "compass" };
+  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", talk: "quill", gallery: "frame", journal: "lamp", about: "owl", plan: "compass", review: "sundial" };
   const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /**
    * What one graded unit is called here. Most passages are marked a sentence at
@@ -51,6 +51,7 @@
     speak: "priam",
     talk: "caesar",
     plan: "cityscape",
+    review: "couple",
     login: "forum",
   };
   /** Per-tier art, so each path reads as its own room. */
@@ -161,6 +162,9 @@
     }
     me = reg.list.find((p) => p.id === reg.current) || null;
     state = me ? Object.assign(blank(), rd(pk(me.id), {})) : blank();
+    /* Records written before the scheduler existed carry a bare resolved flag. Bring
+       them onto the ladder once, here, so nothing else has to know two shapes. */
+    if (window.LR && LR.migrate(state.weak, Date.now()) && me && !ADMIN) save();
   }
 
   /* ───────── shared account (see js/account.js) ─────────
@@ -245,13 +249,18 @@
 
   function renderHeader(routeName) {
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
-    const links = [["home", "#/", "Paths"], ["plan", "#/plan", "Via R\u014Dm\u0101na"], ["library", "#/library", "Library"]];
+    const links = [["home", "#/", "Paths"], ["plan", "#/plan", "Via R\u014Dm\u0101na"], ["library", "#/library", "Library"], ["review", "#/review", "Review"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
     links.push(["grammar", "#/verbs", "Grammar"], ["speak", "#/speak", "Speaking"], ["talk", "#/talk", "Colloquia"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
     const active = routeName === "passage" ? "library"
       : routeName === "verbs" || routeName === "nouns" ? "grammar"
       : routeName === "" ? "home" : routeName;
-    navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null }, ic(NAV_ICON[k] || "column"), h("span", {}, text))));
+    /* The due count is the whole point of putting review in the header: a queue you have
+       to remember to visit is a queue you do not visit. */
+    const dueNow = window.LR ? LR.counts(state.weak, sentenceIndex, Date.now()).due : 0;
+    navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null },
+      ic(NAV_ICON[k] || "column"), h("span", {}, text),
+      k === "review" && dueNow ? h("span", { class: "navbadge", title: `${dueNow} chunk${dueNow === 1 ? "" : "s"} due` }, String(dueNow)) : null)));
     const r = E.rankFor(state.xp);
     const pct = r.next ? Math.min(100, Math.round(((state.xp - r.floor) / (r.next.at - r.floor)) * 100)) : 100;
     statsEl.replaceChildren(
@@ -302,6 +311,7 @@
     else if (r.name === "speak") view = speakView(r.a);
     else if (r.name === "talk") view = talkView(r.a);
     else if (r.name === "plan") view = planView(r.a);
+    else if (r.name === "review") view = reviewView(r.b === undefined ? r.a : r.b);
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     if (window.Art) {
@@ -836,7 +846,7 @@
       mk("la2en", "Latin → English", "You are given the Latin and write the English"));
   }
 
-  function sentencePanel(p, idx) {
+  function sentencePanel(p, idx, nav) {
     const s = p.sentences[idx];
     const ss = sess(s.id);
     const checked = !!ss.result;
@@ -952,17 +962,19 @@
 
   function recordAttempt(s, ss, lv) {
     touchStreak();
+    const now = Date.now();
     ss.result.results.forEach((r, i) => {
       const part = s.parts[i];
       if (r.status === "skip") return;
       const k = `${s.id}:${i}`;
       if (r.status === "ok") {
         state.stats[part.cat].r++;
-        if (state.weak[k]) state.weak[k].resolved = true;
+        /* Only chunks you have already missed are tracked, so a first-time pass
+           schedules nothing — the queue stays a list of your actual weak spots. */
+        if (state.weak[k]) LR.onPass(state.weak[k], now);
       } else {
         state.stats[part.cat].w++;
-        const w = state.weak[k] || { sid: s.id, idx: i, misses: 0, resolved: false };
-        w.misses++; w.resolved = false; state.weak[k] = w;
+        LR.onMiss(state.weak[k] || (state.weak[k] = LR.blank(s.id, i, now)), now);
       }
     });
     awardXp(s, ss, lv);
@@ -1040,8 +1052,11 @@
 
     const next = h("div", { class: "btns", style: "margin-top:18px" });
     next.append(h("button", { class: "btn ghost", type: "button", onclick: () => { ss.result = null; route(); document.getElementById("answer")?.focus(); } }, "Edit & try again"));
-    const last = idx === p.sentences.length - 1;
-    next.append(h("a", { class: "btn", href: last ? `#/passage/${p.id}/done` : `#/passage/${p.id}/${idx + 1}` }, last ? "Finish passage →" : `Next ${unitWord(p, 1)} →`));
+    if (nav) next.append(h("a", { class: "btn", href: nav.href }, nav.label));
+    else {
+      const last = idx === p.sentences.length - 1;
+      next.append(h("a", { class: "btn", href: last ? `#/passage/${p.id}/done` : `#/passage/${p.id}/${idx + 1}` }, last ? "Finish passage →" : `Next ${unitWord(p, 1)} →`));
+    }
     wrap.append(next);
     return wrap;
   }
@@ -1052,7 +1067,10 @@
     state.stats[part.cat].w = Math.max(0, state.stats[part.cat].w - 1);
     state.stats[part.cat].r++;
     const k = `${s.id}:${i}`;
-    if (state.weak[k]) state.weak[k].resolved = true;
+    /* An override is the person telling the grader it was wrong, so it counts as a
+       recall — on the same terms as any other, including the same-sitting rule, which
+       is what stops a sentence being graduated by overriding it four times running. */
+    if (state.weak[k]) LR.onPass(state.weak[k], Date.now());
     const key = bestKey(s, ss.dir);
     const prev = state.best[key];
     const res = ss.result;
@@ -1092,13 +1110,34 @@
   function journalView() {
     const root = h("div", {});
     root.append(banner(SECTION_ART.journal, { overlay: true, eyebrow: "The record", title: "Mistake Journal",
-      text: "Every slip is logged here, grouped by what went wrong. A mistake leaves the list once you get that chunk right." }));
+      text: "Every slip is logged here. A mistake comes back tomorrow, then at widening gaps, and leaves for good once you have recalled it six times running." }));
+    /* Review comes first, and above the early return below: what you owe today is the
+       half of this page you can act on, and it must not be hidden behind a check meant
+       for the accuracy chart. */
+    const now = Date.now();
+    const c = LR.counts(state.weak, sentenceIndex, now);
+    if (c.total) {
+      root.append(h("h2", {}, "Review"));
+      root.append(h("div", { class: "revstats" },
+        h("div", { class: "revstat" + (c.due ? " hot" : "") }, h("b", {}, String(c.due)), h("span", {}, "due now")),
+        h("div", { class: "revstat" }, h("b", {}, String(c.learning)), h("span", {}, "on the ladder")),
+        h("div", { class: "revstat" }, h("b", {}, String(c.graduated)), h("span", {}, "settled"))));
+      if (c.due) {
+        root.append(h("div", { class: "btns", style: "margin-bottom:14px" },
+          h("a", { class: "btn", href: "#/review" }, `Review ${c.due} now \u2192`)));
+      } else if (c.learning) {
+        root.append(h("p", { class: "lede" }, `Nothing due. The next chunk comes back ${LR.whenWord(LR.nextDueAt(state.weak, sentenceIndex, now), now)}.`));
+      }
+    }
+
     const rows = Object.keys(CATS).map((k) => {
       const { r, w } = state.stats[k]; const total = r + w;
       return { k, r, w, total, rate: total ? Math.round((100 * r) / total) : null };
     });
     if (!rows.some((x) => x.total)) {
       root.append(h("div", { class: "empty" }, "Nothing yet. Translate a sentence and your accuracy by skill will appear here.", h("div", { class: "btns", style: "justify-content:center" }, h("a", { class: "btn", href: "#/library" }, "Start translating"))), iconRail("journal"));
+      /* Note this returns before the accuracy chart but after the review block above, so
+         somebody with reviews owed and no graded chunks yet still sees them. */
       return root;
     }
     root.append(h("h2", {}, "Accuracy by skill"));
@@ -1111,9 +1150,11 @@
     const worst = rows.filter((x) => x.total >= 4).sort((a, b) => a.rate - b.rate)[0];
     if (worst && worst.rate < 100) root.append(h("p", {}, "Biggest weak spot so far: ", h("b", {}, CATS[worst.k]), ` (${worst.rate}% correct).`));
 
-    const weak = Object.values(state.weak).filter((w) => !w.resolved && sentenceIndex.has(w.sid)).sort((a, b) => b.misses - a.misses);
-    root.append(h("h2", {}, `To review (${weak.length})`));
-    if (!weak.length) root.append(h("div", { class: "empty" }, "No open mistakes. Suspiciously good."));
+    /* The detail: every chunk owed today, worst first. Only the due ones — the whole
+       pile would be a wall you cannot act on, which is what it used to be. */
+    const weak = LR.dueChunks(state.weak, sentenceIndex, now);
+    if (weak.length) root.append(h("h2", {}, "Due today"));
+    if (!weak.length && !c.learning && !c.graduated) root.append(h("div", { class: "empty" }, "No open mistakes. Suspiciously good."));
     else {
       const list = h("div", { class: "weak" });
       weak.slice(0, 40).forEach((w) => {
@@ -1128,6 +1169,85 @@
       root.append(list);
     }
     root.append(iconRail("journal"));
+    return root;
+  }
+
+  /* ───────── review ─────────
+     The queue is a snapshot, held here and not saved. Recomputing it between sentences
+     would reshuffle the list under you: answering the first sentence settles its chunks,
+     the queue shrinks, and "next" would land somewhere you have not been. Taking the
+     order once, at the start, means the run you were shown is the run you get. */
+  let reviewQueue = null;
+
+  function buildReviewQueue() {
+    reviewQueue = LR.dueSentences(state.weak, sentenceIndex, Date.now()).map((q) => q.sid);
+    return reviewQueue;
+  }
+
+  function reviewView(nRaw) {
+    const root = h("div", {});
+    const c = LR.counts(state.weak, sentenceIndex, Date.now());
+
+    if (nRaw === "done") {
+      root.append(banner(SECTION_ART.review, { overlay: true, eyebrow: "Review", title: "Done for now",
+        text: c.due ? `${c.due} still due — go again whenever you like.` : "Everything due today is answered." }));
+      root.append(h("div", { class: "btns" },
+        c.due ? h("a", { class: "btn", href: "#/review" }, "Keep going →") : null,
+        h("a", { class: "btn ghost", href: "#/journal" }, "See the journal"),
+        h("a", { class: "btn ghost", href: "#/library" }, "Back to the library")), iconRail("review"));
+      return root;
+    }
+
+    let n = parseInt(nRaw, 10);
+    if (isNaN(n) || n < 0) n = 0;
+    if (n === 0 || !reviewQueue) buildReviewQueue();
+
+    if (!reviewQueue.length) {
+      const next = LR.nextDueAt(state.weak, sentenceIndex, Date.now());
+      root.append(banner(SECTION_ART.review, { overlay: true, eyebrow: "Review", title: "Nothing due",
+        text: next !== null ? `The next chunk comes back ${LR.whenWord(next, Date.now())}.`
+          : "Nothing is waiting. Miss something and it will appear here." }));
+      if (c.learning || c.graduated) {
+        root.append(h("p", { class: "lede" },
+          `${c.learning} on the ladder, ${c.graduated} settled for good.`));
+      }
+      root.append(h("div", { class: "btns" },
+        h("a", { class: "btn", href: "#/library" }, "Find something to translate"),
+        h("a", { class: "btn ghost", href: "#/journal" }, "See the journal")), iconRail("review"));
+      return root;
+    }
+
+    if (n >= reviewQueue.length) { location.replace("#/review/done"); return root; }
+
+    const entry = sentenceIndex.get(reviewQueue[n]);
+    if (!entry) { location.replace(`#/review/${n + 1}`); return root; }
+    const { passage, idx } = entry;
+
+    root.append(
+      h("div", { class: "crumb" }, h("a", { href: "#/journal" }, "← Journal"),
+        h("span", { class: "crumb-page" }, `${n + 1} of ${reviewQueue.length} due`)),
+      banner(SECTION_ART.review, { cls: "slim" }),
+      h("header", { class: "passage-head" },
+        medallion(window.Art ? window.Art.portraitFor(passage.author) : null, TYPE_ICON[passage.type], "head-art"),
+        h("div", {},
+          h("p", { class: "eyebrow" }, "Review"),
+          h("h1", {}, passage.title),
+          h("div", { class: "byline" }, `${passage.author} · ${passage.work} · ${TIER_NAME(passage.level)}`))));
+
+    /* Which chunks put this sentence in the queue, so the run has a point you can see
+       rather than feeling like the same passage served up again at random. */
+    const owed = (state.weak ? Object.values(state.weak) : [])
+      .filter((w) => w.sid === entry.sentence.id && LR.isDue(w, Date.now()));
+    if (owed.length) {
+      root.append(h("p", { class: "lede" }, "Back because of ",
+        h("b", { lang: "la" }, owed.map((w) => entry.sentence.parts[w.idx] ? entry.sentence.parts[w.idx].la : "?").join(", ")), "."));
+    }
+
+    root.append(h("div", { class: "steps-note" }, `${Unit(passage)} ${idx + 1} of ${passage.sentences.length}`));
+    root.append(sentencePanel(passage, idx, {
+      href: n + 1 >= reviewQueue.length ? "#/review/done" : `#/review/${n + 1}`,
+      label: n + 1 >= reviewQueue.length ? "Finish review →" : "Next due →",
+    }), iconRail("review"));
     return root;
   }
 
