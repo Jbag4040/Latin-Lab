@@ -273,6 +273,10 @@
     /* Compose without the chunk row. Off by default: the scaffolding is what makes the lab
        approachable, and somebody who wants it gone will go and turn it off. */
     freeCompose: false,
+    /* Which gender the learner speaks Latin in. Colloquia puts words in your mouth, and a
+       woman saying d\u0113fessus sum is being taught to get agreement wrong. Masculine is the
+       default only because it is what the dialogues were written in. */
+    persona: "m",
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
@@ -1920,6 +1924,8 @@
     readPrefs: () => readPrefs,
     voicePick: () => state.voicePick || "auto",
     setVoicePick: (v) => { state.voicePick = v; save(); },
+    persona: () => (state.persona === "f" ? "f" : "m"),
+    setPersona: (v) => { state.persona = v === "f" ? "f" : "m"; save(); },
     save,
   });
 

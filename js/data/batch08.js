@@ -99,7 +99,7 @@
         S("The last age of the Cumaean song has now come; the great order of the ages is born anew.", [
           ["Ultima Cumaei", "last|final|ultimate|latest|end|latter & cumaean|of cumae|sibylline|of the sibyl|sibyl's", "adj"],
           ["venit iam carminis aetas;", "come*|arrived|is here & now|already & song|prophecy|poem|oracle|verse|chant|spell & age|era|epoch|time|period|generation|cycle", "pf"],
-          ["magnus ab integro", "great|grand|vast|mighty|big|large|lofty & anew|afresh|again|from the beginning|from scratch|from the start|from new|newly|once more|completely|from sound|freshly|from the very beginning|entirely|brand new|a new|from a clean slate|untouched|intact|whole|fresh", "prep", "ab integro: ‘from the beginning, afresh’"],
+          ["magnus ab integro", "great|grand|vast|mighty|big|large|lofty & anew|afresh|again|from the beginning|from scratch|from the start|from new|newly|once more|from the very beginning|brand new|a new|from a clean slate", "prep", "ab integro: ‘from the beginning, afresh’"],
           ["saeclorum nascitur ordo.", "age*|century|centuries|generation*|era*|epoch*|period* & is born|rises|arises|begins|springs|originates|emerges|comes|is being born|starts & order|series|sequence|succession|cycle|arrangement|rank|line|train|course|procession|array|row", "dep"],
         ]),
         S("Now the Virgin returns, the Saturnian kingdoms return; now a new offspring is sent down from high heaven.", [
@@ -132,7 +132,7 @@
           ["iuvenum pulcherrimus alter,", "youth*|young men|young people|young man & most beautiful|handsomest|fairest|most handsome|most attractive|loveliest|best-looking|prettiest|most comely & one|other|the former|an|first", "nom"],
           ["altera,", "other|another|second|the latter|one", "nom"],
           ["quas Oriens habuit,", "which|whom|that|those & east|orient|dawn|sunrise & had|held|possessed|boasted|owned", "rel"],
-          ["praelata puellis,", "preferred|chosen|ranked above|surpassed|distinguished|selected|favored|favoured|honored|honoured|carried|raised above|placed above|set above|admired above|prized above|valued above|loved above|valued over|preferable|better than|before & girl*|maiden*|women", "pp", "praelata: ‘carried before’, with dative of the people she was preferred to"],
+          ["praelata puellis,", "preferred|chosen|ranked above|surpassed|distinguished|selected|favored|favoured|honored|honoured|raised above|placed above|set above|admired above|prized above|valued above|loved above|valued over|preferable|better than & girl*|maiden*|women", "pp", "praelata: ‘carried before’, with dative of the people she was preferred to"],
         ]),
       ]),
 

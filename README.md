@@ -32,6 +32,7 @@ not an estimate; reproduce it with the commands in each row.
 | Sentences (composing units) | 686 |
 | Graded chunks | 3,744 |
 | Conversations | 50 in 5 sections — 250 turns, 1,000 reply cards |
+| Reply cards with a feminine form | 21 across 5 dialogues |
 | Speaking drills | 480 items across 24 cities in 6 legs |
 | Plan stages | 12 in 4 regions |
 | Device voices | 6 personas |
@@ -99,19 +100,39 @@ Three further gates run outside the suites:
 
 ### Known content warnings
 
-`tools/audit.js` reports **25 warnings across 686 sentences (3.6%)**, down from 56. These
+`tools/audit.js` reports **18 warnings across 686 sentences (2.6%)**, down from 56. These
 are suggestions, not failures; none blocks CI.
 
 | Kind | Count | What it means |
 |---|---|---|
 | `TINY` | 16 | a graded chunk is a single short word, so it is nearly free |
-| `BLOAT` | 7 | a group has ~20 alternatives, which is hard to read and probably too generous |
 | `LONG-MODEL` | 1 | the English is long relative to the Latin shown |
 | `DUP-OPEN` | 1 | two passages open with the same words |
 
-`LOOSE` (15), `LOOSE-LA` (3) and `SOUP` (13) were all closed; how is set out below. The 16
-`TINY` findings are deliberate: in a two-word Latin line a one-word chunk is the correct
-unit, and merging them would make the drag-and-drop worse rather than better.
+`LOOSE` (15), `LOOSE-LA` (3), `SOUP` (13) and `BLOAT` (7) were all closed; how is set out
+below. The 16 `TINY` findings are deliberate: in a two-word Latin line a one-word chunk is
+the correct unit, and merging them would make the drag-and-drop worse rather than better.
+
+**`BLOAT` — 7 to 0.** A chunk was flagged when one group of its spec listed more than
+twenty alternatives. One of the seven was the rule's own fault: `ghost3` uses a hand-written
+regex that requires the word *hair* within twenty-five characters of a bristling word, which
+is about as tight as a spec gets, and counting its alternations the same way read it as
+wide open. The rule now applies only to specs the engine generated from a spec string,
+where every `|` really is one more thing the chunk will accept.
+
+The other six were real, and the same thing was wrong with each: a long list is where a
+gloss belonging to some *other* sense of the word goes unnoticed. `ab integro` had picked up
+*untouched*, *intact*, *whole* and *fresh*, which gloss the adjective *integer* and not the
+phrase; *lustrabunt* had *light up* and *illuminate*, a true sense of *lustrare* but not of
+shadows crossing a mountain; *praelata* had a bare *before*, which matches almost anything;
+and *student* accepted *study*, which is the false friend the chunk exists to catch.
+
+`tools/spec-probe.js` was the bench. It reports which other passages' models a spec wrongly
+swallows and whether the chunk's own model still passes, so each trim could be checked both
+ways before it was written: wrongly-accepted models fell from 16 to 9, and the nine that
+remain all turn on a gloss that has to stay — *charming* for *venustus*, *again* for *ab
+integro*. Eighteen hand-written answers were then run against the new specs, six of them
+answers that ought now to fail, and all eighteen behaved.
 
 #### How the grading holes were closed
 
@@ -783,6 +804,38 @@ English, and a device with nothing at all.
 option per turn (zero makes the turn unanswerable, two makes the feedback a lie), no two
 options reading the same, every option carrying an explanation, and every line's syllable
 count pinned.
+
+### Speaking as a woman
+
+Colloquia is the one place in the lab that puts Latin in the learner's mouth rather than
+asking them for it, so it is the one place that has to know who is speaking. A woman
+dragging *dēfessus sum* into the slot is being taught to get agreement wrong by the only
+exercise that never asked her.
+
+Five turns show the speaker's own gender, and each now carries a feminine form of every
+card in the hand — not only the right one, because a hand where three cards read *Cupidus*
+and one reads *Cupida* would make the gender the visible difference between them, and the
+gender is not what the turn is asking about. Where the explanation names the form it also
+has a feminine version, and in `de-rumoribus` the prompt follows too: Decimus is describing
+the learner, so he says *īrāta essēs*.
+
+| dialogue | the form |
+|---|---|
+| `apud-medicum` | dēfessus / dēfessa sum |
+| `iter-faciens` | monitus / monita sum |
+| `in-horto` | cupidus / cupida sum |
+| `sub-fenestra` | ō mē miserum / miseram |
+| `de-rumoribus` | quia īrātus / īrāta essem |
+
+The army and the arena are left masculine on purpose. There the learner is a recruit at the
+levy or a gladiator in the school, and a woman in either is not a kinder dialogue, it is a
+different and untrue one; `tests/talktest.js` pins that as a decision rather than an
+oversight, and fails if a feminine form appears in those two groups.
+
+Three further checks guard the edit rather than the Latin: a turn must convert all of its
+cards or none, no two cards may read the same once converted (the masculine hand being
+distinct does not make the feminine one distinct), and a converted line or explanation must
+not still carry a masculine ending. Each was confirmed by deliberately breaking it.
 
 > Those pins were written from memory the first time and **eleven of thirty were wrong** —
 > every one of them my arithmetic, not the engine's. They are now counted by hand.

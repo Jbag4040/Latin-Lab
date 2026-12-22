@@ -88,10 +88,18 @@ for (const { s } of sents) {
   if (g.padded) add("PAD-TIGHT", s.id, `the length guard rejects this sentence's own model answer`);
 }
 
-/* 4. huge alternative lists (unreviewable, and the hint text becomes noise) */
+/* 4. huge alternative lists: unreviewable, and in practice a long list is where a gloss
+   belonging to some OTHER sense of the word goes unnoticed.
+
+   Only specs generated from a spec string are counted. The engine builds those as either
+   "(?:a|b|c)" or "^(?=.*(?:a|b))(?=.*(?:c|d))", so every "|" in the source really is one more
+   thing the chunk will accept. A hand-written accept regex is a different shape — typically
+   a list of words required within a few characters of a second word — and counting its
+   alternations the same way reads a deliberately tight spec as a wide-open one. */
+const generated = (re) => re.source.startsWith("(?:") || re.source.startsWith("^(?=.*(?:");
 for (const { s } of sents) {
   s.parts.forEach((part, pi) => {
-    if (part.ungraded) return;
+    if (part.ungraded || !generated(part.accept)) return;
     // widest single group: three tight groups are fine, one group of 25 is a free pass
     const widest = Math.max(...part.accept.source.split("(?=.*").map((g) => (g.match(/\|/g) || []).length + 1));
     if (widest > 20) add("BLOAT", s.id, `[${pi}] "${part.la}" widest group has ~${widest} alternatives`);

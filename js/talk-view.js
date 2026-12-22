@@ -55,6 +55,8 @@
           ? "All of them answered. They are worth going back through with the Latin hidden."
           : `${done} of ${TALKS.length} finished.`),
 
+      personaPicker(h, X),
+
       /* Fifty cards in one column is a wall. They are shown by section instead, each with
          its own count so you can see where you are inside it. A dialogue carrying a group
          that is not in the table would simply disappear, so anything unplaced is collected
@@ -84,6 +86,26 @@
   };
 
   /* ── one dialogue ────────────────────────────────────────────────────────────────── */
+
+  /* Which gender the learner speaks in. It changes only the lines that show it — three
+     dialogues in everyday life and the world, two among the lovers. The army and the arena
+     stay masculine whichever way this is set: there the learner is a recruit at the levy or
+     a gladiator in the school, and a woman in either is not a kinder dialogue, it is a
+     different and untrue one. */
+  function personaPicker(h, X) {
+    const cur = X.persona();
+    const opt = (val, label, title) => h("button", {
+      class: "chip" + (cur === val ? " on" : ""), type: "button", title,
+      "aria-pressed": String(cur === val),
+      onclick: () => { if (cur !== val) { X.setPersona(val); X.route(); } },
+    }, label);
+    return h("div", { class: "tk-persona" },
+      h("span", { class: "k" }, "You answer as:"),
+      opt("m", "masculine", "dēfessus sum"),
+      opt("f", "feminine", "dēfessa sum"),
+      h("p", { class: "tk-persona-note" },
+        "Your own lines agree with you. The army and the arena keep the masculine: there you are a recruit or a gladiator."));
+  }
 
   global.TalkOneView = function (h, X, id) {
     const TALKS = global.TALKS || [];
@@ -135,7 +157,7 @@
       const pick = X.voicePick();
       return pick && pick !== "auto" ? pick : (t.voice || "m1");
     };
-    const speak = () => { if (canHear && V.speak(turn().say, chosen())) ui.spoke = true; };
+    const speak = () => { if (canHear && V.speak(said(turn()), chosen())) ui.spoke = true; };
 
     /* ── playing a card ──────────────────────────────────────────────────────────── */
 
@@ -158,7 +180,7 @@
          it, so the one on the table is never also in the record above. */
       const opt = ui.placed != null ? turn().options[ui.placed] : null;
       if (opt && opt.ok) {
-        ui.log.push({ said: turn().say, saidGloss: turn().gloss, reply: opt.text, replyGloss: opt.gloss });
+        ui.log.push({ said: said(turn()), saidGloss: turn().gloss, reply: line(opt), replyGloss: opt.gloss });
       }
       if (ui.i >= t.turns.length - 1) {
         ui.done = true;
@@ -192,12 +214,23 @@
             l.replyGloss ? h("i", {}, l.replyGloss) : null))));
     }
 
+    /* Colloquia is the one place in the lab that puts Latin in the learner's mouth rather
+       than asking them for it, so it is the one place that has to know whether they are
+       speaking as a man or a woman. A line carries a feminine form only where the speaker's
+       own gender shows; everywhere else there is nothing to choose and these return the
+       line unchanged. The army and the arena are deliberately left masculine: there the
+       learner is a recruit or a gladiator, and that is the setting, not an assumption. */
+    const fem = () => X.persona() === "f";
+    const line = (o) => (fem() && o.fem ? o.fem : o.text);
+    const said = (t2) => (fem() && t2.femSay ? t2.femSay : t2.say);
+    const because = (o) => (fem() && o.femWhy ? o.femWhy : o.why);
+
     function prompt() {
       const d = turn();
       return h("div", { class: "tk-prompt" },
         h("div", { class: "tk-who" }, X.ic("lyre"), t.other, " says:"),
         h("div", { class: "tk-say" + (ui.reveal ? "" : " hidden") },
-          ui.reveal ? h("span", { class: "tk-latin" }, d.say) : h("span", { class: "tk-veil" }, "\u2014 listen \u2014")),
+          ui.reveal ? h("span", { class: "tk-latin" }, said(d)) : h("span", { class: "tk-veil" }, "\u2014 listen \u2014")),
         ui.reveal ? h("p", { class: "tk-gloss" }, d.gloss) : null,
         h("div", { class: "tk-prompt-btns" },
           canHear
@@ -259,9 +292,9 @@
       });
       put(el, good
         ? h("div", { class: "tk-reply" },
-            h("span", { class: "tk-latin" }, opt.text),
+            h("span", { class: "tk-latin" }, line(opt)),
             opt.gloss ? h("i", {}, opt.gloss) : null,
-            h("p", { class: "tk-why ok" }, X.ic("check"), opt.why))
+            h("p", { class: "tk-why ok" }, X.ic("check"), because(opt)))
         : h("span", { class: "tk-slot-hint" }, "Drop your reply here, or just tap one"));
       return el;
     }
@@ -281,8 +314,8 @@
           onclick: () => play(k),
           ondragstart: (e) => e.dataTransfer.setData("text/plain", String(k)),
         },
-          h("span", { class: "tk-latin" }, o.text),
-          rejected ? h("p", { class: "tk-why no" }, X.ic("cross"), o.why) : null);
+          h("span", { class: "tk-latin" }, line(o)),
+          rejected ? h("p", { class: "tk-why no" }, X.ic("cross"), because(o)) : null);
         return card;
       }));
     }

@@ -1508,3 +1508,11 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .d-extra { text-decoration: line-through; color: var(--bad); opacity: .85; }
 .d-missing { color: var(--good); font-weight: 600; border-bottom: 2px dotted var(--good); }
 .d-note { margin: .7rem 0 0; font-size: .84rem; color: var(--ink-2); }
+
+/* ── Colloquia: which gender the learner speaks in ──────────────────────────────── */
+.tk-persona { margin: 14px 0 22px; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.tk-persona .k { color: var(--ink-2); font-size: .92rem; }
+.tk-persona .chip { padding: .3rem .85rem; font: inherit; font-size: .9rem; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); }
+.tk-persona .chip.on { background: var(--brand); border-color: var(--brand); color: var(--paper); font-weight: 600; }
+.tk-persona-note { flex-basis: 100%; margin: .2rem 0 0; font-size: .84rem; color: var(--ink-2); }

@@ -130,7 +130,7 @@
           ["ientaculum ambulatorium,", "breakfast|meal|bite|snack|feed|repast|refreshment & walking|on the move|strolling|portable|ambulatory|moving|as he walks|on the go|itinerant", "app"],
           ["prata quae praeterit", "meadow*|grass*|field*|pasture*|lawn* & which|that|he passes|it passes|he goes past|he walks past|passing|goes by|walks by", "rel"],
           ["ore in latus detorto", "mouth|muzzle|head|jaws & side|sideways|aside & twist*|turn*|bent|bend|wrench*|cock*|slew*|screw*|craned|crane", "abs"],
-          ["pronus affectat.", "lean*|bend*|stoop*|bent|head down|forward|tilted|low|nose down & go for|goes for|going for|went for|reach*|snatch*|grab*|make for|makes for|aim*|try*|tries|striv*|seek*|attempt*|lay hold|catch*|clutch*|grasp*|nibbl*|court*", "pres"],
+          ["pronus affectat.", "lean*|bend*|stoop*|bent|head down|forward|tilted|nose down & go for|goes for|going for|went for|reach*|snatch*|grab*|make for|makes for|aim*|try*|tries|striv*|seek*|attempt*|lay hold|catch*|clutch*|grasp*|nibbl*", "pres"],
           ["duobus comitum,", "two & companion*|traveller*|traveler*|fellow*|men|others|party", "dat"],
           ["qui forte paululum processerant,", "who|that & happen*|chance|perchance & a little|slightly|somewhat|a bit|a short way|a trifle & gone ahead|gone on|go on|go ahead|go forward|gone forward|advanc*|walk* ahead|mov* ahead|got ahead|get ahead|press* on|drawn ahead|were ahead|had gone", "plpf"],
           ["tertium me facio.", "third|one of three & myself|me|i & make|making|attach|join|add|become|count|number|turn", "pres"],

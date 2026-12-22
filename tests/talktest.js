@@ -163,6 +163,66 @@ for (const t of TALKS) {
   }
 }
 
+/* ── speaking as a woman ───────────────────────────────────────────────────────────── */
+
+/* Five dialogues carry feminine forms of the learner's own lines. The checks below are not
+   about Latin so much as about half-finished edits: a turn where only some of the cards
+   were converted would show a woman a mixed hand, and the only visible difference between
+   two cards might then be the thing she is not being asked about. */
+const MASC = /\b(d\u0113fess|monit|cupid|\u012Br\u0101t|miser|par\u0101t|laet|cert|content)[a-z\u0100-\u017F]*(us|um|\u014D|\u012B)\b/i;
+for (const t of TALKS) {
+  if (t.stub) continue;
+  t.turns.forEach((turn, i) => {
+    const opts = turn.options || [];
+    const withFem = opts.filter((o) => o.fem);
+    if (!withFem.length && !turn.femSay) return;
+    const where = `${t.id} turn ${i + 1}`;
+
+    /* All of the cards, or none of them. */
+    checks++;
+    if (withFem.length !== opts.length) {
+      bad(`${where}: ${withFem.length} of ${opts.length} options have a feminine form — a mixed hand`);
+    }
+    /* A woman must not be shown two cards that read the same. */
+    const seenFem = new Set();
+    for (const o of opts) {
+      const line = o.fem || o.text;
+      checks++;
+      if (seenFem.has(line)) bad(`${where}: two options read "${line}" when the learner answers as a woman`);
+      seenFem.add(line);
+      /* and the conversion has to be complete within the line it converted */
+      if (!o.fem) continue;
+      checks++;
+      if (MASC.test(o.fem)) bad(`${where}: "${o.fem}" still carries a masculine form`);
+      /* an explanation that names the masculine form needs its own feminine version */
+      checks++;
+      if (o.why && MASC.test(o.why) && !o.femWhy) {
+        bad(`${where}: the explanation for "${o.fem}" names a masculine form but has no femWhy`);
+      }
+      checks++;
+      if (o.femWhy && MASC.test(o.femWhy)) bad(`${where}: femWhy for "${o.fem}" still carries a masculine form`);
+    }
+    /* If the other speaker describes the learner, the prompt has to follow too. */
+    checks++;
+    if (withFem.length && MASC.test(turn.say) && !turn.femSay) {
+      bad(`${where}: "${turn.say}" describes the learner as a man but has no femSay`);
+    }
+    checks++;
+    if (turn.femSay && MASC.test(turn.femSay)) bad(`${where}: femSay "${turn.femSay}" still carries a masculine form`);
+  });
+}
+
+/* The army and the arena are left masculine on purpose: there the learner is a recruit at
+   the levy or a gladiator in the school. This pins that decision so it reads as a decision
+   rather than as the five converted dialogues being all anybody got round to. */
+for (const t of TALKS) {
+  if (t.stub || (t.group !== "militaris" && t.group !== "ludi")) continue;
+  checks++;
+  if (t.turns.some((turn) => turn.femSay || (turn.options || []).some((o) => o.fem))) {
+    bad(`${t.id}: the army and the arena are deliberately masculine — remove the feminine forms or move the dialogue`);
+  }
+}
+
 /* ── the lines are sayable ─────────────────────────────────────────────────────────── */
 
 /* Every prompt and every option is run through the phonology engine. This does not prove
@@ -170,7 +230,8 @@ for (const t of TALKS) {
    below catch a macron lost in a later edit. */
 for (const t of TALKS) {
   for (const turn of t.turns) {
-    for (const line of [turn.say, ...turn.options.map((o) => o.text)]) {
+    for (const line of [turn.say, turn.femSay, ...turn.options.map((o) => o.text),
+      ...turn.options.map((o) => o.fem)].filter(Boolean)) {
       checks++;
       const r = Phon.rhythm(line);
       if (!r.count) bad(`${t.id}: "${line}" produced no syllables`);

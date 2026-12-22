@@ -13,7 +13,7 @@
         S("For they have neither druids who preside over sacred matters, nor are they keen on sacrifices.", [
           ["Nam neque druides habent,", "for|because|since & neither|nor|not|no & druid* & have|possess|own|keep", "pres"],
           ["qui rebus divinis praesint,", "who|that|which & thing*|matter*|affair*|rite*|ceremon* & divine|sacred|religious|holy & preside|oversee|direct|have charge|be in charge|be over|are in charge|take charge|have oversight|supervise|lead|officiate|take care|have authority|govern|control", "rels", "praesint: subjunctive in a relative clause of characteristic, ‘of the sort to preside’"],
-          ["neque sacrificiis student.", "nor|neither|not|no & sacrific*|offerings & keen|eager|zealous|devoted|devote|interested|care|study|take trouble|pay attention|pursue|bother|concerned|attend|dedicated|strive|engage|go in for|give attention|apply|diligent", "pres", "studere takes the dative"],
+          ["neque sacrificiis student.", "nor|neither|not|no & sacrific*|offerings & keen|eager|zealous|devoted|devote|interested|care|take trouble|pay attention|pursue|bother|concerned|attend|dedicated|strive|engage|go in for|give attention|apply|diligent", "pres", "studere takes the dative"],
         ]),
       ]),
 

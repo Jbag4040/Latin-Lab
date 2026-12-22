@@ -83,7 +83,7 @@
           ["Lugete,", "mourn|grieve|lament|weep|be sad|sorrow|cry|bewail", "imp"],
           ["o Veneres Cupidinesque,", "venus* & cupid*", "voc"],
           ["et quantum est hominum", "and|also & as many|all|as much|so many|however many|however much|whatever|every one & men|people|humans|human beings|persons|folk", "gen.pt", "quantum est hominum: ‘as much of men as there is’"],
-          ["venustiorum:", "refined|elegant|charming|graceful|tasteful|cultured|sophisticated|more delicate|finer|more civilized|civilised|lovelier|prettier|more polished|more urbane|more witty|more delightful|more lovable|more attractive|more beautiful|more sensitive", "cmp", "venustiorum: comparative, ‘more refined’, ‘more charming’"],
+          ["venustiorum:", "refined|elegant|charming|graceful|tasteful|cultured|sophisticated|more delicate|finer|more civilized|civilised|lovelier|prettier|more polished|more urbane|more delightful|more lovable|more attractive|more beautiful", "cmp", "venustiorum: comparative, ‘more refined’, ‘more charming’"],
           ["passer mortuus est", "sparrow & dead|died|lifeless", "pred"],
           ["meae puellae,", "my & girl|girlfriend|mistress|sweetheart|lady|love|darling|lass", "gen"],
           ["passer, deliciae", "sparrow & delight|darling|pet|joy|favorite|favourite|treasure|plaything|toy|pleasure|sweetheart|fancy|amusement|apple of her eye|love|dear|sweet", "app"],

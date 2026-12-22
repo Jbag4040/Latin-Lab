@@ -296,11 +296,11 @@
         {
           say: "Febrim hab\u0113s?", gloss: "Do you have a fever?",
           options: [
-            { text: "N\u014Dn habe\u014D, sed d\u0113fessus sum.", gloss: "I do not, but I am worn out.", ok: true,
-              why: "Both verbs are first person, and d\u0113fessus agrees with the speaker as a nominative." },
-            { text: "N\u014Dn hab\u0113s, sed d\u0113fessus sum.", gloss: "", why: "hab\u0113s is you have. Denying it about yourself is habe\u014D." },
-            { text: "N\u014Dn habe\u014D, sed d\u0113fessus es.", gloss: "", why: "es is you are. The two halves must stay in the same person." },
-            { text: "N\u014Dn habe\u014D, sed d\u0113fessum sum.", gloss: "", why: "An adjective after sum describes the subject, so it is nominative: d\u0113fessus." },
+            { text: "N\u014Dn habe\u014D, sed d\u0113fessus sum.", fem: "N\u014Dn habe\u014D, sed d\u0113fessa sum.", gloss: "I do not, but I am worn out.", ok: true,
+              why: "Both verbs are first person, and d\u0113fessus agrees with the speaker as a nominative.", femWhy: "Both verbs are first person, and d\u0113fessa agrees with the speaker as a nominative." },
+            { text: "N\u014Dn hab\u0113s, sed d\u0113fessus sum.", fem: "N\u014Dn hab\u0113s, sed d\u0113fessa sum.", gloss: "", why: "hab\u0113s is you have. Denying it about yourself is habe\u014D." },
+            { text: "N\u014Dn habe\u014D, sed d\u0113fessus es.", fem: "N\u014Dn habe\u014D, sed d\u0113fessa es.", gloss: "", why: "es is you are. The two halves must stay in the same person." },
+            { text: "N\u014Dn habe\u014D, sed d\u0113fessum sum.", fem: "N\u014Dn habe\u014D, sed d\u0113fessam sum.", gloss: "", why: "An adjective after sum describes the subject, so it is nominative: d\u0113fessus.", femWhy: "An adjective after sum describes the subject, so it is nominative: d\u0113fessa." },
           ],
         },
         {
@@ -354,11 +354,11 @@
         {
           say: "Cav\u0113 latr\u014Dn\u0113s in silv\u0101.", gloss: "Beware of robbers in the wood.",
           options: [
-            { text: "Monitus sum. Gladium fer\u014D.", gloss: "I am warned. I carry a sword.", ok: true,
-              why: "monitus sum is the perfect passive, I have been warned, with the participle agreeing with you." },
-            { text: "Monitus es. Gladium fer\u014D.", gloss: "", why: "es is you have been warned. He is the one doing the warning." },
-            { text: "Monitus sum. Gladi\u014D fer\u014D.", gloss: "", why: "The ablative. What you carry is the object: gladium." },
-            { text: "Monitus sum. Gladium fers.", gloss: "", why: "fers is you carry. Stay in the first person." },
+            { text: "Monitus sum. Gladium fer\u014D.", fem: "Monita sum. Gladium fer\u014D.", gloss: "I am warned. I carry a sword.", ok: true,
+              why: "monitus sum is the perfect passive, I have been warned, with the participle agreeing with you.", femWhy: "monita sum is the perfect passive, I have been warned, with the participle agreeing with you." },
+            { text: "Monitus es. Gladium fer\u014D.", fem: "Monita es. Gladium fer\u014D.", gloss: "", why: "es is you have been warned. He is the one doing the warning." },
+            { text: "Monitus sum. Gladi\u014D fer\u014D.", fem: "Monita sum. Gladi\u014D fer\u014D.", gloss: "", why: "The ablative. What you carry is the object: gladium." },
+            { text: "Monitus sum. Gladium fers.", fem: "Monita sum. Gladium fers.", gloss: "", why: "fers is you carry. Stay in the first person." },
           ],
         },
         {
@@ -865,11 +865,11 @@
         {
           say: "Ars pūtandī difficilis est.", gloss: "The art of pruning is difficult.",
           options: [
-            { text: "Cupidus sum discendī.", gloss: "I am eager to learn.", ok: true,
-              why: "cupidus takes the genitive, and the gerund supplies it: discendī." },
-            { text: "Cupidus sum discere.", gloss: "", why: "An infinitive. cupidus governs the genitive gerund." },
-            { text: "Cupidus sum discendō.", gloss: "", why: "The dative or ablative. cupidus wants the genitive." },
-            { text: "Cupidus sum discendum.", gloss: "", why: "The accusative, which nothing here governs." },
+            { text: "Cupidus sum discendī.", fem: "Cupida sum discendī.", gloss: "I am eager to learn.", ok: true,
+              why: "cupidus takes the genitive, and the gerund supplies it: discendī.", femWhy: "cupida takes the genitive, and the gerund supplies it: discendī." },
+            { text: "Cupidus sum discere.", fem: "Cupida sum discere.", gloss: "", why: "An infinitive. cupidus governs the genitive gerund.", femWhy: "An infinitive. cupida governs the genitive gerund." },
+            { text: "Cupidus sum discendō.", fem: "Cupida sum discendō.", gloss: "", why: "The dative or ablative. cupidus wants the genitive.", femWhy: "The dative or ablative. cupida wants the genitive." },
+            { text: "Cupidus sum discendum.", fem: "Cupida sum discendum.", gloss: "", why: "The accusative, which nothing here governs." },
           ],
         },
         {
@@ -2363,11 +2363,11 @@
         {
           say: "Quis sub fenestrā stat?", gloss: "Who is standing under the window?",
           options: [
-            { text: "Ō mē miserum! Ego stō.", gloss: "Unhappy me! It is I.", ok: true,
+            { text: "Ō mē miserum! Ego stō.", fem: "Ō mē miseram! Ego stō.", gloss: "Unhappy me! It is I.", ok: true,
               why: "An exclamation puts the person in the accusative, with no verb at all. She asked who is there." },
-            { text: "Ō ego miser! Ego stō.", gloss: "", why: "The nominative. An exclamation takes the accusative." },
-            { text: "Ō mihi miserō! Ego stō.", gloss: "", why: "The dative, which exclamation never uses." },
-            { text: "Ō mē miser! Ego stō.", gloss: "", why: "miserum must agree with mē, so accusative." },
+            { text: "Ō ego miser! Ego stō.", fem: "Ō ego misera! Ego stō.", gloss: "", why: "The nominative. An exclamation takes the accusative." },
+            { text: "Ō mihi miserō! Ego stō.", fem: "Ō mihi miserae! Ego stō.", gloss: "", why: "The dative, which exclamation never uses." },
+            { text: "Ō mē miser! Ego stō.", fem: "Ō mē misera! Ego stō.", gloss: "", why: "miserum must agree with mē, so accusative.", femWhy: "miseram must agree with mē, so accusative." },
           ],
         },
         {
@@ -2893,13 +2893,13 @@
           ],
         },
         {
-          say: "Nārrant tē abiisse quia īrātus essēs.", gloss: "They say you left because you were angry.",
+          say: "Nārrant tē abiisse quia īrātus essēs.", femSay: "Nārrant tē abiisse quia īrāta essēs.", gloss: "They say you left because you were angry.",
           options: [
-            { text: "Negō mē abiisse quia īrātus essem.", gloss: "I deny I left because I was angry.", ok: true,
+            { text: "Negō mē abiisse quia īrātus essem.", fem: "Negō mē abiisse quia īrāta essem.", gloss: "I deny I left because I was angry.", ok: true,
               why: "The quia clause is inside the denial, so it is subjunctive, and the anger is now mine." },
-            { text: "Negō mē abiisse quia īrātus eram.", gloss: "", why: "The indicative. Inside the report the verb is subjunctive." },
-            { text: "Negō mē abiisse quia īrātus essēs.", gloss: "", why: "essēs is you were angry. He said the rumour was about you." },
-            { text: "Negō mē abīre quia īrātus essem.", gloss: "", why: "The going is past, so the perfect infinitive abiisse." },
+            { text: "Negō mē abiisse quia īrātus eram.", fem: "Negō mē abiisse quia īrāta eram.", gloss: "", why: "The indicative. Inside the report the verb is subjunctive." },
+            { text: "Negō mē abiisse quia īrātus essēs.", fem: "Negō mē abiisse quia īrāta essēs.", gloss: "", why: "essēs is you were angry. He said the rumour was about you." },
+            { text: "Negō mē abīre quia īrātus essem.", fem: "Negō mē abīre quia īrāta essem.", gloss: "", why: "The going is past, so the perfect infinitive abiisse." },
           ],
         },
         {
