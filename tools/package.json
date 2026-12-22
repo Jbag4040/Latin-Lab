@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "topojson-client": "^3.1.0",
+    "whitakers-words": "^0.1.2",
     "world-atlas": "^2.0.2"
   }
 }

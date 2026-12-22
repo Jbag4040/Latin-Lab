@@ -1,3 +1,4 @@
 tools/.corpus
 tools/latin-dump.json
 tools/__pycache__
+tools/node_modules

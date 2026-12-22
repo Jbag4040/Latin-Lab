@@ -130,6 +130,7 @@
   const BOOK_INDEX = (window.LL && window.LL.bookIndex) || [];
   const loadedBooks = new Set(PASSAGES.filter((p) => p.book).map((p) => p.book));
   const loadingBooks = new Map();
+  const glossLoaded = new Set();
   const pageBook = new Map();         // page id → book id, for every book, loaded or not
   const lazySentences = new Set();    // every sentence id in a book, loaded or not
   for (const b of BOOK_INDEX) {
@@ -183,14 +184,27 @@
     if (loadingBooks.has(id)) return loadingBooks.get(id);
     const meta = BOOK_INDEX.find((b) => b.id === id);
     if (!meta || !meta.src) return Promise.resolve(false);
-    const job = new Promise((resolve) => {
+    const fetchScript = (src) => new Promise((done) => {
       const el = document.createElement("script");
-      el.src = meta.src;
-      el.onload = () => { reindex(); loadingBooks.delete(id); resolve(true); };
-      /* A book that will not load must not wedge the route in a spinner for ever: the view
+      el.src = src;
+      el.onload = () => done(true);
+      /* A file that will not load must not wedge the route in a spinner for ever: the view
          below says so and offers the shelf. */
-      el.onerror = () => { loadingBooks.delete(id); resolve(false); };
+      el.onerror = () => done(false);
       document.head.append(el);
+    });
+    const job = fetchScript(meta.src).then((ok) => {
+      if (ok) reindex();
+      loadingBooks.delete(id);
+      /* The per-word gloss rides along with the pages, since reading mode is the only thing
+         that wants either. It is the larger half, so it is not waited on: the page renders as
+         soon as the text is here and the glosses light up a moment later. A book with no
+         gloss file, or one that fails to fetch, simply falls back to the chunk gloss. */
+      if (ok && meta.gloss && !glossLoaded.has(id)) {
+        glossLoaded.add(id);
+        fetchScript(meta.gloss).then((gotGloss) => { if (gotGloss) route(); else glossLoaded.delete(id); });
+      }
+      return ok;
     });
     loadingBooks.set(id, job);
     return job;

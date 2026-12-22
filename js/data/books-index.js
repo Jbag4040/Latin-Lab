@@ -25,6 +25,7 @@
       "about": "Book 2 is where the curiosity that the first book kept naming finally gets its way. Lucius walks round a town he believes to be entirely enchanted, falls in with Photis, and talks himself into watching a transformation — which is the decision the remaining nine books are about.",
       "sourceNote": "Text as printed in the Perseus Digital Library. Every page here is verified against it.",
       "src": "js/data/book-golden-ass-2.js",
+      "gloss": "js/data/gloss-book-golden-ass-2.js",
       "pages": [
         [
           "ga-2-p1",
@@ -325,6 +326,7 @@
       "about": "Book 3 opens on the morning after the killings at Milo’s door. Lucius is marched to the theatre, prosecuted in form, and defends himself in form, while the entire population of Hypata laughs at a joke he has not been told. It is the funniest book of the novel and the one in which everything goes irreversibly wrong.",
       "sourceNote": "Text as printed in the Perseus Digital Library. Every page here is verified against it.",
       "src": "js/data/book-golden-ass-3.js",
+      "gloss": "js/data/gloss-book-golden-ass-3.js",
       "pages": [
         [
           "ga-3-p1",
@@ -657,6 +659,7 @@
       "about": "Apuleius wrote in a deliberately ornate, archaizing Latin that was already old-fashioned when it was new: rare words, piled-up clauses, sound effects everywhere. He is showing off, and he says so. Book 1 is the frame: Lucius, young and far too curious about magic, is riding into the one part of Greece everyone agrees is full of witches. Augustine gave the novel the nickname it still carries.",
       "sourceNote": "Text as printed in the Perseus Digital Library. Every page here is verified against it.",
       "src": "js/data/book-golden-ass.js",
+      "gloss": "js/data/gloss-book-golden-ass.js",
       "pages": [
         [
           "ga-1-p1",

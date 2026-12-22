@@ -39,9 +39,13 @@ const passages = globalThis.LL.passages.map(Engine.expandPassage);
 
 const books = globalThis.LL.books.map((meta) => {
   const pages = passages.filter((p) => p.book === meta.id).sort((a, b) => a.page - b.page);
+  /* The per-word gloss for this book, if it has been generated. It is fetched beside the
+     pages, because reading mode is the only thing that wants either of them. */
+  const gloss = `js/data/gloss-book-${meta.id}.js`;
   return {
     ...meta,
     src: srcOf.get(meta.id),
+    gloss: fs.existsSync(path.join(root, gloss)) ? gloss : undefined,
     /* [page id, number of composing units]. The units are what the shelf counts as progress
        and what the sentence ids are built from. */
     pages: pages.map((p) => [p.id, p.sentences.length]),
