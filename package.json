@@ -1,0 +1,13 @@
+{
+  "name": "latin-lab",
+  "private": true,
+  "description": "A Latin composition trainer. A static site with no build step: these scripts are for the test suites and the generated data files, never for shipping.",
+  "scripts": {
+    "test": "node tools/run-tests.js",
+    "build:books": "node tools/build-books-index.js",
+    "build:content": "node tools/build-content-index.js",
+    "build:gloss": "node tools/build-gloss.mjs",
+    "audit": "node tools/audit.js",
+    "lint:specs": "node tools/lint-specs.js --write"
+  }
+}

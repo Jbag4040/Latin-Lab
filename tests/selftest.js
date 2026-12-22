@@ -108,6 +108,33 @@ for (const p0 of passages) {
   if (!isPadded(75, 5)) fail("the 75-word bag against a 5-word model must count as padding");
 }
 
+/* ───────── every suite actually runs in CI ─────────
+ * This lives here, in the suite CI runs first, because the thing it guards against is a suite
+ * that nobody runs — and a check for that is no use in a file nobody runs either.
+ *
+ * It has caught itself twice already. `readtest` and `glosstest` were both written, both
+ * passing, and both absent from the workflow for days: the deploy was green the whole time
+ * and reading mode had no coverage at all. A test that is not wired up is worse than no test,
+ * because it looks like coverage on the way past.
+ */
+{
+  const wf = path.join(root, ".github", "workflows", "pages.yml");
+  if (fs.existsSync(wf)) {
+    const yml = fs.readFileSync(wf, "utf8");
+    const suites = fs.readdirSync(path.join(root, "tests")).filter((f) => f.endsWith(".js"));
+    for (const f of suites) {
+      checks++;
+      if (!yml.includes("tests/" + f)) fail(`tests/${f} is never run in CI — add "- run: node tests/${f}" to .github/workflows/pages.yml`);
+    }
+    /* The generated files have the same hazard from the other side: a manifest that is not
+       verified drifts quietly and miscounts in the browser rather than failing anything. */
+    for (const gate of ["build-books-index.js --check", "build-content-index.js --check"]) {
+      checks++;
+      if (!yml.includes(gate)) fail(`CI does not run \`node tools/${gate}\``);
+    }
+  }
+}
+
 const totalP = passages.length;
 const totalS = Object.values(byLevel).reduce((n, x) => n + x[1], 0);
 console.log("Library:");

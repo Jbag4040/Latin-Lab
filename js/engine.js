@@ -6,7 +6,7 @@
  * so it can be wrong; the UI lets learners override.
  *
  * Two data formats are understood:
- *   v1 (detailed objects, see passages.js) and
+ *   v1 (detailed objects, now only in js/data/classics-v1.js) and
  *   v2 (compact tuples + grammar tags, see ll.js / grammar.js / data/*.js).
  */
 (function (root) {

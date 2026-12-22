@@ -59,12 +59,19 @@ corruption or an editorial variant and the lab prints the standard reading**: 2 
 
 ### Tests
 
-Fifteen suites, **17,542 assertions**, all green, all fifteen run in CI before Pages will
+Fifteen suites, **17,559 assertions**, all green, all fifteen run in CI before Pages will
 deploy. A failing suite skips the deploy rather than shipping a broken site.
+
+`npm test` runs everything — the suites, both generated manifests, the dictionary and the spec
+linter — and finds the suites rather than listing them, so a new one is picked up the moment
+it exists. `selftest` also asserts that every suite is named in the workflow: `readtest` and
+`glosstest` were each written, passing and absent from CI for days, with the deploy green the
+whole time. A test nobody runs is worse than no test, because it looks like coverage on the
+way past.
 
 | Suite | Checks | Covers |
 |---|---|---|
-| `selftest` | 3,454 | every model answer grades 100%, spec/tag validity, duplicates, the length guard from both sides |
+| `selftest` | 3,471 | every model answer grades 100%, spec/tag validity, duplicates, the length guard from both sides |
 | `talktest` | 9,687 | Colloquia: one correct option per turn, syllable pins, speaker pronouns, section table |
 | `journeytest` | 1,753 | speaking journey: syllable and stress pins for all 480 drills, metre of the verse cities |
 | `plantest` | 655 | every plan requirement exists and is finishable; the gate opens at all twelve steps |

@@ -37,6 +37,9 @@ jobs:
       - run: node tests/booksindextest.js
       - run: node tests/synctest.js
       - run: node tests/contentindextest.js
+      - run: npm install --prefix tools --no-audit --no-fund
+      - run: node tests/glosstest.js
+      - run: node tools/build-gloss.mjs --check
       - run: node tools/build-content-index.js --check
       - run: node tools/build-books-index.js --check
       - run: node tools/lint-specs.js
