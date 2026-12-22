@@ -156,17 +156,25 @@
      half so Via Rōmāna can still measure its conversation and journey tasks, and the content
      itself arrives here. */
   const BUNDLES = {
-    talk: ["js/talk-data.js"],
+    talk: ["js/talk-data.js", "js/talk-view.js"],
+    /* The speaking trainer brings its own machinery with it: the pronunciation engine, the
+       voice picker and the two views. None of it is wanted anywhere else, and together with
+       the map and the legs it is 38 KB gzipped. */
     journey: ["js/journey-map.js", "js/journey-leg1.js", "js/journey-leg2.js",
-      "js/journey-leg3.js", "js/journey-leg4.js", "js/journey-leg5.js", "js/journey-leg6.js"],
+      "js/journey-leg3.js", "js/journey-leg4.js", "js/journey-leg5.js", "js/journey-leg6.js",
+      "js/phon.js", "js/voices.js", "js/speak.js", "js/speak-data.js", "js/speak-view.js",
+      "js/journey-view.js"],
   };
   const bundleLoaded = new Set();
   const bundleJobs = new Map();
 
-  /** True once a bundle's real content is in memory rather than its stubs. */
+  /** True once a bundle is really here: both its content and the view that draws it.
+     Checking the content alone would call a half-loaded bundle ready — the data arrives first,
+     and the route would then render "failed to load" over a perfectly good download. */
   const haveBundle = (name) => bundleLoaded.has(name)
-    || (name === "talk" && (window.TALKS || []).some((t) => !t.stub))
-    || (name === "journey" && (window.LJ ? window.LJ.CITIES.some((c) => !c.stub) : false));
+    || (name === "talk" && !!window.TalkView && (window.TALKS || []).some((t) => !t.stub))
+    || (name === "journey" && !!window.JourneyView && !!window.SpeakView
+        && (window.LJ ? window.LJ.CITIES.some((c) => !c.stub) : false));
 
   function ensureBundle(name) {
     if (haveBundle(name)) return Promise.resolve(true);
@@ -262,6 +270,9 @@
 
   const blank = () => ({
     xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {}, talk: {}, voicePick: "auto", plan: { visits: {} },
+    /* Compose without the chunk row. Off by default: the scaffolding is what makes the lab
+       approachable, and somebody who wants it gone will go and turn it off. */
+    freeCompose: false,
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
@@ -1074,13 +1085,20 @@
         : h("span", { class: "la" }, part.la), " — ", part.hint);
     };
 
+    /* Free composition: the chunk row is the scaffolding, and for somebody who has outgrown it
+       it is also the answer. It gives the number of clauses, what each one means and the order
+       Latin puts them in — which between them is most of the work of composing. Hidden, the
+       prompt is the English and nothing else, which is what writing Latin actually is. It
+       comes back the moment the answer is checked, because then it is the marking. */
+    const free = !!state.freeCompose && toLatin && !checked;
+
     if (toLatin) {
       panel.append(h("p", { class: "prompt-label" }, longUnit ? "Put this whole paragraph into Latin:" : "Put this into Latin:"),
         h("blockquote", { class: "prompt-en" + (longUnit ? " para" : ""), lang: "en" }, s.model));
-      line.append(h("span", { class: "k" }, "Chunks, in Latin word order: "));
+      if (!free) line.append(h("span", { class: "k" }, "Chunks, in Latin word order: "));
     }
 
-    s.parts.forEach((part, i) => {
+    if (!free) s.parts.forEach((part, i) => {
       const st = checked ? ss.result.results[i].status : null;
       const cls = "chunk" + (checked ? ` static ${ss.over.has(i) ? "ok" : st}` : ss.openHint === i ? " open" : "");
       line.append(h("button", {
@@ -1100,13 +1118,27 @@
       }, toLatin && !checked ? cueOf(part) : part.la), " ");
     });
 
-    if (ss.openHint != null) showHint(ss.openHint);
+    if (free) {
+      hintBox.textContent = `${s.parts.length} clauses in the Latin. Nothing else until you check.`;
+    }
+    else if (ss.openHint != null) showHint(ss.openHint);
     else if (checked) hintBox.textContent = "Tap any chunk to jump to its explanation.";
     else hintBox.textContent = toLatin
       ? `Tap a chunk for its grammar: which form the Latin needs. The first tap on a chunk costs ${E.HINT_COST[lv - 1]} XP.`
       : `Tap any underlined chunk for a hint. The first hint on a chunk costs ${E.HINT_COST[lv - 1]} XP.`;
 
     panel.append(line, hintBox, hintNote);
+    if (toLatin && !checked) {
+      panel.append(h("div", { class: "freetoggle" },
+        h("button", {
+          class: "chip" + (state.freeCompose ? " on" : ""), type: "button",
+          "aria-pressed": String(!!state.freeCompose),
+          title: state.freeCompose
+            ? "Show the clause-by-clause scaffolding again"
+            : "Hide the chunks and compose from the English alone",
+          onclick: () => { state.freeCompose = !state.freeCompose; save(); route(); },
+        }, ic("quill"), state.freeCompose ? "Free composition \u00b7 on" : "Free composition \u00b7 off")));
+    }
     updateHintCount();
 
     const ta = h("textarea", {
@@ -1231,6 +1263,37 @@
         `you wrote ${res.words} words where the full ${toLatin ? "Latin" : "translation"} runs to about ${res.modelWords}. `,
         "Chunks are matched anywhere in what you wrote, so an answer this long collects marks by covering the ground rather than by translating. ",
         "The marking below still stands \u2014 trim it to a real translation and check again to score it."));
+    }
+
+    /* Composing into Latin, the mark is per clause, which does not answer the question you
+       have at this point: what did I put that he did not. A word-by-word alignment does. It is
+       only shown going into Latin, because that is the direction with one right answer to
+       line up against — an English translation has many, and marking a learner's good wording
+       as "changed" against the lab's would be wrong in a way that is hard to argue with. */
+    if (toLatin && window.LDiff && !res.padded && ss.text.trim()) {
+      const d = LDiff.compare(ss.text, E.latinOf(s), E.laTokens);
+      if (!d.exact) {
+        const row = h("p", { class: "dline", lang: "la" });
+        d.ops.forEach((o, i) => {
+          if (i) row.append(document.createTextNode(" "));
+          if (o.op === "same") row.append(h("span", {}, o.mine));
+          else if (o.op === "changed") row.append(h("span", { class: "d-was", title: "you wrote this" }, o.mine),
+            h("span", { class: "d-arrow", "aria-hidden": "true" }, "\u2192"),
+            h("span", { class: "d-is", title: "the author wrote this" }, o.theirs));
+          else if (o.op === "extra") row.append(h("span", { class: "d-extra", title: "not in the original" }, o.mine));
+          else row.append(h("span", { class: "d-missing", title: "you left this out" }, o.theirs));
+        });
+        const bits = [];
+        if (d.changed) bits.push(`${d.changed} ${d.changed === 1 ? "form" : "forms"} different`);
+        if (d.missing) bits.push(`${d.missing} left out`);
+        if (d.extra) bits.push(`${d.extra} not in the original`);
+        wrap.append(h("div", { class: "diff" },
+          h("div", { class: "d-top" }, h("b", {}, "Against the original"), h("span", { class: "d-sum" }, bits.join(" \u00b7 "))),
+          row,
+          /* Said out loud, because a learner looking at a red word needs to know the lab is
+             not claiming it is wrong Latin — only that it is not what this author wrote. */
+          h("p", { class: "d-note" }, "This is what the author wrote, not the only correct Latin. Your clause marks above are the score; this is for comparison.")));
+      }
     }
 
     // Chunks are found anywhere in the answer, so a part-translation can still collect marks.

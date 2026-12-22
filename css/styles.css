@@ -1487,3 +1487,24 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .g-mean { font-size: .93rem; margin-top: .2rem; }
 .g-nodict { margin: 0 0 .7rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line);
   font-size: .88rem; color: var(--ink-2); }
+
+/* ── Free composition, and the diff against the original ────────────────────────── */
+.freetoggle { margin: 10px 0 0; }
+.freetoggle .chip { padding: .32rem .8rem; font: inherit; font-size: .88rem; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .35rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); }
+.freetoggle .chip.on { background: var(--brand); border-color: var(--brand); color: var(--paper); font-weight: 600; }
+
+.diff { margin: 14px 0 0; padding: .9rem 1rem; border: 1px solid var(--line);
+  border-left: 3px solid var(--line-2); border-radius: 10px; background: var(--paper-2); }
+.d-top { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+.d-sum { font-size: .85rem; color: var(--ink-2); }
+.dline { margin: .6rem 0 0; line-height: 2; font-size: 1.02rem; }
+/* A changed word shows both, in order: what you put, then what he put. Colour alone would
+   not say which is which, and on a phone a tooltip is not reachable. */
+.d-was { text-decoration: line-through; color: var(--bad); opacity: .85; }
+.d-arrow { margin: 0 .2rem; color: var(--ink-2); }
+.d-is { color: var(--good); font-weight: 600; }
+.d-extra { text-decoration: line-through; color: var(--bad); opacity: .85; }
+.d-missing { color: var(--good); font-weight: 600; border-bottom: 2px dotted var(--good); }
+.d-note { margin: .7rem 0 0; font-size: .84rem; color: var(--ink-2); }
