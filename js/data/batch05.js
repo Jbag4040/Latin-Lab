@@ -134,7 +134,7 @@
           ["num odore offenderetur;", "whether|if|surely not & smell|odor|odour|scent|stench|stink|reek & offend*|disgust*|displeas*|bother*|upset*|disturb*|repel*", "iq", "num + subjunctive: indirect question expecting ‘no’"],
         ]),
         S("‘And yet,’ he said, ‘it comes from urine.’", [
-          ["Atquin,", "yet|but|nevertheless|still|all the same|even so|however", "adv"],
+          ["Atquin,", "and yet|yet it|but it|nevertheless|all the same|even so|and still", "adv"],
           ["inquit,", "said|says|remarked", "pf"],
           ["e lotio est.", "urine|piss|lotium|bathwater|wash|stale|from|it comes|it is|it's", "prep", "lotium: stale urine, used by Roman laundrymen"],
         ]),
@@ -159,7 +159,7 @@
         S("You will dine well at my house, Fabullus, in a few days, if the gods favor you,", [
           ["Cenabis bene,", "dine|eat|have dinner|feast|have supper|sup & well|nicely|splendidly|excellently|handsomely|richly|lavishly|sumptuously", "fut"],
           ["mi Fabulle,", "my|dear & fabullus", "voc"],
-          ["apud me", "at|with|in|chez|by & me|my", "prep", "apud me: ‘at my place’"],
+          ["apud me", "at my|with me|chez me|chez moi|my place|my house|at mine|round mine|my home", "prep", "apud me: ‘at my place’"],
           ["paucis, si tibi di favent, diebus,", "few|several|couple|some & if & you & gods|god & favor*|favour*|are kind|help|support|are friendly|smile|are well-disposed|are on your side|look kindly & days", "abl.t", "paucis diebus: ablative of time"],
         ]),
         S("if you bring with you a good and big dinner.", [

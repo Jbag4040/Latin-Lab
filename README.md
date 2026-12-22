@@ -11,6 +11,8 @@ Practice Latin composition against real passages from Caesar, Cicero, Tacitus, L
 - **Both directions.** English → Latin is the default; a toggle above the answer box switches to Latin → English for reading practice. Progress and XP are tracked separately for each, because composing a sentence is not the same achievement as reading it.
 - Tap any chunk for a hint (costs XP; more at higher tiers)
 - Every mistake is explained; correct chunks carry a grammar note too
+- **Cross-device progress**: signed into the shared account, Latin progress follows you between devices
+- **Reading mode** for the books: the Latin as prose, tap any word for its clause's sense and grammar, nothing scored
 - **Mistake Journal and review queue** — accuracy by skill, and every missed chunk put on a spaced-repetition ladder that brings it back tomorrow, then at widening gaps
 - XP, ranks (Tiro → Imperator) and a daily streak
 - Light and dark mode, works on phones
@@ -18,7 +20,7 @@ Practice Latin composition against real passages from Caesar, Cicero, Tacitus, L
 
 ## Audit
 
-Run on 19 December 2026 against the whole program. Everything below is a measured figure,
+Run on 21 December 2026 against the whole program. Everything below is a measured figure,
 not an estimate; reproduce it with the commands in each row.
 
 ### Content
@@ -33,7 +35,7 @@ not an estimate; reproduce it with the commands in each row.
 | Speaking drills | 480 items across 24 cities in 6 legs |
 | Plan stages | 12 in 4 regions |
 | Device voices | 6 personas |
-| Routes | 14 |
+| Routes | 16 |
 
 ### Text fidelity
 
@@ -57,15 +59,18 @@ corruption or an editorial variant and the lab prints the standard reading**: 2 
 
 ### Tests
 
-Ten suites, **15,757 assertions**, all green, all ten run in CI before Pages will
+Thirteen suites, **17,395 assertions**, all green, all thirteen run in CI before Pages will
 deploy. A failing suite skips the deploy rather than shipping a broken site.
 
 | Suite | Checks | Covers |
 |---|---|---|
-| `selftest` | 2,761 | every model answer grades 100%, spec/tag validity, duplicate detection |
+| `selftest` | 3,454 | every model answer grades 100%, spec/tag validity, duplicates, the length guard from both sides |
 | `talktest` | 9,687 | Colloquia: one correct option per turn, syllable pins, speaker pronouns, section table |
 | `journeytest` | 1,753 | speaking journey: syllable and stress pins for all 480 drills, metre of the verse cities |
 | `plantest` | 655 | every plan requirement exists and is finishable; the gate opens at all twelve steps |
+| `readtest` | 460 | reading mode rebuilds all 412 paragraphs word for word; every chunk has a gloss |
+| `booksindextest` | 440 | the books manifest matches the real pages, ids and counts; the books stay out of the eager load |
+| `synctest` | 45 | the cross-device merge never loses work, and is stable when fed its own output |
 | `verbtest` | 294 | conjugation tables and the techniques on the verb sheet |
 | `phontest` | 171 | spelling → IPA → syllables → stress, including the glide rules |
 | `nountest` | 167 | declension tables and the noun/adjective sheet |
@@ -77,25 +82,60 @@ Three further gates run outside the suites:
 
 - `tools/lint-specs.js` — **0 of 3,647 specs carry a redundant alternative.** Dead
   alternatives are not harmless: they make a spec look stricter than it is.
+- `tools/spec-probe.js` — a bench for one spec at a time: what it wrongly accepts, and
+  whether a proposed replacement still passes the chunk's own model.
 - `tools/audit.js` — content-quality warnings, below.
 - A headless contrast sweep over every route in both themes — **0 low-contrast pairs,
   no page errors.**
 
 ### Known content warnings
 
-`tools/audit.js` reports **56 warnings across 686 sentences (8.2%)**. These are
-suggestions, not failures; none blocks CI. 51 of the 56 are in the older hand-written
-practice passages and 5 in the book pages.
+`tools/audit.js` reports **25 warnings across 686 sentences (3.6%)**, down from 56. These
+are suggestions, not failures; none blocks CI.
 
 | Kind | Count | What it means |
 |---|---|---|
 | `TINY` | 16 | a graded chunk is a single short word, so it is nearly free |
-| `LOOSE` | 15 | a spec is broad enough to accept a good fraction of other passages' answers |
-| `SOUP` | 13 | a bag of common words would score ~50% on the sentence |
 | `BLOAT` | 7 | a group has ~20 alternatives, which is hard to read and probably too generous |
-| `LOOSE-LA` | 3 | a Latin chunk is short enough to be satisfied by many other passages |
 | `LONG-MODEL` | 1 | the English is long relative to the Latin shown |
 | `DUP-OPEN` | 1 | two passages open with the same words |
+
+`LOOSE` (15), `LOOSE-LA` (3) and `SOUP` (13) were all closed; how is set out below. The 16
+`TINY` findings are deliberate: in a two-word Latin line a one-word chunk is the correct
+unit, and merging them would make the drag-and-drop worse rather than better.
+
+#### How the grading holes were closed
+
+**`LOOSE` — 15 to 0.** A spec was flagged when it accepted a quarter or more of other
+passages' model answers. In every case the breadth came from one or two alternatives doing
+far too much work: `ego certe` accepted a bare `I`, so it matched 41% of the corpus;
+`petebam` accepted `go*`, which catches go, goes, going and gone; `apud me` accepted
+`in` + `my`. Narrowing those — `I` **and** an emphatic word together, `make for` rather
+than bare `go`, `at my` as a phrase — took the worst from 48% to 1% without any model
+answer ceasing to pass. `tools/spec-probe.js` was written for this: it reports what a spec
+is wrongly accepting and whether a proposed replacement still passes the chunk's own model,
+which is the thing a tightening must never break. It caught two attempts of mine that did
+break it.
+
+**`LOOSE-LA` — 3 to 0.** All three were the word *et*. They turned out to be a real
+inconsistency rather than a content problem: a chunk marked ungraded with `-` was skipped
+when translating into English but still graded when composing into Latin. There are seven
+such chunks in the whole corpus and every one is a bare connective — *et*, *est*, *sed* —
+so the point was free, and a free point inflates the score it is added to. `-` now means
+ungraded in both directions.
+
+**`SOUP` — 13 to 0, by length rather than by spec.** A bag of the 75 commonest English
+words scored 50% on most of the short epigrams and 100% on *Immo homines.* No spec can
+defend against this: *immo* really does mean "no", so refusing "no" would mark a correct
+answer wrong. What gives such an answer away is not which words it contains but how many.
+The engine now treats an answer longer than three times the model plus four words as not an
+attempt: the chunk-by-chunk marking is still shown, but nothing is scored, no XP is awarded
+and nothing reaches the review queue until it is cut down. The shortest model in the lab is
+four words, giving a limit of sixteen there; the median is 37 words, giving 115. Both sides
+are asserted in `selftest`: the bag must be caught on every sentence where it would
+otherwise score, and **no model answer anywhere in the lab is rejected by the guard** — a
+guard set too tight would silently mark correct work as uncounted, which nobody would
+report as a bug, they would just leave.
 
 ### Known limitations
 
@@ -388,6 +428,113 @@ rather than award a false pass.
 node tests/journeytest.js
 ```
 
+## What the browser downloads
+
+Deferring the books cut the first load roughly in half:
+
+| | Scripts | Raw | Gzipped |
+|---|---|---|---|
+| Before | 48 | 1,794 KB | 636 KB |
+| After | 46 | 1,049 KB | **346 KB** |
+
+The three Golden Ass files are 302 KB gzipped, 47% of everything the site shipped, and nothing
+outside the book routes needs a word of them. They now load one book at a time, the first time
+a book route asks.
+
+What could not be deferred is knowing the books exist. `js/data/books-index.js` — generated by
+`tools/build-books-index.js`, 2.4 KB gzipped — carries each book's metadata and, for each page,
+its id and how many composing units it holds. That is deliberately enough to answer the two
+questions the rest of the app asks about a book it has not loaded:
+
+- **How far through am I?** Sentence ids are `<page id>.<n>` and progress is keyed by sentence
+  id, so the shelf scores a book correctly without a page of it in memory.
+- **Does this sentence exist?** The review queue drops entries whose sentence it cannot find.
+  Without the manifest, a chunk you missed on page 40 of Book 2 would vanish from the queue
+  until you happened to open Book 2 — and a review count that falls when you reload looks
+  exactly like lost work. The queue counts from the manifest and fetches the book when the run
+  reaches it.
+
+A manifest is a second copy of facts the data files already hold, and a second copy drifts.
+`tests/booksindextest.js` checks every id and count against the real passages, and
+`tools/build-books-index.js --check` runs in CI so forgetting to regenerate fails the build.
+
+Still eagerly loaded and still worth deferring: `js/talk-data.js` (42 KB gzipped, needed only
+on Colloquia) and the speaking journey's map and legs (about 25 KB). Together they would take
+the first load to roughly 280 KB.
+
+## Cross-device progress
+
+Signed into the shared account, this lab's state also lives on the account server, so a
+passage finished on a laptop is finished on a phone.
+
+The server stores it as **one opaque blob per lab** — `labs.latin` in the `progress` table —
+and never looks inside. Latin Lab's state is a different shape from Linux Lab's and will change
+again; a column per lab, or a worker that knows what a passage score is, would make every
+change to a lab a change to the database. What the server does enforce is that a blob never
+goes backwards: a PUT carrying an older timestamp than the stored one is ignored for that lab,
+so a device that has been offline for a week cannot overwrite what was written yesterday.
+
+Reconciling two live versions is `js/sync.js`, where the fields mean something. Best scores
+take the higher — a best score is already a maximum, so that is not a policy, it is what the
+field means. XP and streak take the larger, visits and first-completions the earlier timestamp,
+and the difficulty path follows whichever version was written last, since dropping to an easier
+path is a choice and "take the higher" would silently undo it.
+
+The rule that cost the most to learn is that **a merge must be stable when handed its own
+output**. The first version added miss counts across devices, which is the truer answer for a
+genuine divergence and quite wrong here: a merge happens every time the lab opens, the same
+record comes back round, and a chunk missed twice went 2 → 4 → 7 → 11 over four ordinary syncs.
+Nothing failed and nothing was logged; the journal simply began calling it the worst chunk in
+the lab. Counters take the larger of the two now, and `tests/synctest.js` merges a result with
+itself five times and asserts it does not move. It also checks, across 300 random pairs, that a
+merge never returns less work than it was given and never depends on which device asked first.
+
+It is best-effort throughout. The lab works signed out, offline, and against a server that is
+down, and in each case the sync does nothing at all — progress is in this browser either way,
+and interrupting somebody's practice to report a failed sync would be worse than the failure.
+
+## Reading mode
+
+Every page of the three books is stored the way a practice passage is: paragraphs cut into
+graded chunks, each carrying an English sense, a grammar tag and a note. That is the right
+shape for translating a page and the wrong shape for reading one, and until now translating
+was the only thing on offer — all 412 paragraphs of it, for XP. Fine as an exercise, poor as
+a way to read a novel.
+
+`#/read/<page>` is the other way through. The Latin runs as continuous prose, every word is
+tappable, and a tap opens that word's clause underneath the paragraph with its English sense,
+its grammatical label and the note behind it. Two toggles: the English under each paragraph,
+and marks showing where one clause ends and the next begins. Both are off by default and
+remembered for the session only — how somebody wants to read one book this evening is not a
+standing preference, and writing it to the profile would also mean reading mode wrote
+something, which is exactly what it promises not to do.
+
+**Nothing here is scored or recorded.** No XP, no best score, no streak, no review entries.
+That is what lets the glosses be free: the lab charges XP for hints, and that cost is what
+keeps a hint honest, so a free gloss inside a scored attempt would quietly empty it out.
+Keeping reading mode wholly outside the scoring means the practice path does not have to
+defend itself against it. `Translate this page →` sits in the toolbar for anyone who wants
+to switch.
+
+### Why a tap glosses a clause and not a word
+
+The obvious wish is to tap *horrenti* and be told it is the ablative singular of *horrens*.
+This data cannot honestly support that, and it is worth saying why rather than quietly
+shipping something coarser than it looks.
+
+A chunk's sense does decompose — `Ac dum is` carries "and / now + while / as + he / the
+horse", three senses for three words, and lining them up would be right. But those groups
+are written to match the **English** model in English order, and Latin word order is free. In
+`ore in latus detorto` there are three senses for four words, and *in* has none of its own:
+aligning positionally would gloss *in* as "twist / turn". A gloss that is confidently wrong
+is worse for a reader than one that is honestly coarser, so a tap answers for the whole
+chunk — five or six words on average, a clause — highlights every word of it, and says in
+the panel how many words it is covering.
+
+True per-word lemma and parse would need a Latin dictionary the repo does not contain. It is
+a separate job, and the layer above is built so it could slot underneath without the reading
+UI changing.
+
 ## Review — the spaced-repetition ladder
 
 The lab always recorded mistakes. Every graded chunk you miss lands in `state.weak` under
@@ -658,6 +805,9 @@ Treat it as a strict study partner, not an examiner.
 - `js/journey.js`, `js/journey-leg<N>.js`, `js/journey-view.js` — the journey: map, lessons, route
 - `js/plan.js`, `js/plan-view.js` — Via Rōmāna: the stages, the honours, the bubble diagram
 - `js/review.js` — the spaced-repetition ladder behind the review queue (see above)
+- `js/read.js`, `js/read-view.js` — reading mode: words back to prose, and the gloss panel
+- `js/sync.js` — merging one account's progress across two devices (see above)
+- `js/data/books-index.js` — GENERATED: the small half of the books, so they can load on demand
 
 ## Icons and photographs
 

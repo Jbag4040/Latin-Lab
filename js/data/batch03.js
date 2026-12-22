@@ -42,9 +42,9 @@
       "Cicero’s definition of friendship, spoken by Laelius. A neat balanced phrase worth taking slowly.",
       [
         S("Friendship is nothing other than agreement on all things divine and human, along with goodwill and affection.", [
-          ["Est enim", "is|for|indeed", "be"],
+          ["Est enim", "is nothing|is indeed|indeed is|for it is|is in fact|is simply|is none", "be"],
           ["amicitia nihil aliud", "friendship & nothing & other|else|different", "nom"],
-          ["nisi", "except|but|than|unless|save", "conj"],
+          ["nisi", "except|unless|save|other than|nothing but|anything but", "conj"],
           ["omnium divinarum humanarumque rerum", "all|every & divine & human & thing*|matter*|affair*|subject*", "gen", "genitive of the thing agreed upon"],
           ["cum benevolentia et caritate", "goodwill|good will|benevolence|kindness|kind feeling & affection|love|dearness|fondness|esteem|regard", "abl.m", "cum + ablative of accompaniment"],
           ["consensio.", "agreement|consensus|harmony|accord|concord|unanimity|consent|unity|concurrence|common feeling|sympathy", "nom"],

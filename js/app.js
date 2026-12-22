@@ -103,15 +103,104 @@
     return el;
   }
 
-  /* ───────── lookup tables ───────── */
+  /* ───────── lookup tables ─────────
+     Everything here is built once and then mutated in place rather than rebuilt, because the
+     books arrive late (see "loading the books on demand" below) and half the app holds
+     references to these maps. Reassigning them would leave those references pointing at the
+     state of the world at startup. */
   const BOOKS = (window.LL && window.LL.books) || [];
   const bookById = new Map(BOOKS.map((b) => [b.id, b]));
-  const pagesOf = (id) => PASSAGES.filter((p) => p.book === id).sort((a, b) => a.page - b.page);
   /** Book pages live in their own section, so the difficulty paths do not list them. */
   const PATH_PASSAGES = PASSAGES.filter((p) => !p.book);
   const byId = new Map(PASSAGES.map((p) => [p.id, p]));
   const sentenceIndex = new Map();
   for (const p of PASSAGES) p.sentences.forEach((s, i) => sentenceIndex.set(s.id, { passage: p, idx: i, sentence: s }));
+
+  /* ───────── loading the books on demand ─────────
+     The three Golden Ass files are 302 KB gzipped, 47% of everything this site ships, and
+     nothing outside the book routes needs a word of them. They are deferred, and
+     js/data/books-index.js carries the small half: each book's metadata, and for each page its
+     id and how many composing units it holds.
+
+     That is deliberately enough to answer the two questions the rest of the app asks about a
+     book it has not loaded. How far through am I — because sentence ids are `<page id>.<n>` and
+     progress is keyed by sentence id, so a page's score can be looked up without the page. And
+     does this sentence exist — because the review queue drops entries whose sentence it cannot
+     find, and a review count that fell every time you reloaded would look like lost work. */
+  const BOOK_INDEX = (window.LL && window.LL.bookIndex) || [];
+  const loadedBooks = new Set(PASSAGES.filter((p) => p.book).map((p) => p.book));
+  const loadingBooks = new Map();
+  const pageBook = new Map();         // page id → book id, for every book, loaded or not
+  const lazySentences = new Set();    // every sentence id in a book, loaded or not
+  for (const b of BOOK_INDEX) {
+    for (const [pid, n] of b.pages || []) {
+      pageBook.set(pid, b.id);
+      for (let i = 1; i <= n; i++) lazySentences.add(`${pid}.${i}`);
+    }
+  }
+
+  /** A page the data for which has not arrived: just enough of one to score it. */
+  const stubPage = (bookId, pid, n, page) => ({
+    id: pid, book: bookId, page, stub: true,
+    sentences: Array.from({ length: n }, (_, i) => ({ id: `${pid}.${i + 1}` })),
+  });
+
+  /**
+   * A book's pages: the real ones once loaded, otherwise stubs carrying only an id and their
+   * sentence ids. passageStats, firstTodo and bookStats touch nothing else, so the shelf shows
+   * true progress for a book whose pages are still on the server.
+   */
+  function pagesOf(id) {
+    if (loadedBooks.has(id)) return PASSAGES.filter((p) => p.book === id).sort((a, b) => a.page - b.page);
+    const b = BOOK_INDEX.find((x) => x.id === id);
+    return b ? (b.pages || []).map(([pid, n], i) => stubPage(id, pid, n, i + 1)) : [];
+  }
+
+  /** Does this sentence exist anywhere in the lab, including in a book not yet loaded? */
+  const knownSentences = { has: (sid) => sentenceIndex.has(sid) || lazySentences.has(sid) };
+
+  /** Fold newly arrived passages into the tables above. Safe to call more than once. */
+  function reindex() {
+    for (const raw of window.LL.passages) {
+      if (byId.has(raw.id)) continue;
+      const p = E.expandPassage(raw);
+      PASSAGES.push(p);
+      byId.set(p.id, p);
+      p.sentences.forEach((s, i) => sentenceIndex.set(s.id, { passage: p, idx: i, sentence: s }));
+      if (p.book) loadedBooks.add(p.book);
+    }
+    /* LL.book() replaces the manifest's stub metadata with the fuller entry, so the lookup
+       has to be refreshed or the shelf keeps showing the stub. */
+    for (const b of BOOKS) bookById.set(b.id, b);
+  }
+
+  /**
+   * Load one book's pages. Resolves immediately if they are already here, and a second call
+   * while the first is in flight waits on the same request rather than fetching twice.
+   */
+  function ensureBook(id) {
+    if (loadedBooks.has(id)) return Promise.resolve(true);
+    if (loadingBooks.has(id)) return loadingBooks.get(id);
+    const meta = BOOK_INDEX.find((b) => b.id === id);
+    if (!meta || !meta.src) return Promise.resolve(false);
+    const job = new Promise((resolve) => {
+      const el = document.createElement("script");
+      el.src = meta.src;
+      el.onload = () => { reindex(); loadingBooks.delete(id); resolve(true); };
+      /* A book that will not load must not wedge the route in a spinner for ever: the view
+         below says so and offers the shelf. */
+      el.onerror = () => { loadingBooks.delete(id); resolve(false); };
+      document.head.append(el);
+    });
+    loadingBooks.set(id, job);
+    return job;
+  }
+
+  /** The book a page belongs to, whether or not that book is loaded. */
+  const bookOfPage = (pid) => (byId.get(pid) || {}).book || pageBook.get(pid) || null;
+
+  /** A page id that exists, even if its data is still on the server. */
+  const pageExists = (pid) => byId.has(pid) || pageBook.has(pid);
 
   /* ───────── storage ───────── */
   const REG_KEY = "latinlab.profiles.v2";
@@ -202,9 +291,51 @@
     if (me && !ACCT(me.id)) return;          // a local profile is in use; respect it
     if (reg.current === wanted) return;
     profileForAccount(user);
-    reg.current = wanted; saveReg(); loadSession(); route();
+    reg.current = wanted; saveReg(); loadSession(); pullAndMerge(); route();
   }
-  const save = () => { if (me && !ADMIN) wr(pk(me.id), state); };   // admin mode writes nothing
+  /* ───────── cross-device progress ─────────
+     Signed into an account, this lab's state also lives on the account server as an opaque
+     blob. Every save pushes it, batched by the auth module so a run of answers costs one
+     request; signing in pulls what the account holds and merges it in with js/sync.js.
+
+     All of it is best-effort and silent. The lab works signed out, offline, and against a
+     server that is down, and in each case this does nothing at all — progress is in this
+     browser either way, and interrupting somebody's practice to say a sync failed would be
+     worse than the failure. */
+  let syncedFor = null;      // the account whose blob has already been pulled this session
+
+  const pushState = () => {
+    if (!me || ADMIN || !ACCT(me.id) || !window.LabAccount) return;
+    window.LabAccount.pushLatin(state);
+  };
+
+  function pullAndMerge() {
+    if (!me || ADMIN || !ACCT(me.id) || !window.LabAccount || !window.LSync) return;
+    const who = me.id;
+    if (syncedFor === who) return;
+    syncedFor = who;
+    window.LabAccount.pullLatin().then((remote) => {
+      /* The profile may have been switched while the request was in flight. */
+      if (!me || me.id !== who) return;
+      /* An account with nothing stored yet — a first sign-in, or the first device to sign in
+         since this shipped. Upload what is here rather than returning quietly: otherwise this
+         browser's progress reaches the account only when the learner next answers something,
+         and signing in on a second device before that would look like it had all been lost. */
+      if (!remote || !remote.data) { pushState(); return; }
+      const mineAt = state.savedAt || 0;
+      const merged = LSync.mergeState(state, remote.data, (remote.updated || 0) > mineAt);
+      state = merged;
+      save();      // saving pushes, so the account ends up holding the union
+      route();
+    });
+  }
+
+  const save = () => {
+    if (!me || ADMIN) return;              // admin mode writes nothing, here or on the server
+    state.savedAt = Date.now();
+    wr(pk(me.id), state);
+    pushState();
+  };
   const saveReg = () => wr(REG_KEY, reg);
   loadSession();
 
@@ -257,13 +388,17 @@
       : routeName === "" ? "home" : routeName;
     /* The due count is the whole point of putting review in the header: a queue you have
        to remember to visit is a queue you do not visit. */
-    const dueNow = window.LR ? LR.counts(state.weak, sentenceIndex, Date.now()).due : 0;
+    const dueNow = window.LR ? LR.counts(state.weak, knownSentences, Date.now()).due : 0;
     navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null },
       ic(NAV_ICON[k] || "column"), h("span", {}, text),
+      /* h() skips null children, so this one is safe where the statsEl list below is not. */
       k === "review" && dueNow ? h("span", { class: "navbadge", title: `${dueNow} chunk${dueNow === 1 ? "" : "s"} due` }, String(dueNow)) : null)));
     const r = E.rankFor(state.xp);
     const pct = r.next ? Math.min(100, Math.round(((state.xp - r.floor) / (r.next.at - r.floor)) * 100)) : 100;
-    statsEl.replaceChildren(
+    /* replaceChildren takes nodes and strings, so a null argument is inserted as the text
+       "null" rather than skipped — h() tolerates null children, this does not. Anything
+       conditional here has to be filtered out before it is passed. */
+    statsEl.replaceChildren(...[
       ADMIN ? h("button", {
         class: "pill admin", title: "Everything is unlocked and nothing is being saved. Click to leave.",
         onclick: () => { clearAdmin(); location.assign("#/"); location.reload(); },
@@ -276,7 +411,8 @@
         h("span", { class: "avatar sm", "aria-hidden": "true" }, me.name[0].toUpperCase()), me.name,
         ACCT(me.id) ? h("span", { class: "acct-dot", title: "Shared account", "aria-hidden": "true" }) : null),
       h("a", { class: "pill", href: LABS_HOME, title: "Switch to the other lab" }, ic("compass"), "Labs"),
-      h("button", { class: "pill linklike", type: "button", onclick: logout }, ACCT(me.id) ? "Sign out" : "Log out"));
+      h("button", { class: "pill linklike", type: "button", onclick: logout }, ACCT(me.id) ? "Sign out" : "Log out"),
+    ].filter(Boolean));
   }
 
   function toast(msg) {
@@ -296,12 +432,16 @@
     let view, name = r.name;
     if (!me) { view = loginView(); name = "login"; }
     else if (r.name === "login") { location.replace("#/"); return; }
+    /* A route that needs a book's pages renders a short waiting state and redraws when they
+       land. The router stays synchronous; only the book routes ever wait, and only once. */
+    else if (r.name === "passage" && pageExists(r.a) && !byId.has(r.a)) view = awaitBook(bookOfPage(r.a), r.a);
     else if (r.name === "passage" && byId.has(r.a)) {
       if (r.b === undefined) { location.replace(`#/passage/${r.a}/${firstTodo(byId.get(r.a))}`); return; }
       view = passageView(byId.get(r.a), r.b);
     }
     else if (r.name === "library") view = libraryView();
     else if (r.name === "books") view = BOOKS.length === 1 ? bookView(BOOKS[0]) : booksView();
+    else if (r.name === "book" && bookById.has(r.a) && !loadedBooks.has(r.a)) view = awaitBook(r.a);
     else if (r.name === "book" && bookById.has(r.a)) view = bookView(bookById.get(r.a));
     else if (r.name === "journal") view = journalView();
     else if (r.name === "profile") view = profileView();
@@ -312,6 +452,8 @@
     else if (r.name === "talk") view = talkView(r.a);
     else if (r.name === "plan") view = planView(r.a);
     else if (r.name === "review") view = reviewView(r.b === undefined ? r.a : r.b);
+    else if (r.name === "read" && pageExists(r.a) && !byId.has(r.a)) view = awaitBook(bookOfPage(r.a), r.a);
+    else if (r.name === "read") view = readView(r.a);
     else if (r.name === "gallery") view = galleryView();
     else { view = homeView(); name = ""; }
     if (window.Art) {
@@ -734,16 +876,21 @@
         h("p", {}, `${b.author} · ${b.work} · ${b.date} · ${TIER_NAME(b.level)} · ${st.pages} pages, ${st.sents} ${b.unit ? b.unit + "s" : "sentences"}`)),
       b.about ? h("details", { class: "setup" }, h("summary", {}, "About this book"), h("p", { style: "margin-top:8px" }, b.about)) : null,
       h("div", { class: "btns", style: "margin:12px 0" },
-        next ? h("a", { class: "btn", href: `#/passage/${next.id}` }, st.done ? "Continue reading" : "Start at page 1") : null,
+        next ? h("a", { class: "btn", href: `#/passage/${next.id}` }, st.done ? "Continue translating" : "Start at page 1") : null,
+        /* Reading and translating are two different things to want from a novel, and the
+           shelf should offer both rather than only the exercise. */
+        pages.length ? h("a", { class: "btn ghost", href: `#/read/${(next || pages[0]).id}` }, ic("book"), "Read with glosses") : null,
         h("span", { class: "grow" }),
         h("span", { class: "small" }, `${st.donePages}/${st.pages} pages finished`)));
     const list = h("ol", { class: "pages" });
     pages.forEach((p) => {
       const ps = passageStats(p);
-      list.append(h("li", {}, h("a", { class: "page-row" + (ps.finished ? " done" : ""), href: `#/passage/${p.id}` },
-        h("span", { class: "pno" }, ps.finished ? ic("check") : String(p.page)),
-        h("span", { class: "ptitle" }, p.title, h("span", { class: "pref" }, p.work)),
-        h("span", { class: "pdone" }, `${ps.done}/${ps.total}`))));
+      list.append(h("li", {},
+        h("a", { class: "page-row" + (ps.finished ? " done" : ""), href: `#/passage/${p.id}` },
+          h("span", { class: "pno" }, ps.finished ? ic("check") : String(p.page)),
+          h("span", { class: "ptitle" }, p.title, h("span", { class: "pref" }, p.work)),
+          h("span", { class: "pdone" }, `${ps.done}/${ps.total}`)),
+        h("a", { class: "page-read", href: `#/read/${p.id}`, title: `Read page ${p.page} with glosses` }, ic("book"))));
     });
     root.append(list);
     if (b.sourceNote) root.append(h("p", { class: "note-small" }, b.sourceNote));
@@ -927,7 +1074,11 @@
       ss.result = toLatin ? E.gradeSentenceLatin(s, ss.text) : E.gradeSentence(s, ss.text);
       ss.dir = toLatin ? "en2la" : "la2en";
       ss.over = new Set();
-      recordAttempt(s, ss, lv);
+      /* A padded answer is shown its marking but is not an attempt: no XP, no best score, no
+         streak — and, above all, no entries in the review queue. Recording misses for an
+         answer nobody meant as a translation would fill tomorrow's review with chunks the
+         learner never really got wrong. */
+      if (!ss.result.padded) recordAttempt(s, ss, lv);
       state.last = s.id; save();
       route();
       requestAnimationFrame(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -999,19 +1150,36 @@
     const toLatin = (ss.dir || (isToLatin() ? "en2la" : "la2en")) === "en2la";
     const right = res.right + ss.over.size;
     const percent = Math.round((100 * right) / res.total);
-    const [head, sub] = E.verdict(percent);
-    const color = percent >= 80 ? "var(--good)" : percent >= 50 ? "var(--gold)" : "var(--bad)";
+    /* A padded answer gets its marking but no verdict: congratulating somebody on 100% for a
+       word bag, and then saying underneath that it was not scored, would be two messages that
+       contradict each other. The ring shows a dash for the same reason. */
+    const [head, sub] = res.padded
+      ? ["Not scored", "This is longer than a translation. Trim it and check again."]
+      : E.verdict(percent);
+    const color = res.padded ? "var(--ink-2)" : percent >= 80 ? "var(--good)" : percent >= 50 ? "var(--gold)" : "var(--bad)";
 
     const wrap = h("div", { id: "result", tabindex: "-1" });
     wrap.append(
       h("hr", { class: "rule" }),
       h("div", { class: "result-top" },
         h("div", { class: "ring-wrap" },
-          percent >= 80 ? ic("wreath", "ring-wreath") : null,
-          h("div", { class: "ring", style: `--p:${percent};--c:${color}`, role: "img", "aria-label": `${percent} percent` }, h("span", {}, percent + "%"))),
+          !res.padded && percent >= 80 ? ic("wreath", "ring-wreath") : null,
+          h("div", { class: "ring", style: `--p:${res.padded ? 0 : percent};--c:${color}`, role: "img",
+            "aria-label": res.padded ? "not scored" : `${percent} percent` },
+            h("span", {}, res.padded ? "\u2014" : percent + "%"))),
         h("div", { class: "verdict" }, h("h2", {}, head), h("p", {}, sub),
-          h("div", { class: "xp" }, ss.revealed ? "Model translation was revealed: no XP this time." : ss.lastGain ? `+${ss.lastGain} XP` : "No new XP (your best score for this sentence still stands)."))),
+          h("div", { class: "xp" }, res.padded ? "Nothing recorded for this attempt."
+            : ss.revealed ? "Model translation was revealed: no XP this time."
+            : ss.lastGain ? `+${ss.lastGain} XP` : "No new XP (your best score for this sentence still stands)."))),
       h("p", { class: "mine" }, "You wrote: ", h("q", { lang: toLatin ? "la" : "en" }, ss.text.trim())));
+
+    if (res.padded) {
+      wrap.append(h("p", { class: "thin padded" },
+        h("b", {}, "Not scored: "),
+        `you wrote ${res.words} words where the full ${toLatin ? "Latin" : "translation"} runs to about ${res.modelWords}. `,
+        "Chunks are matched anywhere in what you wrote, so an answer this long collects marks by covering the ground rather than by translating. ",
+        "The marking below still stands \u2014 trim it to a real translation and check again to score it."));
+    }
 
     // Chunks are found anywhere in the answer, so a part-translation can still collect marks.
     if (res.thin) {
@@ -1115,7 +1283,7 @@
        half of this page you can act on, and it must not be hidden behind a check meant
        for the accuracy chart. */
     const now = Date.now();
-    const c = LR.counts(state.weak, sentenceIndex, now);
+    const c = LR.counts(state.weak, knownSentences, now);
     if (c.total) {
       root.append(h("h2", {}, "Review"));
       root.append(h("div", { class: "revstats" },
@@ -1126,7 +1294,7 @@
         root.append(h("div", { class: "btns", style: "margin-bottom:14px" },
           h("a", { class: "btn", href: "#/review" }, `Review ${c.due} now \u2192`)));
       } else if (c.learning) {
-        root.append(h("p", { class: "lede" }, `Nothing due. The next chunk comes back ${LR.whenWord(LR.nextDueAt(state.weak, sentenceIndex, now), now)}.`));
+        root.append(h("p", { class: "lede" }, `Nothing due. The next chunk comes back ${LR.whenWord(LR.nextDueAt(state.weak, knownSentences, now), now)}.`));
       }
     }
 
@@ -1152,8 +1320,18 @@
 
     /* The detail: every chunk owed today, worst first. Only the due ones — the whole
        pile would be a wall you cannot act on, which is what it used to be. */
+    /* Counting uses knownSentences, but this list draws each chunk's Latin, so it can only
+       show the ones whose text is in memory. A book that is not loaded is named instead of
+       being silently dropped, which is the difference between "nothing to do" and "there is
+       more, behind a download". */
     const weak = LR.dueChunks(state.weak, sentenceIndex, now);
+    const weakAway = LR.dueChunks(state.weak, knownSentences, now).length - weak.length;
     if (weak.length) root.append(h("h2", {}, "Due today"));
+    if (weakAway > 0) {
+      root.append(h("p", { class: "lede" },
+        `${weakAway} more ${weakAway === 1 ? "chunk is" : "chunks are"} due in a book that is not open yet. `,
+        h("a", { href: "#/review" }, "Start the review"), " and it will be fetched."));
+    }
     if (!weak.length && !c.learning && !c.graduated) root.append(h("div", { class: "empty" }, "No open mistakes. Suspiciously good."));
     else {
       const list = h("div", { class: "weak" });
@@ -1180,13 +1358,13 @@
   let reviewQueue = null;
 
   function buildReviewQueue() {
-    reviewQueue = LR.dueSentences(state.weak, sentenceIndex, Date.now()).map((q) => q.sid);
+    reviewQueue = LR.dueSentences(state.weak, knownSentences, Date.now()).map((q) => q.sid);
     return reviewQueue;
   }
 
   function reviewView(nRaw) {
     const root = h("div", {});
-    const c = LR.counts(state.weak, sentenceIndex, Date.now());
+    const c = LR.counts(state.weak, knownSentences, Date.now());
 
     if (nRaw === "done") {
       root.append(banner(SECTION_ART.review, { overlay: true, eyebrow: "Review", title: "Done for now",
@@ -1203,7 +1381,7 @@
     if (n === 0 || !reviewQueue) buildReviewQueue();
 
     if (!reviewQueue.length) {
-      const next = LR.nextDueAt(state.weak, sentenceIndex, Date.now());
+      const next = LR.nextDueAt(state.weak, knownSentences, Date.now());
       root.append(banner(SECTION_ART.review, { overlay: true, eyebrow: "Review", title: "Nothing due",
         text: next !== null ? `The next chunk comes back ${LR.whenWord(next, Date.now())}.`
           : "Nothing is waiting. Miss something and it will appear here." }));
@@ -1219,7 +1397,14 @@
 
     if (n >= reviewQueue.length) { location.replace("#/review/done"); return root; }
 
-    const entry = sentenceIndex.get(reviewQueue[n]);
+    const sid = reviewQueue[n];
+    /* The queue can hold a sentence from a book whose pages have not been fetched: it was
+       counted from the manifest. Fetch it when the run reaches it rather than skipping it,
+       which would quietly drop exactly the work the reader is here to redo. */
+    if (!sentenceIndex.has(sid) && pageBook.has(sid.replace(/\.\d+$/, ""))) {
+      return awaitBook(pageBook.get(sid.replace(/\.\d+$/, "")), sid.replace(/\.\d+$/, ""));
+    }
+    const entry = sentenceIndex.get(sid);
     if (!entry) { location.replace(`#/review/${n + 1}`); return root; }
     const { passage, idx } = entry;
 
@@ -1600,6 +1785,8 @@
    */
   /* The speaking section has three screens: the map (#/speak), one city's lesson
      (#/speak/<city>), and the old free drills (#/speak/practice). */
+  const readPrefs = { english: false, marks: false };
+
   /* The helpers every one of the newer views is handed. */
   const helpers = (art) => ({
     ic, banner, medallion, iconRail, art, toast,
@@ -1608,6 +1795,14 @@
     best: () => (state.best || (state.best = {})),
     planVisits: () => ((state.plan || (state.plan = { visits: {} })).visits || (state.plan.visits = {})),
     isAdmin: () => ADMIN,
+    passage: (id) => byId.get(id) || null,
+    book: (id) => bookById.get(id) || null,
+    pagesOf,
+    route: () => route(),
+    /* Reading-mode toggles live for the session only. How somebody wants to read one book
+       this evening is not a standing preference, and writing it to the profile would also
+       mean reading mode wrote something, which is exactly what it promises not to do. */
+    readPrefs: () => readPrefs,
     voicePick: () => state.voicePick || "auto",
     setVoicePick: (v) => { state.voicePick = v; save(); },
     save,
@@ -1620,6 +1815,41 @@
     if (!a) return window.PlanView(h, X);
     if (window.Plan && window.Plan.BY_ID[a]) return window.PlanCityView(h, X, a);
     location.replace("#/plan"); return h("div", {});
+  }
+
+  /* Shown for the moment a book's pages are in flight. It is deliberately plain: on a fast
+     connection it is never seen, and on a slow one a skeleton of a page nobody has read yet
+     would be noise. */
+  function awaitBook(bookId, pageId) {
+    const meta = bookById.get(bookId) || {};
+    const root = h("div", { class: "wrap loading-book" });
+    if (!bookId) { location.replace("#/books"); return root; }
+    root.append(
+      h("p", { class: "eyebrow" }, "Loading"),
+      h("h1", {}, meta.title || "The book"),
+      h("p", { class: "lede" }, "Fetching the pages\u2026"));
+    ensureBook(bookId).then((ok) => {
+      if (ok && (!pageId || byId.has(pageId))) { route(); return; }
+      /* Either the file failed or it does not hold the page that was asked for. Say which
+         rather than redrawing into the same waiting state for ever. */
+      root.replaceChildren(
+        h("p", { class: "eyebrow" }, "Not loaded"),
+        h("h1", {}, meta.title || "That book"),
+        h("p", { class: "lede" }, ok
+          ? "That page is not part of this book."
+          : "The pages could not be fetched. Check your connection and try again."),
+        h("div", { class: "btns" },
+          h("button", { class: "btn", type: "button", onclick: () => route() }, "Try again"),
+          h("a", { class: "btn ghost", href: "#/books" }, "Back to the shelf")));
+    });
+    return root;
+  }
+
+  /* Reading mode: a book page as prose, with its glosses and no scoring. */
+  function readView(a) {
+    if (!window.ReadView || !window.LRead) return h("div", { class: "wrap" }, h("p", {}, "Reading mode failed to load."));
+    if (!a) { location.replace("#/books"); return h("div", {}); }
+    return window.ReadView(h, helpers(SECTION_ART.books), a);
   }
 
   /* Colloquia: the list, and one conversation. */
@@ -1665,6 +1895,8 @@
     if (u && !me) { profileForAccount(u); reg.current = "acct:" + u; saveReg(); loadSession(); }
     /* Signed out in the other lab since this tab last ran: do not reopen their account. */
     else if (!u && me && ACCT(me.id)) { reg.current = null; saveReg(); loadSession(); }
+    /* Opening the lab already signed in should pull too, not only signing in from here. */
+    pullAndMerge();
   }
 
   route();

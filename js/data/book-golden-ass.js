@@ -99,7 +99,7 @@
           ["gloriam nobis faciunt,", "glory|fame|renown|honour|honor|distinction|pride|credit & us|me & make|give|bring|win|create|produce|confer|lend", "pres"],
           ["eam Thessaliam", "that|the|this & thessal*", "acc"],
           ["ex negotio", "business|affair*|matter*|errand|work|dealings|trade|occupation|an engagement|duty", "prep"],
-          ["petebam.", "make for|making for|head*|seek*|sought|travel*|go*|went|was making|aim*|was bound|bound for|journey*|was after", "impf"],
+          ["petebam.", "make for|making for|was making|head* for|seek*|sought|bound for|was bound|journey* to|travel* to|aim* for|was after|going to", "impf"],
         ]),
         S("After we had measured out the steep of the mountains and the slippery of the valleys and the dewy of the meadows and the cloddy of the plains, myself riding on a native pure-white horse that was itself quite worn out, in order to shake off my own sitting weariness by the exercise of walking, I jump down onto my feet, I carefully rub the sweat from the horse’s forehead, stroke his ears, pull off his bridle, and I walk him forward gently at an easy pace, until he should work off the trouble of his weariness by the usual and natural relief.", [
           ["Postquam ardua montium", "after|when|once|as soon as & steep|heights|high places|rugged|slopes|crags|difficult & mountain*|hill*", "conj"],
@@ -432,7 +432,7 @@
           ["et, utpote ultime affectus,", "and & seeing that|since|as|being|inasmuch|given that & last|utmost|final|worst|extreme|uttermost & extremity|state|condition|affect*|reduced|brought low|in a bad way|done for|distress*", "pp"],
           ["ad quandam cauponam Meroen,", "a certain|some|an & inn|tavern|hostelry|lodging|alehouse|landlad*|innkeep*|hostess & meroe", "acc.d"],
           ["anum sed admodum scitulam,", "old woman|crone|old lady|aged & but|yet|though|however & remarkabl*|very|quite|exceedingly|extremely|uncommonly|decidedly & neat|trim|smart|pretty|elegant|dainty|well kept|nice-looking|spruce", "app", "scitula is a diminutive, and faintly leering: smart enough, for her age"],
-          ["devorto,", "turn in|put up|stop*|lodg*|stay*|went|go*|came|turn aside|break my journey|halt*", "pres"],
+          ["devorto,", "turn in|turn aside|turning in|put up|lodg*|break my journey|stop at|halt at|turned in|came to rest", "pres"],
           ["eique causas", "her & reason*|cause*|account|explanation*|story|grounds|circumstances", "acc"],
           ["et peregrinationis diuturnae", "and|of & travel*|journey*|wandering*|being abroad|trip|absence|foreign parts & long|lengthy|prolonged|protracted|drawn out|lasting", "gen"],
           ["et domuitionis anxiae", "and|of & journey home|homeward|going home|homecoming|way back|return & anxious|worried|uneasy|fretful|troubled|nervous|fraught", "gen", "domuitio is an old word, and a rare one — Apuleius liked digging such things up"],

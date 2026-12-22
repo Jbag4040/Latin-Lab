@@ -74,7 +74,7 @@
         S("For a mortal to help a mortal: this is a god, and this is the road to eternal glory.", [
           ["Deus est", "god|deity|divine|divinity & is", "pred"],
           ["mortali iuvare mortalem,", "mortal & help|assist|aid|support|benefit|succor|succour|relieve|serve|lend a hand|helping|assisting|aiding|supporting", "inf", "mortali: dative; iuvare: infinitive as subject"],
-          ["et haec", "and|also & this|that|here|it", "pron"],
+          ["et haec", "and this|and that|this too|and it|also this", "pron"],
           ["ad aeternam gloriam via.", "to|toward|towards|for|leading & eternal|everlasting|undying|immortal|perpetual|endless|timeless|enduring & glory|fame|renown|honor|honour & way|road|path|route|highway|course|street|avenue", "nom"],
         ]),
       ]),

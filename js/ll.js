@@ -21,7 +21,12 @@
    * meta: { id, title, latinTitle, author, work, date, type, level, blurb, about, pages }
    */
   LL.book = (meta, pages) => {
-    LL.books.push(meta);
+    /* The manifest (js/data/books-index.js) registers every book's metadata up front so the
+       shelf and the nav work before any page data exists. When the book's own file arrives it
+       calls through here with the same id, and the fuller entry replaces the stub rather than
+       sitting beside it — otherwise the shelf would list each book twice. */
+    const at = LL.books.findIndex((b) => b.id === meta.id);
+    if (at >= 0) LL.books[at] = meta; else LL.books.push(meta);
     pages.forEach((p, i) => {
       p.book = meta.id; p.page = i + 1;
       // meta.unit = "paragraph" makes each graded unit a whole paragraph rather

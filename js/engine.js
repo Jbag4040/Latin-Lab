@@ -128,7 +128,21 @@
    * Chunks are matched anywhere in the answer, so an answer that skips a clause can still
    * collect the chunks whose keywords happen to appear elsewhere. `thin` flags an answer far
    * shorter than a full translation; the UI says so rather than silently handing out credit.
+   *
+   * `padded` is the opposite failure, and the more dangerous one. Because every chunk is
+   * looked for anywhere in the answer, a wide enough net catches them all: a bag of the
+   * seventy-five commonest English words scores 50% on most of the short epigrams in this
+   * lab and 100% on at least one. No spec can defend against that — immo really does mean
+   * "no", so refusing "no" would mark a correct answer wrong. What gives the game away is
+   * not which words were written but how many: a seventy-five word answer to a five-word
+   * line is not a translation, whatever it contains. An answer past three times the model's
+   * length plus four words is treated as not an attempt — the marking is still shown, so the
+   * feedback is not withheld, but nothing is scored or recorded until it is cut down. The
+   * four-word allowance keeps the shortest models workable: the shortest here is four words,
+   * giving a limit of sixteen, which no plausible translation of a four-word line reaches.
    */
+  const PAD_FACTOR = 3, PAD_ALLOWANCE = 4;
+  const isPadded = (words, modelWords) => modelWords > 0 && words > modelWords * PAD_FACTOR + PAD_ALLOWANCE;
   function gradeSentence(sentence, rawAnswer) {
     const answer = norm(rawAnswer);
     const results = sentence.parts.map((p) => evalPart(p, answer));
@@ -137,7 +151,8 @@
     const words = wordCount(rawAnswer), modelWords = wordCount(sentence.model);
     const coverage = modelWords ? words / modelWords : 1;
     const percent = graded.length ? Math.round((100 * right) / graded.length) : 0;
-    return { results, right, total: graded.length, percent, words, modelWords, coverage, thin: coverage < 0.6 && percent >= 50 };
+    return { results, right, total: graded.length, percent, words, modelWords, coverage,
+      thin: coverage < 0.6 && percent >= 50, padded: isPadded(words, modelWords) };
   }
 
   /* ───────── English → Latin: matching a Latin answer ─────────
@@ -209,6 +224,14 @@
   }
 
   function evalPartLatin(part, tokens, elsewhere) {
+    /* A chunk marked ungraded with `-` is skipped here as well as in the reading direction.
+       It used to be graded when composing, on the reasoning that the learner does still have
+       to write the word — but every one of these chunks is a bare connective (et, est, sed),
+       so the point was free, and a free point inflates the score it is added to. The flag
+       says ungraded without naming a direction, and now it means that in both. The chunk's
+       tokens still go into `elsewhere` below, since that is about telling chunks apart
+       rather than scoring them. */
+    if (part.ungraded) return { status: "skip", tips: [] };
     const want = expectedTokens(part);
     if (!want.length) return { status: "skip", tips: [] };
     const missing = want.filter((w) => !tokens.includes(w));
@@ -237,7 +260,8 @@
     const words = tokens.length, modelWords = laTokens(latinOf(sentence)).length;
     const coverage = modelWords ? words / modelWords : 1;
     const percent = graded.length ? Math.round((100 * right) / graded.length) : 0;
-    return { results, right, total: graded.length, percent, words, modelWords, coverage, thin: coverage < 0.6 && percent >= 50 };
+    return { results, right, total: graded.length, percent, words, modelWords, coverage,
+      thin: coverage < 0.6 && percent >= 50, padded: isPadded(words, modelWords) };
   }
 
   /** Flavour text. Tone: dry, adult, kind enough. */
@@ -270,7 +294,7 @@
     return { name: RANKS[idx][1], gloss: RANKS[idx][2], floor: RANKS[idx][0], next: next ? { at: next[0], name: next[1] } : null };
   }
 
-  const API = { norm, wordCount, parseSpec, expandPart, expandPassage, latinOf, evalPart, gradeSentence,
+  const API = { norm, wordCount, parseSpec, isPadded, PAD_FACTOR, PAD_ALLOWANCE, expandPart, expandPassage, latinOf, evalPart, gradeSentence,
     laKey, laTokens, expectedTokens, evalPartLatin, gradeSentenceLatin, verdict, rankFor, RANKS, TIERS, XP_PER_PART, HINT_COST };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   else root.Engine = API;

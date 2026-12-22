@@ -140,7 +140,7 @@
           ["Paene insularum,", "almost|nearly|virtually|all but|practically|just about & island*|peninsula*|isle*", "gen", "paene insularum: ‘of the nearly-islands’, i.e. peninsulas"],
           ["Sirmio,", "sirmio|sirmione", "voc"],
           ["insularumque ocelle,", "island*|isle* & jewel|darling|gem|treasure|pet|pride|eye|delight|dear|precious", "voc", "ocelle: diminutive vocative of oculus, ‘little eye, darling’"],
-          ["quascumque", "whatever|whichever|any|those|which|that", "rel"],
+          ["quascumque", "whatever|whichever|whatsoever|which either|which neptune|all that|any that", "rel"],
           ["in liquentibus stagnis", "clear|liquid|limpid|transparent|flowing|liquefying|liquescent|fluid|pure|translucent|shimmering|crystal|shining|bright|melting|crystalline & lake*|pool*|pond*|water*|stagnant|still", "abl.p"],
           ["marique vasto", "sea|ocean|deep & vast|huge|wide|immense|boundless|great|empty|open|desolate|broad|enormous|mighty|big|spacious", "abl.p"],
           ["fert uterque Neptunus,", "bear*|carry*|bring*|hold*|support*|sustain*|contain* & each|both|either & neptune|god of the sea|sea god|god of the lake", "pres"],
@@ -199,7 +199,7 @@
       "The three qualities of good architecture, as Vitruvius defined them: still the most-quoted line in the history of building.",
       [
         S("These things must be done in such a way that account is taken of strength, usefulness and beauty.", [
-          ["Haec autem", "these|those|this & now|but|however|moreover|and", "pron"],
+          ["Haec autem", "these things|those things|these matters|all these|these must|these are", "pron"],
           ["ita fieri debent,", "so|thus|in such a way|in this way|in this manner & be done|be made|happen|be carried out|get done|be built|be achieved|be accomplished|come about|be performed & must|ought|should|have to", "pres"],
           ["ut habeatur ratio", "that & taken|had|kept|held|considered|given|shown|paid|made|have & account|regard|reckoning|consideration|reason|respect|attention|heed|plan|calculation|proportion|care", "pur"],
           ["firmitatis,", "firmness|strength|stability|durability|solidity|soundness|sturdiness|firm|robustness|permanence", "gen"],

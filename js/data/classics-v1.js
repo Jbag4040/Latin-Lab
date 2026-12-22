@@ -101,7 +101,7 @@
               hint: "est: ‘is’. With iacta it makes the perfect passive.",
               concept: "has been (a statement of fact)",
               cat: "verb",
-              accept: /\b(has been|have been|had been|was|is|are)\b/,
+              accept: /\b(has been|have been|had been|is cast|was cast|been cast)\b/,
               mistakes: [
                 { first: true, re: /\b(let|will be|shall be|must be|should be)\b/, msg: "Est is indicative: a plain statement (‘the die has been cast’). ‘Let the die be cast’ would need an imperative or subjunctive. That wording comes from a Greek version of the line, not Suetonius’s Latin." },
               ],
@@ -360,7 +360,7 @@
               hint: "haec: ‘these things’. Neuter plural accusative of hic.",
               concept: "these things",
               cat: "case",
-              accept: /\b(these things|these|this|it|all of this|all this|such things|such)\b/,
+              accept: /\b(these things|all of this|all this|such things|these matters|these facts)\b/,
               why: "Haec is neuter plural accusative: the direct object of intellegit. In context it means ‘all this / these things’, the plot and the danger. It is not ‘this woman’ (haec as feminine nominative).",
             },
             {
@@ -403,7 +403,7 @@
               hint: "tamen: ‘nevertheless, yet’.",
               concept: "yet / nevertheless",
               cat: "vocab",
-              accept: /\b(yet|however|nevertheless|nonetheless|still|but|even so|all the same)\b/,
+              accept: /\b(yet|however|nevertheless|nonetheless|even so|all the same)\b/,
               why: "Tamen marks the contrast: they understand, the consul sees, and yet. It sits second in its clause, which in English we would move to the front.",
             },
             {
@@ -914,7 +914,7 @@
               hint: "hi: ‘these’. Nominative plural masculine of hic (the king and queen).",
               concept: "these two",
               cat: "case",
-              accept: /\b(these|they|the pair|the couple|the two|this couple|this pair|who)\b/,
+              accept: /\b(these|the pair|the couple|the two|this couple|this pair)\b/,
               mistakes: [{ first: true, re: /^\s*(hi|hello|hey)\b/, msg: "Same trap as Caesar: hi is the Latin pronoun ‘these’, not a greeting. It refers back to the king and queen." }],
               why: "Hī is nominative plural of hic: ‘these (two)’. A mixed group (king + queen) takes masculine plural.",
             },

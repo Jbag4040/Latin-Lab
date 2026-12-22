@@ -33,6 +33,10 @@ jobs:
       - run: node tests/voicetest.js
       - run: node tests/plantest.js
       - run: node tests/reviewtest.js 
+      - run: node tests/readtest.js
+      - run: node tests/booksindextest.js
+      - run: node tests/synctest.js
+      - run: node tools/build-books-index.js --check
       - run: node tools/lint-specs.js
       - run: node tools/audit.js
 

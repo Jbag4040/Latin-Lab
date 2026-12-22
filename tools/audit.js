@@ -55,6 +55,7 @@ const latins = sents.map((x) => Engine.laTokens(Engine.latinOf(x.s)));
 for (let i = 0; i < sents.length; i++) {
   const { s } = sents[i];
   s.parts.forEach((part, pi) => {
+    if (part.ungraded) return;          // not graded in either direction, so not a way in
     const want = Engine.expectedTokens(part);
     if (!want.length) return;
     let hits = 0;
@@ -67,10 +68,24 @@ for (let i = 0; i < sents.length; i++) {
   });
 }
 
-/* 3. stopword-soup test: how much of a sentence passes on function words alone */
+/* 3. stopword-soup test: how much of a sentence passes on function words alone.
+   The engine refuses to score an answer far longer than the model, which is what the bag
+   always is, so a sentence only fails here if the bag scores AND slips past that guard —
+   the case where a learner could really collect marks without translating. The guard is
+   asserted rather than assumed: if it ever stops firing on the bag, these come back. */
 for (const { s } of sents) {
   const g = Engine.gradeSentence(s, STOP);
-  if (g.percent >= 34) add("SOUP", s.id, `scores ${g.percent}% on a bag of common words`);
+  if (g.percent >= 34 && !g.padded) {
+    add("SOUP", s.id, `scores ${g.percent}% on a bag of common words, and the length guard does not catch it`);
+  }
+}
+
+/* 3b. the guard itself: a real translation must never be mistaken for padding. Every model
+   answer is the most verbose correct answer the lab endorses, so if the guard would reject
+   one of those, it is set too tight and would be rejecting learners too. */
+for (const { s } of sents) {
+  const g = Engine.gradeSentence(s, s.model);
+  if (g.padded) add("PAD-TIGHT", s.id, `the length guard rejects this sentence's own model answer`);
 }
 
 /* 4. huge alternative lists (unreviewable, and the hint text becomes noise) */
@@ -113,7 +128,7 @@ for (const p of passages) {
   if (/\bnc-\b/.test(p.id)) {/* fine */}
 }
 
-const order = ["DUP-LATIN", "DUP-OPEN", "DUP-TITLE", "LONG-MODEL", "SHORT-MODEL", "LOOSE-LA", "LOOSE", "SOUP", "BLOAT", "TINY", "THIN-BLURB"];
+const order = ["DUP-LATIN", "DUP-OPEN", "DUP-TITLE", "LONG-MODEL", "SHORT-MODEL", "LOOSE-LA", "LOOSE", "PAD-TIGHT", "SOUP", "BLOAT", "TINY", "THIN-BLURB"];
 out.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
 for (const o of out) console.log(`${o.kind.padEnd(12)} ${o.id.padEnd(34)} ${o.msg}`);
 console.log(`\n${out.length} findings across ${sents.length} sentences, ${passages.length} passages`);

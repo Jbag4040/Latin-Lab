@@ -85,6 +85,32 @@
         .then(announce);
     },
 
+    /* ───────── cross-device progress ─────────
+     * The account server keeps this lab's state as an opaque blob under `labs.latin`, with the
+     * timestamp the client set. It refuses an older blob than the one it holds, so the worst a
+     * device that has been offline can do is be told no; merging two live versions is js/sync.js's
+     * job. Everything here is best-effort: the lab works signed out and offline, so a failed
+     * pull or push is a no-op, never an error the learner has to deal with.
+     */
+    pullLatin: function () {
+      if (!user()) return Promise.resolve(null);
+      return auth()
+        .then(function (a) { return a.pull(); })
+        .then(function (p) {
+          var e = p && p.labs && p.labs.latin;
+          return e && typeof e === "object" ? { data: e.data || null, updated: Number(e.updated) || 0 } : null;
+        })
+        .catch(function () { return null; });
+    },
+
+    pushLatin: function (state, opts) {
+      if (!user()) return Promise.resolve(false);
+      var at = Date.now();
+      return auth()
+        .then(function (a) { a.push({ labs: { latin: { updated: at, data: state } } }, opts || {}); return true; })
+        .catch(function () { return false; });
+    },
+
     /* Rules, mirrored from the vendored module so the form can validate before loading it. */
     USER_RE: /^[a-z_][a-z0-9_-]{0,19}$/,
     MIN_PASSWORD: 8,

@@ -216,7 +216,7 @@
           ["milites,", "soldier*|comrade*|men|fellow", "voc"],
           ["nisi vultis", "unless|if you don't want|if you do not want|if you wish not|if you're not willing|if you are not willing", "cond", "nisi + indicative"],
           ["aquilam hostibus prodere;", "eagle & enem* & betray*|hand over|give up|surrender|abandon|deliver|yield", "inf", "prodere: ‘to betray, hand over’"],
-          ["ego certe", "i|certainly|at least|at any rate|for my part", "adv", "certe: ‘at least’"],
+          ["ego certe", "i|me & certainly|at least|at any rate|for my part|surely|assuredly|indeed", "adv", "certe: ‘at least’"],
           ["meum rei publicae atque imperatori officium", "my & duty & republic|state|commonwealth|country & general|commander", "dat", "officium + dative of person owed"],
           ["praestitero.", "will have done|will have performed|will have fulfilled|will have discharged|will have carried out|shall have done|shall have performed|shall have fulfilled|shall have discharged|shall have carried out|will have rendered|shall have rendered|will fulfil|will fulfill|will do", "futpf", "praestitero: future perfect, ‘I shall have discharged’"],
         ]),
@@ -259,7 +259,7 @@
         S("Lucius Catiline, born of a noble family, had great strength of both mind and body, but a wicked and depraved character.", [
           ["L. Catilina,", "catiline|catilina", "nom"],
           ["nobili genere natus,", "noble & family|birth|stock|lineage|descent|race|house|clan & born", "abl.s", "genere: ablative of origin with natus"],
-          ["fuit", "had|was|possessed ~ has", "pf", "fuit magna vi: ‘was of great strength’ (ablative of quality)"],
+          ["fuit", "had|possessed|enjoyed|there was in him", "pf", "fuit magna vi: ‘was of great strength’ (ablative of quality)"],
           ["magna vi", "great|enormous|immense|vast & strength|force|vigor|power", "abl.q"],
           ["et animi et corporis,", "both|and & mind|spirit|soul|character|intellect & body|physical", "gen", "vi animi et corporis: ‘strength of mind and body’"],
           ["sed ingenio", "but & nature|character|disposition|temperament|talent|mind|genius", "abl.q", "ingenio malo pravoque: ablative of quality"],

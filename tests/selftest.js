@@ -66,6 +66,48 @@ for (const p0 of passages) {
   }
 }
 
+/* ───────── the length guard ─────────
+ * Chunks are matched anywhere in the answer, so a wide enough net catches them all without
+ * translating anything. The guard answers that by length rather than content, which means it
+ * has to be checked from both sides: it must stop the net, and it must never stop a real
+ * translation. The second is the dangerous half — a guard set too tight silently marks
+ * correct work as uncounted, and nobody would report it as a bug, they would just leave.
+ */
+{
+  const STOP = "the a an and or but of to in on for with by from as is are was were be been this that these those it he she they we i you his her their my your not no so then when where which who whom what all some any more most very much many few one two three first second third thing things man men god gods king time now here there good great";
+
+  let caught = 0, wouldHaveScored = 0;
+  for (const p of passages) for (const s of p.sentences) {
+    checks++;
+    /* 1. the model answer is the most verbose correct answer this lab endorses. If the guard
+          rejects one of those, it is rejecting learners too. */
+    if (Engine.gradeSentence(s, s.model).padded) fail(`${s.id}: the length guard rejects its own model answer`);
+
+    /* 2. the bag must not be able to score. It is allowed to match chunks — that is the
+          weakness being defended against — but it must not come back as a scored attempt. */
+    const bag = Engine.gradeSentence(s, STOP);
+    if (bag.percent >= 34) {
+      wouldHaveScored++;
+      if (!bag.padded) fail(`${s.id}: a bag of common words scores ${bag.percent}% and is not caught as padding`);
+      else caught++;
+    }
+  }
+  /* If this ever reaches zero the test above has quietly stopped proving anything, because
+     a bag that no longer scores on any sentence would pass it vacuously. */
+  if (!wouldHaveScored) fail("the stopword bag no longer scores on any sentence — this test has stopped testing anything");
+  checks++;
+
+  /* 3. the boundary itself, so the constants cannot drift without someone noticing. */
+  const { PAD_FACTOR, PAD_ALLOWANCE, isPadded } = Engine;
+  checks += 6;
+  if (isPadded(10, 4)) fail("a 10-word answer to a 4-word model is wordy, not padding");
+  if (isPadded(4 * PAD_FACTOR + PAD_ALLOWANCE, 4)) fail("the limit itself must be allowed");
+  if (!isPadded(4 * PAD_FACTOR + PAD_ALLOWANCE + 1, 4)) fail("one word past the limit is padding");
+  if (isPadded(100, 0)) fail("a sentence with no model cannot be judged for padding");
+  if (isPadded(0, 10)) fail("an empty answer is not padding");
+  if (!isPadded(75, 5)) fail("the 75-word bag against a 5-word model must count as padding");
+}
+
 const totalP = passages.length;
 const totalS = Object.values(byLevel).reduce((n, x) => n + x[1], 0);
 console.log("Library:");
