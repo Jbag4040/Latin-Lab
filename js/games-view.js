@@ -17,8 +17,8 @@
 
   /* ───────── the drawing ───────── */
   function scene(h) {
-    const img = (src, cls) => h("img", { src: "img/" + src + ".svg", class: cls, alt: "", "aria-hidden": "true", draggable: "false" });
-    return [img("college", "gs-college"), ...["tl", "tr", "bl", "br"].map((c) => img("laurel", "gs-laurel " + c)), img("seneca", "gs-bust")];
+    const img = (src, cls) => h("img", { src: "img/" + src + ".svg?v=2", class: cls, alt: "", "aria-hidden": "true", draggable: "false" });
+    return [img("college", "gs-college"), ...["tl", "tr", "bl", "br"].map((c) => img("laurel", "gs-laurel " + c)), img("cicero", "gs-bust")];
   }
 
   /* ───────── the grids ───────── */

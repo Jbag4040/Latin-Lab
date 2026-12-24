@@ -59,7 +59,7 @@ ok(G.step(g1, first, 0, 1) === g1.across[0].cells[1], "arrows move along the wor
 ok(G.run([0, 0], [2, 1]) === null && G.run([3, 3], [1, 1]).length === 3, "only straight runs count");
 
 /* Browsers leave CSS backgrounds off the paper, so the drawing must be real images. */
-for (const a of ["college", "laurel", "seneca"]) ok(/<svg/.test(fs.readFileSync(path.join(root, "img", a + ".svg"), "utf8")), a + ".svg is there");
-ok(!/img\/(college|laurel|seneca)/.test(fs.readFileSync(path.join(root, "css/styles.css"), "utf8")), "the drawing is not a CSS background");
+for (const a of ["college", "laurel", "cicero"]) ok(/<svg/.test(fs.readFileSync(path.join(root, "img", a + ".svg"), "utf8")), a + ".svg is there");
+ok(!/img\/(college|laurel|cicero)/.test(fs.readFileSync(path.join(root, "css/styles.css"), "utf8")), "the drawing is not a CSS background");
 console.log(`${n - bad} of ${n} game checks passed`);
 process.exit(bad ? 1 : 0);

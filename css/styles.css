@@ -1632,11 +1632,11 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .gsheet { position: relative; isolation: isolate; background: #fff; color: #241a13; overflow: hidden; }
 .gsheet.play { max-width: 820px; margin: 0 auto 16px; border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 48px 40px; }
 .gsheet > img { position: absolute; z-index: -1; pointer-events: none; user-select: none; }
-.gs-college { left: 50%; top: 120px; width: 96%; transform: translateX(-50%); opacity: .26; }
+.gs-college { left: 50%; top: 120px; width: 96%; transform: translateX(-50%); opacity: .22; }
 .gs-laurel { width: 92px; opacity: .85; }
 .gs-laurel.tl { left: 8px; top: 8px; } .gs-laurel.tr { right: 8px; top: 8px; transform: scaleX(-1); }
 .gs-laurel.bl { left: 8px; bottom: 8px; transform: scaleY(-1); } .gs-laurel.br { right: 8px; bottom: 8px; transform: scale(-1); }
-.gs-bust { right: 44px; bottom: 40px; width: 128px; opacity: .8; }
+.gs-bust { right: 38px; bottom: 36px; width: 196px; opacity: .95; }
 .gs-head { text-align: center; margin: 0 60px 14px; }
 .gs-head h1, .gs-head h2 { font: 400 1.75rem/1.2 var(--display); margin: 2px 0; color: #241a13; }
 .gs-head p { margin: 0; font: .9rem var(--sans); color: #5d4c40; }
@@ -1646,7 +1646,7 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .gg .let { font-size: 24px; font-weight: 500; text-anchor: middle; }
 .gg .num { font-size: 10px; }
 .gg-cross rect { fill: #fff; stroke: #241a13; stroke-width: 1.4; }
-.gg-find .frame { fill: #fff; fill-opacity: .45; stroke: #241a13; stroke-width: 1.4; }
+.gg-find .frame { fill: #fff; fill-opacity: .6; stroke: #241a13; stroke-width: 1.4; }
 .gg-find .let { font-size: 21px; }
 .gg .ring { stroke: #7a2e1d; stroke-opacity: .28; stroke-width: 26; stroke-linecap: round; }
 .gg .ring.now { stroke: #a07818; stroke-opacity: .45; }
@@ -1658,14 +1658,14 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .gfind:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .gnow { font: 1rem/1.45 var(--serif); margin: 0 0 12px; padding: 8px 12px; background: #f8ecd2; border-radius: 4px; min-height: 2.6em; }
 .gwin { text-align: center; font: 1.1rem var(--serif); margin: 0 0 14px; color: #2c5a36; }
-.gs-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; padding-right: 140px; }
+.gs-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; padding-right: 196px; min-height: 236px; }
 .gs-clues h3 { font: 600 .95rem var(--sans); margin: 0 0 4px; color: #241a13; }
 .gs-clues ol { list-style: none; margin: 0 0 12px; padding: 0; }
 .gs-clues li > b, .gs-clues button > b { font: 600 .8rem/1.7 var(--sans); }
 .gs-clues button { display: grid; grid-template-columns: 22px 1fr; gap: 4px; width: 100%; text-align: left; background: none; border: 0; border-radius: 3px; padding: 3px 4px; font: .95rem/1.4 var(--serif); color: inherit; cursor: pointer; }
 .gs-clues button:hover, .gs-clues button.on { background: #f8ecd2; }
 .gs-clues button.full:not(.on) { color: #75665a; }
-.gs-words { padding-right: 140px; }
+.gs-words { padding-right: 196px; min-height: 236px; }
 .gs-words ul { list-style: none; margin: 0 0 10px; padding: 0; columns: 2; column-gap: 26px; font: .97rem/1.45 var(--serif); }
 .gs-words li { break-inside: avoid; margin-bottom: 4px; }
 .gs-words li.got { color: #75665a; text-decoration: line-through; text-decoration-color: #7a2e1d; }
@@ -1674,12 +1674,12 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .gtools { max-width: 820px; margin: 0 auto 10px; }
 .gplay > .btns, .gplay > .crumb { max-width: 820px; margin-left: auto; margin-right: auto; }
 @media (max-width: 700px) {
-  .gsheet.play { padding: 20px 12px 192px; }
+  .gsheet.play { padding: 20px 12px 232px; }
   .gsheet.play .gs-laurel { width: 52px; opacity: .7; }
-  .gsheet.play .gs-bust { width: 96px; right: 50%; transform: translateX(50%); bottom: 14px; }
+  .gsheet.play .gs-bust { width: 178px; right: 50%; transform: translateX(50%); bottom: 14px; }
   .gsheet.play .gs-head { margin: 0 44px 10px; }
   .gsheet.play .gs-head h1 { font-size: 1.3rem; }
-  .play .gs-clues, .play .gs-words { padding-right: 0; }
+  .play .gs-clues, .play .gs-words { padding-right: 0; min-height: 0; }
   .play .gs-clues { grid-template-columns: 1fr; }
 }
 @media (max-width: 460px) { .play .gs-words ul { columns: 1; } .gnow { position: sticky; top: 0; z-index: 3; } }
@@ -1694,12 +1694,12 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   .gsheet.print { width: 190mm; height: 258mm; margin: 9mm auto 0; padding: 9mm 10mm 8mm; box-sizing: border-box; break-after: page; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .gsheet.print:last-child { break-after: auto; }
   .print .gs-laurel { width: 27mm; opacity: .9; } .print .gs-laurel.tl { left: 0; top: 0; } .print .gs-laurel.tr { right: 0; top: 0; } .print .gs-laurel.bl { left: 0; bottom: 0; } .print .gs-laurel.br { right: 0; bottom: 0; }
-  .print .gs-college { top: 26mm; width: 184mm; opacity: .3; }
-  .print .gs-bust { width: 34mm; right: 11mm; bottom: 11mm; opacity: .9; }
+  .print .gs-college { top: 25mm; width: 176mm; opacity: .24; }
+  .print .gs-bust { width: 46mm; right: 9mm; bottom: 9mm; opacity: 1; }
   .print .gs-head { margin: 0 24mm 4mm; } .print .gs-head h2 { font-size: 17pt; } .print .gs-head p { font-size: 9.5pt; }
   .print .gs-grid { margin-bottom: 4mm; }
   .print.wordfind .gs-grid { width: 82%; }
-  .print .gs-clues, .print .gs-words { padding: 0 38mm 0 3mm; }
+  .print .gs-clues, .print .gs-words { padding: 0 47mm 0 3mm; min-height: 0; }
   .print .gs-clues { gap: 0 6mm; }
   .print .gs-clues h3 { font-size: 9.5pt; margin: 0 0 1mm; }
   .print .gs-clues li { display: grid; grid-template-columns: 5mm 1fr; font: 9pt/1.27 var(--serif); margin-bottom: .7mm; }

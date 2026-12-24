@@ -1887,7 +1887,7 @@
         h("li", {}, "A sentence can be taken in five steps: choose the right forms, fill the gaps from the dictionary form, write the missing clauses, write the sentence with a cue for each clause, write it from the English alone. The first three are practice: they earn a little XP but do not finish the sentence, and one you have built up that way comes back the next day without the help."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
       h("h2", {}, "Games"),
-      h("p", {}, "Sixty word finds and sixty crosswords, to solve here or print. The crosswords come in three sets: vocabulary, forms to be made from a dictionary entry, and words missing from the passages\u2019 own lines. The college, the laurel and the bust of Seneca behind them were drawn for the lab."),
+      h("p", {}, "Sixty word finds and sixty crosswords, to solve here or print. The crosswords come in three sets: vocabulary, forms to be made from a dictionary entry, and words missing from the passages\u2019 own lines. The college, the laurel and the bust of Cicero behind them were drawn for the lab."),
       h("h2", {}, "Words"),
       h("p", {}, "The lab does not hand you a frequency list. The words under Review come from sentences you have already worked on, and from any word you save while reading a book. At first you are shown the word and asked for its meaning; once it has come back twice, you are shown its sentence with a gap and asked to type it in the right form. Headwords and meanings come from Whitaker\u2019s Words, and a word whose sense the lab could not settle is left out."),
       h("h2", {}, "Books"),

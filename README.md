@@ -97,8 +97,9 @@ These supersede anything further down that disagrees with them.
 - `js/data/games.js` comes from `tools/build-games.mjs` (about ten seconds; read it with `--print`). The
   themes, meanings and sayings are written by hand in `tools/puzzle-words.js`. Clues in the third set take
   their glosses from the passages; `PLAIN` in the generator holds the ones corrected by hand.
-- The college, the laurel and the bust of Seneca are original line art from `tools/build-sketch.js`, in
-  `img/`. They are `<img>` elements because browsers leave CSS backgrounds off the paper.
+- The drawings are in `img/`. The college and the laurel are original line art from `tools/build-sketch.js`.
+  The bust of Cicero is engraved from a photograph by `tools/build-bust.py photo.webp`; the photograph itself
+  is not in the repository. They are `<img>` elements because browsers leave CSS backgrounds off the paper.
 - `js/games.js` holds the rules, `js/games-view.js` the pages and the printed sheets. A sheet fits both
   Letter and A4. Finishing a puzzle without asking for an answer pays a little XP, once.
 
