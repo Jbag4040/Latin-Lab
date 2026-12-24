@@ -88,6 +88,20 @@ These supersede anything further down that disagrees with them.
   loads when a step is first used. Read it with `--print` after editing passages.
 - `tools/lib-latin.mjs` holds what the three Whitaker generators share.
 
+**Games**
+
+- Sixty word finds and sixty crosswords, solved on the page or printed one at a time or twenty at once,
+  with or without answers. Crosswords 1 to 20 are vocabulary, 21 to 40 are forms made from a dictionary
+  entry, 41 to 60 are words missing from the passages' own lines. In a word find the first unused letters
+  spell a Latin saying. U and V are taken for one letter, and so are I and J.
+- `js/data/games.js` comes from `tools/build-games.mjs` (about ten seconds; read it with `--print`). The
+  themes, meanings and sayings are written by hand in `tools/puzzle-words.js`. Clues in the third set take
+  their glosses from the passages; `PLAIN` in the generator holds the ones corrected by hand.
+- The college, the laurel and the bust of Seneca are original line art from `tools/build-sketch.js`, in
+  `img/`. They are `<img>` elements because browsers leave CSS backgrounds off the paper.
+- `js/games.js` holds the rules, `js/games-view.js` the pages and the printed sheets. A sheet fits both
+  Letter and A4. Finishing a puzzle without asking for an answer pays a little XP, once.
+
 **Still to do**: recorded audio for Colloquia, a wider list of synonyms, and synonyms for the books.
 
 ## Audit

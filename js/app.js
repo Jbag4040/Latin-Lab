@@ -19,7 +19,7 @@
   const NUMERAL = ["I", "II", "III", "IV"];
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
-  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", talk: "quill", gallery: "frame", journal: "lamp", about: "owl", plan: "compass", review: "sundial" };
+  const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", talk: "quill", gallery: "frame", journal: "lamp", about: "owl", plan: "compass", review: "sundial", games: "laurel" };
   const STATUS_ICON = { ok: "check", alt: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /**
    * What one graded unit is called here. Most passages are marked a sentence at
@@ -54,6 +54,7 @@
     plan: "cityscape",
     review: "couple",
     words: "couple",
+    games: "forum",
     login: "forum",
   };
   /** Per-tier art, so each path reads as its own room. */
@@ -159,6 +160,7 @@
      itself arrives here. */
   const BUNDLES = {
     words: ["js/data/vocab.js", "js/words-view.js"],
+    games: ["js/data/games.js", "js/games.js", "js/games-view.js"],
     steps: ["js/data/forms.js", "js/steps.js", "js/steps-view.js"],
     talk: ["js/talk-data.js", "js/talk-view.js"],
     /* The speaking trainer brings its own machinery with it: the pronunciation engine, the
@@ -176,6 +178,7 @@
      Checking the content alone would call a half-loaded bundle ready — the data arrives first,
      and the route would then render "failed to load" over a perfectly good download. */
   const haveBundle = (name) => bundleLoaded.has(name)
+    || (name === "games" && !!window.GamesView && !!window.LL.games)
     || (name === "steps" && !!window.StepsView && !!window.LL.forms)
     || (name === "words" && !!window.WordsView && !!window.LL.vocab)
     || (name === "talk" && !!window.TalkView && (window.TALKS || []).some((t) => !t.stub))
@@ -479,7 +482,7 @@
     if (!me) { navEl.replaceChildren(); statsEl.replaceChildren(); return; }
     const links = [["home", "#/", "Paths"], ["plan", "#/plan", "Via R\u014Dm\u0101na"], ["library", "#/library", "Library"], ["review", "#/review", "Review"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
-    links.push(["grammar", "#/verbs", "Grammar"], ["speak", "#/speak", "Speaking"], ["talk", "#/talk", "Colloquia"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
+    links.push(["grammar", "#/verbs", "Grammar"], ["speak", "#/speak", "Speaking"], ["talk", "#/talk", "Colloquia"], ["games", "#/games", "Games"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
     const active = routeName === "words" ? "review" : routeName === "passage" ? "library"
       : routeName === "verbs" || routeName === "nouns" ? "grammar"
       : routeName === "" ? "home" : routeName;
@@ -571,6 +574,8 @@
     else if (r.name === "talk") view = talkView(r.a);
     else if (r.name === "words" && !haveBundle("words")) view = awaitBundle("words", "Your words");
     else if (r.name === "words") view = WordsView(h, wordHelpers(), r.a, r.b);
+    else if (r.name === "games" && !haveBundle("games")) view = awaitBundle("games", "Games");
+    else if (r.name === "games") view = GamesView(h, gameHelpers(), r.a, r.b);
     else if (r.name === "plan") view = planView(r.a);
     else if (r.name === "review") view = reviewView(r.b === undefined ? r.a : r.b);
     else if (r.name === "read" && pageExists(r.a) && !byId.has(r.a)) view = awaitBook(bookOfPage(r.a), r.a);
@@ -1694,6 +1699,25 @@
     return reviewQueue;
   }
 
+  /* Puzzles keep their own state: what has been filled in, and when each was finished. */
+  const GAME_XP = { c: 30, f: 15 };
+  function gameHelpers() {
+    const all = state.games || (state.games = {});
+    return Object.assign(helpers(SECTION_ART.games), {
+      get: (id) => all[id] || null,
+      put: (id, rec) => { all[id] = Object.assign({}, rec, { at: Date.now() }); save(); },
+      clear: (id) => { const done = (all[id] || {}).done; if (done) all[id] = { done, at: Date.now() }; else delete all[id]; save(); },
+      /* Finished for the first time, and without the answers being shown: a little XP. */
+      win: (id, helped) => {
+        const rec = all[id] || (all[id] = {}), first = !rec.done;
+        rec.done = rec.done || Date.now(); rec.at = Date.now();
+        const gain = first && !helped ? GAME_XP[id[0]] : 0;
+        state.xp += gain; touchStreak(); save(); renderHeader("games");
+        return gain;
+      },
+    });
+  }
+
   /* Clauses and words are two halves of one habit, so they share a place in the header. */
   function reviewTabs(current) {
     const n = { review: LR.dueSentences(state.weak, knownSentences, Date.now()).length, words: LW.counts(state.vocab, Date.now()).due };
@@ -1862,6 +1886,8 @@
         h("li", {}, "The target is the author\u2019s wording, but common synonyms in the matching form are accepted: write cur for quare and you get the mark, and are told which one the author chose. The list is not complete, so if a good answer is marked missing, press \u2018My Latin is right: count it\u2019. It\u2019s an honor system."),
         h("li", {}, "A sentence can be taken in five steps: choose the right forms, fill the gaps from the dictionary form, write the missing clauses, write the sentence with a cue for each clause, write it from the English alone. The first three are practice: they earn a little XP but do not finish the sentence, and one you have built up that way comes back the next day without the help."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
+      h("h2", {}, "Games"),
+      h("p", {}, "Sixty word finds and sixty crosswords, to solve here or print. The crosswords come in three sets: vocabulary, forms to be made from a dictionary entry, and words missing from the passages\u2019 own lines. The college, the laurel and the bust of Seneca behind them were drawn for the lab."),
       h("h2", {}, "Words"),
       h("p", {}, "The lab does not hand you a frequency list. The words under Review come from sentences you have already worked on, and from any word you save while reading a book. At first you are shown the word and asked for its meaning; once it has come back twice, you are shown its sentence with a gap and asked to type it in the right form. Headwords and meanings come from Whitaker\u2019s Words, and a word whose sense the lab could not settle is left out."),
       h("h2", {}, "Books"),

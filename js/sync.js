@@ -119,6 +119,11 @@
       xp: Math.max(num(mine.xp, 0), num(theirs.xp, 0)),
       ...streakOfTwo(mine, theirs),
       readPages: mergeMap(mine.readPages, theirs.readPages, (a, b) => (num(a, 0) <= num(b, 0) ? a : b)),
+      /* A finished puzzle stays finished; otherwise the one worked on last. */
+      games: mergeMap(mine.games, theirs.games, (a, b) => {
+        const late = num((a || {}).at, 0) >= num((b || {}).at, 0) ? a : b, done = [(a || {}).done, (b || {}).done].filter(Boolean);
+        return done.length ? { ...late, done: Math.min(...done) } : late;
+      }),
       steps: mergeMap(mine.steps, theirs.steps, progressOfTwo),
       days: mergeMap(mine.days, theirs.days, (a, b) => a || b),
 

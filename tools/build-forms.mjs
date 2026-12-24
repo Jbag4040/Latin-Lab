@@ -114,7 +114,8 @@ function name(atom, info, deponent) {
     return mood === "INF" ? `${TENSE[tense]}${v} infinitive` : mood === "IMP" ? `${NUM[n]} imperative` : `${PERSON[person]} person ${NUM[n]}, ${TENSE[tense]}${v} ${MOOD[mood]}`;
   }
   const [c, n, g] = t.slice(-3);
-  return `${CASE[c]} ${NUM[n]} ${GEN[g]}`;
+  const part = t[0] !== "P" ? "" : t[1] === "PRES" ? "present participle, " : t[1] === "PERF" ? "perfect participle, " : t[2] === "PASSIVE" ? "gerundive, " : "future participle, ";
+  return `${part}${CASE[c]} ${NUM[n]} ${GEN[g]}`;
 }
 
 /* The case a chunk's label promises, to pick between the author's form's own readings. */

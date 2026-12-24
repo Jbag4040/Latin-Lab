@@ -42,6 +42,7 @@ const gates = [
   { name: "alternatives", cmd: ["node", "tools/build-alts.mjs", "--check"], needsDict: true },
   { name: "word list", cmd: ["node", "tools/build-vocab.mjs", "--check"], needsDict: true },
   { name: "word forms", cmd: ["node", "tools/build-forms.mjs", "--check"], needsDict: true },   // two or three minutes
+  { name: "puzzles", cmd: ["node", "tools/build-games.mjs", "--check"], needsDict: true },
   { name: "spec linter", cmd: ["node", "tools/lint-specs.js"] },
   { name: "content audit", cmd: ["node", "tools/audit.js"], reportOnly: true },
 ];

@@ -88,6 +88,10 @@ const same = (got, want, m) => ok(JSON.stringify(got) === JSON.stringify(want), 
   }
   const st = S.mergeState({ steps: { a: { 1: 100, 2: 50 } } }, { steps: { a: { 2: 75 }, b: { 3: 20 } } }, true);
   same(st.steps, { a: { 1: 100, 2: 75 }, b: { 3: 20 } }, "practice steps keep the best of both devices");
+{
+  const g = S.mergeState({ games: { c1: { fill: { "0,0": "A" }, at: 5 }, f1: { done: 9, found: [], at: 9 } } }, { games: { c1: { fill: { "0,0": "B" }, at: 7 }, f1: { found: [1], at: 12 }, f2: { found: [0], at: 1 } } }, true).games;
+  same([g.c1.fill["0,0"], g.f1.done, g.f1.found, !!g.f2], ["B", 9, [1], true], "a puzzle keeps its latest state, and stays finished");
+}
   const w = S.mergeState({ vocab: { a: { sid: "a", reps: 3, last: 9, misses: 1 }, b: { sid: "b", reps: 1, last: 1 } } }, { vocab: { a: { sid: "a", reps: 1, last: 5, misses: 2 }, c: { sid: "c", reps: 0, last: 2 } } }, true);
   eq(Object.keys(w.vocab).join(), "a,b,c", "words from both devices are kept");
   eq(w.vocab.a.reps, 3, "and a word follows the device that reviewed it last");
