@@ -159,6 +159,7 @@
      itself arrives here. */
   const BUNDLES = {
     words: ["js/data/vocab.js", "js/words-view.js"],
+    steps: ["js/data/forms.js", "js/steps.js", "js/steps-view.js"],
     talk: ["js/talk-data.js", "js/talk-view.js"],
     /* The speaking trainer brings its own machinery with it: the pronunciation engine, the
        voice picker and the two views. None of it is wanted anywhere else, and together with
@@ -175,6 +176,7 @@
      Checking the content alone would call a half-loaded bundle ready — the data arrives first,
      and the route would then render "failed to load" over a perfectly good download. */
   const haveBundle = (name) => bundleLoaded.has(name)
+    || (name === "steps" && !!window.StepsView && !!window.LL.forms)
     || (name === "words" && !!window.WordsView && !!window.LL.vocab)
     || (name === "talk" && !!window.TalkView && (window.TALKS || []).some((t) => !t.stub))
     || (name === "journey" && !!window.JourneyView && !!window.SpeakView
@@ -283,6 +285,8 @@
     persona: "m",
     /* What has been done today, for the Today card, and every day practised, for the week. */
     daily: null, days: {}, weekGoal: 4,
+    /* The practice step new sentences open on, and the best result on each step. */
+    step: 4, steps: {},
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
@@ -856,7 +860,7 @@
 
     const steps = [
       { ok: d.review >= TODAY.review || !due, label: "Review",
-        text: due ? `${Math.min(due, TODAY.review)} ${Math.min(due, TODAY.review) === 1 ? "sentence" : "sentences"} you have missed before` : d.review ? "All caught up" : "Nothing owed today",
+        text: due ? `${Math.min(due, TODAY.review)} ${Math.min(due, TODAY.review) === 1 ? "sentence" : "sentences"} to bring back` : d.review ? "All caught up" : "Nothing owed today",
         href: due ? "#/review" : null },
       { ok: !wordsDue && (d.words >= TODAY.words || d.noWords || !worked), label: "Words",
         text: wordsDue ? `${wordsDue} due` : d.words >= TODAY.words || d.noWords ? "Done" : worked ? "New ones from what you have composed" : "Compose a passage first; its words come here",
@@ -1099,7 +1103,7 @@
 
   /* ───────── passage view ───────── */
   const session = {};
-  const sess = (sid) => { const k = sid + "|" + direction(); return (session[k] = session[k] || { text: "", result: null, hints: new Set(), over: new Set(), revealed: 0, openHint: null }); };
+  const sess = (sid) => { const k = sid + "|" + direction(); return (session[k] = session[k] || { text: "", result: null, hints: new Set(), over: new Set(), revealed: 0, openHint: null, step: 0, sv: null }); };
   /* Having just been shown the answer, writing it out is copying. It is marked and nothing is
      recorded, until long enough has passed that getting it right would mean something: the same
      ten minutes the review ladder uses. */
@@ -1165,6 +1169,33 @@
     return label || "this chunk";
   }
 
+  /* ───────── practice steps ─────────
+     Five ways at the same sentence, each with less given than the last. The first three are
+     practice and live in js/steps.js; four and five are composition as it always was, with the
+     chunk row and without it. Reviews go straight to composition: a clause comes back because it
+     was missed there, and only writing it settles that. */
+  const STEPS = [[1, "Choose", "Pick the right form of each word"], [2, "Gaps", "Type the missing words from their dictionary forms"],
+    [3, "Clause", "Write the missing clauses"], [4, "Sentence", "Write it all, with an English cue for each clause"], [5, "Free", "Write it from the English alone"]];
+  const homeStep = () => (state.freeCompose ? 5 : state.step || 4);
+  function stepOf(p, ss) {
+    if (ss.review || !isToLatin()) return state.freeCompose ? 5 : 4;
+    const n = ss.step || homeStep();
+    return p.book && n < 3 ? 3 : n;      // the books have no word data for the first two
+  }
+  function setStep(ss, n, asHome) {
+    ss.step = n; ss.sv = null; ss.result = null;
+    if (asHome) { state.step = n === 5 ? 4 : n; state.freeCompose = n === 5; save(); }
+    route();
+  }
+  function stepBar(p, s, ss, now) {
+    const done = (state.steps || {})[s.id] || {};
+    return h("div", { class: "stepbar", role: "group", "aria-label": "Practice step" },
+      STEPS.filter(([n]) => !p.book || n >= 3).map(([n, label, title]) => h("button", {
+        class: "stepbtn", type: "button", title, "aria-pressed": String(n === now),
+        onclick: () => setStep(ss, n, true),
+      }, h("i", {}, String(n)), label, done[n] === 100 ? ic("check") : null)));
+  }
+
   function directionToggle() {
     const set = (v) => {
       if ((state.dir || "en2la") === v) return;
@@ -1218,7 +1249,17 @@
        Latin puts them in — which between them is most of the work of composing. Hidden, the
        prompt is the English and nothing else, which is what writing Latin actually is. It
        comes back the moment the answer is checked, because then it is the marking. */
-    const free = !!state.freeCompose && toLatin && !checked;
+    const step = stepOf(p, ss);
+    const free = step === 5 && toLatin && !checked;
+    if (toLatin && !ss.review) panel.append(stepBar(p, s, ss, step));
+    if (toLatin && step < 4) {
+      if (haveBundle("steps")) panel.append(StepsView(h, stepHelpers(p, idx), { p, s, ss, step }));
+      else {
+        panel.append(h("p", { class: "lede" }, "Fetching the word forms\u2026"));
+        ensureBundle("steps").then((ok) => { if (ok) route(); else { toast("Could not load the practice steps."); setStep(ss, 4); } });
+      }
+      return panel;
+    }
 
     if (toLatin) {
       panel.append(h("p", { class: "prompt-label" }, longUnit ? "Put this whole paragraph into Latin:" : "Put this into Latin:"),
@@ -1281,7 +1322,7 @@
          streak — and, above all, no entries in the review queue. Recording misses for an
          answer nobody meant as a translation would fill tomorrow's review with chunks the
          learner never really got wrong. */
-      if (!ss.result.padded && !ss.copied) recordAttempt(s, ss, lv);
+      if (!ss.result.padded && !ss.copied) { recordAttempt(s, ss, lv); returnTomorrow(s, ss); }
       state.last = s.id; save();
       route();
       requestAnimationFrame(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -1293,18 +1334,6 @@
       toLatin ? "Show the Latin (0 XP)" : "Show a model translation (0 XP)"));
     if (idx > 0) btns.append(h("span", { class: "grow" }), h("a", { class: "btn ghost small", href: `#/passage/${p.id}/${idx - 1}` }, "← Previous"));
     panel.append(btns);
-    if (toLatin && !checked) {
-      panel.append(h("div", { class: "freetoggle" },
-        h("button", {
-          class: "chip" + (state.freeCompose ? " on" : ""), type: "button",
-          "aria-pressed": String(!!state.freeCompose),
-          title: state.freeCompose
-            ? "Show the clause-by-clause scaffolding again"
-            : "Hide the chunks and compose from the English alone",
-          onclick: () => { state.freeCompose = !state.freeCompose; save(); route(); },
-        }, ic("quill"), state.freeCompose ? "Free composition \u00b7 on" : "Free composition \u00b7 off")));
-    }
-
     if (ss.revealed && !checked) {
       panel.append(modelBox(s, toLatin
         ? "The Latin. Writing it now is copying, so it will be marked but not counted. Come back in ten minutes and do it from memory."
@@ -1312,6 +1341,51 @@
     }
     if (checked) panel.append(resultView(p, idx, s, ss, lv, nav));
     return panel;
+  }
+
+  /* What the steps need from the rest of the lab. */
+  function stepHelpers(p, idx) {
+    const s = p.sentences[idx], ss = sess(s.id);
+    return {
+      E, ic, route, seen: () => { ss.stepped = Date.now(); },
+      cue: cueOf,
+      next: (n) => setStep(ss, n),
+      onward: idx < p.sentences.length - 1 ? { href: `#/passage/${p.id}/${idx + 1}`, label: `Next ${unitWord(p, 1)} \u2192` } : { href: `#/passage/${p.id}/done`, label: "Finish passage \u2192" },
+      /* A step pays a share of what composing would, once, for its best result. It is not a
+         best score and does not finish the sentence: only writing it does that. */
+      record: (n, pct, parts) => {
+        touchStreak();
+        const all = state.steps || (state.steps = {}), mine = all[s.id] || (all[s.id] = {});
+        const worth = (x) => Math.round(((x || 0) / 100) * parts * E.XP_PER_PART[p.level - 1] * [0, 0.2, 0.3, 0.4][n]);
+        const gain = Math.max(0, worth(pct) - worth(mine[n]));
+        mine[n] = Math.max(mine[n] || 0, pct);
+        state.xp += gain; state.last = s.id;
+        save(); renderHeader("passage");
+        return gain;
+      },
+    };
+  }
+
+  /* A sentence written straight after climbing its steps was written with most of it fresh in
+     mind. It counts, and it comes back tomorrow without the steps, which is the real test. */
+  function returnTomorrow(s, ss) {
+    if (!ss.stepped || Date.now() - ss.stepped > LR.SAME_SESSION_MS * 3) return;
+    ss.stepped = 0;
+    const now = Date.now(), tomorrow = (rec) => { rec.reps = 0; rec.last = now; rec.due = now + LR.DAY; };
+    /* Clauses already on the ladder that were right this time wait for the unaided test too;
+       help just before does not make it a recall. Any still wrong stay due now. */
+    let any = false;
+    s.parts.forEach((x, i) => {
+      const rec = state.weak[LR.keyOf(s.id, i, ss.dir)];
+      if (rec) { any = true; if (E.isRight(ss.result.results[i])) tomorrow(rec); }
+    });
+    if (!any) {
+      const i = s.parts.reduce((a, x, j) => (!x.ungraded && (a < 0 || x.la.length > s.parts[a].la.length) ? j : a), -1);
+      if (i < 0) return;
+      tomorrow(state.weak[LR.keyOf(s.id, i, ss.dir)] = LR.blank(s.id, i, now, ss.dir));
+    }
+    ss.back = true;
+    save();
   }
 
   const modelBox = (s, label) => isToLatin()
@@ -1438,6 +1512,11 @@
         `your answer is ${res.words} words where the full ${toLatin ? "Latin" : "translation"} runs to about ${res.modelWords}. `,
         "Chunks are matched anywhere in what you wrote, so a clause you left out can still score if its words turn up elsewhere. Check that every clause is actually there."));
     }
+
+    if (ss.back) wrap.append(h("p", { class: "thin" }, "You built this one up step by step, so it will come back tomorrow without the steps."));
+    else if (toLatin && !ss.review && !res.padded && percent < 60) wrap.append(h("div", { class: "thin ladder" },
+      h("p", {}, "A lot of this got away. You can build the sentence up instead: ", p.book ? "a clause at a time, then the whole." : "choose the forms, fill the gaps, finish the clauses, then write it."),
+      h("button", { class: "btn small", type: "button", onclick: () => { ss.text = ""; setStep(ss, p.book ? 3 : 1); } }, "Take it in steps")));
 
     const list = h("ol", { class: "parts" });
     res.results.forEach((r, i) => {
@@ -1592,7 +1671,7 @@
         const { passage, idx, sentence } = sentenceIndex.get(w.sid);
         const part = sentence.parts[w.idx];
         list.append(h("div", { class: "part wrong" },
-          h("header", {}, h("span", { class: "la", lang: "la" }, part.la), h("span", { class: "status" }, `missed ×${w.misses}`), h("span", { class: "cat" }, CATS[part.cat])),
+          h("header", {}, h("span", { class: "la", lang: "la" }, part.la), h("span", { class: "status" }, w.misses ? `missed ×${w.misses}` : "built in steps"), h("span", { class: "cat" }, CATS[part.cat])),
           h("div", { class: "expect" }, `${passage.author}, ${passage.work} · ${TIER_NAME(passage.level)} · should be: `, h("b", {}, part.concept)),
           h("details", {}, h("summary", {}, "Why?"), h("p", {}, part.why)),
           h("div", { class: "btns", style: "margin-top:6px" }, h("a", { class: "btn small", href: `#/passage/${passage.id}/${idx}` }, "Practice this sentence"))));
@@ -1781,6 +1860,7 @@
         h("li", {}, "Use a word the author used but inflect it wrongly, and the lab says so: it names the form you wrote, the form it wanted, and why."),
         h("li", {}, "Correct chunks turn green; mistakes turn red with a specific explanation; chunks that are missing say what was being asked for."),
         h("li", {}, "The target is the author\u2019s wording, but common synonyms in the matching form are accepted: write cur for quare and you get the mark, and are told which one the author chose. The list is not complete, so if a good answer is marked missing, press \u2018My Latin is right: count it\u2019. It\u2019s an honor system."),
+        h("li", {}, "A sentence can be taken in five steps: choose the right forms, fill the gaps from the dictionary form, write the missing clauses, write the sentence with a cue for each clause, write it from the English alone. The first three are practice: they earn a little XP but do not finish the sentence, and one you have built up that way comes back the next day without the help."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
       h("h2", {}, "Words"),
       h("p", {}, "The lab does not hand you a frequency list. The words under Review come from sentences you have already worked on, and from any word you save while reading a book. At first you are shown the word and asked for its meaning; once it has come back twice, you are shown its sentence with a gap and asked to type it in the right form. Headwords and meanings come from Whitaker\u2019s Words, and a word whose sense the lab could not settle is left out."),

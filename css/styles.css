@@ -1489,11 +1489,6 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   font-size: .88rem; color: var(--ink-2); }
 
 /* ── Free composition, and the diff against the original ────────────────────────── */
-.freetoggle { margin: 10px 0 0; }
-.freetoggle .chip { padding: .32rem .8rem; font: inherit; font-size: .88rem; cursor: pointer;
-  display: inline-flex; align-items: center; gap: .35rem;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); }
-.freetoggle .chip.on { background: var(--brand); border-color: var(--brand); color: var(--paper); font-weight: 600; }
 
 .diff { margin: 14px 0 0; padding: .9rem 1rem; border: 1px solid var(--line);
   border-left: 3px solid var(--line-2); border-radius: 10px; background: var(--paper-2); }
@@ -1587,3 +1582,34 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .wmissed li { padding: 6px 0; }
 .g-save { margin-top: 6px; }
 @media (max-width: 620px) { .wlist li { grid-template-columns: 1fr auto; } .wlist li span { grid-column: 1 / -1; grid-row: 2; } }
+
+/* ═════════ practice steps ═════════ */
+.stepbar { display: flex; gap: 6px; margin: 10px 0 16px; overflow-x: auto; scrollbar-width: none; }
+.stepbar::-webkit-scrollbar { display: none; }
+.stepbtn { flex: none; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; font: 600 .85rem var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.stepbtn i, .sgap i, .stepq > i { font: 600 .75rem var(--sans); color: var(--ink-2); }
+.stepbtn:hover { border-color: var(--brand); }
+.stepbtn[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.stepbtn[aria-pressed="true"] i { color: inherit; }
+.stepbtn .icon { width: 13px; height: 13px; }
+.stepline { font: 1.3rem/2 var(--serif); margin: 14px 0; }
+.sgap { border-bottom: 2px solid var(--gold); padding: 0 5px; margin: 0 1px; white-space: pre-wrap; }
+.sgap i { margin-right: 5px; }
+.sgap.set { background: var(--warn-bg); }
+.sgap.ok { color: var(--good); border-color: var(--good); }
+.sgap.bad { color: var(--bad); border-color: var(--bad); }
+.stepq { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: baseline; margin: 0 0 14px; }
+.stepopts { display: flex; flex-wrap: wrap; gap: 8px; font: 1.05rem var(--serif); }
+.stepopts .chip { padding: 7px 14px; }
+.stepfield { display: grid; gap: 5px; justify-items: start; }
+.stepfield input { font: 1.1rem var(--serif); color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; width: min(100%, 440px); }
+.stepfield .linklike { font-size: .85rem; }
+.stepnotes { margin: 0 0 14px; padding-left: 24px; }
+.stepnotes li { margin: 0 0 8px; }
+.stepnotes li::marker { font: 600 .8rem var(--sans); color: var(--ink-2); }
+.stepnotes li.ok b { color: var(--good); }
+.stepnotes li.bad b { color: var(--bad); }
+.stepnotes p { margin: 0; }
+.stepform .btn:disabled { opacity: .5; cursor: default; }
+.ladder .btn { margin-top: 8px; }
+@media (max-width: 720px) { .stepbtn { padding: 7px 9px; gap: 5px; } .stepline { font-size: 1.15rem; margin: 8px 0; } }

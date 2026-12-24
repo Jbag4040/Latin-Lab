@@ -18,6 +18,7 @@ import { createEngine, dictionaryForm } from "whitakers-words/node";
 import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import * as pathM from "path";
+import { atomsOf, NOM, FIN, PPLE, GDV } from "./lib-latin.mjs";
 
 const here = pathM.dirname(fileURLToPath(import.meta.url));
 const root = pathM.join(here, "..");
@@ -84,16 +85,6 @@ function parses(w) {
   }
   return cache.get(w);
 }
-/* A parse as a list of single facts, with "common" and "any" genders spelled out, so that
-   "covers everything the author's form can be" is plain set inclusion. */
-function atomsOf(q) {
-  const g = (x) => (x === "X" || !x ? ["M", "F", "N"] : x === "C" ? ["M", "F"] : [x]);
-  if (q.pofs === "N") return [`N ${q.noun.cs} ${q.noun.number}`];
-  if (q.pofs === "ADJ") return g(q.adj.gender).map((x) => `A ${q.adj.comp} ${q.adj.cs} ${q.adj.number} ${x}`);
-  if (q.pofs === "VPAR") { const t = q.vpar.tenseVoiceMood; return g(q.vpar.gender).map((x) => `P ${t.tense} ${t.voice} ${q.vpar.cs} ${q.vpar.number} ${x}`); }
-  if (q.pofs === "V") { const t = q.verb.tenseVoiceMood; return [`V ${t.tense} ${t.voice} ${t.mood} ${q.verb.person} ${q.verb.number}`]; }
-  return [];
-}
 /* Deponents are passive in form and active in sense, and the analyser reports the form. */
 const DEP = new Set(["arbitror", "reor", "uereor", "precor", "laetor", "morior"]);
 const sense = (atom, head) => {
@@ -103,14 +94,6 @@ const sense = (atom, head) => {
   return a;
 };
 const fold = (s) => s.replace(/j/g, "i").replace(/v/g, "u");
-
-const NOM = "a ae am arum is as us i o um orum os e em es ium ibus ia ei erum ebus uum u ua er ior ius ioris iorem iore iorum ioribus iora iores issimus issima issimum issimi issimo issimam issimae".split(" ");
-const FIN = [];
-for (const v of ["", "a", "e", "i", "ia", "ie", "iu", "u", "ba", "aba", "eba", "ieba", "abi", "ebi", "abu", "ebu", "ab", "eb", "are", "ere", "ire", "re", "era", "eri", "isse", "er"])
-  for (const p of ["", "o", "m", "s", "t", "mus", "tis", "nt", "r", "ris", "tur", "mur", "mini", "ntur", "re", "ri", "te", "to", "or"]) FIN.push(v + p);
-for (const p of ["i", "isti", "it", "imus", "istis", "erunt", "ere", "isse"]) FIN.push(p);
-for (const v of ["a", "e", "ie"]) for (const p of ["ns", "ntis", "nti", "ntem", "nte", "ntes", "ntium", "ntibus", "ntia"]) FIN.push(v + p);
-const PPLE = ["", "ur"].flatMap((x) => NOM.map((n) => x + n)), GDV = ["and", "end", "iend"].flatMap((x) => NOM.map((n) => x + n));
 
 /* Every form of a headword that the analyser recognises, by what it can be. */
 function formsOf(head, kind) {

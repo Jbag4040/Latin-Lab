@@ -119,6 +119,7 @@
       xp: Math.max(num(mine.xp, 0), num(theirs.xp, 0)),
       ...streakOfTwo(mine, theirs),
       readPages: mergeMap(mine.readPages, theirs.readPages, (a, b) => (num(a, 0) <= num(b, 0) ? a : b)),
+      steps: mergeMap(mine.steps, theirs.steps, progressOfTwo),
       days: mergeMap(mine.days, theirs.days, (a, b) => a || b),
 
       best: mergeMap(mine.best, theirs.best, bestOfTwo),

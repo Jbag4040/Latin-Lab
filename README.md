@@ -74,8 +74,21 @@ These supersede anything further down that disagrees with them.
   passages; read it through with `--print`, because a machine chose the readings.
 - It is loaded with the Words page (about 60 KB gzipped) and not before.
 
-**Still to do**: graded steps between choosing a form and free composition,
-recorded audio for Colloquia, a wider list of synonyms, and synonyms for the books.
+**Practice steps**
+
+- Five ways at one sentence: **Choose** the form, fill the **Gaps** from the dictionary form, write the
+  missing **Clause**s, write the **Sentence** with cues, write it **Free**. The last two are composition as
+  it was. The books start at Clause.
+- `js/steps.js` picks what to take out and marks it; `js/steps-view.js` draws it. Steps 1 to 3 pay a
+  share of the XP, once, and never finish a sentence. One written straight after its steps counts, and
+  is put on the review ladder for the next day (`returnTomorrow` in `app.js`).
+- `js/data/forms.js` comes from `tools/build-forms.mjs`. A wrong option is a real form of the same word,
+  parsed by Whitaker's Words, sharing no reading at all with the author's form; forms the grammar would
+  also allow are excluded by rule. It takes two or three minutes to build, about 60 KB gzipped, and
+  loads when a step is first used. Read it with `--print` after editing passages.
+- `tools/lib-latin.mjs` holds what the three Whitaker generators share.
+
+**Still to do**: recorded audio for Colloquia, a wider list of synonyms, and synonyms for the books.
 
 ## Audit
 
