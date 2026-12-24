@@ -1,10 +1,13 @@
-/* Generates js/data/games.js: 60 word finds and 120 crosswords.
+/* Generates js/data/games.js: 120 crosswords and 120 word finds, each in three sets of forty that
+ * grow harder and longer.
  *
- * Word finds come from the hand-written themes in tools/puzzle-words.js. The letters left over
- * begin with a Latin saying. Crosswords come in three sets of forty: vocabulary from
- * tools/crossword-words.js, which shares no word with the word finds; forms
- * to be made from a dictionary entry (js/data/forms.js); and words missing from quotations
- * (js/data/vocab.js and the passages). The dice are seeded, so the same words always make the
+ *              easy                     medium                        hard
+ * crosswords   vocabulary, 16 words     forms, 24 words, 19 x 19      quotations and bare forms, 32, 23 x 23
+ * word finds   14 x 14, Latin given     18 x 18, English only         22 x 22, the form has to be made
+ *
+ * Word lists are by hand (tools/puzzle-words.js, tools/crossword-words.js); forms are made and
+ * checked by tools/inflect.mjs; quotations come from the passages through js/data/vocab.js. No
+ * answer is used in both kinds of puzzle. The dice are seeded, so the same words always make the
  * same puzzles and a half-solved one is never pulled from under anybody.
  *
  *   node tools/build-games.mjs           (and --check in CI; --print to look at them)
@@ -13,6 +16,7 @@ import { createRequire } from "module";
 import { fileURLToPath } from "url";
 import * as pathM from "path";
 import { en, stems, specOf } from "./lib-latin.mjs";
+import { formsOf } from "./inflect.mjs";
 const root = pathM.join(pathM.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const fs = require("fs");
@@ -31,8 +35,8 @@ const caps = (w) => w.normalize("NFD").replace(/[^A-Za-z]/g, "").toUpperCase().r
 const die = (m) => { console.error("build-games: " + m); process.exit(1); };
 
 /* Real words the dictionary happens not to have. */
-const VOUCHED = new Set(["gustatio", "natatio", "russata", "pilula", "pronomen", "meles"]);
-if (THEMES.length !== 60 || SAYINGS.length !== 60) die(`${THEMES.length} themes and ${SAYINGS.length} sayings, not sixty`);
+const VOUCHED = new Set(["gustatio", "natatio", "russata", "pilula", "pronomen", "meles", "recitatio", "fascinum", "lararium", "odeum", "luctatio", "pharus", "moretum", "lippitudo", "gangraena", "splen", "perspicuitas"]);
+if (THEMES.length !== 80 || SAYINGS.length !== 120) die(`${THEMES.length} themes and ${SAYINGS.length} sayings, not 80 and 120`);
 if (LISTS.length !== 40) die(`${LISTS.length} crossword lists, not forty`);
 /* No word is asked for in a word find and in a crossword too. */
 const FOUND = new Set(THEMES.flatMap((t) => t.words.map(([w]) => caps(w)))), listed = new Set();
@@ -56,13 +60,14 @@ function hitsOf(grid, word) {
   return hits;
 }
 function wordFind(theme, saying, k) {
-  const level = Math.floor(k / 20) + 1, n = 13 + level, dirs = level === 1 ? EIGHT.slice(0, 4) : EIGHT;
+  const level = Math.floor(k / 40) + 1, n = [14, 18, 22][level - 1], most = [14, 22, 28][level - 1], dirs = level === 1 ? EIGHT.slice(0, 4) : EIGHT;
   let list = theme.words.map(([w, m]) => ({ show: w, w: caps(w), m })).filter((x) => x.w.length >= 3 && x.w.length <= n);
   /* A palindrome (seges) is found twice over, and so is a word inside another either way round. */
   const back = (w) => [...w].reverse().join("");
   list = list.filter((x) => x.w !== back(x.w));
   list = list.filter((x) => !list.some((y) => y !== x && (y.w.includes(x.w) || y.w.includes(back(x.w)))));
-  if (list.length < 11) die(`${theme.la} has only ${list.length} usable words`);
+  if (list.length > most) { const keep = new Set(shuffle(list).slice(0, most)); list = list.filter((x) => keep.has(x)); }
+  if (list.length < [11, 20, 26][level - 1]) die(`${theme.la} has only ${list.length} usable words`);
   const secret = caps(saying[0]);
   for (let attempt = 0; attempt < 400; attempt++) {
     const g = Array.from({ length: n }, () => Array(n).fill("")), placed = [];
@@ -104,13 +109,13 @@ function wordFind(theme, saying, k) {
     if (!clean) continue;
     const order = theme.words.map((w) => w[0]);
     placed.sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
-    return { id: `f${k + 1}`, la: theme.la, en: theme.en, level, grid: g.map((r) => r.join("")), words: placed, saying };
+    return { id: `${k < 40 ? "f" : "w"}${k + 1}`, la: theme.la, en: theme.en, level, grid: g.map((r) => r.join("")), words: placed, saying };
   }
   die(`could not lay out ${theme.la}`);
 }
 
 /* ───────── crosswords ───────── */
-const W = 15, H = 13;
+let W = 15, H = 13;                                  // set before each set of crosswords
 function tryGrid(pool, want) {
   const g = new Map(), key = (r, c) => r * 100 + c, put = [];
   let r0 = 0, r1 = 0, c0 = 0, c1 = 0;
@@ -126,18 +131,18 @@ function tryGrid(pool, want) {
       if (v) { if (v.ch !== w[i] || v[down ? "d" : "a"]) return -1; cross++; }
       else if (at(y + dc, x + dr) || at(y - dc, x - dr)) return -1;
     }
-    return cross ? cross * 10 - ((R1 - R0) * (C1 - C0) - (r1 - r0) * (c1 - c0)) * 0.12 : -1;
+    return cross ? cross * 10 - ((R1 - R0) * (C1 - C0) - (r1 - r0) * (c1 - c0)) * (W > 15 ? 0.05 : 0.12) : -1;
   };
   const lay = (x, r, c, down) => {
     for (let i = 0; i < x.w.length; i++) { const y = r + (down ? i : 0), z = c + (down ? 0 : i), v = at(y, z) || { ch: x.w[i] }; v[down ? "d" : "a"] = 1; g.set(key(y, z), v); }
     r1 = Math.max(r1, r + (down ? x.w.length - 1 : 0)); c1 = Math.max(c1, c + (down ? 0 : x.w.length - 1)); r0 = Math.min(r0, r); c0 = Math.min(c0, c);
     put.push([x, r, c, down ? 1 : 0]);
   };
-  const order = shuffle(pool), first = order.findIndex((x) => x.w.length >= 7 && x.w.length <= 12);
+  const order = shuffle(pool), first = order.findIndex((x) => x.w.length >= 7 && x.w.length <= W - 3);
   const lead = order.splice(Math.max(0, first), 1)[0];
   lay(lead, 40, 40, 0); r0 = r1 = 40; c0 = 40; c1 = 40 + lead.w.length - 1;
   let left = order;
-  for (let pass = 0; pass < 3 && put.length < want; pass++) {
+  for (let pass = 0; pass < (W > 15 ? 6 : 3) && put.length < want; pass++) {
     const later = [];
     for (const x of left) {
       if (put.length >= want) break;
@@ -151,21 +156,22 @@ function tryGrid(pool, want) {
     left = later;
   }
   let crossings = 0; for (const v of g.values()) if (v.a && v.d) crossings++;
-  return { put, r0, c0, h: r1 - r0 + 1, w: c1 - c0 + 1, crossings, score: put.length * 12 + crossings * 5 - (r1 - r0 + 1) * (c1 - c0 + 1) * 0.12 };
+  return { put, r0, c0, h: r1 - r0 + 1, w: c1 - c0 + 1, crossings, score: put.length * 12 + crossings * 5 - (r1 - r0 + 1) * (c1 - c0 + 1) * (W > 15 ? 0.06 : 0.12) };
 }
 /* No line may show the answer to another clue on the same grid. */
 function apart(list) {
   const kept = [];
-  for (const x of list) if (!kept.some((k) => k.line.has(x.w) || x.line.has(k.w))) kept.push(x);
+  for (const x of list) if (!kept.some((k) => (k.line && k.line.has(x.w)) || (x.line && x.line.has(k.w)))) kept.push(x);
   return kept;
 }
 function crossword(id, la, enT, level, pool, want) {
   const uniq = [...new Map(pool.map((x) => [x.w, x])).values()].filter((x) => x.w.length >= 3 && x.w.length <= W);
   if (uniq.length < want + 3) die(`${id} ${enT}: only ${uniq.length} words to choose from`);
   let best = null;
-  const quoted = !!uniq[0].line;
-  for (let t = 0; t < 260 || (t < 1500 && best.put.length < want - 2); t++) { const g = tryGrid(quoted ? apart(shuffle(uniq)) : uniq, want); if (!best || g.score > best.score) best = g; }
-  if (best.put.length < 12) die(`${id} ${enT}: placed only ${best.put.length} of ${want}`);
+  const quoted = uniq.some((x) => x.line);
+  const tries = [260, 110, 90][level - 1];
+  for (let t = 0; t < tries || (t < (level === 1 ? 1500 : tries * 3) && best.put.length < want - (level === 1 ? 2 : 1)); t++) { const g = tryGrid(quoted ? apart(shuffle(uniq)) : uniq, want); if (!best || g.score > best.score) best = g; }
+  if (best.put.length < [12, 20, 28][level - 1]) die(`${id} ${enT}: placed only ${best.put.length} of ${want}`);
   const words = best.put.map(([x, r, c, d]) => [x.w, r - best.r0, c - best.c0, d, x.clue]).sort((a, b) => a[1] - b[1] || a[2] - b[2] || a[3] - b[3]);
   return { id, la, en: enT, level, w: best.w, h: best.h, words, used: best.put.map(([x]) => x) };
 }
@@ -176,76 +182,122 @@ const crosswords = LISTS.map((t, i) => {
   return crossword(`x${i + 1}`, t.la, t.en, 1, t.words.map(([w, m]) => ({ w: caps(w), clue: m[0].toUpperCase() + m.slice(1) })), 16);
 });
 
-/* Set two: make the form. The clue is a dictionary entry and a parse. */
-const made = new Map();
-for (const id in LL.forms) for (const r of LL.forms[id]) for (const [w, what] of r[4]) {
-  const k = caps(w) + "|" + what;
-  if (w.length >= 4 && w.length <= 12 && what.length < 72 && !made.has(k)) made.set(k, { w: caps(w), head: r[3], what, clue: `${r[3]}: ${what}` });
-}
-const headOf = (h) => caps(h.split(/[ ,(]/)[0]);
-const all = [...made.values()].filter((x) => !FOUND.has(x.w) && !FOUND.has(headOf(x.head)) && !listed.has(x.w)
-  && !/^present participle, .*ablative singular/.test(x.what));   // -e or -i: both are Latin, so neither is a fair answer
-const noun = (x) => /\((m|f|n|m\.\/f)\.?/.test(x.head), verb = (x) => /person|infinitive|imperative|participle|gerundive/.test(x.what), adj = (x) => !noun(x) && !verb(x);
-const N1 = (x) => noun(x) && /[^i]ae? \(/.test(x.head) && /ae \(/.test(x.head), N2 = (x) => noun(x) && /[^r]i \(|ri \(/.test(x.head) && !/ei \(/.test(x.head), N3 = (x) => noun(x) && /is \(/.test(x.head);
-const conj = (re, no) => (x) => verb(x) && re.test(x.head.split(", ")[1] || "") && !(no && no.test(x.head.split(", ")[0]));
-const finite = (x) => /person/.test(x.what), part = (x) => /participle|gerundive/.test(x.what), says = (re) => (x) => re.test(x.what), both = (...t) => (x) => t.every((f) => f(x));
-/* The narrow ones choose their words first; the numbers they are printed under are the order here. */
-const GRAMMAR = [
-  ["Declinatio prima", "First declension", N1],
-  ["Declinatio secunda", "Second declension", N2],
-  ["Neutra secundae", "Second-declension neuters", both(N2, (x) => /\(n/.test(x.head))],
-  ["Declinatio tertia", "Third declension", N3],
-  ["Neutra tertiae", "Third-declension neuters", both(N3, (x) => /\(n/.test(x.head))],
-  ["Feminina tertiae", "Third-declension feminines", both(N3, (x) => /\(f/.test(x.head))],
-  ["Masculina tertiae", "Third-declension masculines", both(N3, (x) => /\(m/.test(x.head))],
-  ["Casus genetivus", "Genitives", both(noun, says(/^genitive/))],
-  ["Casus accusativus", "Accusatives", both(noun, says(/accusative/))],
-  ["Dativus et ablativus", "Datives and ablatives", both(noun, says(/^(dative|ablative)/))],
-  ["Pluralia", "Plural nouns", both(noun, (x) => /plural$/.test(x.what) && !/singular/.test(x.what))],
-  ["Singularia", "Singular nouns", both(noun, (x) => /singular$/.test(x.what) && !/plural/.test(x.what))],
-  ["Adiectiva in us", "Adjectives in -us, -a, -um", (x) => adj(x) && /^\S+us,/.test(x.head)],
-  ["Adiectiva tertiae", "Third-declension adjectives", (x) => adj(x) && !/^\S+(us|r),/.test(x.head)],
-  ["Adiectiva pluralia", "Plural adjectives", both(adj, (x) => /plural/.test(x.what) && !/singular/.test(x.what))],
-  ["Adiectiva varia", "Adjectives of all kinds", adj],
-  ["Coniugatio prima", "First conjugation", conj(/ar[ei]$/)],
-  ["Coniugatio secunda", "Second conjugation", conj(/er[ei]$/, /[^e]or?$/)],
-  ["Coniugatio tertia", "Third conjugation", conj(/(ere|[^e]i)$/, /e(o|or)$/)],
-  ["Coniugatio quarta et irregulares", "Fourth conjugation and irregulars", (x) => verb(x) && !/([ae]re|[ae]ri)$/.test(x.head.split(", ")[1] || "") ],
-  ["Tempus praesens", "The present indicative", both(finite, says(/present.*indicative/))],
-  ["Praesens iterum", "The present indicative again", both(finite, says(/present.*indicative/))],
-  ["Tempus imperfectum", "The imperfect", both(finite, says(/imperfect.*indicative/))],
-  ["Tempus futurum", "The future", both(finite, says(/future .*indicative/), (x) => !/future perfect/.test(x.what))],
-  ["Tempus perfectum", "The perfect", both(finite, says(/(^|, )perfect.*indicative/))],
-  ["Coniunctivus praesens", "The present subjunctive", says(/present.*subjunctive/)],
-  ["Coniunctivi ceteri", "Other subjunctives", (x) => /subjunctive/.test(x.what) && !/present/.test(x.what)],
-  ["Coniunctivi mixti", "Subjunctives of every tense", says(/subjunctive/)],
-  ["Genus passivum", "Passive verbs", both(finite, says(/passive/))],
-  ["Infinitiva", "Infinitives", says(/infinitive/)],
-  ["Imperativa et infinitiva", "Imperatives and infinitives", says(/imperative|infinitive/)],
-  ["Participia perfecta", "Perfect participles", says(/perfect participle/)],
-  ["Participia praesentia", "Present participles", says(/present participle/)],
-  ["Participia varia", "Participles and gerundives", part],
-  ["Prima et secunda persona", "First and second persons", says(/(1st|2nd) person/)],
-  ["Tertia persona", "Third persons", says(/3rd person singular/)],
-  ["Tertia persona pluralis", "Third persons plural", says(/3rd person plural/)],
-  ["Verba varia", "Verbs of all kinds", verb],
-  ["Nomina varia", "Nouns of all kinds", noun],
-  ["Omnia mixta", "Everything at once", () => true],
-];
-const spent = new Set();
-const setTwo = [];
-GRAMMAR.map(([la, enT, test], i) => ({ la, enT, test, i, room: new Set(all.filter(test).map((x) => x.head)).size })).sort((a, b) => a.room - b.room || a.i - b.i).forEach(({ la, enT, test, i }) => {
-  seed = 7000 + i;
-  let pool = all.filter((x) => test(x) && !spent.has(x.w));
+/* ───────── forms ─────────
+   A form is asked for once in the whole collection, and never of a word from the word lists. */
+const spent = new Set([...FOUND, ...listed]);
+const FORMS = formsOf(Object.keys(LL.vocab)).filter((x) => { x.up = caps(x.w); return x.up.length <= 14 && !FOUND.has(caps(x.first)); });
+/* A form with two parses is still one answer, but not if the clue could mean another spelling. */
+const N = (f) => (x) => x.pos === "N" && f(x), V = (f) => (x) => x.pos === "V" && f(x), A = (f) => (x) => x.pos === "ADJ" && f(x);
+const fin = (t, m, v) => V((x) => x.per && (!t || t.includes(x.t)) && (!m || x.m === m) && (!v || x.v === v)), part = (re) => V((x) => x.part && re.test(x.part));
+const yes = () => true, present = (x) => x.per && ["PRES", "IMPF", "FUT"].includes(x.t) && x.m === "IND";
+const pick = (test, many, size) => {
   /* One form to a dictionary word, or the clues start answering one another. */
-  pool = [...new Map(shuffle(pool).map((x) => [x.head, x])).values()].slice(0, 46);
-  const c = crossword(`x${i + 41}`, la, enT, 2, pool, 15);
+  const pool = [...new Map(shuffle(FORMS.filter((x) => !spent.has(x.up) && test(x))).map((x) => [x.first, x])).values()].filter((x) => x.up.length <= size);
+  return [...new Map(pool.map((x) => [x.up, x])).values()].slice(0, many);
+};
+const FORTY = (list, what) => { if (list.length !== 40) die(`${list.length} ${what}, not forty`); return list; };
+const MEDIUM = FORTY([
+  ["Declinatio prima", "First declension", N((x) => x.decl === 1)],
+  ["Declinatio secunda", "Second declension", N((x) => x.decl === 2)],
+  ["Declinationes prima et secunda", "First and second declensions", N((x) => x.decl <= 2)],
+  ["Declinatio tertia", "Third declension", N((x) => x.decl === 3)],
+  ["Feminina tertiae", "Third-declension feminines", N((x) => x.decl === 3 && x.g === "f")],
+  ["Masculina et neutra tertiae", "Third-declension masculines and neuters", N((x) => x.decl === 3 && x.g !== "f")],
+  ["Tertia quarta quinta", "Third, fourth and fifth declensions", N((x) => x.decl >= 3)],
+  ["Casus accusativus", "Accusatives", N((x) => x.c === "ACC")],
+  ["Casus dativus et ablativus", "Datives and ablatives", N((x) => x.c === "DAT" || x.c === "ABL")],
+  ["Pluralia", "Plural nouns", N((x) => x.num === "P")],
+  ["Singularia", "Singular nouns", N((x) => x.num === "S")],
+  ["Nomina varia", "Nouns of all kinds", N(yes)],
+  ["Adiectiva masculina", "Masculine adjectives", A((x) => x.g === "m")],
+  ["Adiectiva feminina", "Feminine adjectives", A((x) => x.g === "f")],
+  ["Adiectiva pluralia", "Plural adjectives", A((x) => x.num === "P")],
+  ["Adiectiva singularia", "Singular adjectives", A((x) => x.num === "S")],
+  ["Adiectiva varia", "Adjectives of all kinds", A(yes)],
+  ["Nomina et adiectiva", "Nouns and adjectives", (x) => x.pos !== "V"],
+  ["Coniugatio prima", "First conjugation", V((x) => present(x) && x.conj === 1)],
+  ["Coniugatio secunda", "Second conjugation", V((x) => present(x) && x.conj === 2)],
+  ["Coniugatio tertia", "Third conjugation", V((x) => present(x) && x.conj === 3)],
+  ["Coniugatio quarta et mixta", "Fourth and mixed conjugations", V((x) => x.per && x.m === "IND" && x.conj >= 4)],
+  ["Coniugationes prima et secunda", "First and second conjugations", V((x) => present(x) && x.conj <= 2)],
+  ["Coniugationes tertia et quarta", "Third and fourth conjugations", V((x) => present(x) && x.conj >= 3)],
+  ["Tempus praesens", "The present", fin(["PRES"], "IND", "ACTIVE")],
+  ["Praesens iterum", "The present again", fin(["PRES"], "IND")],
+  ["Tempus imperfectum", "The imperfect", fin(["IMPF"], "IND", "ACTIVE")],
+  ["Imperfectum iterum", "The imperfect again", fin(["IMPF"], "IND")],
+  ["Tempus futurum", "The future", fin(["FUT"], "IND", "ACTIVE")],
+  ["Futurum iterum", "The future again", fin(["FUT"], "IND")],
+  ["Tempus perfectum", "The perfect", fin(["PERF"], "IND")],
+  ["Perfectum iterum", "The perfect again", fin(["PERF"], "IND")],
+  ["Praesens et futurum", "Present or future?", fin(["PRES", "FUT"], "IND")],
+  ["Imperfectum et perfectum", "Imperfect or perfect?", fin(["IMPF", "PERF"], "IND")],
+  ["Prima persona", "First persons", V((x) => present(x) && x.per === "1")],
+  ["Secunda persona", "Second persons", V((x) => present(x) && x.per === "2")],
+  ["Tertia persona", "Third persons", V((x) => present(x) && x.per === "3")],
+  ["Participia praesentia", "Present participles", part(/^present/)],
+  ["Verba varia", "Verbs of all kinds", V((x) => x.per && x.m === "IND" && x.t !== "PLUP" && x.t !== "FUTP")],
+  ["Omnia mixta", "Everything at once", (x) => x.pos !== "V" || (x.per && x.m === "IND" && x.t !== "FUTP")],
+], "medium crosswords");
+W = 19; H = 19;
+MEDIUM.forEach(([la, enT, test], i) => {
+  seed = 7000 + i;
+  const c = crossword(`y${i + 41}`, la, enT, 2, pick(test, 80, 13).map((x) => ({ w: x.up, clue: `${x.head}: ${x.what}` })), 24);
   c.used.forEach((x) => spent.add(x.w));
-  setTwo[i] = c;
+  crosswords.push(c);
 });
-crosswords.push(...setTwo);
 
-/* Set three: the missing word, in the author's own line. */
+/* The hard word finds: the headword and a parse; make the form, then find it. */
+const HARD = FORTY([
+  ["Plusquamperfectum", "The pluperfect", fin(["PLUP"], "IND")],
+  ["Plusquamperfectum iterum", "The pluperfect again", fin(["PLUP"], "IND")],
+  ["Futurum exactum", "The future perfect", fin(["FUTP"], "IND")],
+  ["Futurum exactum iterum", "The future perfect again", fin(["FUTP"], "IND")],
+  ["Tempora perfecta", "The whole perfect system", fin(["PERF", "PLUP", "FUTP"])],
+  ["Tempora perfecta iterum", "The perfect system again", fin(["PERF", "PLUP", "FUTP"])],
+  ["Coniunctivus praesens", "The present subjunctive", fin(["PRES"], "SUB", "ACTIVE")],
+  ["Praesens coniunctivi iterum", "The present subjunctive again", fin(["PRES"], "SUB")],
+  ["Praesens coniunctivi tertium", "The present subjunctive once more", fin(["PRES"], "SUB")],
+  ["Coniunctivus imperfectus", "The imperfect subjunctive", fin(["IMPF"], "SUB", "ACTIVE")],
+  ["Imperfectum coniunctivi iterum", "The imperfect subjunctive again", fin(["IMPF"], "SUB")],
+  ["Coniunctivus plusquamperfectus", "The pluperfect subjunctive", fin(["PLUP"], "SUB")],
+  ["Plusquamperfectum coniunctivi iterum", "The pluperfect subjunctive again", fin(["PLUP"], "SUB")],
+  ["Coniunctivi mixti", "Subjunctives of every tense", fin(null, "SUB")],
+  ["Coniunctivi mixti iterum", "More subjunctives of every tense", fin(null, "SUB")],
+  ["Praesens an coniunctivus", "Indicative or subjunctive?", fin(["PRES"])],
+  ["Indicativus an coniunctivus", "Which mood?", fin(["IMPF", "PLUP"])],
+  ["Genus passivum", "The passive", fin(null, null, "PASSIVE")],
+  ["Genus passivum iterum", "The passive again", fin(null, null, "PASSIVE")],
+  ["Genus passivum tertium", "The passive once more", fin(null, null, "PASSIVE")],
+  ["Passiva et deponentia", "Passives and deponents", V((x) => x.dep || x.v === "PASSIVE")],
+  ["Passiva et deponentia iterum", "Passives and deponents again", V((x) => x.dep || x.v === "PASSIVE")],
+  ["Infinitiva et coniunctivi", "Infinitives and subjunctives", V((x) => x.m === "INF" || (x.m === "SUB" && x.t === "PLUP"))],
+  ["Participia perfecta", "Perfect participles", part(/^perfect/)],
+  ["Participia perfecta iterum", "Perfect participles again", part(/^perfect/)],
+  ["Participia futura", "Future participles", part(/^future/)],
+  ["Participia futura iterum", "Future participles again", part(/^future/)],
+  ["Gerundiva", "Gerundives", part(/^gerundive/)],
+  ["Gerundiva iterum", "Gerundives again", part(/^gerundive/)],
+  ["Participia praesentia", "Present participles", part(/^present/)],
+  ["Participia mixta", "Participles of every kind", part(/./)],
+  ["Participia mixta iterum", "More participles of every kind", part(/./)],
+  ["Coniugatio prima", "First conjugation from end to end", V((x) => x.conj === 1)],
+  ["Coniugatio secunda", "Second conjugation from end to end", V((x) => x.conj === 2)],
+  ["Coniugatio tertia", "Third conjugation from end to end", V((x) => x.conj === 3)],
+  ["Coniugatio quarta et mixta", "Fourth and mixed conjugations from end to end", V((x) => x.conj >= 4)],
+  ["Casus obliqui", "Nouns out of the nominative", N((x) => x.c !== "NOM")],
+  ["Adiectiva", "Adjectives", A(yes)],
+  ["Verba varia", "Any form of any verb", V(yes)],
+  ["Omnia mixta", "Any form of anything", yes],
+], "hard word finds");
+const hardFinds = HARD.map(([la, en, test], i) => {
+  seed = 5000 + i;
+  const f = wordFind({ la, en, words: pick(test, 34, 14).map((x) => [x.w, `${x.first}: ${x.brief}`]) }, SAYINGS[80 + i], 80 + i);
+  f.words.forEach((w) => spent.add(caps(w[0])));
+  return f;
+});
+const inFinds = new Set([...FOUND, ...hardFinds.flatMap((f) => f.words.map((w) => caps(w[0])))]);
+
+/* Set three: missing words in one author's lines, crossed with forms to be made from a bare headword. */
 const quotes = [];
 const byId = new Map(), specs = new Map();
 for (const raw of LL.passages) if (!raw.book) raw.sentences.forEach((s, i) => specs.set(s.id || `${raw.id}.${i + 1}`, s.parts.map((t) => (Array.isArray(t) ? specOf(t) : ""))));
@@ -283,6 +335,7 @@ const PLAIN = { CREVIT: "grow", EFFICIT: "produce", NAVALIA: "dockyards", SUPERU
   SEDENS: "sit", PARES: "get ready", ARBOR: "tree", CONVALUERE: "grow strong", SENTIS: "notice, perceive", SPECTAT: "gaze at", BEATISSIMI: "most blessed",
   PRODERE: "betray", VICTA: "conquered", OBSTAT: "stand in the way", IMPONERE: "impose", FORSAN: "perhaps", PUBLICI: "public", SUPREMA: "highest",
   SUMMAE: "greatest", FATA: "fate", SOLVITUR: "loosen, thaw",
+  IACTATUS: "toss about", DOLENS: "resent, grieve", CONVENIAT: "be right, suit", LACRIMAE: "tear", CARPITUR: "consume", PATET: "stand open", CONSUERUNT: "be accustomed", ADGREDIOR: "undertake", PENDUNT: "pay", FORTISSIMI: "bravest", PRAELATA: "preferred", STATO: "fixed, appointed", PROMISSA: "hanging long", IMPERITANTE: "rule", PROFANUM: "uninitiated", OBSTA: "resist", VECTUS: "carried", NOTAT: "mark down", CONSILIA: "plan", CONCEPIT: "conceive", VERIUS: "more truly", VELOCIUS: "swifter", AUDENTIOR: "bolder", AUFEREBATUR: "take away", URGENDO: "press on", FORMOSISSIMUS: "most beautiful", SEVERIORUM: "rather stern", ORBE: "circle, world", FLECTENTEM: "bend", NITI: "strive", ATTENDERES: "listen closely",
   SEGETES: "crops", DIVISA: "divided", RECTIUS: "more rightly, better", PROFESSI: "claim, declare", RIDES: "laugh", ACRIS: "sharp, biting" };
 /* "Eclogues 10.69; Georgics 1.145, 3.284" is no help in a clue: give the titles alone. */
 const source = (w) => (/;|\d,? and |\d, \d/.test(w) ? [...new Set(w.split(/;| and /).map((x) => x.replace(/[\d.,\u2013\s]+$/g, "").replace(/\s\d.*$/, "").trim()).filter(Boolean))].join(" and ") : w);
@@ -303,16 +356,19 @@ for (const key in LL.vocab) {
 }
 const AUTHORS = [["Virgil", 7], ["Horace", 6], ["Cicero", 4], ["Tacitus", 3], ["Julius Caesar", 3], ["Livy", 2], ["Ovid", 4], ["Catullus", 3], ["Pliny the Younger", 2], ["Lucretius", 1], ["Sallust", 2], ["Phaedrus", 1], ["Seneca", 1], ["Juvenal", 1]];
 let n = 81;
+W = 23; H = 23;
+const TOUGH = (x) => x.pos === "V" ? (x.m === "SUB" || x.m === "INF" || x.v === "PASSIVE" || x.v === "DEP" || x.t === "PLUP" || x.t === "FUTP" || !!x.part) : x.c !== "NOM" && x.pos === "N";
 for (const [author, times] of AUTHORS) {
   const used = new Set();
   for (let t = 0; t < times; t++) {
     seed = 9000 + n;
-    const mine = shuffle(quotes.filter((q) => q.author === author && !used.has(q.key) && q.w.length >= 3 && q.w.length <= 12 && !FOUND.has(q.w)));
-    const pool = [...new Map(mine.map((x) => [x.key, x])).values()].slice(0, 44);
+    const mine = shuffle(quotes.filter((q) => q.author === author && !used.has(q.key) && q.w.length >= 4 && q.w.length <= 14 && !inFinds.has(q.w) && !spent.has(q.w)));
+    const lines = apart([...new Map(mine.map((x) => [x.key, x])).values()]).slice(0, Math.max(26, Math.min(40, Math.ceil(mine.length / (times - t)))));
     const roman = ["", " I", " II", " III", " IV", " V", " VI", " VII"][times > 1 ? t + 1 : 0];
     const name = author.replace("Julius ", "");
-    const c = crossword(`x${n}`, ({ Virgil: "Vergilius", Horace: "Horatius", Livy: "Livius", Ovid: "Ovidius", Caesar: "Caesar", Sallust: "Sallustius", "Pliny the Younger": "Plinius", Juvenal: "Iuvenalis" }[name] || name) + roman, `Lines from ${name}${roman}`, 3, pool, 14);
-    c.used.forEach((x) => used.add(x.key));
+    const forms = pick(TOUGH, 26, 14).map((x) => ({ w: x.up, bare: true, clue: `${x.first}: ${x.what}` }));
+    const c = crossword(`y${n}`, ({ Virgil: "Vergilius", Horace: "Horatius", Livy: "Livius", Ovid: "Ovidius", Caesar: "Caesar", Sallust: "Sallustius", "Pliny the Younger": "Plinius", Juvenal: "Iuvenalis" }[name] || name) + roman, `${name}${roman}`, 3, [...lines, ...forms], 32);
+    c.used.forEach((x) => { if (x.bare) spent.add(x.w); else used.add(x.key); });
     crosswords.push(c); n++;
   }
 }
@@ -320,7 +376,7 @@ for (const [author, times] of AUTHORS) {
 const FRANK = /Lupanar|Convicia|Amores/, OBSCENE = /^(PEDICABO|IRRUMABO|PATHICE|CINAEDE|GLUBIT|DEFUTUTA|FUTUT|FUTUE|MENTULA|CUNN)/;
 crosswords.forEach((c) => { if (FRANK.test(c.la) || c.words.some(([w, , , , clue]) => OBSCENE.test(w) || /irrumabo|pathice|glubit|futut/i.test(clue))) c.frank = 1; delete c.used; });
 if (crosswords.length !== 120) die(`${crosswords.length} crosswords`);
-const finds = THEMES.map((t, k) => { seed = 100 + k; return wordFind(t, SAYINGS[k], k); });
+const finds = [...THEMES.map((t, k) => { seed = 100 + k; return wordFind(t, SAYINGS[k], k); }), ...hardFinds];
 
 finds.forEach((f) => { if (FRANK.test(f.la)) f.frank = 1; });
 const row = (x) => JSON.stringify(x);

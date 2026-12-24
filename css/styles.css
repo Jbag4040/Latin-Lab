@@ -1654,7 +1654,9 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .play .sq { cursor: pointer; }
 .play .sq.in rect { fill: #f8ecd2; } .play .sq.at rect { fill: #ecc876; } .play .sq.bad .let { fill: #b3261e; }
 .gfield { position: absolute; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; pointer-events: none; }
-.gfind { touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; max-width: 640px; }
+.gscroll { overflow-x: auto; overflow-y: hidden; margin-bottom: 16px; }
+.gscroll .gs-grid { margin-bottom: 0; }
+.gfind { touch-action: pinch-zoom; cursor: crosshair; user-select: none; -webkit-user-select: none; max-width: 640px; }
 .gfind:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .gnow { font: 1rem/1.45 var(--serif); margin: 0 0 12px; padding: 8px 12px; background: #f8ecd2; border-radius: 4px; min-height: 2.6em; }
 .gwin { text-align: center; font: 1.1rem var(--serif); margin: 0 0 14px; color: #2c5a36; }
@@ -1698,7 +1700,11 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   .print .gs-bust { width: 46mm; right: 9mm; bottom: 9mm; opacity: 1; }
   .print .gs-head { margin: 0 24mm 4mm; } .print .gs-head h2 { font-size: 17pt; } .print .gs-head p { font-size: 9.5pt; }
   .print .gs-grid { margin-bottom: 4mm; }
-  .print.wordfind .gs-grid { width: 82%; }
+  .print.wordfind .gs-grid { width: 139mm; } .print.wordfind.lv3 .gs-grid { width: 138mm; }
+  .print.wordfind.lv2 .gs-words ul, .print.wordfind.lv3 .gs-words ul { font-size: 9.5pt; line-height: 1.25; } .print.wordfind.lv3 .gs-words ul { font-size: 9pt; } .print.wordfind.lv3 .gs-words li { margin-bottom: .55mm; } .print.wordfind.lv3 .gs-secret { font-size: 9pt; }
+  .print.wide .gs-grid { margin-bottom: 0; } .print.wide .gs-bust { width: 33mm; right: 12mm; bottom: 8mm; } .print.wide .gs-college { width: 184mm; top: 34mm; }
+  .print.cluepage .gs-clues { padding: 0 3mm; gap: 0 8mm; } .print.cluepage .gs-clues li { font-size: 10.5pt; margin-bottom: 1.1mm; } .print.cluepage.lv3 .gs-clues li { font-size: 9.5pt; margin-bottom: .8mm; }
+  .print.cluepage .gs-college { opacity: .13; top: 52mm; } .print.cluepage .gs-bust { width: 40mm; }
   .print .gs-clues, .print .gs-words { padding: 0 47mm 0 3mm; min-height: 0; }
   .print .gs-clues { gap: 0 6mm; }
   .print .gs-clues h3 { font-size: 9.5pt; margin: 0 0 1mm; }
@@ -1712,3 +1718,4 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 }
 .gfrank { font: 600 .75rem var(--sans); color: var(--brand); }
 .gplay > .crumb { padding-top: 12px; }
+@media (max-width: 700px) { .gscroll .gs-grid { min-width: calc(var(--cols) * 25px); } }

@@ -7,8 +7,12 @@
   "use strict";
   const G = global.LGames, NS = "http://www.w3.org/2000/svg";
   const LEVELS = {
-    crossword: [["I", "Vocabulary", "English clues, Latin answers, one subject to a puzzle."], ["II", "Forms", "The clue is a dictionary entry and a parse; write the form."], ["III", "Quotations", "A line from the passages with one word gone."]],
-    wordfind: [["I", "Four directions", "Across, down and both diagonals, reading forwards. The Latin is listed."], ["II", "All eight directions", "Backwards too. The list is in English."], ["III", "Larger grids", "All eight directions and more letters. The list is in English."]],
+    crossword: [["Easy", "About 16 words. English clues, Latin answers, one subject to a puzzle."],
+      ["Medium", "About 24 words on a larger grid. The clue is a dictionary entry and a parse; write the form."],
+      ["Hard", "About 32 words on the largest grid. Words missing from an author\u2019s lines, crossed with forms to be made from the headword alone."]],
+    wordfind: [["Easy", "14 by 14 letters, about 14 words, all reading forwards. The Latin is listed."],
+      ["Medium", "18 by 18 letters, 22 words, in all eight directions. The list is in English only."],
+      ["Hard", "22 by 22 letters, 28 words, in all eight directions. The list gives a headword and a parse: work out the form, then find it."]],
   };
   const NAMES = { crossword: ["Crossword", "Crosswords"], wordfind: ["Word find", "Word finds"] };
   const setOf = (kind) => (kind === "crossword" ? global.LL.games.crosswords : global.LL.games.finds);
@@ -49,28 +53,32 @@
 
   /* ───────── on paper ───────── */
   const lengths = (s) => s.split(/\s+/).map((w) => w.replace(/[^A-Za-z]/g, "").length).join(", ");
-  function sheet(h, kind, p, n, answers) {
-    const head = h("header", { class: "gs-head" },
-      h("p", {}, `${NAMES[kind][0]} ${n}${answers ? " \u00b7 answers" : ""}`), h("h2", { lang: "la" }, p.la), p.en ? h("p", {}, p.en) : null);
-    let grid, list;
+  /* The larger crosswords take two sheets, the grid and then its clues, so that neither is cramped. */
+  function sheets(h, kind, p, n, answers) {
+    const head = (extra) => h("header", { class: "gs-head" },
+      h("p", {}, `${NAMES[kind][0]} ${n} \u00b7 ${LEVELS[kind][p.level - 1][0]}${extra || ""}${answers ? " \u00b7 answers" : ""}`), h("h2", { lang: "la" }, p.la), p.en ? h("p", {}, p.en) : null);
+    const page = (cls, ...kids) => h("section", { class: `gsheet print ${kind} ${cls}` }, scene(h), ...kids, h("footer", {}, "Latin Lab"));
     if (kind === "crossword") {
-      const g = G.build(p), col = (title, ws) => h("div", {}, h("h3", {}, title), h("ol", {}, ws.map((w) => h("li", {}, h("b", {}, String(w.n)), h("span", {}, w.clue, answers ? h("strong", {}, " " + w.answer) : ` (${w.answer.length})`)))));
-      grid = crossGrid(g, p, { answers });
-      list = h("div", { class: "gs-clues lv" + p.level }, col("Across", g.across), col("Down", g.down));
-    } else {
-      grid = findGrid(p, { found: answers ? p.words.map((_, i) => i) : [] });
-      const latin = p.level === 1 || answers;
-      list = h("div", { class: "gs-words" }, h("ul", {}, p.words.map((w) => h("li", {}, latin ? [h("b", { lang: "la" }, w[0]), " ", w[1]] : [w[1], ` (${G.lettersOf(w[0]).length})`]))),
-        h("p", { class: "gs-secret" }, answers ? [h("b", { lang: "la" }, p.saying[0]), ` \u2014 ${p.saying[1]} (${p.saying[2]})`]
-          : `The first ${G.lettersOf(p.saying[0]).length} unused letters, read line by line, spell a Latin saying (${lengths(p.saying[0])}).`));
+      const g = G.build(p), big = p.level > 1;
+      const col = (title, ws) => h("div", {}, h("h3", {}, title), h("ol", {}, ws.map((w) => h("li", {}, h("b", {}, String(w.n)), h("span", {}, w.clue, answers && !big ? h("strong", {}, " " + w.answer) : ` (${w.answer.length})`)))));
+      const clues = h("div", { class: "gs-clues" }, col("Across", g.across), col("Down", g.down));
+      const mm = big ? Math.min(172 / p.w, 176 / p.h, 9.6) * p.w : Math.min(150, (p.w / 15) * 150);
+      const grid = h("div", { class: "gs-grid", style: `width:${mm.toFixed(1)}mm` }, crossGrid(g, p, { answers }));
+      if (!big) return [page("", head(), grid, clues)];
+      const first = page("wide", head(), grid);
+      return answers ? [first] : [first, page("cluepage lv" + p.level, head(" \u00b7 clues"), clues)];
     }
-    return h("section", { class: `gsheet print ${kind} ${answers ? "ans" : ""}` }, scene(h), head, h("div", { class: "gs-grid", style: kind === "crossword" ? `width:${Math.min(88, (p.w / 15) * 88).toFixed(1)}%` : null }, grid), list, h("footer", {}, "Latin Lab"));
+    const latin = p.level === 1 || answers;
+    return [page("lv" + p.level, head(), h("div", { class: "gs-grid" }, findGrid(p, { found: answers ? p.words.map((_, i) => i) : [] })),
+      h("div", { class: "gs-words" }, h("ul", {}, p.words.map((w) => h("li", {}, latin ? [h("b", { lang: "la" }, w[0]), " ", p.level === 3 ? `(${w[1].split(":")[0]})` : w[1]] : [w[1], ` (${G.lettersOf(w[0]).length})`]))),
+        h("p", { class: "gs-secret" }, answers ? [h("b", { lang: "la" }, p.saying[0]), ` \u2014 ${p.saying[1]} (${p.saying[2]})`]
+          : `The first ${G.lettersOf(p.saying[0]).length} unused letters, read line by line, spell a Latin saying (${lengths(p.saying[0])}).`)))];
   }
 
   /* Build the sheets, wait for the drawings, print, and tidy away. */
   function print(h, X, jobs) {
     document.getElementById("gprint")?.remove();
-    const box = h("div", { id: "gprint" }, jobs.map(([kind, n, ans]) => sheet(h, kind, setOf(kind)[n - 1], n, ans)));
+    const box = h("div", { id: "gprint" }, jobs.flatMap(([kind, n, ans]) => sheets(h, kind, setOf(kind)[n - 1], n, ans)));
     document.body.append(box);
     document.body.classList.add("gprinting");
     const tidy = () => { box.remove(); document.body.classList.remove("gprinting"); global.removeEventListener("afterprint", tidy); };
@@ -82,15 +90,15 @@
   /* ───────── the list ───────── */
   function index(h, X) {
     const root = h("div", { class: "games" }, X.banner(X.art, { overlay: true, eyebrow: "Otium", title: "Games",
-      text: "A hundred and twenty crosswords and sixty word finds, with no word list shared between them. Solve them here, or print them and take a pencil." }));
+      text: "A hundred and twenty crosswords and as many word finds, from easy to hard, with no answer shared between them. Solve them here, or print them and take a pencil." }));
     for (const kind of ["crossword", "wordfind"]) {
       const all = setOf(kind), done = all.filter((p) => (X.get(p.id) || {}).done).length;
       root.append(h("h2", {}, NAMES[kind][1], h("small", {}, ` ${done} of ${all.length} finished`)));
       for (let lv = 1; lv <= 3; lv++) {
-        const [num, name, what] = LEVELS[kind][lv - 1], at = all.map((p, i) => i).filter((i) => all[i].level === lv);
+        const [name, what] = LEVELS[kind][lv - 1], at = all.map((p, i) => i).filter((i) => all[i].level === lv);
         const ans = h("input", { type: "checkbox" });
         root.append(h("section", { class: "gset" },
-          h("div", { class: "gset-head" }, h("div", {}, h("h3", {}, `${num} \u00b7 ${name}`), h("p", {}, what)),
+          h("div", { class: "gset-head" }, h("div", {}, h("h3", {}, name), h("p", {}, what)),
             h("div", { class: "gset-print" }, h("label", { class: "check" }, ans, " with answers"),
               Array.from({ length: Math.ceil(at.length / 20) }, (_, k) => at.slice(k * 20, k * 20 + 20).map((i) => i + 1)).map((ns) => h("button", { class: "btn ghost small", type: "button", onclick: () => {
                 print(h, X, [...ns.map((n) => [kind, n, false]), ...(ans.checked ? ns.map((n) => [kind, n, true]) : [])]);
@@ -115,7 +123,7 @@
     return h("div", { class: "games gplay" },
       h("div", { class: "crumb" }, h("a", { href: "#/games" }, "\u2190 Games")),
       h("section", { class: "gsheet play " + kind }, scene(h),
-        h("header", { class: "gs-head" }, h("p", {}, `${NAMES[kind][0]} ${n}`), h("h1", { lang: "la" }, p.la), h("p", {}, p.en, p.frank ? " \u00b7 Explicit" : "")), body),
+        h("header", { class: "gs-head" }, h("p", {}, `${NAMES[kind][0]} ${n} \u00b7 ${LEVELS[kind][p.level - 1][0]}`), h("h1", { lang: "la" }, p.la), h("p", {}, p.en, p.frank ? " \u00b7 Explicit" : "")), body),
       h("div", { class: "btns gtools" }, tools,
         h("span", { class: "grow" }),
         h("button", { class: "btn", type: "button", onclick: () => print(h, X, [[kind, n, false]]) }, "Print"),
@@ -132,7 +140,7 @@
     const cw = setOf("crossword")[n - 1], g = G.build(cw), saved = X.get(cw.id) || {};
     const st = { fill: Object.assign({}, saved.fill), word: g.across[0] || g.words[0], at: null, bad: null, helped: !!saved.helped, won: null };
     st.at = st.word.cells[0];
-    const holder = h("div", { class: "gs-grid", style: `width:${Math.min(100, (cw.w / 15) * 100).toFixed(1)}%` });
+    const holder = h("div", { class: "gs-grid", style: `width:${cw.level > 1 ? 100 : Math.min(100, (cw.w / 15) * 100).toFixed(1)}%;--cols:${cw.w}` }), scroller = h("div", { class: "gscroll" }, holder);
     const now = h("p", { class: "gnow", "aria-live": "polite" }), note = h("div", {});
     /* The keyboard on a phone only opens for a real field, so one sits over the grid unseen. */
     const field = h("input", { class: "gfield", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Type a letter; arrow keys move" });
@@ -146,7 +154,12 @@
       now.replaceChildren(h("b", {}, `${st.word.n} ${st.word.down ? "down" : "across"}`), ` ${st.word.clue} (${st.word.answer.length})`);
       for (const [w, el] of clueEls) { el.classList.toggle("on", w === st.word); el.classList.toggle("full", w.cells.every((id) => st.fill[id])); }
     }
-    const focus = () => field.focus({ preventScroll: true });
+    const focus = () => {
+      field.focus({ preventScroll: true });
+      /* A large grid is wider than a phone: keep the square being filled in view. */
+      const x = field.offsetLeft, w = scroller.clientWidth, cell = holder.clientWidth / cw.w;
+      if (x < scroller.scrollLeft + cell) scroller.scrollLeft = x - cell * 2; else if (x > scroller.scrollLeft + w - cell * 2) scroller.scrollLeft = x - w + cell * 3;
+    };
     function goTo(id, prefer) {
       const c = g.cells.get(id), ws = c.words.map((i) => g.words[i]);
       st.word = prefer && ws.includes(prefer) ? prefer : ws.includes(st.word) && id !== st.at ? st.word : id === st.at && ws.length > 1 ? ws.find((w) => w !== st.word) : ws.find((w) => w.down === st.word.down) || ws[0];
@@ -155,7 +168,7 @@
     const along = (d) => { const i = st.word.cells.indexOf(st.at) + d; if (i >= 0 && i < st.word.cells.length) st.at = st.word.cells[i]; };
     function after() {
       store();
-      if (G.solved(g, st.fill) && !st.won) { st.won = true; note.replaceChildren(cheer(h, X.win(cw.id, st.helped))); }
+      if (G.solved(g, st.fill) && !st.won) { st.won = true; note.replaceChildren(cheer(h, X.win(cw.id, st.helped, cw.level))); }
       draw();
     }
     function type(ch) {
@@ -177,7 +190,7 @@
       clueEls.set(w, b);
       return h("li", {}, b);
     })));
-    const body = [now, holder, note, h("div", { class: "gs-clues lv" + cw.level }, col("Across", g.across), col("Down", g.down))];
+    const body = [now, scroller, note, h("div", { class: "gs-clues lv" + cw.level }, col("Across", g.across), col("Down", g.down))];
     const tools = [
       h("button", { class: "btn ghost", type: "button", onclick: () => {
         st.bad = new Set([...g.cells].filter(([id, c]) => st.fill[id] && !G.same(st.fill[id], c.ch)).map(([id]) => id));
@@ -208,7 +221,7 @@
     }
     const draw = () => holder.replaceChildren(findGrid(wf, st));
     function finish(quiet) {
-      if (st.found.length === wf.words.length) note.replaceChildren(cheer(h, quiet ? 0 : X.win(wf.id, st.helped)));
+      if (st.found.length === wf.words.length) note.replaceChildren(cheer(h, quiet ? 0 : X.win(wf.id, st.helped, wf.level)));
     }
     function tryWord(a, b) {
       const i = G.wordAt(wf, a, b);

@@ -1700,7 +1700,7 @@
   }
 
   /* Puzzles keep their own state: what has been filled in, and when each was finished. */
-  const GAME_XP = { x: 30, f: 15 };
+  const GAME_XP = { x: [30, 45, 70], f: [15, 25, 45] };
   function gameHelpers() {
     const all = state.games || (state.games = {});
     return Object.assign(helpers(SECTION_ART.games), {
@@ -1708,10 +1708,10 @@
       put: (id, rec) => { all[id] = Object.assign({}, rec, { at: Date.now() }); save(); },
       clear: (id) => { const done = (all[id] || {}).done; if (done) all[id] = { done, at: Date.now() }; else delete all[id]; save(); },
       /* Finished for the first time, and without the answers being shown: a little XP. */
-      win: (id, helped) => {
+      win: (id, helped, level) => {
         const rec = all[id] || (all[id] = {}), first = !rec.done;
         rec.done = rec.done || Date.now(); rec.at = Date.now();
-        const gain = first && !helped ? GAME_XP[id[0]] : 0;
+        const gain = first && !helped ? GAME_XP[/^[xy]/.test(id) ? "x" : "f"][level - 1] : 0;
         state.xp += gain; touchStreak(); save(); renderHeader("games");
         return gain;
       },
@@ -1887,7 +1887,7 @@
         h("li", {}, "A sentence can be taken in five steps: choose the right forms, fill the gaps from the dictionary form, write the missing clauses, write the sentence with a cue for each clause, write it from the English alone. The first three are practice: they earn a little XP but do not finish the sentence, and one you have built up that way comes back the next day without the help."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
       h("h2", {}, "Games"),
-      h("p", {}, "Sixty word finds and a hundred and twenty crosswords, to solve here or print. The crosswords come in three sets: vocabulary, forms to be made from a dictionary entry, and words missing from the passages\u2019 own lines. The college, the laurel and the bust of Cicero behind them were drawn for the lab."),
+      h("p", {}, "A hundred and twenty crosswords and as many word finds, to solve here or print, each in three sets of forty. Crosswords go from vocabulary, through forms made from a dictionary entry, to words missing from the passages\u2019 own lines. Word finds go from Latin lists, through English ones, to forms you must work out before you can look for them. The college, the laurel and the bust of Cicero behind them were drawn for the lab."),
       h("h2", {}, "Words"),
       h("p", {}, "The lab does not hand you a frequency list. The words under Review come from sentences you have already worked on, and from any word you save while reading a book. At first you are shown the word and asked for its meaning; once it has come back twice, you are shown its sentence with a gap and asked to type it in the right form. Headwords and meanings come from Whitaker\u2019s Words, and a word whose sense the lab could not settle is left out."),
       h("h2", {}, "Books"),

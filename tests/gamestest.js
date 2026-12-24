@@ -7,8 +7,14 @@ const G = window.LGames, { finds, crosswords } = window.LL.games;
 let n = 0, bad = 0;
 const ok = (c, what) => { n++; if (!c) { bad++; console.error("FAIL " + what); } };
 
-ok(finds.length === 60 && crosswords.length === 120 && [1, 2, 3].every((l) => crosswords.filter((c) => c.level === l).length === 40), "60 word finds, and 120 crosswords in three sets of 40");
-ok(new Set([...finds, ...crosswords].map((p) => p.id)).size === 180, "ids are unique");
+const each = (list) => list.length === 120 && [1, 2, 3].every((l) => list.filter((c) => c.level === l).length === 40);
+ok(each(finds) && each(crosswords), "120 of each, in three sets of 40");
+ok(new Set([...finds, ...crosswords].map((p) => p.id)).size === 240, "ids are unique");
+/* Each set is longer than the one before. */
+const sizes = (list, f) => [1, 2, 3].map((l) => list.filter((p) => p.level === l).map(f));
+for (const [name, list, f] of [["words in a crossword", crosswords, (c) => c.words.length], ["words in a word find", finds, (c) => c.words.length], ["width of a word find", finds, (c) => c.grid.length]]) {
+  const [a, b, c] = sizes(list, f); ok(Math.max(...a) < Math.min(...b) && Math.max(...b) < Math.min(...c), `${name}: easy < medium < hard`);
+}
 
 for (const f of finds) {
   const size = f.grid.length, count = (w) => {
@@ -34,7 +40,7 @@ for (const c of crosswords) {
   let clash = false;
   g.words.forEach((w) => w.cells.forEach((id, i) => { if (g.cells.get(id).ch !== w.answer[i]) clash = true; }));
   ok(!clash, c.id + " crossings agree");
-  ok(c.w <= 15 && [...g.cells.values()].every((x) => x.r >= 0 && x.c >= 0 && x.r < c.h && x.c < c.w), c.id + " fits its frame");
+  ok(c.w <= [15, 19, 23][c.level - 1] && [...g.cells.values()].every((x) => x.r >= 0 && x.c >= 0 && x.r < c.h && x.c < c.w), c.id + " fits its frame");
   ok(new Set(g.words.map((w) => w.answer)).size === g.words.length && g.words.length >= 12, c.id + " has enough different words");
   /* Every run of letters on the grid is an answer: no accidental words side by side. */
   const runs = [];
@@ -48,7 +54,7 @@ for (const c of crosswords) {
   ok(seen.size === g.words.length, c.id + " hangs together");
   for (const w of g.words) {
     ok(w.n > 0 && w.clue.length > 1, `${c.id} ${w.answer} is numbered and has a clue`);
-    if (c.level === 3) { ok(/____/.test(w.clue), `${c.id} ${w.answer} has a gap`); for (const o of g.words) ok(!w.clue.replace(/\([^()]*\) \u2014.*$/, "").normalize("NFD").toUpperCase().split(/[^A-Z]+/).some((x) => G.same(x, "") ? false : x === o.answer), `${c.id}: the clue for ${w.answer} shows ${o.answer}`); }
+    if (/____/.test(w.clue)) { for (const o of g.words) ok(!w.clue.replace(/\([^()]*\) \u2014.*$/, "").normalize("NFD").toUpperCase().split(/[^A-Z]+/).some((x) => G.same(x, "") ? false : x === o.answer), `${c.id}: the clue for ${w.answer} shows ${o.answer}`); }
   }
   ok(!G.solved(g, fill), c.id + " starts unsolved");
   for (const [id, x] of g.cells) fill[id] = x.ch.replace("U", "v").replace("I", "j");
