@@ -1621,7 +1621,7 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
 .gset-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 8px; }
 .gset-head h3, .gset-head p { margin: 0; }
 .gset-head p { color: var(--ink-2); font-size: .95rem; }
-.gset-print { display: flex; gap: 14px; align-items: center; font: .9rem var(--sans); }
+.gset-print { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font: .9rem var(--sans); }
 .glist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 26px; }
 .glist a { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; padding: 8px 0; color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
 .glist a:hover { color: var(--brand); }

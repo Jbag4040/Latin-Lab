@@ -7,7 +7,7 @@
   "use strict";
   const G = global.LGames, NS = "http://www.w3.org/2000/svg";
   const LEVELS = {
-    crossword: [["I", "Vocabulary", "English clues, Latin answers, two themes to a puzzle."], ["II", "Forms", "The clue is a dictionary entry and a parse; write the form."], ["III", "Quotations", "A line from the passages with one word gone."]],
+    crossword: [["I", "Vocabulary", "English clues, Latin answers, one subject to a puzzle."], ["II", "Forms", "The clue is a dictionary entry and a parse; write the form."], ["III", "Quotations", "A line from the passages with one word gone."]],
     wordfind: [["I", "Four directions", "Across, down and both diagonals, reading forwards. The Latin is listed."], ["II", "All eight directions", "Backwards too. The list is in English."], ["III", "Larger grids", "All eight directions and more letters. The list is in English."]],
   };
   const NAMES = { crossword: ["Crossword", "Crosswords"], wordfind: ["Word find", "Word finds"] };
@@ -82,24 +82,24 @@
   /* ───────── the list ───────── */
   function index(h, X) {
     const root = h("div", { class: "games" }, X.banner(X.art, { overlay: true, eyebrow: "Otium", title: "Games",
-      text: "Sixty crosswords and sixty word finds. Solve them here, or print them and take a pencil." }));
+      text: "A hundred and twenty crosswords and sixty word finds, with no word list shared between them. Solve them here, or print them and take a pencil." }));
     for (const kind of ["crossword", "wordfind"]) {
       const all = setOf(kind), done = all.filter((p) => (X.get(p.id) || {}).done).length;
       root.append(h("h2", {}, NAMES[kind][1], h("small", {}, ` ${done} of ${all.length} finished`)));
       for (let lv = 1; lv <= 3; lv++) {
-        const [num, name, what] = LEVELS[kind][lv - 1], from = (lv - 1) * 20;
+        const [num, name, what] = LEVELS[kind][lv - 1], at = all.map((p, i) => i).filter((i) => all[i].level === lv);
         const ans = h("input", { type: "checkbox" });
         root.append(h("section", { class: "gset" },
           h("div", { class: "gset-head" }, h("div", {}, h("h3", {}, `${num} \u00b7 ${name}`), h("p", {}, what)),
             h("div", { class: "gset-print" }, h("label", { class: "check" }, ans, " with answers"),
-              h("button", { class: "btn ghost small", type: "button", onclick: () => {
-                const ns = Array.from({ length: 20 }, (_, i) => from + i + 1);
+              Array.from({ length: Math.ceil(at.length / 20) }, (_, k) => at.slice(k * 20, k * 20 + 20).map((i) => i + 1)).map((ns) => h("button", { class: "btn ghost small", type: "button", onclick: () => {
                 print(h, X, [...ns.map((n) => [kind, n, false]), ...(ans.checked ? ns.map((n) => [kind, n, true]) : [])]);
-              } }, "Print all 20"))),
-          h("ol", { class: "glist", start: String(from + 1) }, all.slice(from, from + 20).map((p, i) => {
+              } }, `Print ${ns[0]}\u2013${ns[ns.length - 1]}`)))),
+          h("ol", { class: "glist", start: String(at[0] + 1) }, at.map((i) => {
+            const p = all[i];
             const st = X.get(p.id) || {};
-            return h("li", {}, h("a", { href: `#/games/${kind}/${from + i + 1}` },
-              h("span", { class: "gn" }, st.done ? X.ic("check") : String(from + i + 1)),
+            return h("li", {}, h("a", { href: `#/games/${kind}/${i + 1}` },
+              h("span", { class: "gn" }, st.done ? X.ic("check") : String(i + 1)),
               h("span", {}, p.en, p.la !== p.en ? h("small", { lang: "la" }, p.la) : null, p.frank ? h("em", { class: "gfrank" }, "Explicit") : null),
               !st.done && (st.fill || (st.found || []).length) ? h("i", {}, "started") : null));
           }))));

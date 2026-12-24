@@ -90,13 +90,15 @@ These supersede anything further down that disagrees with them.
 
 **Games**
 
-- Sixty word finds and sixty crosswords, solved on the page or printed one at a time or twenty at once,
-  with or without answers. Crosswords 1 to 20 are vocabulary, 21 to 40 are forms made from a dictionary
-  entry, 41 to 60 are words missing from the passages' own lines. In a word find the first unused letters
-  spell a Latin saying. U and V are taken for one letter, and so are I and J.
-- `js/data/games.js` comes from `tools/build-games.mjs` (about ten seconds; read it with `--print`). The
-  themes, meanings and sayings are written by hand in `tools/puzzle-words.js`. Clues in the third set take
-  their glosses from the passages; `PLAIN` in the generator holds the ones corrected by hand.
+- Sixty word finds and 120 crosswords, solved on the page or printed one at a time or twenty at once,
+  with or without answers. Crosswords 1 to 40 are vocabulary, 41 to 80 are forms made from a dictionary
+  entry, 81 to 120 are words missing from the passages' own lines. No crossword answer is a word-find
+  word. In a word find the first unused letters spell a Latin saying. U and V are taken for one letter,
+  and so are I and J.
+- `js/data/games.js` comes from `tools/build-games.mjs` (about half a minute; read it with `--print`).
+  The word-find themes and sayings are written by hand in `tools/puzzle-words.js`, and the crossword
+  vocabulary in `tools/crossword-words.js`; the build stops if they share a word. Clues in the third set
+  take their glosses from the passages; `PLAIN` in the generator holds the ones corrected by hand.
 - The drawings are in `img/`. The college and the laurel are original line art from `tools/build-sketch.js`.
   The bust of Cicero is engraved from a photograph by `tools/build-bust.py photo.webp`; the photograph itself
   is not in the repository. They are `<img>` elements because browsers leave CSS backgrounds off the paper.

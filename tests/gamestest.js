@@ -7,8 +7,8 @@ const G = window.LGames, { finds, crosswords } = window.LL.games;
 let n = 0, bad = 0;
 const ok = (c, what) => { n++; if (!c) { bad++; console.error("FAIL " + what); } };
 
-ok(finds.length === 60 && crosswords.length === 60, "sixty of each");
-ok(new Set([...finds, ...crosswords].map((p) => p.id)).size === 120, "ids are unique");
+ok(finds.length === 60 && crosswords.length === 120 && [1, 2, 3].every((l) => crosswords.filter((c) => c.level === l).length === 40), "60 word finds, and 120 crosswords in three sets of 40");
+ok(new Set([...finds, ...crosswords].map((p) => p.id)).size === 180, "ids are unique");
 
 for (const f of finds) {
   const size = f.grid.length, count = (w) => {
@@ -57,6 +57,11 @@ for (const c of crosswords) {
 const g1 = G.build(crosswords[0]), first = g1.across[0].cells[0];
 ok(G.step(g1, first, 0, 1) === g1.across[0].cells[1], "arrows move along the word");
 ok(G.run([0, 0], [2, 1]) === null && G.run([3, 3], [1, 1]).length === 3, "only straight runs count");
+
+/* The two kinds of puzzle must not go over the same words. */
+const hidden = new Set(finds.flatMap((f) => f.words.map((w) => G.lettersOf(w[0]))));
+for (const c of crosswords) for (const w of c.words) ok(!hidden.has(w[0]), `${c.id} ${w[0]} is not in a word find`);
+for (const lv of [1, 2]) { const a = crosswords.filter((c) => c.level === lv).flatMap((c) => c.words.map((w) => w[0])); ok(new Set(a).size === a.length, `no answer comes twice in set ${lv}`); }
 
 /* Browsers leave CSS backgrounds off the paper, so the drawing must be real images. */
 for (const a of ["college", "laurel", "cicero"]) ok(/<svg/.test(fs.readFileSync(path.join(root, "img", a + ".svg"), "utf8")), a + ".svg is there");
