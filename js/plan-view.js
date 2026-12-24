@@ -31,7 +31,7 @@
 
   /* The snapshot the Plan module measures against. */
   function snapshot(X) {
-    return { best: X.best(), journey: X.progress(), talk: X.talkProgress(), visits: X.planVisits() };
+    return { best: X.best(), journey: X.progress(), talk: X.talkProgress(), visits: X.planVisits(), start: X.planStart() };
   }
 
   /* In admin mode every stage is open, so the whole course can be walked for review without
@@ -137,12 +137,19 @@
       X.banner(X.art, { cls: "tall", overlay: true,
         eyebrow: "The course",
         title: "Via R\u014Dm\u0101na",
-        text: "Everything in the lab, in the order it is worth doing. Twelve stages from a first sentence to Apuleius \u2014 each one opens when the stage before it is cleared." }),
+        text: "Everything in the lab, in the order it is worth doing. Twelve stages, up to Apuleius. Begin at whichever region suits your Latin; after that, each stage opens when the one before it is cleared." }),
 
       h("p", { class: "lede" },
         cleared === P.CITIES.length
           ? "Every stage cleared. There is nothing left in the plan \u2014 the books are waiting."
           : `${cleared} of ${P.CITIES.length} stages cleared.`),
+
+      h("div", { class: "chips pl-start", role: "group", "aria-label": "Where to begin" },
+        h("span", {}, "Begin at"),
+        ...P.REGIONS.map((r) => h("button", {
+          class: "chip", type: "button", title: r.blurb, "aria-pressed": String(P.startOf(S) === r.id),
+          onclick: () => X.setPlanStart(r.id),
+        }, `${r.n} \u00b7 ${r.english}`))),
 
       h("div", { class: "pl-mapwrap" }, diagram(P, S, X)),
 

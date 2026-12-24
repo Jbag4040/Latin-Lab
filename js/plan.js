@@ -23,8 +23,10 @@
 (function (global) {
   "use strict";
 
-  /* A passage counts as done when it has been answered at this percentage or better, in
-     the composition direction the lab teaches (English into Latin, the "#la" key). */
+  /* A passage counts as done when every one of its sentences has been answered at this
+     percentage or better, in the composition direction (English into Latin). Scores are kept
+     per sentence, under "<passage id>.<n>#la"; this file used to look for them under the
+     passage id, where nothing is ever stored, and no stage could be cleared. */
   const PASS = 80;
 
   /* ── rewards ──────────────────────────────────────────────────────────────────────
@@ -58,7 +60,7 @@
   /* ── regions ─────────────────────────────────────────────────────────────────────── */
   const REGIONS = [
     { id: "principia", n: "I", title: "Prīncipia", english: "Beginnings", standard: "manipuli",
-      blurb: "Your first Latin. Short passages, the everyday conversations, and the sounds of the language." },
+      blurb: "A warm-up for rusty Latin: short passages, the everyday conversations, and the sounds of the language. Skip it if you read already." },
     { id: "provinciae", n: "II", title: "Prōvinciae", english: "The provinces", standard: "cohortis",
       blurb: "Longer sentences and the grammar behind them: purpose, indirect speech, the cases at work." },
     { id: "oriens", n: "III", title: "Iter Orientis", english: "The road east", standard: "aquila",
@@ -184,7 +186,7 @@
 
   /* ── counting the work ────────────────────────────────────────────────────────────
      Everything below reads state the rest of the lab already keeps. S is a snapshot:
-       best    state.best, keyed by passage id (composition keys end "#la")
+       best    state.best, keyed by sentence id ("<sentence id>#la" when composing)
        journey state.journey, keyed by speaking-city id
        talk    state.talk, keyed by conversation id
        visits  state.plan.visits, the only thing the plan stores for itself
@@ -195,8 +197,12 @@
     let n = 0;
     for (const p of all) {
       if (p.book || p.level !== level) continue;
-      const b = (S.best || {})[p.id + "#la"];
-      if (b && b.pct >= PASS) n++;
+      const best = S.best || {};
+      /* Sentences are numbered from one; a passage not yet expanded has no ids of its own. */
+      if (p.sentences.length && p.sentences.every((s, i) => {
+        const b = best[(s.id || `${p.id}.${i + 1}`) + "#la"];
+        return b && b.pct >= PASS;
+      })) n++;
     }
     return n;
   }
@@ -280,12 +286,13 @@
     return ts.length > 0 && ts.every((t) => t.ok);
   }
 
-  /* Open when the one before it is cleared. The first is always open: a plan you cannot
-     start is not a plan. */
+  /* Open when the one before it is cleared, or when it is the first of its region. Somebody
+     who already reads Caesar should not have to earn that by way of "let there be light", so
+     each region is a door in from the street. */
   function isOpen(cityId, S) {
     const c = BY_ID[cityId];
     if (!c) return false;
-    if (c.index === 0) return true;
+    if (c.index === 0 || CITIES[c.index - 1].region !== c.region) return true;
     return cleared(CITIES[c.index - 1].id, S);
   }
 
@@ -309,14 +316,21 @@
     return out;
   }
 
-  /* The stage to point somebody at: the first that is not yet cleared. */
+  /* Where the course begins unless the learner says otherwise. The lab is for people who
+     already have some Latin, so region I is a warm-up and not the front door. */
+  const START = "provinciae";
+  const startOf = (S) => (REGION_BY_ID[S.start] ? S.start : START);
+
+  /* The stage to point somebody at: the first not yet cleared from where they chose to begin,
+     and after that anything they skipped. */
   function current(S) {
-    for (const c of CITIES) if (!cleared(c.id, S)) return c;
+    const from = citiesOf(startOf(S))[0].index;
+    for (const c of [...CITIES.slice(from), ...CITIES.slice(0, from)]) if (!cleared(c.id, S)) return c;
     return null;
   }
 
   global.Plan = {
-    PASS, REGIONS, CITIES, BY_ID, REGION_BY_ID, HONOURS, STANDARDS,
+    PASS, START, startOf, REGIONS, CITIES, BY_ID, REGION_BY_ID, HONOURS, STANDARDS,
     citiesOf, measure, cityTasks, cleared, isOpen, cityFraction, regionCleared, earned, current,
     passagesDone, passagesAvailable, talkDone, journeyCitiesDone, journeyLegDone,
   };

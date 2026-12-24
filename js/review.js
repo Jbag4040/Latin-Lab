@@ -50,13 +50,21 @@
      the ladder: the point of the schedule is the gap, and there has not been one. */
   const SAME_SESSION_MS = 10 * 60 * 1000;
 
+  /* Composing a clause and reading it are different achievements, so each has its own record.
+     Composition keeps the bare key it has always had, and a record with no direction is one,
+     which is why nothing saved before this needs migrating. */
+  const keyOf = (sid, idx, dir) => `${sid}:${idx}` + (dir === "la2en" ? "@en" : "");
+  const dirOf = (rec) => (rec && rec.dir === "la2en" ? "la2en" : "en2la");
+
   const nowOf = (now) => (typeof now === "number" ? now : Date.now());
 
   /* A chunk's record. `misses` is kept for the whole of its life, because "missed six
      times, finally graduated" is a different fact from "missed once", and the journal
      shows both. */
-  function blank(sid, idx, now) {
-    return { sid, idx, misses: 0, reps: 0, due: nowOf(now), last: 0 };
+  function blank(sid, idx, now, dir) {
+    const rec = { sid, idx, misses: 0, reps: 0, due: nowOf(now), last: 0 };
+    if (dir === "la2en") rec.dir = dir;
+    return rec;
   }
 
   /* state.weak comes out of localStorage, which anybody can edit and anything can
@@ -137,14 +145,15 @@
       .sort((a, b) => (a.due || 0) - (b.due || 0) || (b.misses || 0) - (a.misses || 0));
   }
 
-  /* The queue proper: one entry per sentence, ordered by its most overdue chunk, with
+  /* The queue proper: one entry per sentence and direction, ordered by its most overdue chunk, with
      the worst-missed sentence first where two came due together. */
   function dueSentences(weak, index, now) {
     const bySid = new Map();
     for (const rec of dueChunks(weak, index, now)) {
-      const cur = bySid.get(rec.sid);
+      const dir = dirOf(rec), key = rec.sid + "|" + dir;
+      const cur = bySid.get(key);
       if (cur) { cur.chunks.push(rec); cur.misses += rec.misses || 0; }
-      else bySid.set(rec.sid, { sid: rec.sid, due: rec.due || 0, misses: rec.misses || 0, chunks: [rec] });
+      else bySid.set(key, { sid: rec.sid, dir, due: rec.due || 0, misses: rec.misses || 0, chunks: [rec] });
     }
     return [...bySid.values()].sort((a, b) => a.due - b.due || b.misses - a.misses);
   }
@@ -193,7 +202,7 @@
 
   global.LR = {
     DAY, LADDER, GRADUATED, SAME_SESSION_MS,
-    blank, valid, isDue, isGraduated, nextAt, onMiss, onPass,
+    blank, keyOf, dirOf, valid, isDue, isGraduated, nextAt, onMiss, onPass,
     migrate, dueChunks, dueSentences, counts, nextDueAt, whenWord,
   };
 })(typeof window !== "undefined" ? window : globalThis);

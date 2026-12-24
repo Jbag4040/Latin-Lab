@@ -39,6 +39,7 @@ const gates = [
   { name: "books manifest", cmd: ["node", "tools/build-books-index.js", "--check"] },
   { name: "content manifest", cmd: ["node", "tools/build-content-index.js", "--check"] },
   { name: "dictionary", cmd: ["node", "tools/build-gloss.mjs", "--check"], needsDict: true },
+  { name: "alternatives", cmd: ["node", "tools/build-alts.mjs", "--check"], needsDict: true },
   { name: "spec linter", cmd: ["node", "tools/lint-specs.js"] },
   { name: "content audit", cmd: ["node", "tools/audit.js"], reportOnly: true },
 ];

@@ -15,6 +15,13 @@
     type: type === "f" ? "fiction" : "history",
     blurb, setup: blurb, afterword: after || "", sentences, v2: true,
   });
+  /* Passages and books with sexual content or strong language, by id. They carry a label
+     wherever they are listed, so that nobody meets Catullus 16 by accident. */
+  LL.frank = {
+    "catullus-16-threat": 1, "catullus-32-ipsitilla": 1, "catullus-58-crossroads": 1, "catullus-41-ameana": 1,
+    "ovid-corinna-noon": 1, "petronius-widow-soldier": 1, "juvenal-messalina": 1,
+    "golden-ass-2": 1, "golden-ass-3": 1,
+  };
   /**
    * A whole work, read page by page. Pages are ordinary passages, so grading, hints,
    * the journal and XP all work unchanged; they simply also know their book and place.

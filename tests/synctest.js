@@ -68,6 +68,28 @@ const same = (got, want, m) => ok(JSON.stringify(got) === JSON.stringify(want), 
   eq(dropped.tier, 1, "dropping to an easier path is not undone by the other device");
 }
 
+/* ───────── the streak and the choices ───────── */
+{
+  const at = (streak, lastDay, more) => ({ streak, lastDay, ...more });
+  const run = (a, b) => { const m = S.mergeState(a, b, true), f = S.mergeState(b, a, true); same([f.streak, f.lastDay], [m.streak, m.lastDay], "a streak merges the same both ways"); return [m.streak, m.lastDay]; };
+  same(run(at(9, "2026-12-24"), at(3, "2026-12-10")), [9, "2026-12-24"], "a stale device does not drag the last day backwards");
+  same(run(at(40, "2026-11-01"), at(2, "2026-12-24")), [2, "2026-12-24"], "a dead streak is not revived");
+  same(run(at(9, "2026-12-23"), at(1, "2026-12-24")), [10, "2026-12-24"], "runs that meet end to end are one run");
+  same(run(at(5, "2026-12-22"), at(4, "2026-12-24")), [7, "2026-12-24"], "runs that overlap are joined, not added");
+  same(run(at(5, "2026-12-24"), {}), [5, "2026-12-24"], "a device with nothing changes nothing");
+
+  const mine = { dir: "en2la", freeCompose: true, persona: "f", plan: { start: "oriens", visits: {} } };
+  const old = { dir: "la2en", freeCompose: false, persona: "m", plan: { start: "caput", visits: {} } };
+  for (const [m, w] of [[S.mergeState(mine, old, false), "here"], [S.mergeState(old, mine, true), "there"]]) {
+    eq(m.dir, "en2la", `direction follows the newer version, ${w}`);
+    eq(m.freeCompose, true, `so does free composition, ${w}`);
+    eq(m.persona, "f", `so does the speaker's gender, ${w}`);
+    eq(m.plan.start, "oriens", `so does where the course begins, ${w}`);
+  }
+  const d = S.mergeState({ days: { "2026-12-23": 1 } }, { days: { "2026-12-24": 1 } }, true);
+  eq(Object.keys(d.days).length, 2, "days practised are kept from both sides");
+}
+
 /* ───────── visits, talk, journey ───────── */
 {
   const m = S.mergeState(

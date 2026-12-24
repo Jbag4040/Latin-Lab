@@ -180,10 +180,22 @@ for (const g of global.TALK_GROUPS) {
   if (need.talk[g.id] !== have) bad(`the plan tops out at ${need.talk[g.id]} of the ${have} ${g.id} conversations`);
 }
 
+/* Scores are written here exactly as js/app.js writes them: one per SENTENCE. This suite used
+   to file them under the passage id, which the app never does, so it passed for as long as the
+   real plan could not be finished by anybody. The key is checked against app.js below. */
+const keysOf = (p) => p.sentences.map((s, i) => (s.id || `${p.id}.${i + 1}`) + "#la");
+const answer = (S, p, pct) => { for (const k of keysOf(p)) S.best[k] = { pct, xp: 1, attempts: 1 }; };
+{
+  const app = require("fs").readFileSync(require("path").join(__dirname, "..", "js", "app.js"), "utf8");
+  checks++;
+  if (!/bestKey = \(s, dir\) =>[^\n]*s\.id \+ "#la"/.test(app)) bad("app.js no longer keys composition scores as <sentence id>#la, which this suite assumes");
+}
+const opensRegion = (i) => i === 0 || P.CITIES[i - 1].region !== P.CITIES[i].region;
+
 /* ── the gate ─────────────────────────────────────────────────────────────────────
    A state that satisfies every task of the first n stages, and nothing beyond. */
 function stateFor(upTo) {
-  const S = { best: {}, journey: {}, talk: {}, visits: {} };
+  const S = { best: {}, journey: {}, talk: {}, visits: {}, start: "principia" };
   const want = { passages: {}, talk: {}, legs: new Set(), cities: 0, pages: new Set() };
   for (let i = 0; i < upTo; i++) {
     for (const t of P.CITIES[i].tasks) {
@@ -196,7 +208,7 @@ function stateFor(upTo) {
   }
   for (const lvl in want.passages) {
     const ps = LL.passages.filter((p) => !p.book && p.level === Number(lvl)).slice(0, want.passages[lvl]);
-    for (const p of ps) S.best[p.id + "#la"] = { pct: 100, xp: 1, attempts: 1 };
+    for (const p of ps) answer(S, p, 100);
   }
   for (const g in want.talk) {
     const ts = global.TALKS.filter((t) => t.group === g).slice(0, want.talk[g]);
@@ -209,13 +221,13 @@ function stateFor(upTo) {
   return S;
 }
 
-/* Nothing done: only the first stage is open, and it is not cleared. */
+/* Nothing done: only the first stage of each region is open, and it is not cleared. */
 {
   const S = stateFor(0);
   eq(P.isOpen(P.CITIES[0].id, S), true, "the first stage is open from the start");
   eq(P.cleared(P.CITIES[0].id, S), false, "the first stage is not cleared from the start");
   for (let i = 1; i < P.CITIES.length; i++) {
-    eq(P.isOpen(P.CITIES[i].id, S), false, `${P.CITIES[i].id} is locked at the start`);
+    eq(P.isOpen(P.CITIES[i].id, S), opensRegion(i), `${P.CITIES[i].id} is ${opensRegion(i) ? "open" : "locked"} at the start`);
   }
   eq(P.earned(S).honours.length, 0, "no honours at the start");
   eq(P.earned(S).standards.length, 0, "no standards at the start");
@@ -230,7 +242,7 @@ for (let n = 1; n <= P.CITIES.length; n++) {
   for (let i = 0; i < P.CITIES.length; i++) {
     const c = P.CITIES[i];
     eq(P.cleared(c.id, S), i < n, `with ${n} stages' work done, ${c.id} cleared?`);
-    eq(P.isOpen(c.id, S), i <= n, `with ${n} stages' work done, ${c.id} open?`);
+    eq(P.isOpen(c.id, S), i <= n || opensRegion(i), `with ${n} stages' work done, ${c.id} open?`);
   }
   eq(P.earned(S).honours.length, n, `with ${n} stages' work done, ${n} honours are held`);
   eq(P.cityFraction(P.CITIES[n - 1].id, S), 1, `stage ${n} reads as wholly done`);
@@ -260,8 +272,9 @@ for (let i = 0; i < P.CITIES.length; i++) {
     const S = stateFor(i + 1);
     const t = c.tasks[k];
     if (t.kind === "passages") {
-      const held = LL.passages.filter((p) => !p.book && p.level === t.level && S.best[p.id + "#la"]);
-      if (held.length) delete S.best[held[held.length - 1].id + "#la"];
+      const held = LL.passages.filter((p) => !p.book && p.level === t.level && keysOf(p).every((k) => S.best[k]));
+      /* One sentence short of a passage is a passage not done. */
+      if (held.length) delete S.best[keysOf(held[held.length - 1])[0]];
     } else if (t.kind === "talk") {
       const held = global.TALKS.filter((x) => x.group === t.group && S.talk[x.id]);
       if (held.length) delete S.talk[held[held.length - 1].id];
@@ -281,9 +294,9 @@ for (let i = 0; i < P.CITIES.length; i++) {
 {
   const S = stateFor(0);
   const p = LL.passages.find((x) => !x.book && x.level === 1);
-  S.best[p.id + "#la"] = { pct: P.PASS - 1, xp: 1, attempts: 1 };
+  answer(S, p, P.PASS - 1);
   eq(P.passagesDone(1, S), 0, "a passage under the pass mark does not count");
-  S.best[p.id + "#la"] = { pct: P.PASS, xp: 1, attempts: 1 };
+  answer(S, p, P.PASS);
   eq(P.passagesDone(1, S), 1, "a passage at the pass mark counts");
 }
 
@@ -291,17 +304,30 @@ for (let i = 0; i < P.CITIES.length; i++) {
 {
   const S = stateFor(0);
   const p = LL.passages.find((x) => !x.book && x.level === 1);
-  S.best[p.id] = { pct: 100, xp: 1, attempts: 1 };
+  for (const k of keysOf(p)) S.best[k.replace("#la", "")] = { pct: 100, xp: 1, attempts: 1 };
   eq(P.passagesDone(1, S), 0, "a passage read Latin-to-English does not count towards the plan");
 }
 
 /* The books are deliberately outside the plan. */
 {
   const S = stateFor(0);
-  for (const p of LL.passages.filter((x) => x.book)) S.best[p.id + "#la"] = { pct: 100, xp: 1, attempts: 1 };
+  for (const p of LL.passages.filter((x) => x.book)) answer(S, p, 100);
   let any = 0;
   for (let lvl = 1; lvl <= 4; lvl++) any += P.passagesDone(lvl, S);
   eq(any, 0, "finishing every book counts for nothing in the plan");
+}
+
+/* Where the course points you. By default that is region II; region I is a warm-up. */
+{
+  const S = stateFor(0);
+  delete S.start;
+  eq(P.current(S).region, P.START, "a new learner is pointed past the warm-up");
+  for (const r of P.REGIONS) eq(P.current({ ...S, start: r.id }).id, P.citiesOf(r.id)[0].id, `choosing ${r.id} starts there`);
+  eq(P.current({ ...S, start: "nonsense" }).region, P.START, "an unknown region falls back to the default");
+  /* Finishing the end of the road leads back to what was skipped, not to nowhere. */
+  const all = stateFor(P.CITIES.length);
+  delete all.visits.verbs;
+  eq(P.current({ ...all, start: "caput" }).id, "narbo", "a stage skipped at the beginning is offered at the end");
 }
 
 console.log(`${checks} checks`);

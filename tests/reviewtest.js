@@ -128,6 +128,16 @@ const anyIndex = { has: () => true };
   };
   eq(R.dueSentences(tied, anyIndex, T0)[0].sid, "q", "a tie is broken by which sentence has gone worse");
 
+  /* Reading a clause and composing it are separate records, and separate turns in a run. */
+  eq(R.keyOf("a", 0), "a:0", "a composition record keeps the key it always had");
+  eq(R.keyOf("a", 0, "la2en"), "a:0@en", "a reading record has its own");
+  const both = {};
+  both[R.keyOf("a", 0, "en2la")] = R.blank("a", 0, T0, "en2la");
+  both[R.keyOf("a", 0, "la2en")] = R.blank("a", 0, T0, "la2en");
+  R.onPass(both["a:0@en"], T0 + DAY);
+  ok(R.isDue(both["a:0"], T0 + DAY), "getting it right in reading does not settle it in composition");
+  eq(R.dueSentences(both, anyIndex, T0 + DAY).map((q) => q.dir).join(), "en2la", "and the queue says which way to ask");
+
   const c = R.counts(weak, index, T0);
   eq(c.due, 3, "counts: due");
   eq(c.learning, 1, "counts: on the ladder but not yet due");

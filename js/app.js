@@ -1,4 +1,5 @@
-/* Latin Lab — UI. No framework, no build step, no network calls. */
+/* Latin Lab — UI. No framework, no build step. The only calls out are account sync and the
+   photographs; see "Your data" on the About page, and keep it true. */
 (function () {
   "use strict";
 
@@ -19,7 +20,7 @@
   const TYPES = { history: "History & prose", fiction: "Fiction & poetry" };
   const TYPE_ICON = { history: "shield", fiction: "lyre" };
   const NAV_ICON = { home: "column", library: "temple", books: "book", grammar: "tablet", speak: "lyre", talk: "quill", gallery: "frame", journal: "lamp", about: "owl", plan: "compass", review: "sundial" };
-  const STATUS_ICON = { ok: "check", wrong: "cross", miss: "cross", overridden: "check" };
+  const STATUS_ICON = { ok: "check", alt: "check", wrong: "cross", miss: "cross", overridden: "check" };
   /**
    * What one graded unit is called here. Most passages are marked a sentence at
    * a time; a book may instead set unit:"paragraph", where you compose a whole
@@ -277,6 +278,8 @@
        woman saying d\u0113fessus sum is being taught to get agreement wrong. Masculine is the
        default only because it is what the dialogues were written in. */
     persona: "m",
+    /* What has been done today, for the Today card, and every day practised, for the week. */
+    daily: null, days: {}, weekGoal: 4,
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
@@ -437,10 +440,32 @@
   const dayStr = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   function touchStreak() {
     const now = new Date(), today = dayStr(now);
+    (state.days || (state.days = {}))[today] = 1;
     if (state.lastDay === today) return;
     const y = new Date(now); y.setDate(y.getDate() - 1);
     state.streak = state.lastDay === dayStr(y) ? state.streak + 1 : 1;
     state.lastDay = today;
+  }
+
+  /* ───────── today ─────────
+     One short session rather than eleven doors: what is owed, something new, and something to
+     read or hear. Each part counts itself wherever it is done, so arriving at the same work by
+     another route still ticks it off. */
+  const TODAY = { review: 5, fresh: 3, read: 1 };
+  function daily() {
+    const day = dayStr(new Date());
+    if (!state.daily || state.daily.day !== day) state.daily = { day, review: 0, fresh: 0, read: 0 };
+    return state.daily;
+  }
+  const tick = (what) => { if (!ADMIN && me) daily()[what]++; };
+  /** Days practised since Monday. */
+  function daysThisWeek() {
+    const d = new Date(); let n = 0;
+    for (let back = (d.getDay() + 6) % 7; back >= 0; back--) {
+      const x = new Date(d); x.setDate(d.getDate() - back);
+      if ((state.days || {})[dayStr(x)]) n++;
+    }
+    return n;
   }
 
   function renderHeader(routeName) {
@@ -492,9 +517,28 @@
     return { name: parts[0] || "", a: parts[1], b: parts[2] };
   }
   let lastRoute = "";
+  /* Reading mode itself records nothing. What is kept, once you leave a page you spent a real
+     while on, is only that you read it: that is the bookmark the Today card opens next. */
+  let reading = null;
+  const READ_MS = 45000;
+  function noteReading(r) {
+    const here = r.name === "read" && byId.has(r.a) ? r.a : null;
+    if (reading && reading.id !== here) {
+      if (me && !ADMIN && Date.now() - reading.at >= READ_MS) {
+        (state.readPages || (state.readPages = {}))[reading.id] = Date.now();
+        touchStreak(); tick("read"); save();
+      }
+      reading = null;
+    }
+    if (here && !reading) reading = { id: here, at: Date.now() };
+  }
   function route() {
     const r = parse();
+    noteReading(r);
     let view, name = r.name;
+    reviewDir = null;
+    document.body.classList.toggle("working", !!me && ["passage", "review"].indexOf(r.name) >= 0);
+    if (!isAdult()) { navEl.replaceChildren(); statsEl.replaceChildren(); app.replaceChildren(adultView()); return; }
     if (!me) { view = loginView(); name = "login"; }
     else if (r.name === "login") { location.replace("#/"); return; }
     /* A route that needs a book's pages renders a short waiting state and redraws when they
@@ -546,6 +590,25 @@
   }
   window.addEventListener("hashchange", route);
 
+  /* ───────── adults only ─────────
+     The texts are printed as their authors wrote them, obscenity included, so this is asked
+     once per browser before anything else is shown. */
+  const ADULT_KEY = "latinlab.adult";
+  let adultNow = false;
+  const isAdult = () => adultNow || rd(ADULT_KEY, 0) === 1;
+  function adultView() {
+    return h("div", { class: "login" },
+      h("section", { class: "panel login-box gate" },
+        h("p", { class: "eyebrow" }, "Before you go in"),
+        h("h1", {}, "Latin Lab is for adults."),
+        h("p", {}, "It prints Roman authors unexpurgated: Catullus, Martial, Petronius and Apuleius wrote about sex and violence in plain words, and the lab translates them in plain words. Passages of that kind carry an \u201cExplicit\u201d label."),
+        h("div", { class: "btns" },
+          h("button", { class: "btn", type: "button", onclick: () => { adultNow = true; wr(ADULT_KEY, 1); route(); } }, "I am 18 or older"),
+          h("a", { class: "btn ghost", href: LABS_HOME }, "Leave"))));
+  }
+  const explicit = (x) => !!(x && ((window.LL.frank || {})[x.id] || (window.LL.frank || {})[x.book]));
+  const frankTag = (x) => (explicit(x) ? h("span", { class: "tag frank", title: "Sexual content or strong language" }, "Explicit") : null);
+
   /* ───────── login ───────── */
   /* ───────── shared-account card on the login screen ─────────
      The account is Linux Lab's; this is the same sign-in, so one username works in both. */
@@ -582,7 +645,7 @@
     if (user) {
       wrap.append(
         h("h2", {}, "Signed in as ", h("strong", {}, user)),
-        h("p", { class: "small-note" }, "The same account as Linux Lab. Your Latin progress is saved under it on this device."),
+        h("p", { class: "small-note" }, "The same account as Linux Lab. Your Latin progress is saved to it, so it follows you between devices."),
         h("div", { class: "btns" },
           h("button", { class: "btn", type: "button", onclick: () => { syncAccount(); } }, "Continue as " + user),
           h("button", { class: "btn ghost", type: "button", onclick: () => { window.LabAccount.signOut().then(redraw); } }, "Sign out")));
@@ -770,6 +833,47 @@
   }
   const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
 
+  function todayCard() {
+    const d = daily();
+    const due = LR.dueSentences(state.weak, knownSentences, Date.now()).length;
+    const tier = state.tier || 2;
+    const last = state.last && sentenceIndex.get(state.last);
+    const open = last && !last.passage.book && last.passage.level === tier && !passageStats(last.passage).finished ? last.passage
+      : PATH_PASSAGES.find((p) => p.level === tier && !passageStats(p).finished);
+    /* The first book page not yet composed; odd days read, even days listen. */
+    let page = null;
+    for (const b of BOOK_INDEX) if (!page) page = pagesOf(b.id).find((p) => !(state.readPages || {})[p.id]) || null;
+    const talks = (window.TALK_GROUPS || []).length ? (window.TALKS || []) : [];
+    const talk = talks.find((t) => t.group !== "cotidiana" && !((state.talk || {})[t.id] || {}).cleared);
+    const listen = talk && (new Date().getDate() % 2 === 0 || !page);
+
+    const steps = [
+      { ok: d.review >= TODAY.review || !due, label: "Review",
+        text: due ? `${Math.min(due, TODAY.review)} ${Math.min(due, TODAY.review) === 1 ? "sentence" : "sentences"} you have missed before` : d.review ? "All caught up" : "Nothing owed today",
+        href: due ? "#/review" : null },
+      { ok: d.fresh >= TODAY.fresh, label: "Compose",
+        text: open ? `${open.author}, ${open.title}` : `Every ${TIER_NAME(tier).toLowerCase()} passage is finished`,
+        note: open ? `${Math.min(d.fresh, TODAY.fresh)} of ${TODAY.fresh} sentences` : null,
+        href: open ? `#/passage/${open.id}` : "#/library" },
+      listen
+        ? { ok: d.read >= TODAY.read, label: "Listen", text: "One conversation, and your side of it", href: "#/talk/" + talk.id }
+        : { ok: d.read >= TODAY.read, label: "Read", text: page ? "One page of the Golden Ass, nothing scored" : "A page of a book", href: page ? "#/read/" + page.id : "#/books" },
+    ];
+    const next = steps.find((s) => !s.ok && s.href);
+    const week = daysThisWeek(), goal = state.weekGoal || 4;
+    return h("section", { class: "today panel", "aria-label": "Today" },
+      h("div", { class: "today-head" },
+        h("h2", {}, next ? "Today, in about ten minutes" : "Done for today."),
+        next ? h("a", { class: "btn", href: next.href }, steps.some((s) => s.ok && s.href) ? "Carry on" : "Start") : null),
+      h("ol", { class: "today-steps" }, steps.map((s) => h("li", { class: s.ok ? "done" : "" },
+        h("span", { class: "today-mark" }, s.ok ? ic("check") : null),
+        h("span", {}, h("b", {}, s.label), " ", s.href ? h("a", { href: s.href }, s.text) : s.text, s.note ? h("small", {}, " \u00b7 " + s.note) : null)))),
+      h("p", { class: "today-week" }, `This week: ${week} of `,
+        h("select", { "aria-label": "Days a week you aim for", onchange: (e) => { state.weekGoal = Number(e.target.value); save(); route(); } },
+          [2, 3, 4, 5, 6, 7].map((n) => h("option", { value: String(n), selected: n === goal }, String(n)))),
+        " days", week >= goal ? ". That is the week\u2019s goal met." : "."));
+  }
+
   /* ───────── home: choose a path ───────── */
   function homeView() {
     const root = h("div", {});
@@ -777,8 +881,9 @@
       overlay: true,
       eyebrow: "The paths",
       title: `Salve, ${me.name}.`,
-      text: state.tier ? "Pick a difficulty path. You can switch whenever you like; progress on every path is kept." : "Choose a difficulty path to begin. You can switch whenever you like.",
+      text: state.tier ? "Today\u2019s session is below. The paths are there whenever you want to go your own way." : "The lab assumes you already have some Latin. Pick the path that sounds like you; you can switch whenever you like.",
     }));
+    root.append(todayCard());
 
     const last = state.last && sentenceIndex.get(state.last);
     if (last) {
@@ -816,7 +921,7 @@
       opts.map(([val, text]) => h("button", { class: "chip", type: "button", "aria-pressed": String(current === val), onclick: () => { onPick(val); route(); } }, text)));
   }
   function libraryView() {
-    const tier = state.tier || 1;
+    const tier = state.tier || 2;
     const t = E.TIERS[tier - 1];
     const s = tierStats(tier);
     const grid = h("div", { class: "grid" });
@@ -857,6 +962,7 @@
       h("p", { class: "blurb" }, p.blurb),
       h("div", { class: "meta" },
         h("span", { class: `tag ${p.type}` }, ic(TYPE_ICON[p.type]), p.type === "history" ? "History" : "Fiction"),
+        frankTag(p),
         h("span", { class: "level" }, `${p.sentences.length} ${unitWord(p, p.sentences.length)}`),
         st.finished ? h("span", { class: "tag done" }, ic("check"), "Finished") : null),
       h("div", { class: "progress", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(st.total), "aria-valuenow": String(st.done), "aria-label": `${Unit(p)}s completed` }, h("i", { style: `width:${(100 * st.done) / st.total}%` })),
@@ -983,7 +1089,11 @@
 
   /* ───────── passage view ───────── */
   const session = {};
-  const sess = (sid) => (session[sid] = session[sid] || { text: "", result: null, hints: new Set(), over: new Set(), revealed: false, openHint: null });
+  const sess = (sid) => { const k = sid + "|" + direction(); return (session[k] = session[k] || { text: "", result: null, hints: new Set(), over: new Set(), revealed: 0, openHint: null }); };
+  /* Having just been shown the answer, writing it out is copying. It is marked and nothing is
+     recorded, until long enough has passed that getting it right would mean something: the same
+     ten minutes the review ladder uses. */
+  const justSeen = (ss) => !!ss.revealed && Date.now() - ss.revealed < LR.SAME_SESSION_MS;
 
   function passageView(p, idxRaw) {
     const complete = idxRaw === "done";
@@ -1001,7 +1111,7 @@
         h("div", {},
           h("p", { class: "eyebrow" }, p.book && bookById.has(p.book) ? `Page ${p.page} of ${pagesOf(p.book).length}` : `${TIER_NAME(p.level)} path`),
           h("h1", {}, p.title),
-          h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${TIER_NAME(p.level)} · ${p.sentences.length} ${unitWord(p, p.sentences.length)}`))));
+          h("div", { class: "byline" }, `${p.author} · ${p.work} · ${p.date} · ${TIER_NAME(p.level)} · ${p.sentences.length} ${unitWord(p, p.sentences.length)}`), frankTag(p))));
     if (complete) { root.append(completeView(p)); return root; }
 
     root.append(idx === 0
@@ -1026,7 +1136,10 @@
    * en2la (the default) prompts with English and marks the Latin you write.
    * la2en keeps the original direction for anyone who wants to read rather than compose.
    */
-  const isToLatin = () => (state.dir || "en2la") === "en2la";
+  /* A review run asks each clause in the direction it was missed in, whatever the toggle says. */
+  let reviewDir = null;
+  const direction = () => reviewDir || state.dir || "en2la";
+  const isToLatin = () => direction() === "en2la";
 
   /**
    * Progress is kept per direction: reading a sentence and composing it are different
@@ -1065,6 +1178,7 @@
     const ss = sess(s.id);
     const checked = !!ss.result;
     const panel = h("section", { class: "panel" });
+    ss.review = !!nav;
     const lv = p.level;
 
     const toLatin = isToLatin();
@@ -1073,7 +1187,7 @@
       panel.append(h("div", { class: "earlier", lang: "la" }, h("span", { class: "k" }, "Earlier: "), p.sentences.slice(0, idx).map((x) => E.latinOf(x)).join(" ")));
     }
 
-    panel.append(h("h2", {}, ic(toLatin ? "quill" : "scroll", "h2-icon", toLatin ? "Composing" : "Reading"), `${Unit(p)} ${idx + 1} of ${p.sentences.length}`), directionToggle());
+    panel.append(h("h2", {}, ic(toLatin ? "quill" : "scroll", "h2-icon", toLatin ? "Composing" : "Reading"), `${Unit(p)} ${idx + 1} of ${p.sentences.length}`), reviewDir ? null : directionToggle());
 
     // The prompt: the English to render into Latin, or the Latin to render into English.
     const longUnit = unitOf(p) === "paragraph";
@@ -1086,7 +1200,7 @@
       // Going into Latin, the Latin itself is the answer, so a hint gives the parse, not the word.
       hintBox.replaceChildren(toLatin
         ? h("span", { class: "cue" }, cueOf(part))
-        : h("span", { class: "la" }, part.la), " — ", part.hint);
+        : h("span", { class: "la" }, part.la), " — ", toLatin ? E.maskHint(part) : part.hint);
     };
 
     /* Free composition: the chunk row is the scaffolding, and for somebody who has outgrown it
@@ -1104,7 +1218,7 @@
 
     if (!free) s.parts.forEach((part, i) => {
       const st = checked ? ss.result.results[i].status : null;
-      const cls = "chunk" + (checked ? ` static ${ss.over.has(i) ? "ok" : st}` : ss.openHint === i ? " open" : "");
+      const cls = "chunk" + (checked ? ` static ${ss.over.has(i) || st === "alt" ? "ok" : st}` : ss.openHint === i ? " open" : "");
       line.append(h("button", {
         type: "button", class: cls, lang: toLatin && !checked ? "en" : "la",
         onclick: () => {
@@ -1123,6 +1237,7 @@
     });
 
     if (free) {
+      /* nothing to tap */
       hintBox.textContent = `${s.parts.length} clauses in the Latin. Nothing else until you check.`;
     }
     else if (ss.openHint != null) showHint(ss.openHint);
@@ -1132,17 +1247,6 @@
       : `Tap any underlined chunk for a hint. The first hint on a chunk costs ${E.HINT_COST[lv - 1]} XP.`;
 
     panel.append(line, hintBox, hintNote);
-    if (toLatin && !checked) {
-      panel.append(h("div", { class: "freetoggle" },
-        h("button", {
-          class: "chip" + (state.freeCompose ? " on" : ""), type: "button",
-          "aria-pressed": String(!!state.freeCompose),
-          title: state.freeCompose
-            ? "Show the clause-by-clause scaffolding again"
-            : "Hide the chunks and compose from the English alone",
-          onclick: () => { state.freeCompose = !state.freeCompose; save(); route(); },
-        }, ic("quill"), state.freeCompose ? "Free composition \u00b7 on" : "Free composition \u00b7 off")));
-    }
     updateHintCount();
 
     const ta = h("textarea", {
@@ -1155,10 +1259,11 @@
     });
     ta.value = ss.text;
     panel.append(h("label", { class: "ans", for: "answer" }, toLatin ? "Your Latin" : "Your translation"), ta);
-    if (toLatin) panel.append(h("p", { class: "note-small" }, "Macrons are optional, and u/v and i/j are treated the same. Word order does not matter: endings do."));
+    if (toLatin) panel.append(h("p", { class: "note-small" }, "Macrons are optional, and u/v and i/j are treated the same. Word order is free, though a preposition stays with its noun: endings are what count."));
 
     const doCheck = () => {
       if (E.norm(ss.text).split(" ").filter(Boolean).length < 2) { toast(toLatin ? "Write some Latin first." : "Write a translation first."); ta.focus(); return; }
+      ss.copied = justSeen(ss);
       ss.result = toLatin ? E.gradeSentenceLatin(s, ss.text) : E.gradeSentence(s, ss.text);
       ss.dir = toLatin ? "en2la" : "la2en";
       ss.over = new Set();
@@ -1166,7 +1271,7 @@
          streak — and, above all, no entries in the review queue. Recording misses for an
          answer nobody meant as a translation would fill tomorrow's review with chunks the
          learner never really got wrong. */
-      if (!ss.result.padded) recordAttempt(s, ss, lv);
+      if (!ss.result.padded && !ss.copied) recordAttempt(s, ss, lv);
       state.last = s.id; save();
       route();
       requestAnimationFrame(() => document.getElementById("result")?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -1174,17 +1279,28 @@
 
     const btns = h("div", { class: "btns" });
     btns.append(h("button", { class: "btn", type: "button", onclick: doCheck }, checked ? "Check again" : toLatin ? "Check my Latin" : "Check translation"));
-    if (!checked) btns.append(h("button", { class: "btn ghost", type: "button", onclick: () => { ss.revealed = true; route(); } },
+    if (!checked) btns.append(h("button", { class: "btn ghost", type: "button", onclick: () => { ss.revealed = Date.now(); route(); } },
       toLatin ? "Show the Latin (0 XP)" : "Show a model translation (0 XP)"));
     if (idx > 0) btns.append(h("span", { class: "grow" }), h("a", { class: "btn ghost small", href: `#/passage/${p.id}/${idx - 1}` }, "← Previous"));
     panel.append(btns);
+    if (toLatin && !checked) {
+      panel.append(h("div", { class: "freetoggle" },
+        h("button", {
+          class: "chip" + (state.freeCompose ? " on" : ""), type: "button",
+          "aria-pressed": String(!!state.freeCompose),
+          title: state.freeCompose
+            ? "Show the clause-by-clause scaffolding again"
+            : "Hide the chunks and compose from the English alone",
+          onclick: () => { state.freeCompose = !state.freeCompose; save(); route(); },
+        }, ic("quill"), state.freeCompose ? "Free composition \u00b7 on" : "Free composition \u00b7 off")));
+    }
 
     if (ss.revealed && !checked) {
       panel.append(modelBox(s, toLatin
-        ? "The Latin. No XP for this attempt, but you can still write your own and see what it missed."
-        : "Model translation. No XP for this attempt, but you can still write your own and see what it missed."));
+        ? "The Latin. Writing it now is copying, so it will be marked but not counted. Come back in ten minutes and do it from memory."
+        : "Model translation. For the next ten minutes your answer will be marked but not counted."));
     }
-    if (checked) panel.append(resultView(p, idx, s, ss, lv));
+    if (checked) panel.append(resultView(p, idx, s, ss, lv, nav));
     return panel;
   }
 
@@ -1194,26 +1310,27 @@
 
   function xpFor(res, ss, lv) {
     const per = E.XP_PER_PART[lv - 1], hc = E.HINT_COST[lv - 1];
-    const auto = res.results.filter((r, i) => r.status === "ok" && !ss.over.has(i)).length;
+    const auto = res.results.filter((r, i) => E.isRight(r) && !ss.over.has(i)).length;
     const raw = per * auto + Math.round(per / 2) * ss.over.size - hc * ss.hints.size;
-    return ss.revealed ? 0 : Math.max(0, raw);
+    return ss.copied ? 0 : Math.max(0, raw);
   }
 
   function recordAttempt(s, ss, lv) {
     touchStreak();
+    tick(ss.review ? "review" : "fresh");
     const now = Date.now();
     ss.result.results.forEach((r, i) => {
       const part = s.parts[i];
       if (r.status === "skip") return;
-      const k = `${s.id}:${i}`;
-      if (r.status === "ok") {
+      const k = LR.keyOf(s.id, i, ss.dir);
+      if (E.isRight(r)) {
         state.stats[part.cat].r++;
         /* Only chunks you have already missed are tracked, so a first-time pass
            schedules nothing — the queue stays a list of your actual weak spots. */
         if (state.weak[k]) LR.onPass(state.weak[k], now);
       } else {
         state.stats[part.cat].w++;
-        LR.onMiss(state.weak[k] || (state.weak[k] = LR.blank(s.id, i, now)), now);
+        LR.onMiss(state.weak[k] || (state.weak[k] = LR.blank(s.id, i, now, ss.dir)), now);
       }
     });
     awardXp(s, ss, lv);
@@ -1229,11 +1346,12 @@
     const prev = state.best[key] || { pct: 0, xp: 0, attempts: 0 };
     const gain = Math.max(0, xp - prev.xp);
     state.xp += gain;
-    state.best[key] = { pct: Math.max(prev.pct, pct), xp: Math.max(prev.xp, xp), attempts: prev.attempts + 1 };
+    /* `at` is when the best score was reached, which the cross-device merge uses to break ties. */
+    state.best[key] = { pct: Math.max(prev.pct, pct), xp: Math.max(prev.xp, xp), attempts: prev.attempts + 1, at: pct > prev.pct || !prev.at ? Date.now() : prev.at };
     ss.lastGain = gain;
   }
 
-  function resultView(p, idx, s, ss, lv) {
+  function resultView(p, idx, s, ss, lv, nav) {
     const res = ss.result;
     const toLatin = (ss.dir || (isToLatin() ? "en2la" : "la2en")) === "en2la";
     const right = res.right + ss.over.size;
@@ -1257,7 +1375,7 @@
             h("span", {}, res.padded ? "\u2014" : percent + "%"))),
         h("div", { class: "verdict" }, h("h2", {}, head), h("p", {}, sub),
           h("div", { class: "xp" }, res.padded ? "Nothing recorded for this attempt."
-            : ss.revealed ? "Model translation was revealed: no XP this time."
+            : ss.copied ? "Not counted: the answer had just been shown. Try it from memory in ten minutes."
             : ss.lastGain ? `+${ss.lastGain} XP` : "No new XP (your best score for this sentence still stands)."))),
       h("p", { class: "mine" }, "You wrote: ", h("q", { lang: toLatin ? "la" : "en" }, ss.text.trim())));
 
@@ -1275,7 +1393,10 @@
        line up against — an English translation has many, and marking a learner's good wording
        as "changed" against the lab's would be wrong in a way that is hard to argue with. */
     if (toLatin && window.LDiff && !res.padded && ss.text.trim()) {
-      const d = LDiff.compare(ss.text, E.latinOf(s), E.laTokens);
+      /* A synonym that has just been marked right is not struck out in red underneath: for the
+         comparison it counts as the word it stands in for. */
+      const same = new Map(res.results.flatMap((r) => (r.status === "alt" ? r.swaps : [])));
+      const d = LDiff.compare(ss.text, E.latinOf(s), (w) => E.laTokens(w).map((t) => same.get(t) || t));
       if (!d.exact) {
         const row = h("p", { class: "dline", lang: "la" });
         d.ops.forEach((o, i) => {
@@ -1288,7 +1409,7 @@
           else row.append(h("span", { class: "d-missing", title: "you left this out" }, o.theirs));
         });
         const bits = [];
-        if (d.changed) bits.push(`${d.changed} ${d.changed === 1 ? "form" : "forms"} different`);
+        if (d.changed) bits.push(`${d.changed} ${d.changed === 1 ? "word" : "words"} different`);
         if (d.missing) bits.push(`${d.missing} left out`);
         if (d.extra) bits.push(`${d.extra} not in the original`);
         wrap.append(h("div", { class: "diff" },
@@ -1314,12 +1435,14 @@
       const part = s.parts[i];
       const over = ss.over.has(i);
       const status = over ? "overridden" : r.status;
-      const label = over ? "Counted (your call)" : r.status === "ok" ? "Correct" : r.status === "wrong" ? "Mistake" : "Missing";
-      const li = h("li", { class: `part ${status}`, id: `part-${s.id}-${i}` });
+      const label = over ? "Counted (your call)" : r.status === "alt" ? "Good Latin" : r.status === "ok" ? "Correct" : r.status === "wrong" ? "Mistake" : "Missing";
+      const li = h("li", { class: `part ${status}${status === "alt" ? " ok" : ""}`, id: `part-${s.id}-${i}` });
       li.append(h("header", {}, h("span", { class: "la", lang: "la" }, part.la), h("span", { class: "status" }, ic(STATUS_ICON[status] || STATUS_ICON[r.status]), label), h("span", { class: "cat" }, CATS[part.cat])));
       li.append(toLatin
         ? h("div", { class: "expect" }, "For: ", h("b", {}, cueOf(part)), " → ", h("b", { lang: "la" }, part.la))
         : h("div", { class: "expect" }, "Looking for: ", h("b", {}, part.concept)));
+      if (r.status === "alt") li.append(h("div", { class: "tip" },
+        "Right, in other words: ", r.swaps.flatMap(([mine, his], k) => [k ? "; " : "", h("q", { lang: "la" }, mine), " is as good here as ", h("q", { lang: "la" }, his)]), `, which is what ${p.author.replace(/ \(.*/, "")} wrote.`));
       if (r.status === "wrong") li.append(h("div", { class: "problem" }, r.msg));
       if (r.status === "miss") {
         const hint = String(part.hint || "").replace(/\.+$/, "");
@@ -1328,8 +1451,8 @@
           : `I couldn’t find “${part.concept}” in your answer. Hint: ${hint}.`));
       }
       (r.tips || []).forEach((t) => li.append(h("div", { class: "tip" }, "Style note: " + t)));
-      li.append(h("details", { open: r.status !== "ok" }, h("summary", {}, "Why?"), h("p", {}, part.why)));
-      if (r.status !== "ok" && !over) {
+      li.append(h("details", { open: !E.isRight(r) }, h("summary", {}, "Why?"), h("p", {}, part.why)));
+      if (!E.isRight(r) && !over && !res.padded && !ss.copied) {
         li.append(h("div", { class: "btns", style: "margin-top:6px" },
           h("button", { class: "btn ghost small", type: "button", title: "Use this if your answer is right but the grader didn’t recognize it", onclick: () => override(s, ss, i, lv) }, toLatin ? "My Latin is right: count it" : "My wording is right: count it")));
       }
@@ -1353,7 +1476,7 @@
     const part = s.parts[i];
     state.stats[part.cat].w = Math.max(0, state.stats[part.cat].w - 1);
     state.stats[part.cat].r++;
-    const k = `${s.id}:${i}`;
+    const k = LR.keyOf(s.id, i, ss.dir);
     /* An override is the person telling the grader it was wrong, so it counts as a
        recall — on the same terms as any other, including the same-sitting rule, which
        is what stops a sentence being graduated by overriding it four times running. */
@@ -1366,7 +1489,7 @@
     const gain = Math.max(0, xp - (prev ? prev.xp : 0));
     state.xp += gain;
     ss.lastGain = (ss.lastGain || 0) + gain;
-    state.best[key] = { pct: Math.max(prev ? prev.pct : 0, pct), xp: Math.max(prev ? prev.xp : 0, xp), attempts: prev ? prev.attempts : 1 };
+    state.best[key] = { pct: Math.max(prev ? prev.pct : 0, pct), xp: Math.max(prev ? prev.xp : 0, xp), attempts: prev ? prev.attempts : 1, at: prev && pct <= prev.pct && prev.at ? prev.at : Date.now() };
     save();
     route();
     document.getElementById(`part-${s.id}-${i}`)?.scrollIntoView({ block: "center" });
@@ -1397,7 +1520,7 @@
   function journalView() {
     const root = h("div", {});
     root.append(banner(SECTION_ART.journal, { overlay: true, eyebrow: "The record", title: "Mistake Journal",
-      text: "Every slip is logged here. A mistake comes back tomorrow, then at widening gaps, and leaves for good once you have recalled it six times running." }));
+      text: "Every slip is logged here. A mistake is due at once, then tomorrow, then at widening gaps, and leaves for good once you have recalled it six times running." }));
     /* Review comes first, and above the early return below: what you owe today is the
        half of this page you can act on, and it must not be hidden behind a check meant
        for the accuracy chart. */
@@ -1477,7 +1600,7 @@
   let reviewQueue = null;
 
   function buildReviewQueue() {
-    reviewQueue = LR.dueSentences(state.weak, knownSentences, Date.now()).map((q) => q.sid);
+    reviewQueue = LR.dueSentences(state.weak, knownSentences, Date.now()).map((q) => ({ sid: q.sid, dir: q.dir }));
     return reviewQueue;
   }
 
@@ -1516,7 +1639,8 @@
 
     if (n >= reviewQueue.length) { location.replace("#/review/done"); return root; }
 
-    const sid = reviewQueue[n];
+    const { sid, dir } = reviewQueue[n];
+    reviewDir = dir;
     /* The queue can hold a sentence from a book whose pages have not been fetched: it was
        counted from the manifest. Fetch it when the run reaches it rather than skipping it,
        which would quietly drop exactly the work the reader is here to redo. */
@@ -1541,10 +1665,11 @@
     /* Which chunks put this sentence in the queue, so the run has a point you can see
        rather than feeling like the same passage served up again at random. */
     const owed = (state.weak ? Object.values(state.weak) : [])
-      .filter((w) => w.sid === entry.sentence.id && LR.isDue(w, Date.now()));
+      .filter((w) => w && w.sid === entry.sentence.id && LR.dirOf(w) === dir && LR.isDue(w, Date.now()));
     if (owed.length) {
       root.append(h("p", { class: "lede" }, "Back because of ",
-        h("b", { lang: "la" }, owed.map((w) => entry.sentence.parts[w.idx] ? entry.sentence.parts[w.idx].la : "?").join(", ")), "."));
+        /* Composing, the Latin is the answer, so the reminder is in English. */
+        h("b", dir === "en2la" ? {} : { lang: "la" }, owed.map((w) => { const part = entry.sentence.parts[w.idx]; return part ? (dir === "en2la" ? cueOf(part) : part.la.replace(/[.,;:!?]+$/, "")) : "?"; }).join(", ")), "."));
     }
 
     root.append(h("div", { class: "steps-note" }, `${Unit(passage)} ${idx + 1} of ${passage.sentences.length}`));
@@ -1570,7 +1695,7 @@
     root.append(ul);
 
     root.append(h("h2", {}, "Back up or move your progress"),
-      h("p", {}, "Progress lives only in this browser. Download it as a file to keep a backup or to continue on another device."),
+      h("p", {}, ACCT(me.id) ? "Your progress is saved to your account and in this browser. You can also download it as a file." : "This profile lives only in this browser. Download it as a file to keep a backup or to continue on another device."),
       h("div", { class: "btns" },
         h("button", { class: "btn", type: "button", onclick: () => {
           const blob = new Blob([JSON.stringify({ app: "latinlab", version: 2, name: me.name, state }, null, 1)], { type: "application/json" });
@@ -1609,7 +1734,7 @@
     const nS = PATH_PASSAGES.reduce((n, p) => n + p.sentences.length, 0);
     return h("div", { class: "about" },
       banner(SECTION_ART.about, { overlay: true, eyebrow: "About", title: "Latin Lab", text: "What this is, and how the marking works." }),
-      h("p", {}, `Latin Lab teaches Latin the slow, honest way: by composing real sentences. ${PASSAGES.length} passages and ${nS} sentences across four difficulty paths. There are no flashcards. You are given the English, you write the Latin, and the lab checks it chunk by chunk against what the author actually wrote.`),
+      h("p", {}, `Latin Lab teaches Latin the slow, honest way: by composing real sentences. ${PASSAGES.length} passages and ${nS} sentences across four difficulty paths. It is written for adults who already have some Latin: roughly, anyone who can read Caesar with a dictionary. You are given the English, you write the Latin, and the lab checks it chunk by chunk against what the author actually wrote.`),
       h("h2", {}, "Direction"),
       h("p", {}, "Every sentence works both ways, and the toggle sits above the answer box. ",
         h("b", {}, "English → Latin"), " is the default: composition, where getting the endings right is the whole exercise. ",
@@ -1617,10 +1742,10 @@
       h("h2", {}, "How the marking works"),
       h("ul", {},
         h("li", {}, "Each sentence is cut into chunks (a verb, a noun phrase, a clause). Every chunk carries a grammar explanation, and in the reading direction a set of acceptable English renderings plus traps: wrong tense, wrong case role, false friends."),
-        h("li", {}, "Writing Latin, a chunk is right when you produce its words in the right forms. Word order is not graded, because Latin word order is free. Macrons are optional and u/v and i/j count as the same letters, so only the endings you chose are being tested."),
+        h("li", {}, "Writing Latin, a chunk is right when you produce its words in the right forms. Word order is not graded, because Latin word order is free, except that a preposition has to stay with its noun. Macrons are optional and u/v and i/j count as the same letters, so only the endings you chose are being tested."),
         h("li", {}, "Use a word the author used but inflect it wrongly, and the lab says so: it names the form you wrote, the form it wanted, and why."),
         h("li", {}, "Correct chunks turn green; mistakes turn red with a specific explanation; chunks that are missing say what was being asked for."),
-        h("li", {}, "The target is the author’s own wording. A different word that means the same thing is often perfectly good Latin and will still be marked missing, so if you are confident, press ‘My wording is right: count it’. It’s an honor system."),
+        h("li", {}, "The target is the author\u2019s wording, but common synonyms in the matching form are accepted: write cur for quare and you get the mark, and are told which one the author chose. The list is not complete, so if a good answer is marked missing, press \u2018My Latin is right: count it\u2019. It\u2019s an honor system."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
       h("h2", {}, "Books"),
       h("p", {}, "The paths are excerpts: a famous sentence, a short passage, chosen for what it teaches. A book is the opposite — one work taken in order, page by page, including the parts nobody quotes. Pages behave like any other passage, but they run in sequence and keep their own progress, and finishing one offers you the next."),
@@ -1637,7 +1762,7 @@
       h("p", {}, "Every photograph in the app is a Greek or Roman object or site, and every one is clickable: it opens with a museum label giving the object, its date, where it is now, who photographed it and under what licence. They are public-domain or freely licensed files held by Wikimedia Commons rather than copies kept here. Where the collection has no genuine likeness of an author, you get a drawn emblem instead of somebody else's portrait. ",
         h("a", { href: "#/gallery" }, "See all of them in the Antiquities room"), "."),
       h("h2", {}, "Your data"),
-      h("p", {}, canSave ? "Profiles and progress are stored only in this browser (localStorage). Nothing is sent anywhere. Passcodes are a convenience lock, not real security." : "Your browser is blocking storage, so progress won’t persist after you close the tab."),
+      h("p", {}, canSave ? "A browser-only profile is stored in this browser and nowhere else. If you sign in to an account, your username and your progress are also kept on the lab\u2019s own server so they can follow you between devices. The photographs are loaded from Wikimedia Commons, which therefore sees your network address, and the optional speech model comes from Hugging Face and jsDelivr. There are no adverts, no analytics and no tracking. Passcodes are a convenience lock, not real security." : "Your browser is blocking storage, so progress won’t persist after you close the tab."),
       iconRail("about"));
   }
 
@@ -1912,6 +2037,9 @@
     progress: () => (state.journey || (state.journey = {})),
     talkProgress: () => (state.talk || (state.talk = {})),
     best: () => (state.best || (state.best = {})),
+    planStart: () => (state.plan || {}).start,
+    setPlanStart: (id) => { (state.plan || (state.plan = { visits: {} })).start = id; save(); route(); },
+    tick: (what) => { touchStreak(); tick(what); save(); },
     planVisits: () => ((state.plan || (state.plan = { visits: {} })).visits || (state.plan.visits = {})),
     isAdmin: () => ADMIN,
     passage: (id) => byId.get(id) || null,

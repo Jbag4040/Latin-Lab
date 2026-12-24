@@ -185,6 +185,7 @@
       if (ui.i >= t.turns.length - 1) {
         ui.done = true;
         mine.cleared = true;
+        X.tick("read");
         if (ui.firstTry > (mine.first || 0)) mine.first = ui.firstTry;
         X.save();
       } else {
@@ -272,7 +273,9 @@
           "There is no Latin voice on any platform — nobody has recorded enough spoken Latin to build one. " +
           "These are the voices your device has, chosen for the languages that do Latin least harm: Italian first, " +
           "for its doubled consonants, then Spanish for its five clean vowels. Where your device has fewer than six " +
-          "suitable voices, some of these are the same voice at a different pitch and pace."));
+          "suitable voices, some of these are the same voice at a different pitch and pace. " +
+          "They keep their own habits: an Italian voice softens c and g before e and i, says v as in vine and ae as e. " +
+          "The Speaking section teaches the classical sounds, and where the two disagree, follow that."));
     }
 
     function slot() {

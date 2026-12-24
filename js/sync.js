@@ -14,8 +14,8 @@
  *             is not a policy decision, it is what the field means.
  *   weak      the review ladder, by whichever record was reviewed more recently, and the
  *             larger miss count.
- *   xp,
- *   streak    the larger. Both are monotonic in practice.
+ *   xp        the larger.
+ *   streak    with its last day, as one run of days; two runs that touch are joined.
  *   visits,
  *   talk,
  *   journey   union, keeping the earlier timestamp: the first time you did a thing is when you
@@ -80,6 +80,23 @@
     return y === undefined || y === null ? x : y;
   }
 
+  /* A streak is a run of days ending on lastDay, and the two only mean anything together:
+     taking the longer streak from one device and the last day from the other either breaks a
+     live streak or revives a dead one. Two runs that touch or overlap are one run. */
+  const dayNo = (s) => { const t = typeof s === "string" ? Date.parse(s + "T00:00:00Z") : NaN; return isFinite(t) ? Math.round(t / 86400000) : null; };
+  function streakOfTwo(x, y) {
+    const a = { end: dayNo(x.lastDay), n: num(x.streak, 0), day: x.lastDay };
+    const b = { end: dayNo(y.lastDay), n: num(y.streak, 0), day: y.lastDay };
+    if (a.end === null || b.end === null) {
+      const known = a.end !== null ? a : b;
+      return { streak: Math.max(a.n, b.n), lastDay: known.day === undefined ? null : known.day };
+    }
+    const [late, early] = a.end >= b.end ? [a, b] : [b, a];
+    const lateStart = late.end - late.n + 1;
+    const start = early.end >= lateStart - 1 ? Math.min(lateStart, early.end - early.n + 1) : lateStart;
+    return { streak: late.end - start + 1, lastDay: late.day };
+  }
+
   /**
    * Merge two Latin Lab states. `mine` is this device's; `theirs` is what came back from the
    * account. `theirsNewer` says which was written last, and decides only the fields that are a
@@ -88,20 +105,21 @@
   function mergeState(mine, theirs, theirsNewer) {
     if (!isObj(theirs)) return mine;
     if (!isObj(mine)) return theirs;
-    const latest = theirsNewer ? theirs : mine;
+    const latest = theirsNewer ? theirs : mine, older = theirsNewer ? mine : theirs;
 
     return {
-      ...mine,
-      ...theirs,
-      /* A deliberate choice, not a score: take the one from whichever version was written
-         last, so dropping to an easier path on one device is not undone by the other. */
-      tier: latest.tier !== undefined ? latest.tier : mine.tier,
-      last: latest.last !== undefined ? latest.last : mine.last,
-      voicePick: latest.voicePick !== undefined ? latest.voicePick : mine.voicePick,
+      /* Everything not named below is a deliberate choice rather than a score: path,
+         direction, composition mode, voice, speaker's gender. Those follow whichever version
+         was written last, so dropping to an easier path on one device is not undone by the
+         other. Listing the choices one by one is how direction and gender came to be
+         forgotten, so the rule is the default and the exceptions are listed instead. */
+      ...older,
+      ...latest,
 
       xp: Math.max(num(mine.xp, 0), num(theirs.xp, 0)),
-      streak: Math.max(num(mine.streak, 0), num(theirs.streak, 0)),
-      streakDay: Math.max(num(mine.streakDay, 0), num(theirs.streakDay, 0)),
+      ...streakOfTwo(mine, theirs),
+      readPages: mergeMap(mine.readPages, theirs.readPages, (a, b) => (num(a, 0) <= num(b, 0) ? a : b)),
+      days: mergeMap(mine.days, theirs.days, (a, b) => a || b),
 
       best: mergeMap(mine.best, theirs.best, bestOfTwo),
       weak: mergeMap(mine.weak, theirs.weak, weakOfTwo),
@@ -112,7 +130,7 @@
       stats: mergeMap(mine.stats, theirs.stats, (a, b) =>
         isObj(a) && isObj(b) ? { r: Math.max(num(a.r, 0), num(b.r, 0)), w: Math.max(num(a.w, 0), num(b.w, 0)) } : (b || a)),
       plan: {
-        ...(mine.plan || {}), ...(theirs.plan || {}),
+        ...(older.plan || {}), ...(latest.plan || {}),
         visits: mergeMap((mine.plan || {}).visits, (theirs.plan || {}).visits, earlier),
       },
     };

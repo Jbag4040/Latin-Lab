@@ -1516,3 +1516,47 @@ blockquote.prompt-en.para { line-height: 1.6; font-size: 1.06rem; }
   border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink-2); }
 .tk-persona .chip.on { background: var(--brand); border-color: var(--brand); color: var(--paper); font-weight: 600; }
 .tk-persona-note { flex-basis: 100%; margin: .2rem 0 0; font-size: .84rem; color: var(--ink-2); }
+
+/* ═════════ today ═════════ */
+.today { padding: 18px 22px; }
+.today-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.today-head h2 { margin: 0; }
+.today-steps { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; }
+.today-steps li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+.today-steps li.done { color: var(--ink-2); }
+.today-mark { width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--good); }
+.today-steps li.done .today-mark { border-color: var(--good); }
+.today-mark .icon { width: 13px; height: 13px; }
+.today-steps small { color: var(--ink-2); font-family: var(--sans); }
+.today-week { margin: 0; font: .85rem var(--sans); color: var(--ink-2); }
+.today-week select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 2px 4px; }
+.pl-start { margin: 0 0 14px; font: 600 .85rem var(--sans); }
+.tag.frank { color: var(--bad); }
+.passage-head .tag.frank { display: inline-block; margin-top: 8px; font: 600 .75rem var(--sans); }
+.gate { max-width: 620px; margin: 40px auto; }
+
+/* ═════════ a phone, with a sentence to write ═════════
+   The answer box used to start a screen and a half down. While somebody is working, the
+   banner, the status pills and the big title give up their room to it. */
+@media (max-width: 720px) {
+  .stats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .stats::-webkit-scrollbar { display: none; }
+  .stats .pill { flex: none; }
+  .working .stats { display: none; }
+  .working .top-inner { grid-template-areas: "brand" "nav"; row-gap: 4px; padding-top: 8px; }
+  .working main { padding-top: 14px; }
+  .working .art-banner.slim, .working .head-art, .working .passage-head .eyebrow { display: none; }
+  .working .passage-head { display: block; margin-bottom: 10px; }
+  .working .passage-head h1 { font-size: 1.35rem; margin: 0; }
+  .working .setup { margin: 8px 0 12px; padding: 8px 12px; }
+  .working .panel { padding: 14px; }
+  .working .panel h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .working .steps { margin-bottom: 10px; }
+  .working .latin, .working p.prompt-en { line-height: 1.8; }
+  .working .chips.dir > span { display: none; }
+  .working .chips.dir { flex-wrap: nowrap; font-size: .85rem; }
+  .working .passage-head .byline { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .85rem; }
+  .working .earlier { max-height: 3.2em; overflow: auto; margin-bottom: 8px; }
+  .working .prompt-label { margin-top: 8px; }
+  .working .hintbox { padding: 8px 12px; font-size: .85rem; }
+}
