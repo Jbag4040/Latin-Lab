@@ -145,9 +145,12 @@
 
   /* One script, fetched once. A file that will not load must not wedge a route in a spinner
      for ever, so a failure resolves false and the waiting view says so. */
+  /* With the page's own version number, so that a file fetched later can never be an older one
+     than the files it has to work with. */
+  const VERSION = (document.querySelector('script[src*="js/app.js"]') || { src: "" }).src.split("?")[1] || "";
   const fetchScript = (src) => new Promise((done) => {
     const el = document.createElement("script");
-    el.src = src;
+    el.src = VERSION ? `${src}?${VERSION}` : src;
     el.onload = () => done(true);
     el.onerror = () => done(false);
     document.head.append(el);
@@ -894,6 +897,21 @@
   }
 
   /* ───────── home: choose a path ───────── */
+  /* The app on a phone. Shown on the home page until it is installed or waved away. */
+  const APP_KEY = "latinlab.appcard";
+  const LS_HIDE_APP = () => { const A = window.LabApp; return !A || A.installed() || rd(APP_KEY, 0) || !(A.canInstall() || A.android); };
+  const installHow = () => h("p", {}, "In Chrome on the phone, open the \u22ee menu, choose ", h("b", {}, "Add to Home screen"), ", then ", h("b", {}, "Install"), ".");
+  const installButton = () => h("button", { class: "btn", type: "button", onclick: async () => { if (await window.LabApp.install()) toast("Installed. Look for the laurel on your home screen."); route(); } }, "Install the app");
+  function appCard() {
+    return h("section", { class: "card appcard" },
+      h("img", { src: "img/app/icon-192.png", alt: "", width: 56, height: 56 }),
+      h("div", {}, h("h3", {}, "Latin Lab as an app"), h("p", {}, "Its own icon, the full screen, and everything but the photographs and the online voices without a connection."),
+        window.LabApp.canInstall() ? null : installHow(),
+        h("div", { class: "btns" }, window.LabApp.canInstall() ? installButton() : null,
+          h("button", { class: "btn ghost", type: "button", onclick: () => { wr(APP_KEY, 1); route(); } }, "Not now"))));
+  }
+  if (window.LabApp) window.LabApp.onChange(() => { const r = location.hash.replace(/^#\/?/, ""); if (window.scrollY < 60 && (!r || r === "about")) route(); });   // never under somebody who is reading
+
   function homeView() {
     const root = h("div", {});
     root.append(banner(SECTION_ART.home, {
@@ -903,6 +921,7 @@
       text: state.tier ? "Today\u2019s session is below. The paths are there whenever you want to go your own way." : "The lab assumes you already have some Latin. Pick the path that sounds like you; you can switch whenever you like.",
     }));
     root.append(todayCard());
+    if (!LS_HIDE_APP()) root.append(appCard());
 
     const last = state.last && sentenceIndex.get(state.last);
     if (last) {
@@ -1886,6 +1905,10 @@
         h("li", {}, "The target is the author\u2019s wording, but common synonyms in the matching form are accepted: write cur for quare and you get the mark, and are told which one the author chose. The list is not complete, so if a good answer is marked missing, press \u2018My Latin is right: count it\u2019. It\u2019s an honor system."),
         h("li", {}, "A sentence can be taken in five steps: choose the right forms, fill the gaps from the dictionary form, write the missing clauses, write the sentence with a cue for each clause, write it from the English alone. The first three are practice: they earn a little XP but do not finish the sentence, and one you have built up that way comes back the next day without the help."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
+      h("h2", {}, "On your phone"),
+      window.LabApp && window.LabApp.installed() ? h("p", {}, "You are using the installed app. ", window.LabApp.offline ? "The whole lab is saved on this phone, so it opens without a connection." : "Open it once with a connection and the whole lab is saved for use without one.")
+        : h("div", {}, h("p", {}, "Latin Lab installs as an app on Android, and then works without a connection. Your progress is the same in the app as in Chrome on that phone; sign in to share it with other devices."),
+          window.LabApp && window.LabApp.canInstall() ? installButton() : installHow()),
       h("h2", {}, "Games"),
       h("p", {}, "A hundred and twenty crosswords and as many word finds, to solve here or print, each in three sets of forty. Crosswords go from vocabulary, through forms made from a dictionary entry, to words missing from the passages\u2019 own lines. Word finds go from Latin lists, through English ones, to forms you must work out before you can look for them. The college, the laurel and the bust of Cicero behind them were drawn for the lab."),
       h("h2", {}, "Words"),

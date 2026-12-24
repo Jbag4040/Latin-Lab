@@ -111,6 +111,17 @@ These supersede anything further down that disagrees with them.
 - `js/games.js` holds the rules, `js/games-view.js` the pages and the printed sheets. A sheet fits both
   Letter and A4. Finishing a puzzle without asking for an answer pays a little XP, once.
 
+**The Android app**
+
+- The site installs as an app from Chrome: its own icon, full screen, shortcuts, and everything but the
+  Wikimedia photographs and online voices without a connection. `manifest.webmanifest` describes it, `sw.js`
+  keeps the offline copy, `js/pwa.js` holds the install button, and `img/app/` the icon and screenshots.
+- **Raise the `?v=` number in `index.html` with every change.** The app takes a new version when that number
+  changes, and swaps it in only once every file has arrived. Files loaded later now carry the number too.
+- After adding or removing a file under `js/` or `img/`, run `node tests/apptest.js --write`, which
+  refreshes the list in `sw.js`; the test fails until you do.
+- On localhost the offline copy is off, so it cannot hide edits. Set `localStorage["latinlab.sw"] = "1"` to try it.
+
 **Still to do**: recorded audio for Colloquia, a wider list of synonyms, and synonyms for the books.
 
 ## Audit

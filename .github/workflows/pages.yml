@@ -42,6 +42,7 @@ jobs:
       - run: node tests/wordstest.js
       - run: node tests/stepstest.js
       - run: node tests/gamestest.js
+      - run: node tests/apptest.js
       - run: npm install --prefix tools --no-audit --no-fund
       - run: node tests/glosstest.js
       - run: node tools/build-gloss.mjs --check
