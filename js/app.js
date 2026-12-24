@@ -475,7 +475,7 @@
       h("a", { class: "pill me", href: "#/profile", title: ACCT(me.id) ? `Signed in as ${me.name} — the same account as Linux Lab` : "Your profile" },
         h("span", { class: "avatar sm", "aria-hidden": "true" }, me.name[0].toUpperCase()), me.name,
         ACCT(me.id) ? h("span", { class: "acct-dot", title: "Shared account", "aria-hidden": "true" }) : null),
-      h("a", { class: "pill", href: LABS_HOME, title: "Switch to the other lab" }, ic("compass"), "Labs"),
+      h("a", { class: "pill", href: LABS_HOME, title: "Switch to another lab" }, ic("compass"), "Labs"),
       h("button", { class: "pill linklike", type: "button", onclick: logout }, ACCT(me.id) ? "Sign out" : "Log out"),
     ].filter(Boolean));
   }
@@ -646,7 +646,7 @@
 
     wrap.append(
       h("div", { class: "authtabs", role: "group", "aria-label": "Account" }, tab("signin", "Sign in"), tab("signup", "Create account")),
-      h("p", { class: "small-note" }, "One account for both labs — the same username and password work in Linux Lab. No email address is asked for."),
+      h("p", { class: "small-note" }, "One account for all the labs — the same username and password work in Linux Lab and Thai Lab. No email address is asked for."),
       form);
     return wrap;
   }
