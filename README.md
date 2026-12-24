@@ -61,7 +61,20 @@ These supersede anything further down that disagrees with them.
   seconds notes that it was read, which is the bookmark the card uses.
 - `tests/composetest.js`.
 
-**Still to do**: vocabulary review, graded steps between choosing a form and free composition,
+**Vocabulary review** (`#/words`, under Review)
+
+- The words are drawn from sentences the learner has worked on, newest and most-missed first, at most
+  eight new ones a day in runs of twelve. "Learn this word" in reading mode adds one from a book.
+- `js/words.js` decides what is asked and when, on the same ladder as `js/review.js`. A young word is
+  shown and its meaning recalled, on the learner's own word; after two clean recalls its sentence is
+  shown with a gap and the word is typed, marked by the composing engine, synonyms included.
+- `js/data/vocab.js` comes from `tools/build-vocab.mjs`: about a thousand words with Whitaker's
+  meanings. Where a form could be several words, the reading whose meaning appears in the chunk's own
+  English spec is taken, and a form that does not settle is left out. Regenerate after editing
+  passages; read it through with `--print`, because a machine chose the readings.
+- It is loaded with the Words page (about 60 KB gzipped) and not before.
+
+**Still to do**: graded steps between choosing a form and free composition,
 recorded audio for Colloquia, a wider list of synonyms, and synonyms for the books.
 
 ## Audit

@@ -123,6 +123,7 @@
 
       best: mergeMap(mine.best, theirs.best, bestOfTwo),
       weak: mergeMap(mine.weak, theirs.weak, weakOfTwo),
+      vocab: mergeMap(mine.vocab, theirs.vocab, weakOfTwo),
       talk: mergeMap(mine.talk, theirs.talk, progressOfTwo),
       journey: mergeMap(mine.journey, theirs.journey, progressOfTwo),
       /* Larger, not added, for the reason given at weakOfTwo: these come back round on every

@@ -53,6 +53,7 @@
     talk: "caesar",
     plan: "cityscape",
     review: "couple",
+    words: "couple",
     login: "forum",
   };
   /** Per-tier art, so each path reads as its own room. */
@@ -157,6 +158,7 @@
      half so Via Rōmāna can still measure its conversation and journey tasks, and the content
      itself arrives here. */
   const BUNDLES = {
+    words: ["js/data/vocab.js", "js/words-view.js"],
     talk: ["js/talk-data.js", "js/talk-view.js"],
     /* The speaking trainer brings its own machinery with it: the pronunciation engine, the
        voice picker and the two views. None of it is wanted anywhere else, and together with
@@ -173,6 +175,7 @@
      Checking the content alone would call a half-loaded bundle ready — the data arrives first,
      and the route would then render "failed to load" over a perfectly good download. */
   const haveBundle = (name) => bundleLoaded.has(name)
+    || (name === "words" && !!window.WordsView && !!window.LL.vocab)
     || (name === "talk" && !!window.TalkView && (window.TALKS || []).some((t) => !t.stub))
     || (name === "journey" && !!window.JourneyView && !!window.SpeakView
         && (window.LJ ? window.LJ.CITIES.some((c) => !c.stub) : false));
@@ -270,7 +273,7 @@
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { canSave = false; } };
 
   const blank = () => ({
-    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {}, talk: {}, voicePick: "auto", plan: { visits: {} },
+    xp: 0, streak: 0, lastDay: null, tier: null, last: null, best: {}, weak: {}, journey: {}, talk: {}, vocab: {}, voicePick: "auto", plan: { visits: {} },
     /* Compose without the chunk row. Off by default: the scaffolding is what makes the lab
        approachable, and somebody who wants it gone will go and turn it off. */
     freeCompose: false,
@@ -451,13 +454,13 @@
      One short session rather than eleven doors: what is owed, something new, and something to
      read or hear. Each part counts itself wherever it is done, so arriving at the same work by
      another route still ticks it off. */
-  const TODAY = { review: 5, fresh: 3, read: 1 };
+  const TODAY = { review: 5, words: 8, fresh: 3, read: 1 };
   function daily() {
     const day = dayStr(new Date());
-    if (!state.daily || state.daily.day !== day) state.daily = { day, review: 0, fresh: 0, read: 0 };
+    if (!state.daily || state.daily.day !== day) state.daily = { day, review: 0, words: 0, met: 0, fresh: 0, read: 0 };
     return state.daily;
   }
-  const tick = (what) => { if (!ADMIN && me) daily()[what]++; };
+  const tick = (what) => { if (!ADMIN && me) { const d = daily(); d[what] = (d[what] || 0) + 1; } };
   /** Days practised since Monday. */
   function daysThisWeek() {
     const d = new Date(); let n = 0;
@@ -473,16 +476,17 @@
     const links = [["home", "#/", "Paths"], ["plan", "#/plan", "Via R\u014Dm\u0101na"], ["library", "#/library", "Library"], ["review", "#/review", "Review"]];
     if (BOOKS.length) links.push(["books", "#/books", "Books"]);
     links.push(["grammar", "#/verbs", "Grammar"], ["speak", "#/speak", "Speaking"], ["talk", "#/talk", "Colloquia"], ["gallery", "#/gallery", "Antiquities"], ["journal", "#/journal", "Journal"], ["about", "#/about", "About"]);
-    const active = routeName === "passage" ? "library"
+    const active = routeName === "words" ? "review" : routeName === "passage" ? "library"
       : routeName === "verbs" || routeName === "nouns" ? "grammar"
       : routeName === "" ? "home" : routeName;
     /* The due count is the whole point of putting review in the header: a queue you have
        to remember to visit is a queue you do not visit. */
-    const dueNow = window.LR ? LR.counts(state.weak, knownSentences, Date.now()).due : 0;
+    const dueClauses = LR.counts(state.weak, knownSentences, Date.now()).due, dueWords = LW.counts(state.vocab, Date.now()).due;
+    const dueNow = dueClauses + dueWords;
     navEl.replaceChildren(...links.map(([k, href, text]) => h("a", { href, "aria-current": k === active ? "page" : null },
       ic(NAV_ICON[k] || "column"), h("span", {}, text),
       /* h() skips null children, so this one is safe where the statsEl list below is not. */
-      k === "review" && dueNow ? h("span", { class: "navbadge", title: `${dueNow} chunk${dueNow === 1 ? "" : "s"} due` }, String(dueNow)) : null)));
+      k === "review" && dueNow ? h("span", { class: "navbadge", title: `Due: ${dueClauses} chunk${dueClauses === 1 ? "" : "s"}, ${dueWords} word${dueWords === 1 ? "" : "s"}` }, String(dueNow)) : null)));
     const r = E.rankFor(state.xp);
     const pct = r.next ? Math.min(100, Math.round(((state.xp - r.floor) / (r.next.at - r.floor)) * 100)) : 100;
     /* replaceChildren takes nodes and strings, so a null argument is inserted as the text
@@ -537,7 +541,7 @@
     noteReading(r);
     let view, name = r.name;
     reviewDir = null;
-    document.body.classList.toggle("working", !!me && ["passage", "review"].indexOf(r.name) >= 0);
+    document.body.classList.toggle("working", !!me && ["passage", "review", "words"].indexOf(r.name) >= 0);
     if (!isAdult()) { navEl.replaceChildren(); statsEl.replaceChildren(); app.replaceChildren(adultView()); return; }
     if (!me) { view = loginView(); name = "login"; }
     else if (r.name === "login") { location.replace("#/"); return; }
@@ -561,6 +565,8 @@
     else if (r.name === "speak") view = speakView(r.a);
     else if (r.name === "talk" && !haveBundle("talk")) view = awaitBundle("talk", "Colloquia");
     else if (r.name === "talk") view = talkView(r.a);
+    else if (r.name === "words" && !haveBundle("words")) view = awaitBundle("words", "Your words");
+    else if (r.name === "words") view = WordsView(h, wordHelpers(), r.a, r.b);
     else if (r.name === "plan") view = planView(r.a);
     else if (r.name === "review") view = reviewView(r.b === undefined ? r.a : r.b);
     else if (r.name === "read" && pageExists(r.a) && !byId.has(r.a)) view = awaitBook(bookOfPage(r.a), r.a);
@@ -836,6 +842,7 @@
   function todayCard() {
     const d = daily();
     const due = LR.dueSentences(state.weak, knownSentences, Date.now()).length;
+    const wordsDue = LW.counts(state.vocab, Date.now()).due, worked = Object.keys(state.best).length > 0;
     const tier = state.tier || 2;
     const last = state.last && sentenceIndex.get(state.last);
     const open = last && !last.passage.book && last.passage.level === tier && !passageStats(last.passage).finished ? last.passage
@@ -851,6 +858,9 @@
       { ok: d.review >= TODAY.review || !due, label: "Review",
         text: due ? `${Math.min(due, TODAY.review)} ${Math.min(due, TODAY.review) === 1 ? "sentence" : "sentences"} you have missed before` : d.review ? "All caught up" : "Nothing owed today",
         href: due ? "#/review" : null },
+      { ok: !wordsDue && (d.words >= TODAY.words || d.noWords || !worked), label: "Words",
+        text: wordsDue ? `${wordsDue} due` : d.words >= TODAY.words || d.noWords ? "Done" : worked ? "New ones from what you have composed" : "Compose a passage first; its words come here",
+        href: wordsDue || worked ? "#/words/run" : null },
       { ok: d.fresh >= TODAY.fresh, label: "Compose",
         text: open ? `${open.author}, ${open.title}` : `Every ${TIER_NAME(tier).toLowerCase()} passage is finished`,
         note: open ? `${Math.min(d.fresh, TODAY.fresh)} of ${TODAY.fresh} sentences` : null,
@@ -863,8 +873,8 @@
     const week = daysThisWeek(), goal = state.weekGoal || 4;
     return h("section", { class: "today panel", "aria-label": "Today" },
       h("div", { class: "today-head" },
-        h("h2", {}, next ? "Today, in about ten minutes" : "Done for today."),
-        next ? h("a", { class: "btn", href: next.href }, steps.some((s) => s.ok && s.href) ? "Carry on" : "Start") : null),
+        h("h2", {}, next ? "Today, in about fifteen minutes" : "Done for today."),
+        next ? h("a", { class: "btn", href: next.href }, (d.review || d.words || d.fresh || d.read) ? "Carry on" : "Start") : null),
       h("ol", { class: "today-steps" }, steps.map((s) => h("li", { class: s.ok ? "done" : "" },
         h("span", { class: "today-mark" }, s.ok ? ic("check") : null),
         h("span", {}, h("b", {}, s.label), " ", s.href ? h("a", { href: s.href }, s.text) : s.text, s.note ? h("small", {}, " \u00b7 " + s.note) : null)))),
@@ -1510,6 +1520,7 @@
       p.afterword ? h("div", { class: "setup", style: "text-align:left" }, h("b", {}, "Afterword. "), p.afterword) : null,
       h("div", { class: "btns", style: "justify-content:center" },
         h("a", { class: "btn ghost", href: `#/passage/${p.id}/0` }, "Replay"),
+        inBook ? null : h("a", { class: "btn ghost", href: `#/words/from/${p.id}` }, "Learn its words"),
         nxt ? h("a", { class: "btn", href: `#/passage/${nxt.id}` }, inBook ? `Next page: ${nxt.title} →` : "Next passage →") : null,
         inBook
           ? h("a", { class: nxt ? "btn ghost" : "btn", href: `#/book/${p.book}` }, nxt ? "Contents" : "Back to the book")
@@ -1604,8 +1615,32 @@
     return reviewQueue;
   }
 
+  /* Clauses and words are two halves of one habit, so they share a place in the header. */
+  function reviewTabs(current) {
+    const n = { review: LR.dueSentences(state.weak, knownSentences, Date.now()).length, words: LW.counts(state.vocab, Date.now()).due };
+    return h("div", { class: "gtabs", role: "group", "aria-label": "Review" },
+      ...[["review", "#/review", "Sentences"], ["words", "#/words", "Words"]].map(([k, href, label]) =>
+        h("a", { class: "gtab", href, "aria-current": k === current ? "page" : null }, label + (n[k] ? ` (${n[k]})` : ""))));
+  }
+
+  /* What the Words page needs to know about the rest of the lab. */
+  function wordHelpers() {
+    const attempted = new Map(), missed = new Set();
+    for (const k in state.best) {
+      const sid = k.replace(/#la$/, "");
+      if (sentenceIndex.has(sid)) attempted.set(sid, Math.max(attempted.get(sid) || 0, state.best[k].at || 1));
+    }
+    for (const k in state.weak) if (LR.valid(state.weak[k]) && !LR.isGraduated(state.weak[k])) missed.add(k.replace(/@en$/, ""));
+    return Object.assign(helpers(SECTION_ART.words), {
+      E, tabs: () => reviewTabs("words"), attempted, missed,
+      vocab: () => (state.vocab || (state.vocab = {})),
+      sentence: (sid) => sentenceIndex.get(sid) || null,
+      daily, done: (isNew) => { touchStreak(); tick("words"); if (isNew) tick("met"); save(); renderHeader("words"); },
+    });
+  }
+
   function reviewView(nRaw) {
-    const root = h("div", {});
+    const root = h("div", {}, reviewTabs("review"));
     const c = LR.counts(state.weak, knownSentences, Date.now());
 
     if (nRaw === "done") {
@@ -1747,6 +1782,8 @@
         h("li", {}, "Correct chunks turn green; mistakes turn red with a specific explanation; chunks that are missing say what was being asked for."),
         h("li", {}, "The target is the author\u2019s wording, but common synonyms in the matching form are accepted: write cur for quare and you get the mark, and are told which one the author chose. The list is not complete, so if a good answer is marked missing, press \u2018My Latin is right: count it\u2019. It\u2019s an honor system."),
         h("li", {}, "The Mistake Journal tracks which kinds of errors you make most.")),
+      h("h2", {}, "Words"),
+      h("p", {}, "The lab does not hand you a frequency list. The words under Review come from sentences you have already worked on, and from any word you save while reading a book. At first you are shown the word and asked for its meaning; once it has come back twice, you are shown its sentence with a gap and asked to type it in the right form. Headwords and meanings come from Whitaker\u2019s Words, and a word whose sense the lab could not settle is left out."),
       h("h2", {}, "Books"),
       h("p", {}, "The paths are excerpts: a famous sentence, a short passage, chosen for what it teaches. A book is the opposite — one work taken in order, page by page, including the parts nobody quotes. Pages behave like any other passage, but they run in sequence and keep their own progress, and finishing one offers you the next."),
       h("h2", {}, "Speaking"),
@@ -2037,6 +2074,9 @@
     progress: () => (state.journey || (state.journey = {})),
     talkProgress: () => (state.talk || (state.talk = {})),
     best: () => (state.best || (state.best = {})),
+    canSaveWord: (l) => ["N", "V", "ADJ", "ADV"].indexOf(LW.headword(l).pos) >= 0,
+    hasWord: (l) => !!(state.vocab || {})[LW.keyOf(l)],
+    saveWord: (entry, ctx) => { LW.save(state.vocab || (state.vocab = {}), entry, ctx, Date.now()); save(); toast("Added to your words."); },
     planStart: () => (state.plan || {}).start,
     setPlanStart: (id) => { (state.plan || (state.plan = { visits: {} })).start = id; save(); route(); },
     tick: (what) => { touchStreak(); tick(what); save(); },

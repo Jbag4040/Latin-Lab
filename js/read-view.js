@@ -128,7 +128,13 @@
               wordBox.append(h("div", { class: "g-entry" },
                 h("div", { class: "g-lemma", lang: "la" }, e.l, e.n ? h("span", { class: "g-note" }, e.n) : null),
                 e.p.length ? h("div", { class: "g-parse" }, e.p.join("  \u00b7  ")) : null,
-                h("div", { class: "g-mean" }, e.m)));
+                h("div", { class: "g-mean" }, e.m),
+                /* The one thing a reader can choose to keep. The clause goes with the word, so
+                   it can be reviewed without fetching the book again. */
+                X.canSaveWord(e.l) ? h("button", {
+                  class: "btn ghost small g-save", type: "button", disabled: X.hasWord(e.l),
+                  onclick: () => { X.saveWord(e, { la: g.la, en: g.senses.map((a) => a[0]).join(", "), w: tapped.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, "") }); X.route(); },
+                }, X.hasWord(e.l) ? "In your words" : "Learn this word") : null));
             });
             panel.append(wordBox);
           } else if (R.haveDictionary()) {

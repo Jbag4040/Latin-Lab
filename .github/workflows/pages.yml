@@ -39,10 +39,12 @@ jobs:
       - run: node tests/contentindextest.js
       - run: node tests/difftest.js
       - run: node tests/composetest.js
+      - run: node tests/wordstest.js
       - run: npm install --prefix tools --no-audit --no-fund
       - run: node tests/glosstest.js
       - run: node tools/build-gloss.mjs --check
       - run: node tools/build-alts.mjs --check
+      - run: node tools/build-vocab.mjs --check
       - run: node tools/build-content-index.js --check
       - run: node tools/build-books-index.js --check
       - run: node tools/lint-specs.js
