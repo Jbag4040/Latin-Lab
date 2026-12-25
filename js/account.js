@@ -57,7 +57,26 @@
     return authP;
   }
 
+  /* The server refuses anything over 64 KB, and years of practice come to more than that. Past
+   * 24 KB the state travels gzipped, which makes it about a tenth of the size. A browser too old
+   * to do that sends it as it is, as before. */
+  function pack(state) {
+    var text = JSON.stringify(state);
+    if (text.length < 24000 || !global.CompressionStream) return Promise.resolve(state);
+    return new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer().then(function (buf) {
+      var b = new Uint8Array(buf), s = "";
+      for (var i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+      return { gzip: btoa(s) };
+    }).catch(function () { return state; });
+  }
+  function unpack(data) {
+    if (!data || typeof data.gzip !== "string") return Promise.resolve(data || null);
+    var b = Uint8Array.from(atob(data.gzip), function (c) { return c.charCodeAt(0); });
+    return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
+  }
+
   var API = {
+    pack: pack, unpack: unpack,
     user: user,
     signedIn: function () { return !!user(); },
 
@@ -98,7 +117,8 @@
         .then(function (a) { return a.pull(); })
         .then(function (p) {
           var e = p && p.labs && p.labs.latin;
-          return e && typeof e === "object" ? { data: e.data || null, updated: Number(e.updated) || 0 } : null;
+          if (!e || typeof e !== "object") return null;
+          return unpack(e.data).then(function (d) { return { data: d, updated: Number(e.updated) || 0 }; });
         })
         .catch(function () { return null; });
     },
@@ -107,7 +127,7 @@
       if (!user()) return Promise.resolve(false);
       var at = Date.now();
       return auth()
-        .then(function (a) { a.push({ labs: { latin: { updated: at, data: state } } }, opts || {}); return true; })
+        .then(function (a) { return pack(state).then(function (d) { a.push({ labs: { latin: { updated: at, data: d } } }, opts || {}); return true; }); })
         .catch(function () { return false; });
     },
 

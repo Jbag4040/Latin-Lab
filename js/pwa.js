@@ -3,6 +3,7 @@
 (function (global) {
   "use strict";
   const nav = global.navigator, listeners = [];
+  const QUARTER = global.LAB_CHECK_MS || 15 * 60 * 1000;
   let offer = null, warm = () => {};
   const App = global.LabApp = {
     /** Running from its own icon, not in a browser tab. */
@@ -10,6 +11,8 @@
     android: /Android/i.test(nav.userAgent),
     canInstall: () => !!offer,
     offline: false,
+    /** A newer version is saved and waiting for a reload. */
+    update: false,
     onChange: (fn) => listeners.push(fn),
     async install() { if (!offer) return false; const o = offer; offer = null; o.prompt(); const c = await o.userChoice; tell(); return c.outcome === "accepted"; },
   };
@@ -24,7 +27,12 @@
   let asked = false; try { asked = global.localStorage.getItem("latinlab.sw") === "1"; } catch (e) { /* no storage */ }
   if (!("serviceWorker" in nav) || (local && !asked)) return;
   warm = () => nav.serviceWorker.ready.then((r) => { if (r.active) r.active.postMessage("warm"); });
-  nav.serviceWorker.addEventListener("message", (e) => { if (e.data && "offline" in e.data) { App.offline = e.data.offline; tell(); } });
+  nav.serviceWorker.addEventListener("message", (e) => { if (e.data && "offline" in e.data) { App.offline = e.data.offline; App.update = !!e.data.version && !!mine && e.data.version !== mine; tell(); } });
+  /* An app is often left open for days and only brought back to the front, which loads nothing. So
+     look for a new version then, at most every quarter of an hour. */
+  const mine = ((global.document.currentScript || { src: "" }).src.match(/v=(\d+)/) || [])[1];
+  let looked = Date.now();
+  global.document.addEventListener("visibilitychange", () => { if (!global.document.hidden && Date.now() - looked > QUARTER) { looked = Date.now(); warm(); } });
   global.addEventListener("load", () => {
     nav.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(() => {
       /* Someone saving data in a browser tab has not asked for the whole lab. */

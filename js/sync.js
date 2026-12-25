@@ -98,6 +98,33 @@
   }
 
   /**
+   * A state read from a file, from storage or from the account, with anything of the wrong kind
+   * dropped, so that one damaged value cannot break the pages that read it. `fresh` is an empty
+   * state, and says what kind each thing should be.
+   */
+  const MAPS = ["best", "weak", "vocab", "talk", "journey", "games", "steps", "days", "readPages", "stats", "plan", "daily", "seen"];
+  const kind = (v) => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v);
+  function sane(st, fresh) {
+    if (!isObj(st)) return { ...fresh };
+    const out = {};
+    for (const k of Object.keys(st)) {
+      const v = st[k], want = fresh[k];
+      if (k === "__proto__" || k === "constructor") continue;
+      if (MAPS.includes(k) ? !isObj(v) : want !== undefined && want !== null && v !== null && kind(v) !== kind(want)) continue;
+      if (kind(v) === "number" && !isFinite(v)) continue;
+      out[k] = v;
+    }
+    const all = { ...fresh, ...out };
+    all.stats = { ...fresh.stats };
+    for (const k in fresh.stats) { const s = (out.stats || {})[k]; if (isObj(s) && isFinite(s.r) && isFinite(s.w)) all.stats[k] = { ...s, r: +s.r, w: +s.w }; }
+    for (const k of ["weak", "vocab", "games"]) if (all[k]) all[k] = Object.fromEntries(Object.entries(all[k]).filter(([, v]) => isObj(v)));
+    for (const g of Object.values(all.games || {})) { if ("fill" in g && !isObj(g.fill)) delete g.fill; if ("found" in g && !(Array.isArray(g.found) && g.found.every(Number.isInteger))) delete g.found; }
+    if (all.tier !== null && all.tier !== undefined && ![1, 2, 3, 4].includes(all.tier)) all.tier = null;
+    if (all.plan && "visits" in all.plan && !isObj(all.plan.visits)) all.plan = { ...all.plan, visits: {} };
+    return all;
+  }
+
+  /**
    * Merge two Latin Lab states. `mine` is this device's; `theirs` is what came back from the
    * account. `theirsNewer` says which was written last, and decides only the fields that are a
    * current choice rather than an accumulation.
@@ -143,5 +170,5 @@
     };
   }
 
-  global.LSync = { mergeState, mergeMap, bestOfTwo, weakOfTwo, progressOfTwo };
+  global.LSync = { sane, mergeState, mergeMap, bestOfTwo, weakOfTwo, progressOfTwo };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -48,6 +48,7 @@ const LATER = [
   "js/vendor/linuxlab/auth.js",
   "js/vendor/linuxlab/config.js?v=20261215143658",
   "js/vendor/linuxlab/words.js?v=20261215143658",
+  "js/vendor/transformers/transformers.min.js",
   "js/voices.js?",
   "js/words-view.js?",
 /*/FILES*/
@@ -66,7 +67,9 @@ async function complete() {
 async function saved(req, loose) { const c = await complete(); return c ? c.match(req, { ignoreSearch: !!loose }) : undefined; }
 
 async function page(req) {
-  const net = fetch(req);
+  /* GitHub lets a page be reused for ten minutes without asking. Always ask: an unchanged page costs
+     next to nothing, and a changed one is what we are here for. */
+  const net = fetch(req.url, { cache: "no-cache" }).then((r) => (r.redirected ? fetch(req) : r));
   net.catch(() => {});
   const copy = await saved(here("./index.html"));
   if (!copy) return net;
@@ -90,6 +93,7 @@ async function warm() {
   if (!res.ok) return false;
   const html = await res.clone().text(), v = (html.match(/js\/app\.js\?v=(\d+)/) || [])[1];
   if (!v) return false;
+  const live = { offline: true, version: v };
   const name = NAME + String(v).padStart(6, "0"), c = await caches.open(name);
   if (!(await c.match(here(DONE)))) {
     const want = [...html.matchAll(/(?:src|href)="((?:js|css|img)\/[^"]+|manifest\.webmanifest)"/g)].map((m) => m[1]).concat(LATER.map((p) => (p.endsWith("?") ? `${p}v=${v}` : p)));
@@ -99,11 +103,13 @@ async function warm() {
     await c.put(here("./index.html"), res);
     await c.put(here(DONE), new Response(v));
   }
-  for (const k of await caches.keys()) if (k.startsWith(NAME) && k !== name) await caches.delete(k);
-  return true;
+  /* Keep one version back: a page opened before the update still asks for its own files. */
+  const old = (await caches.keys()).filter((k) => k.startsWith(NAME) && k !== name).sort().reverse();
+  for (const k of old.slice(1)) await caches.delete(k);
+  return live;
 }
 self.addEventListener("message", (e) => {
   if (e.data !== "warm") return;
   job = job || warm().catch(() => false).finally(() => { job = null; });
-  e.waitUntil(job.then((ok) => { if (e.source) e.source.postMessage({ offline: ok }); }));
+  e.waitUntil(job.then((ok) => { if (e.source) e.source.postMessage(ok || { offline: false }); }));
 });

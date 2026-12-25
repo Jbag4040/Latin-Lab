@@ -5,11 +5,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# The tests install packages from npm, so that job may only read. Only the jobs that publish, which
+# run nothing but GitHub's own actions, are allowed to publish.
 permissions:
   contents: read
-  pages: write
-  id-token: write
-  actions: read # deploy-pages v5 lists the run's artifacts and needs this
 
 concurrency:
   group: pages
@@ -20,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -43,7 +44,7 @@ jobs:
       - run: node tests/stepstest.js
       - run: node tests/gamestest.js
       - run: node tests/apptest.js
-      - run: npm install --prefix tools --no-audit --no-fund
+      - run: npm ci --prefix tools --ignore-scripts --no-audit --no-fund
       - run: node tests/glosstest.js
       - run: node tools/build-gloss.mjs --check
       - run: node tools/build-alts.mjs --check
@@ -60,19 +61,37 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Only what the site needs is published, and every publish gets a version number of its own.
+      # The installed app takes an update when that number changes, so this is what guarantees that
+      # a push reaches every phone, whether or not anybody remembered to raise it by hand.
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js .nojekyll LICENSE css js img _site/
+          V=$(date -u +%Y%m%d%H%M%S)
+          sed -i -E "s/\?v=[0-9]+/?v=$V/g" _site/index.html
+          grep -q "js/app.js?v=$V" _site/index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: _site
           # From v4 this action drops dotfiles, which would lose .nojekyll.
-          # .git and .github are still excluded either way.
           include-hidden-files: true
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+      actions: read # deploy-pages v5 lists the run's artifacts and needs this
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

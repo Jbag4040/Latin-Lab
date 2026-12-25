@@ -138,6 +138,7 @@
   /* ───────── crossword ───────── */
   function crossword(h, X, n) {
     const cw = setOf("crossword")[n - 1], g = G.build(cw), saved = X.get(cw.id) || {};
+    if (saved.solved && !saved.fill) saved.fill = Object.fromEntries([...g.cells].map(([id, c]) => [id, c.ch]));   // only the mark is kept
     const st = { fill: Object.assign({}, saved.fill), word: g.across[0] || g.words[0], at: null, bad: null, helped: !!saved.helped, won: null };
     st.at = st.word.cells[0];
     const holder = h("div", { class: "gs-grid", style: `width:${cw.level > 1 ? 100 : Math.min(100, (cw.w / 15) * 100).toFixed(1)}%;--cols:${cw.w}` }), scroller = h("div", { class: "gscroll" }, holder);
@@ -145,7 +146,7 @@
     /* The keyboard on a phone only opens for a real field, so one sits over the grid unseen. */
     const field = h("input", { class: "gfield", type: "text", autocomplete: "off", autocapitalize: "characters", spellcheck: "false", "aria-label": "Type a letter; arrow keys move" });
     const clueEls = new Map();
-    const store = () => X.put(cw.id, { fill: st.fill, helped: st.helped, done: (X.get(cw.id) || {}).done });
+    const store = () => X.put(cw.id, Object.assign({ helped: st.helped, done: (X.get(cw.id) || {}).done }, G.solved(g, st.fill) ? { solved: 1 } : { fill: st.fill }));
 
     function draw() {
       holder.replaceChildren(crossGrid(g, cw, st), field);
@@ -207,10 +208,10 @@
   /* ───────── word find ───────── */
   function wordfind(h, X, n) {
     const wf = setOf("wordfind")[n - 1], saved = X.get(wf.id) || {}, size = wf.grid.length;
-    const st = { found: (saved.found || []).slice(), drag: null, from: null, cursor: null, latin: wf.level === 1, helped: !!saved.helped };
+    const st = { found: saved.solved ? wf.words.map((_, i) => i) : (saved.found || []).slice(), drag: null, from: null, cursor: null, latin: wf.level === 1, helped: !!saved.helped };
     const holder = h("div", { class: "gs-grid gfind", tabindex: "0", role: "application", "aria-label": "Word find grid. Drag across a word, or tap its first and last letters. With a keyboard, arrows move and Enter marks each end." });
     const list = h("div", { class: "gs-words" }), note = h("div", {});
-    const store = () => X.put(wf.id, { found: st.found, helped: st.helped, done: (X.get(wf.id) || {}).done });
+    const store = () => X.put(wf.id, Object.assign({ helped: st.helped, done: (X.get(wf.id) || {}).done }, st.found.length === wf.words.length ? { solved: 1 } : { found: st.found }));
     function words() {
       list.replaceChildren(
         h("p", { class: "gcount" }, `${st.found.length} of ${wf.words.length} found`),

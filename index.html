@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- What this page may load and talk to. Code comes from this site only; anything else is refused
+       by the browser, so a mistake or a tampered file elsewhere cannot run here. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://commons.wikimedia.org https://upload.wikimedia.org; font-src 'self'; media-src 'self' blob:; connect-src 'self' blob: https://linux-lab-api.jmayo-dev.workers.dev http://127.0.0.1:8787 https://cdn.jsdelivr.net/npm/@huggingface/ https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Latin Lab — translate the real thing</title>
   <meta name="description" content="Practice Latin composition: you are given the English, you write the Latin, and every mistake is explained. More than 200 real passages, for adults who already have some Latin.">
@@ -9,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="img/app/maskable-192.png">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%237a2e1d'/%3E%3Ctext x='50' y='72' font-size='64' font-family='Georgia,serif' text-anchor='middle' fill='%23f4ead5'%3EL%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css?v=48">
+  <link rel="stylesheet" href="css/styles.css?v=49">
 </head>
 <body>
   <a class="skip" href="#app">Skip to content</a>
@@ -34,45 +37,45 @@
 
   <noscript><p class="wrap">Latin Lab needs JavaScript to run. It works without an account and has no tracking.</p></noscript>
 
-  <script src="js/ll.js?v=48"></script>
-  <script src="js/icons.js?v=48"></script>
-  <script src="js/art.js?v=48"></script>
-  <script src="js/grammar.js?v=48"></script>
-  <script src="js/engine.js?v=48"></script>
+  <script src="js/ll.js?v=49"></script>
+  <script src="js/icons.js?v=49"></script>
+  <script src="js/art.js?v=49"></script>
+  <script src="js/grammar.js?v=49"></script>
+  <script src="js/engine.js?v=49"></script>
   <!--DATA-->
-  <script src="js/data/books-index.js?v=48"></script>
-  <script src="js/data/batch01.js?v=48"></script>
-  <script src="js/data/batch02.js?v=48"></script>
-  <script src="js/data/batch03.js?v=48"></script>
-  <script src="js/data/batch04.js?v=48"></script>
-  <script src="js/data/batch05.js?v=48"></script>
-  <script src="js/data/batch06.js?v=48"></script>
-  <script src="js/data/batch07.js?v=48"></script>
-  <script src="js/data/batch08.js?v=48"></script>
-  <script src="js/data/batch09.js?v=48"></script>
-  <script src="js/data/batch10.js?v=48"></script>
-  <script src="js/data/batch11.js?v=48"></script>
-  <script src="js/data/batch12.js?v=48"></script>
-  <script src="js/data/batch13.js?v=48"></script>
-  <script src="js/data/batch14.js?v=48"></script>
-  <script src="js/data/classics-v1.js?v=48"></script>
-  <script src="js/data/batch15.js?v=48"></script>
-  <script src="js/data/alts.js?v=48"></script>
+  <script src="js/data/books-index.js?v=49"></script>
+  <script src="js/data/batch01.js?v=49"></script>
+  <script src="js/data/batch02.js?v=49"></script>
+  <script src="js/data/batch03.js?v=49"></script>
+  <script src="js/data/batch04.js?v=49"></script>
+  <script src="js/data/batch05.js?v=49"></script>
+  <script src="js/data/batch06.js?v=49"></script>
+  <script src="js/data/batch07.js?v=49"></script>
+  <script src="js/data/batch08.js?v=49"></script>
+  <script src="js/data/batch09.js?v=49"></script>
+  <script src="js/data/batch10.js?v=49"></script>
+  <script src="js/data/batch11.js?v=49"></script>
+  <script src="js/data/batch12.js?v=49"></script>
+  <script src="js/data/batch13.js?v=49"></script>
+  <script src="js/data/batch14.js?v=49"></script>
+  <script src="js/data/classics-v1.js?v=49"></script>
+  <script src="js/data/batch15.js?v=49"></script>
+  <script src="js/data/alts.js?v=49"></script>
   <!--/DATA-->
-  <script src="js/verbs.js?v=48"></script>
-  <script src="js/nouns.js?v=48"></script>
-  <script src="js/journey.js?v=48"></script>
-  <script src="js/data/content-index.js?v=48"></script>
-  <script src="js/diff.js?v=48"></script>
-  <script src="js/sync.js?v=48"></script>
-  <script src="js/review.js?v=48"></script>
-  <script src="js/words.js?v=48"></script>
-  <script src="js/read.js?v=48"></script>
-  <script src="js/read-view.js?v=48"></script>
-  <script src="js/plan.js?v=48"></script>
-  <script src="js/plan-view.js?v=48"></script>
-  <script src="js/pwa.js?v=48"></script>
-  <script src="js/account.js?v=48"></script>
-  <script src="js/app.js?v=48"></script>
+  <script src="js/verbs.js?v=49"></script>
+  <script src="js/nouns.js?v=49"></script>
+  <script src="js/journey.js?v=49"></script>
+  <script src="js/data/content-index.js?v=49"></script>
+  <script src="js/diff.js?v=49"></script>
+  <script src="js/sync.js?v=49"></script>
+  <script src="js/review.js?v=49"></script>
+  <script src="js/words.js?v=49"></script>
+  <script src="js/read.js?v=49"></script>
+  <script src="js/read-view.js?v=49"></script>
+  <script src="js/plan.js?v=49"></script>
+  <script src="js/plan-view.js?v=49"></script>
+  <script src="js/pwa.js?v=49"></script>
+  <script src="js/account.js?v=49"></script>
+  <script src="js/app.js?v=49"></script>
 </body>
 </html>

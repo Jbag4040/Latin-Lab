@@ -92,6 +92,14 @@ const same = (got, want, m) => ok(JSON.stringify(got) === JSON.stringify(want), 
   const g = S.mergeState({ games: { c1: { fill: { "0,0": "A" }, at: 5 }, f1: { done: 9, found: [], at: 9 } } }, { games: { c1: { fill: { "0,0": "B" }, at: 7 }, f1: { found: [1], at: 12 }, f2: { found: [0], at: 1 } } }, true).games;
   same([g.c1.fill["0,0"], g.f1.done, g.f1.found, !!g.f2], ["B", 9, [1], true], "a puzzle keeps its latest state, and stays finished");
 }
+{
+  const fresh = { xp: 0, streak: 0, tier: null, best: {}, weak: {}, games: {}, plan: { visits: {} }, stats: { verb: { r: 0, w: 0 } } };
+  const good = { xp: 5, streak: 3, tier: 2, best: { a: 90 }, weak: { b: { misses: 1 } }, games: { x1: { fill: { "0,0": "A" } } }, plan: { visits: { c: 1 }, start: "d" }, stats: { verb: { r: 2, w: 1 } }, later: "kept" };
+  same(S.sane(good, fresh), good, "a sound state is not touched");
+  const bad = JSON.parse('{"xp":"<b>","tier":"x","best":7,"weak":{"b":"x"},"games":{"x1":{"fill":"x"},"f1":{"found":"x"}},"plan":{"visits":"x"},"stats":"x","__proto__":{"p":1}}');
+  same(S.sane(bad, fresh), { ...fresh, games: { x1: {}, f1: {} } }, "damaged values are dropped, and only those");
+  same(({}).p, undefined, "a file cannot reach other objects");
+}
   const w = S.mergeState({ vocab: { a: { sid: "a", reps: 3, last: 9, misses: 1 }, b: { sid: "b", reps: 1, last: 1 } } }, { vocab: { a: { sid: "a", reps: 1, last: 5, misses: 2 }, c: { sid: "c", reps: 0, last: 2 } } }, true);
   eq(Object.keys(w.vocab).join(), "a,b,c", "words from both devices are kept");
   eq(w.vocab.a.reps, 3, "and a word follows the device that reviewed it last");

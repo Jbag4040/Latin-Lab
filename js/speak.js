@@ -21,7 +21,20 @@
   "use strict";
 
   const MODEL = "onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX";
-  const TRANSFORMERS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2";
+  /* No code comes from anywhere but this site. The library is a verbatim copy of the published
+     @huggingface/transformers 3.0.2 (js/vendor/transformers/, Apache 2.0). Its engine is a 21 MB
+     WebAssembly file, too big to keep here, so that is fetched as data, compared with the
+     fingerprint of the published package, and used only if it matches to the last byte. */
+  const LIBRARY = new URL("js/vendor/transformers/transformers.min.js", (global.document || { baseURI: "file:///" }).baseURI).href;
+  const ENGINE = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/dist/ort-wasm-simd-threaded.jsep.wasm";
+  const ENGINE_PRINT = "YwmCW7GU1BTwgrsrUCkNkrjIS+MaWJagggJu/w4TBm57XrSs22XKinsV+yEu90CO";
+  async function engine() {
+    const res = await fetch(ENGINE);
+    if (!res.ok) throw new Error("The speech engine could not be fetched (" + res.status + ")");
+    const bytes = await res.arrayBuffer(), sum = new Uint8Array(await crypto.subtle.digest("SHA-384", bytes));
+    if (btoa(String.fromCharCode(...sum)) !== ENGINE_PRINT) throw new Error("The speech engine is not the file it should be, so it was not used");
+    return URL.createObjectURL(new Blob([bytes], { type: "application/wasm" }));
+  }
   const SAMPLE_RATE = 16000;
 
   /* ── recording ───────────────────────────────────────────────────────────────────── */
@@ -208,7 +221,8 @@
     if (net) return net;
     if (loading) return loading;
     loading = (async () => {
-      const t = await import(/* webpackIgnore: true */ TRANSFORMERS);
+      const [t, wasm] = await Promise.all([import(LIBRARY), engine()]);
+      t.env.backends.onnx.wasm.wasmPaths = { wasm };
       t.env.allowLocalModels = false;
 
       /* vocab.json maps symbol -> id; we need the reverse to read the argmax back. */

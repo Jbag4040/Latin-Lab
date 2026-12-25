@@ -296,6 +296,8 @@
     stats: { vocab: { r: 0, w: 0 }, verb: { r: 0, w: 0 }, case: { r: 0, w: 0 }, syntax: { r: 0, w: 0 } },
   });
 
+  const tidy = (st) => (window.LSync ? LSync.sane(st, blank()) : Object.assign(blank(), st));
+
   /* ───────── admin mode ─────────
      The hub and Linux Lab share one origin with this lab, so the maintenance login typed at
      either of them is read here out of sessionStorage. It unlocks the course and keeps this
@@ -331,7 +333,7 @@
       return;
     }
     me = reg.list.find((p) => p.id === reg.current) || null;
-    state = me ? Object.assign(blank(), rd(pk(me.id), {})) : blank();
+    state = me ? tidy(rd(pk(me.id), {})) : blank();
     /* Records written before the scheduler existed carry a bare resolved flag. Bring
        them onto the ladder once, here, so nothing else has to know two shapes. */
     if (window.LR && LR.migrate(state.weak, Date.now()) && me && !ADMIN) save();
@@ -404,7 +406,7 @@
          and signing in on a second device before that would look like it had all been lost. */
       if (!remote || !remote.data) { pushState(); return; }
       const mineAt = state.savedAt || 0;
-      const merged = LSync.mergeState(state, remote.data, (remote.updated || 0) > mineAt);
+      const merged = LSync.mergeState(state, tidy(remote.data), (remote.updated || 0) > mineAt);
       state = merged;
       save();      // saving pushes, so the account ends up holding the union
       route();
@@ -791,7 +793,7 @@
         const hash = pass.value ? await sha(salt + pass.value) : null;
         reg.list.push({ id, name: n, salt, hash, created: Date.now() });
         saveReg();
-        const data = imp && imp.checked ? Object.assign(blank(), rd(OLD_KEY, {})) : blank();
+        const data = imp && imp.checked ? tidy(rd(OLD_KEY, {})) : blank();
         if (imp && imp.checked) localStorage.setItem(OLD_KEY + ".imported", "1");
         wr(pk(id), data);
         startSession(id);
@@ -910,6 +912,12 @@
         h("div", { class: "btns" }, window.LabApp.canInstall() ? installButton() : null,
           h("button", { class: "btn ghost", type: "button", onclick: () => { wr(APP_KEY, 1); route(); } }, "Not now"))));
   }
+  /* Never reload by itself: somebody may be in the middle of a sentence. */
+  if (window.LabApp) window.LabApp.onChange(() => {
+    if (!window.LabApp.update || document.querySelector(".newver")) return;
+    document.body.append(h("div", { class: "newver", role: "status" }, h("span", {}, "A new version of Latin Lab is ready."),
+      h("button", { class: "btn small", type: "button", onclick: () => location.reload() }, "Use it"), h("button", { class: "btn ghost small", type: "button", onclick: (e) => e.target.parentNode.remove() }, "Later")));
+  });
   if (window.LabApp) window.LabApp.onChange(() => { const r = location.hash.replace(/^#\/?/, ""); if (window.scrollY < 60 && (!r || r === "about")) route(); });   // never under somebody who is reading
 
   function homeView() {
@@ -1865,7 +1873,7 @@
             const d = JSON.parse(t);
             if (!d || d.app !== "latinlab" || !d.state || typeof d.state.best !== "object") throw new Error("bad file");
             if (!confirm("Replace this profile’s progress with the file’s contents?")) return;
-            state = Object.assign(blank(), d.state); save(); route(); toast("Progress imported.");
+            state = tidy(d.state); save(); route(); toast("Progress imported.");
           }).catch(() => toast("That doesn’t look like a Latin Lab progress file."));
         } }))));
 

@@ -25,4 +25,19 @@ const size = (f) => { const b = fs.readFileSync(path.join(root, f)); return `${b
 for (const i of [...man.icons, ...man.screenshots]) ok(size(i.src) === i.sizes, `${i.src} is ${i.sizes}`);
 for (const p of ["any", "maskable"]) for (const s of ["192x192", "512x512"]) ok(man.icons.some((i) => i.purpose === p && i.sizes === s), `${p} icon at ${s}`);
 for (const s of man.shortcuts) ok(new RegExp(`"${s.url.slice(4)}"`).test(app), s.name + " shortcut goes somewhere");
+/* ── what may run on somebody else's device ──
+   The page's own policy, and the publishing workflow, are the two things standing between a bad
+   package or a tampered server and every learner's phone. Loosening either should be a decision. */
+const policy = Object.fromEntries((html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || ["", ""])[1].split(";").map((d) => { const [k, ...v] = d.trim().split(/\s+/); return [k, v]; }));
+ok((policy["script-src"] || []).join(" ") === "'self' 'wasm-unsafe-eval'", "scripts come from this site only");
+ok((policy["default-src"] || []).join() === "'none'" && (policy["object-src"] || []).join() === "'none'" && (policy["base-uri"] || []).join() === "'none'", "everything not named is refused");
+ok(html.indexOf("Content-Security-Policy") < html.indexOf("<link") && !/<script(?![^>]*\bsrc="js\/)[^>]*>/.test(html) && !/\son\w+="/.test(html), "the policy comes first, and there is no inline script");
+const ours = walk("js").filter((f) => f.endsWith(".js") && !f.startsWith("js/vendor/transformers/"));
+for (const f of ours) ok(!/\beval\(|new Function|document\.write|insertAdjacentHTML|outerHTML|srcdoc/.test(read(f)), f + " builds no code or markup out of text");
+ok(ours.filter((f) => /innerHTML/.test(read(f))).join() === "js/art.js,js/icons.js", "only the two files of fixed drawings use innerHTML");
+const sum = require("crypto").createHash("sha384").update(fs.readFileSync(path.join(root, "js/vendor/transformers/transformers.min.js"))).digest("base64");
+ok(sum === "1ADlDqSOVQN+xbi6802sdzjukvR/CFMYsTmIFcJaOFxvgS2m9qTq+czAgXaIbnKc", "the speech library is the published file, unaltered");
+const flow = read(".github/workflows/pages.yml").replace(/\r/g, ""), testJob = flow.slice(flow.indexOf("  test:"), flow.indexOf("  build:"));
+ok(/\npermissions:\n  contents: read\n\n/.test(flow) && !/write/.test(testJob) && /npm ci [^\n]*--ignore-scripts/.test(testJob), "the job that installs packages cannot publish");
+ok(/sed -i -E "s\/\\\?v=/.test(flow), "every publish gets its own version, so the app always updates");
 console.log(`${n - bad} of ${n} app checks passed`); process.exit(bad ? 1 : 0);
