@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Checks the generated verb paradigms against forms written out by hand.
  *
  * The cheat sheet builds about five hundred forms from stems and ending sets. That keeps the

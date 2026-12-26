@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* ───────────────────────────────────────────────────────────────────────────────────
  * Merging one account's Latin Lab progress across two devices.
  *

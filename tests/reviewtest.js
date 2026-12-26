@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for the review scheduler in js/review.js.
  *
  * The scheduler is the one part of the lab whose behaviour you cannot see by using it:

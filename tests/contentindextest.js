@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for the generated content manifest (js/data/content-index.js).
  *
  * Colloquia and the speaking journey are no longer in the eager load — 80 KB gzipped between

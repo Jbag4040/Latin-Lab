@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Delete whole passages by id: node tools/rm-passage.js id1 id2 ...  (paren-balanced, not regex) */
 const fs = require("fs"), path = require("path");
 const dataDir = path.join(__dirname, "..", "js", "data");

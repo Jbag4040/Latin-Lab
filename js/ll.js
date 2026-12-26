@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Latin Lab — registry and authoring helpers (loaded before any data file). */
 (function (g) {
   const LL = (g.LL = g.LL || { passages: [], books: [] });

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The journey: the map, the road, and where each lesson sits on it.
  *
  * The speaking trainer is a route through the empire. Each city is one lesson; a city opens

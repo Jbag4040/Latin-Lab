@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Six speakers for the conversations.
  *
  * There is no Latin text-to-speech voice. There is no such thing on any platform, because

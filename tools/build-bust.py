@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 """Engraves img/cicero.svg from a photograph of a statue of Cicero.
 
     python3 tools/build-bust.py photo.webp        (needs numpy, opencv-python, scikit-image)

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Generates js/data/forms.js: for words in each practice sentence, the dictionary form (for the
  * Gaps step) and other forms of the same word that are wrong there (for the Choose step).
  *

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for the Latin diff (js/diff.js).
  *
  * The diff is shown next to a mark the learner has just been given, which makes disagreeing

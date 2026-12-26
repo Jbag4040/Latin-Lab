@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Checks the generated noun, adjective and pronoun tables against forms written by hand.
  *
  * Same reasoning as tests/verbtest.js: generating the declensions keeps them agreeing with

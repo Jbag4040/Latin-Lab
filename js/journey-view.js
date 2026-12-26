@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The journey's two screens: the map, and a city's lesson.
  *
  * app.js calls window.JourneyView(h, X) for the map and window.CityView(h, X, id) for a

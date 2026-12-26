@@ -9,5 +9,7 @@
     "build:gloss": "node tools/build-gloss.mjs",
     "audit": "node tools/audit.js",
     "lint:specs": "node tools/lint-specs.js --write"
-  }
+  },
+  "author": "Jonathan Philip Mayo",
+  "license": "UNLICENSED"
 }

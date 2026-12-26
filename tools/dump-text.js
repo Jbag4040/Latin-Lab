@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 const fs=require("fs"),path=require("path"),root=path.join(__dirname,"..");
 require(path.join(root,"js","ll.js"));require(path.join(root,"js","grammar.js"));
 const Engine=require(path.join(root,"js","engine.js"));

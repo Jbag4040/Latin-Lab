@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Checks how device voices are cast to the six speakers.
  *
  * This cannot be tested in a browser: a headless one has no voices at all, and a real one

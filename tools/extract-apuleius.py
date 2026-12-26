@@ -1,3 +1,4 @@
+# Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 # Pull one book of Apuleius' Metamorphoses out of the Perseus TEI as chapter -> text.
 import re, json, sys, unicodedata
 SRC = "tools/.corpus/data/phi1212/phi002/phi1212.phi002.perseus-lat1.xml"

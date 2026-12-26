@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Draws the first three practice steps inside the exercise panel. What is asked and how it is
  * marked is js/steps.js; what it is worth is the app's business (X.record). */
 (function (global) {

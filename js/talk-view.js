@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Colloquia: the list of dialogues, and one dialogue being worked through.
  *
  * The interaction is drag-and-drop, with two things worth saying about it.

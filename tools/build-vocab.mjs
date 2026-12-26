@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Generates js/data/vocab.js: the words worth learning in each practice passage.
  *
  * Most Latin forms can belong to more than one dictionary word, and a card with the wrong one

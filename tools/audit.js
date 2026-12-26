@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Content audit: finds over-permissive specs, duplicate Latin, and suspicious chunks.
 // Run: node tools/audit.js [--dump]
 const fs = require("fs"), path = require("path");

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Draws img/college.svg and img/laurel.svg: the scene and the corners behind the puzzles, in the
  * manner of an old engraving, to sit with the bust of Cicero (tools/build-bust.py). Tone is made
  * the way an engraver makes it, by ruling lines closer and crossing them. The light comes from the

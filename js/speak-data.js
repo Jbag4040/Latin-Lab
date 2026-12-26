@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Drills for the speaking trainer (#/speak).
  *
  * Everything here is macronised, because js/phon.js cannot place the stress without knowing

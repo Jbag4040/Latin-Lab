@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Checks the Latin phonology engine against words whose division and stress are not in dispute.
  *
  * The speaking trainer scores a recording against what js/phon.js says the learner should have

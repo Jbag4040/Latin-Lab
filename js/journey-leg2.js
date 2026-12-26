@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Leg II — the Via Appia: the stress rule.
  *
  * Down the queen of roads from the Alban hills to the sea, following the stops Horace made

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for the practice steps: what is taken out of a sentence, the options offered, and the
  * marking. The dangerous failure here is a "wrong" option that is right, so that is checked for
  * every option in the lab.

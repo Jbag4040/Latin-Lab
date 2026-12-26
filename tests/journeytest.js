@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Checks the journey: the route's integrity, and the pronunciation of every drill item.
  *
  * The second half is the important one. The lab tells a learner which syllable to stress,

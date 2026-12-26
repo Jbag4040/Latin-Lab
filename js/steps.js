@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* ───────────────────────────────────────────────────────────────────────────────────
  * The first three practice steps: what to take out of a sentence, and how to mark what goes
  * back in. No DOM; js/steps-view.js draws it.

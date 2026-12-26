@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Checks the conversation data.
  *
  * The thing this has to protect against is a dialogue that cannot be answered: no correct

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Vocabulary for crosswords 1-40, written by hand: "Latin title|English title|word=clue,...".
  * None of these words is in a word find (tools/puzzle-words.js), and none is in two lists;
  * tools/build-games.mjs refuses to build otherwise. Verbs are in the first person singular. */

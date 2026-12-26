@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Colloquia — short spoken exchanges.
  *
  * Each dialogue is a handful of turns. The other speaker says a line; you choose your reply

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Latin Lab as an app on a phone: the offline copy (sw.js), and the install button.
  * window.LabApp tells the views what to show; nothing here is needed to use the lab. */
 (function (global) {

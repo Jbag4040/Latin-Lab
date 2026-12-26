@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The puzzles must be solvable, and must print. */
 "use strict";
 const fs = require("fs"), path = require("path"), root = path.join(__dirname, "..");

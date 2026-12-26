@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Makes the forms of regular words from their dictionary entries, for the puzzles. Every form is
  * then read back by Whitaker's Words, and dropped unless the dictionary finds the same parse
  * under the same headword. Where good Latin has two endings (-e or -i, -um or -ium, -ris or

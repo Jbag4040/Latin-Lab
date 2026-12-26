@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for reading mode (js/read.js).
  *
  * The thing that must not break here is the text itself. Reading mode rebuilds each page out

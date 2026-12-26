@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* A bench for tightening a single spec.
  *
  * `tools/audit.js` says a spec is too broad; it does not say what to replace it with. Trying

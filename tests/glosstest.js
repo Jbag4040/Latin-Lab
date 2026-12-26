@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for the per-word dictionary (js/data/gloss-book-*.js, tools/build-gloss.mjs).
  *
  * The dictionary is generated, so the interesting failures are not in its content — that comes

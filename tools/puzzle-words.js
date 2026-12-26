@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The words and sayings the puzzles are made from, written by hand.
  * Themes 1-40 are the easy word finds, 41-80 the medium ones: "Latin title|English title|word=meaning,word=meaning,…". Verbs are in the first
  * person singular, as a dictionary has them. tools/build-games.mjs checks every word against

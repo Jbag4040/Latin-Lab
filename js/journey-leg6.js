@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Leg VI — the return: verse, and home.
  *
  * Over the Alps and down through Cisalpine Gaul to Rome, by way of the poets. Three of

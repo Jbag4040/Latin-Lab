@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* tests/plantest.js — Via Rōmāna, the lesson plan.
  *
  * Two things matter here and nothing else much does. First, that every requirement points

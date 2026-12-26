@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Latin Lab — a small set of original classical line-art icons.
  * Every icon is hand-drawn SVG (no icon font, no external request).
  * Icon(name, opts) returns a ready-to-append <svg> element.

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Generates js/data/games.js: 120 crosswords and 120 word finds, each in three sets of forty that
  * grow harder and longer.
  *

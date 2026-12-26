@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Leg III — Graecia: the consonants.
  *
  * Across the Adriatic from Brundisium, the crossing every Roman going east had to make.

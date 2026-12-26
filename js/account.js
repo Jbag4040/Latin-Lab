@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Shared account for the jmayo-dev labs.
  *
  * Latin Lab and Linux Lab are served from one origin, so they share one localStorage and

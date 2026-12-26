@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Run with: node tests/selftest.js            (add --dump to write tools/latin-dump.json for tools/verify-latin.py)
 // Verifies the content in both directions: tags valid, every model translation earns 100%,
 // the author's own Latin earns 100%, junk earns 0%,

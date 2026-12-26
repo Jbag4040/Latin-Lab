@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /*
  * Latin Lab — grading engine (no DOM; runs in the browser and in Node tests).
  *

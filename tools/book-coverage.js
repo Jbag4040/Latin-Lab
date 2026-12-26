@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Checks that a book's pages reproduce the source chapters with nothing dropped.
  *
  * selftest proves every page's Latin is graded correctly and verify-latin.py proves each

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Leg V — Africa and Hispania: words joined.
  *
  * West along the African shore and across to Spain. Up to now every item has been a single

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Checks the syllable-nucleus detector in js/speak.js against synthetic speech-shaped audio.
  *
  * The trainer tells a learner "you said four syllables, the word has three". If the detector

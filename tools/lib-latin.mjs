@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* What the generators share: reading a form with Whitaker's Words, choosing which dictionary
  * word a form is in its sentence, and the endings from which forms are built and then checked.
  * Used by build-alts, build-vocab and build-forms. Nothing here ships. */

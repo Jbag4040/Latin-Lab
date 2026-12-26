@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Generates js/data/content-index.js — the manifest that lets Colloquia and the speaking
  * journey load on demand, the way the books already do.
  *

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Latin Lab — UI. No framework, no build step. The only calls out are account sync and the
    photographs; see "Your data" on the About page, and keep it true. */
 (function () {

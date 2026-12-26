@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /*
  * Spec linter. An alternative is redundant when another alternative in the same group
  * already matches it ("remain*" makes "will remain" and "shall remain" dead weight,

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Replacements for passages that duplicated Latin already in the library. */
 (function () {
   const { S, P, add } = LL;

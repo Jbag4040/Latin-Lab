@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Generates js/data/alts.js: which other Latin words are as good as the author's.
  *
  * Composing is marked against the author's own wording, so *cur* for *quare* used to be marked

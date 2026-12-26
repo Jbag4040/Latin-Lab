@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 // Regenerates the <script> tags for js/data/*.js inside index.html (between the DATA markers).
 // Run after adding or removing a data file:  node tools/update-index.js
 const fs = require("fs"), path = require("path");

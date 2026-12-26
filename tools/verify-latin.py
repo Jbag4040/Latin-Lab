@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved.
 """
 Check every Latin sentence in the library against the Perseus Digital Library corpus
 (PerseusDL/canonical-latinLit on GitHub). Developer tool; the site itself does not need it.

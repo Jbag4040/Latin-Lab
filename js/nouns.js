@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Noun, adjective and pronoun paradigms for the cheat sheet (#/nouns).
  *
  * Same approach as js/verbs.js: ending sets plus stems, assembled by build(). Declensions are

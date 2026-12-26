@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The rules of the two puzzles, with no DOM: numbering a crossword, moving round it, checking
  * it, and finding a drag's word in a word find. The puzzles are in js/data/games.js. */
 (function (global) {

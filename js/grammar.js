@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /*
  * Latin Lab — grammar tag library.
  * Compact passages tag each chunk of Latin with a key from this table.

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for the cross-device merge (js/sync.js).
  *
  * This is the one piece of the lab that can destroy work rather than merely getting something

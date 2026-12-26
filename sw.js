@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The installed app's offline copy.
  *
  * Every page load asks the network first, so a push to GitHub reaches the app at its next start.

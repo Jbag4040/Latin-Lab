@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for marking a Latin answer: what is accepted besides the author's own words, what is
  * said about a wrong one, and what a hint gives away.
  *

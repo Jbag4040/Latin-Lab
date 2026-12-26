@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Generates js/data/books-index.js — the manifest that lets the books load on demand.
  *
  * The three Golden Ass files are 302 KB gzipped, 47% of everything the site ships, and until

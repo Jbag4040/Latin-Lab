@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The Words page: #/words, #/words/run and #/words/from/<passage id>.
  * What to ask and how to schedule it is js/words.js; this only draws it. */
 (function (global) {

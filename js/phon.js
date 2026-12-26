@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Classical Latin phonology: spelling → phonemes → syllables → stress.
  *
  * All three steps are deterministic. Latin orthography is very nearly phonemic, syllable

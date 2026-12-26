@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The speaking trainer's view (#/speak), kept out of app.js because it is a page of its own
  * with its own state: a microphone, a recording in flight, and an optional model download.
  *

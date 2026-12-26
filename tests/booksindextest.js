@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for the generated books manifest (js/data/books-index.js).
  *
  * The books are no longer in the eager load: the browser gets this manifest, and the 302 KB of

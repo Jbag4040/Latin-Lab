@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* The installed app: what Android needs to offer it, and an offline copy with nothing missing.
  *   node tests/apptest.js          (--write refreshes the file list in sw.js) */
 "use strict";

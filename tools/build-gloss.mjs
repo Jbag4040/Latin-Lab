@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Generates js/data/gloss-*.js — a per-word dictionary for every Latin form in the lab.
  *
  * Reading mode can already tell you what a clause means, because an author wrote a gloss for

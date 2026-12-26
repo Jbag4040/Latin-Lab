@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Verb paradigms and learning techniques for the cheat sheet (#/verbs).
  *
  * The tables are generated from stems and ending sets rather than typed out, for two reasons:

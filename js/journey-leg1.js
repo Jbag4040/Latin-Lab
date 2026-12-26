@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Leg I — Latium: the vowels.
  *
  * Four lessons within sight of Rome, before the road goes anywhere. The order is forced by

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* ───────────────────────────────────────────────────────────────────────────────────
  * Reading mode: turning a book page back into prose you can read.
  *

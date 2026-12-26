@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Latin Lab — the art programme.
  *
  * A small, curated set of Greek and Roman objects and sites, every one of them

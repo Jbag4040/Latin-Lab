@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Tests for vocabulary review: the word list, the choice of words, the gap, and the timetable.
  *
  * Run with: node tests/wordstest.js

@@ -1,3 +1,4 @@
+/* Latin Lab © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Builds js/journey-map.js — the coastline — from Natural Earth data.
  *
  * The first version of this map was a coastline I drew from memory: about a hundred points
