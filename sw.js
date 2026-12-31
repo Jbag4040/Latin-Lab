@@ -15,7 +15,7 @@ const NAME = "latinlab-", DONE = "./__complete";
  * asks for with the page's version number. tests/apptest.js checks that nothing is missing. */
 const LATER = [
 /*FILES*/
-  "img/app/icon-192.png",
+  "img/app/badge-192.png",
   "img/cicero.svg?v=2",
   "img/college.svg?v=2",
   "img/laurel.svg?v=2",
