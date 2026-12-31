@@ -116,6 +116,8 @@ These supersede anything further down that disagrees with them.
 - The site installs as an app from Chrome: its own icon, full screen, shortcuts, and everything but the
   Wikimedia photographs and online voices without a connection. `manifest.webmanifest` describes it, `sw.js`
   keeps the offline copy, `js/pwa.js` holds the install button, and `img/app/` the icon and screenshots.
+- Every size of the icon is cut from `tools/icon/latin-badge.jpg` by `tools/build-icons.py`. Phones and browsers
+  remember an icon by its address, so a new picture needs new file names too.
 - Every push reaches the app. The publishing workflow stamps each publish with its own version number, and
   the app takes an update when that number changes, swapping it in only once every file has arrived. It
   looks at each start, and when brought back to the front after a quarter of an hour, and offers a button

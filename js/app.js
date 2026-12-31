@@ -907,7 +907,7 @@
   const installButton = () => h("button", { class: "btn", type: "button", onclick: async () => { if (await window.LabApp.install()) toast("Installed. Look for the laurel on your home screen."); route(); } }, "Install the app");
   function appCard() {
     return h("section", { class: "card appcard" },
-      h("img", { src: "img/app/icon-192.png", alt: "", width: 56, height: 56 }),
+      h("img", { src: "img/app/badge-192.png", alt: "", width: 56, height: 56 }),
       h("div", {}, h("h3", {}, "Latin Lab as an app"), h("p", {}, "Its own icon, the full screen, and everything but the photographs and the online voices without a connection."),
         window.LabApp.canInstall() ? null : installHow(),
         h("div", { class: "btns" }, window.LabApp.canInstall() ? installButton() : null,

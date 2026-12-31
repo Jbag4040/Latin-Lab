@@ -12,7 +12,7 @@ const stamps = Object.fromEntries(vendor.flatMap((f) => [...read(f).matchAll(/fr
 const later = [...walk("js").filter((f) => f.endsWith(".js") && !f.startsWith("js/vendor/") && !named.has(f)).map((f) => f + "?"),
   ...vendor.map((f) => f + (stamps[f] || "")),
   ...walk("img").filter((f) => !f.startsWith("img/app/") && read("js/games-view.js").includes(`"${path.basename(f, ".svg")}"`)).map((f) => f + (((read("js/games-view.js").match(/\.svg(\?v=\d+)/) || [])[1]) || "")),
-  "img/app/icon-192.png"];
+  "img/app/badge-192.png"];
 const list = later.sort().map((f) => `  ${JSON.stringify(f)},`).join("\n"), sw = read("sw.js"), m = sw.match(/\/\*FILES\*\/\n([\s\S]*?)\/\*\/FILES\*\//);
 if (process.argv.includes("--write")) { fs.writeFileSync(path.join(root, "sw.js"), sw.replace(m[0], () => `/*FILES*/\n${list}\n/*/FILES*/`)); console.log(`sw.js lists ${later.length} files`); process.exit(0); }
 ok(m && m[1].trim() === list.trim(), "sw.js lists every file the app fetches later (run node tests/apptest.js --write)");
