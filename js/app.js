@@ -442,7 +442,7 @@
   }
   /* Where the lab chooser lives. Relative, so it is right whether this is served from
      jmayo-dev.com/Latin-Lab/, jbag4040.github.io/Latin-Lab/ or a folder on a laptop. */
-  const LABS_HOME = "../";
+  const LABS_HOME = "../#language-labs";
 
   function logout() {
     const leaving = me;
