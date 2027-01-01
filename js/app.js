@@ -299,45 +299,15 @@
 
   const tidy = (st) => (window.LSync ? LSync.sane(st, blank()) : Object.assign(blank(), st));
 
-  /* ───────── admin mode ─────────
-     The hub and Linux Lab share one origin with this lab, so the maintenance login typed at
-     either of them is read here out of sessionStorage. It unlocks the course and keeps this
-     browser from writing anything: a reviewer can walk the whole lab without leaving a
-     profile behind or disturbing a real one. It is not an account and carries no token.
-     Anything that shows OTHER people's data is behind a server-side key, not this flag. */
-  const ADMIN_FLAG = "labs-admin";
-  const adminKind = () => { try { return sessionStorage.getItem(ADMIN_FLAG) || null; } catch (e) { return null; } };
-  const clearAdmin = () => { try { sessionStorage.removeItem(ADMIN_FLAG); } catch (e) { /* nothing to clear */ } };
-  const ADMIN = adminKind() === "admin";
-  /* The maintenance login, accepted wherever this lab takes a typed name. The hub and Linux Lab
-     check the same string the same way, so it works at whichever screen you happen to be at.
-     Checked before any validation and before the lowercase, so it never reaches the account
-     server, cannot be registered as a username and cannot be shut out by the rate limiter. */
-  const ADMIN_LOGIN = "AMIN*3030";
-  function tryMaintenance(typed) {
-    if (typed !== ADMIN_LOGIN) return false;
-    try { sessionStorage.setItem(ADMIN_FLAG, "admin"); } catch (e) { /* private mode */ }
-    location.hash = "#/";
-    location.reload();
-    return true;
-  }
-
   let reg = rd(REG_KEY, { list: [], current: null });
   let me = null;
   let state = blank();
   function loadSession() {
-    if (ADMIN) {
-      /* A profile that exists only in this tab. It is never added to the registry and
-         never written to storage, so admin mode leaves no trace. */
-      me = { id: "admin", name: "admin", admin: true };
-      state = blank();
-      return;
-    }
     me = reg.list.find((p) => p.id === reg.current) || null;
     state = me ? tidy(rd(pk(me.id), {})) : blank();
     /* Records written before the scheduler existed carry a bare resolved flag. Bring
        them onto the ladder once, here, so nothing else has to know two shapes. */
-    if (window.LR && LR.migrate(state.weak, Date.now()) && me && !ADMIN) save();
+    if (window.LR && LR.migrate(state.weak, Date.now()) && me) save();
   }
 
   /* ───────── shared account (see js/account.js) ─────────
@@ -389,12 +359,12 @@
   let syncedFor = null;      // the account whose blob has already been pulled this session
 
   const pushState = () => {
-    if (!me || ADMIN || !ACCT(me.id) || !window.LabAccount) return;
+    if (!me || !ACCT(me.id) || !window.LabAccount) return;
     window.LabAccount.pushLatin(state);
   };
 
   function pullAndMerge() {
-    if (!me || ADMIN || !ACCT(me.id) || !window.LabAccount || !window.LSync) return;
+    if (!me || !ACCT(me.id) || !window.LabAccount || !window.LSync) return;
     const who = me.id;
     if (syncedFor === who) return;
     syncedFor = who;
@@ -415,7 +385,7 @@
   }
 
   const save = () => {
-    if (!me || ADMIN) return;              // admin mode writes nothing, here or on the server
+    if (!me) return;
     state.savedAt = Date.now();
     wr(pk(me.id), state);
     pushState();
@@ -473,7 +443,7 @@
     if (!state.daily || state.daily.day !== day) state.daily = { day, review: 0, words: 0, met: 0, fresh: 0, read: 0 };
     return state.daily;
   }
-  const tick = (what) => { if (!ADMIN && me) { const d = daily(); d[what] = (d[what] || 0) + 1; } };
+  const tick = (what) => { if (me) { const d = daily(); d[what] = (d[what] || 0) + 1; } };
   /** Days practised since Monday. */
   function daysThisWeek() {
     const d = new Date(); let n = 0;
@@ -506,10 +476,6 @@
        "null" rather than skipped — h() tolerates null children, this does not. Anything
        conditional here has to be filtered out before it is passed. */
     statsEl.replaceChildren(...[
-      ADMIN ? h("button", {
-        class: "pill admin", title: "Everything is unlocked and nothing is being saved. Click to leave.",
-        onclick: () => { clearAdmin(); location.assign("#/"); location.reload(); },
-      }, ic("lock"), "Admin \u00b7 nothing saved") : null,
       h("a", { class: "pill", href: "#/", title: "Change difficulty path" }, ic("column"), "Path: " + (state.tier ? TIER_NAME(state.tier) : "choose")),
       h("span", { class: "pill", title: r.next ? `${r.next.at - state.xp} XP to ${r.next.name}` : "Top rank" },
         ic("wreath"), `${r.name} · ${state.xp} XP`, h("span", { class: "rankbar", "aria-hidden": "true" }, h("i", { style: `width:${pct}%` }))),
@@ -541,7 +507,7 @@
   function noteReading(r) {
     const here = r.name === "read" && byId.has(r.a) ? r.a : null;
     if (reading && reading.id !== here) {
-      if (me && !ADMIN && Date.now() - reading.at >= READ_MS) {
+      if (me && Date.now() - reading.at >= READ_MS) {
         (state.readPages || (state.readPages = {}))[reading.id] = Date.now();
         touchStreak(); tick("read"); save();
       }
@@ -692,7 +658,6 @@
       class: "create", onsubmit: async (e) => {
         e.preventDefault();
         msg.textContent = "";
-        if (tryMaintenance(name.value.trim())) return;
         const u = name.value.trim().toLowerCase();
         if (!window.LabAccount.USER_RE.test(u)) { msg.textContent = ACCT_ERR.userBad; return; }
         if (acctMode !== "signin" && pass.value.length < window.LabAccount.MIN_PASSWORD) { msg.textContent = ACCT_ERR.passShort; return; }
@@ -786,7 +751,6 @@
       const form = h("form", { class: "create", onsubmit: async (e) => {
         e.preventDefault();
         const n = name.value.trim();
-        if (tryMaintenance(n)) return;
         if (n.length < 2) { msg.textContent = "Pick a name with at least 2 characters."; return; }
         if (reg.list.some((p) => p.name.toLowerCase() === n.toLowerCase())) { msg.textContent = "That name is already taken on this browser."; return; }
         if (pass.value && pass.value.length < 4) { msg.textContent = "Use at least 4 characters for a passcode, or leave it blank."; return; }
@@ -2219,7 +2183,6 @@
     setPlanStart: (id) => { (state.plan || (state.plan = { visits: {} })).start = id; save(); route(); },
     tick: (what) => { touchStreak(); tick(what); save(); },
     planVisits: () => ((state.plan || (state.plan = { visits: {} })).visits || (state.plan.visits = {})),
-    isAdmin: () => ADMIN,
     passage: (id) => byId.get(id) || null,
     book: (id) => bookById.get(id) || null,
     pagesOf,

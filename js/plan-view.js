@@ -35,20 +35,12 @@
     return { best: X.best(), journey: X.progress(), talk: X.talkProgress(), visits: X.planVisits(), start: X.planStart() };
   }
 
-  /* In admin mode every stage is open, so the whole course can be walked for review without
-     doing 199 passages first. Only the gate is lifted: a stage still reads as cleared or not
-     from the real work, so the page shows an honest picture of what has actually been done.
-     Plan itself stays pure — the override lives here, in the view. */
-  function openFor(P, X) {
-    return X.isAdmin && X.isAdmin() ? (() => true) : ((id, S) => P.isOpen(id, S));
-  }
-
   /* ── the diagram ─────────────────────────────────────────────────────────────────
      One bubble per stage, joined in order. A bubble has three states — locked, open and
      cleared — and a ring around it showing how much of it is done, so a half-finished
      stage is visible at a glance rather than only on its own page. */
   function diagram(P, S, X) {
-    const isOpen = openFor(P, X);
+    const isOpen = P.isOpen;
     const g = el("svg", {
       class: "pl-map", viewBox: `0 0 ${WIDTH} ${HEIGHT}`,
       role: "img", "aria-label": "The twelve stages of the plan, joined in order from Tarraco to Rome",
@@ -125,7 +117,7 @@
   /* ── the plan ────────────────────────────────────────────────────────────────────── */
   global.PlanView = function (h, X) {
     const P = global.Plan;
-    const isOpen = openFor(P, X);
+    const isOpen = P.isOpen;
     const root = h("div", { class: "wrap plan" });
     if (!P) return put(root, h("p", {}, "The plan failed to load."));
 
@@ -214,7 +206,7 @@
   /* ── one stage ───────────────────────────────────────────────────────────────────── */
   global.PlanCityView = function (h, X, id) {
     const P = global.Plan;
-    const isOpen = openFor(P, X);
+    const isOpen = P.isOpen;
     const root = h("div", { class: "wrap plan-city" });
     if (!P) return put(root, h("p", {}, "The plan failed to load."));
     const c = P.BY_ID[id];
